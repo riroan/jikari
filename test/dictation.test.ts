@@ -47,3 +47,17 @@ describe("checkDictation", () => {
     expect(checkDictation("、。", r).correct).toBe(false);
   });
 });
+
+describe("checkDictation — 한자 표기 인정", () => {
+  const markup = "{今日|きょう}は{雨|あめ}です。";
+  const r = "きょうはあめです";
+  it("한자·가나·섞어 쓴 표기 모두 정답", () => {
+    expect(checkDictation("今日は雨です", r, markup).correct).toBe(true);
+    expect(checkDictation("きょうは雨です。", r, markup).correct).toBe(true);
+    expect(checkDictation("きょうはあめです", r, markup).correct).toBe(true);
+  });
+  it("markup이 없으면 가나만, 한자가 틀리면 오답", () => {
+    expect(checkDictation("今日は雨です", r).correct).toBe(false);
+    expect(checkDictation("今日は飴です", r, markup).correct).toBe(false);
+  });
+});

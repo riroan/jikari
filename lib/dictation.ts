@@ -2,6 +2,7 @@ import { parseMarkup, type Segment } from "./jp-markup";
 import { diffAgainst, type DiffChar } from "./diff";
 import { toHiragana, toKatakana } from "wanakana";
 import { normalizeJapanese } from "./normalize";
+import { acceptableForms } from "./write-grade";
 
 // 받아쓰기는 소리만 비교한다: 공백·구두점·기호는 무시.
 const IGNORED = /[\s、。，．,.！？!?…・「」『』（）()〜~―—-]/g;
@@ -39,8 +40,15 @@ export interface DictationResult {
   diff: DiffChar[];
 }
 
-export function checkDictation(input: string, reading: string): DictationResult {
+/**
+ * 기본은 소리(가나) 비교. `markup`을 주면 한자로 쓰거나 한자·가나를 섞어 쓴 입력도
+ * 정답으로 인정한다 (후리가나의 루비 단위를 한자/가나 어느 쪽으로 써도 되는 표기 전부).
+ * 틀린 글자 표시(diff)는 항상 가나 읽기 기준이다.
+ */
+export function checkDictation(input: string, reading: string, markup?: string): DictationResult {
   const answer = clean(reading);
   const typed = clean(input);
-  return { correct: typed.length > 0 && typed === answer, diff: diffAgainst(typed, answer) };
+  const kanaOk = typed.length > 0 && typed === answer;
+  const written = typed.length > 0 && !kanaOk && !!markup && acceptableForms(markup).some((f) => clean(f) === typed);
+  return { correct: kanaOk || written, diff: diffAgainst(typed, answer) };
 }
