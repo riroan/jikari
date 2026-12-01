@@ -6,16 +6,16 @@ import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
 import { TypingInput } from "./TypingInput";
 import { checkDictation, type DictationResult } from "@/lib/dictation";
-import type { ExpressionCard } from "@/lib/types";
 
-/** 받아쓰기 한 문제: 들은 말을 가나로 입력 → 맞춤/틀린 글자 → 후리가나 + 뜻. */
+/** 받아쓰기 한 문제: 들은 말을 입력(가나·한자 모두 인정) → 맞춤/틀린 글자 → 후리가나 + 뜻. */
 export function DictationCard({
-  card,
+  item,
   reading,
   prompt,
   onResolved,
 }: {
-  card: ExpressionCard;
+  /** 후리가나 마크업과 한국어 뜻 (표현·문장·단어 공용). */
+  item: { markup: string; ko: string };
   reading: string;
   prompt: React.ReactNode;
   onResolved: (ok: boolean) => void;
@@ -32,10 +32,10 @@ export function DictationCard({
     <div className="flex flex-col gap-6">
       {prompt}
       <TypingInput
-        ariaLabel="들은 말 가나로 입력"
+        ariaLabel="들은 말 입력"
         lang="ja"
         disabled={!!answer}
-        onSubmit={(input) => setAnswer({ input, res: checkDictation(input, reading) })}
+        onSubmit={(input) => setAnswer({ input, res: checkDictation(input, reading, item.markup) })}
         hintAnswer={reading}
         onHintUsed={() => setHinted(true)}
       />
@@ -82,14 +82,14 @@ export function DictationCard({
               lang="ja"
               style={{ fontFamily: "var(--font-jp-serif)", color: "var(--fg)" }}
             >
-              <RubyText text={card.ruby ?? card.expression_jp} />
+              <RubyText text={item.markup} />
             </div>
             <div className="text-body text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
-              {card.translation_ko}
+              {item.ko}
             </div>
           </div>
           <div className="flex items-center justify-end gap-1">
-            <SpeakButton text={card.ruby ?? card.expression_jp} slow />
+            <SpeakButton text={item.markup} slow />
             <button
               ref={nextRef}
               type="button"

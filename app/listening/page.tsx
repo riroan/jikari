@@ -11,6 +11,7 @@ import { SpeakingCard } from "@/components/SpeakingCard";
 import { DictationCard } from "@/components/DictationCard";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useCardsStore } from "@/lib/cards-store";
+import { useLocalPref } from "@/lib/use-local-pref";
 import {
   generateChoices,
   generateVocabChoices,
@@ -376,33 +377,116 @@ function useExpressionDeck(prefix: string | null) {
   return { expressionById, deck, index, setIndex };
 }
 
+type DictSource = "expression" | "sentence" | "word";
+const isDictSource = (r: string): r is DictSource => r === "expression" || r === "sentence" || r === "word";
+/** 출처별 SRS 키 접두어 (listening 모드). 표현은 예전 키 "dict"를 그대로 쓴다. */
+const DICT_PREFIX: Record<DictSource, string> = { expression: "dict", sentence: "dicts", word: "dictw" };
+const DICT_SOURCE_LABEL: Record<DictSource, string> = { expression: "표현", sentence: "문장", word: "단어" };
+const MAX_DICTATION_SENTENCE_LEN = 30;
+
+interface DictItem {
+  id: string;
+  markup: string;
+  reading: string;
+  /** 정답 공개 뒤 보여 줄 한국어 뜻 */
+  ko: string;
+  /** 세션 요약용 원문 */
+  plain: string;
+}
+
+/** 받아쓰기 출제 목록. 읽기를 가나로 뽑을 수 있는 것만, 너무 긴 문장은 뺀다. */
+function useDictItems(source: DictSource): DictItem[] {
+  const expressions = useCardsStore((s) => s.expressions);
+  const sentences = useCardsStore((s) => s.sentences);
+  const vocab = useCardsStore((s) => s.vocab);
+  return useMemo(() => {
+    const out: DictItem[] = [];
+    if (source === "expression") {
+      for (const c of expressions) {
+        const markup = c.ruby ?? c.expression_jp;
+        const reading = dictationReading(markup);
+        if (reading && reading.length <= MAX_DICTATION_LEN)
+          out.push({ id: c.id, markup, reading, ko: c.translation_ko, plain: c.expression_jp });
+      }
+    } else if (source === "sentence") {
+      for (const c of sentences) {
+        const markup = (c.sentenceRuby ?? c.sentence).replace("＿＿＿", c.blankRuby ?? c.blank);
+        const reading = dictationReading(markup);
+        if (reading && reading.length <= MAX_DICTATION_SENTENCE_LEN)
+          out.push({ id: c.id, markup, reading, ko: c.translation, plain: c.sentence.replace("＿＿＿", c.blank) });
+      }
+    } else {
+      for (const v of vocab) {
+        // 가나만인 단어는 너무 쉽고, 한 글자는 소리만으로 가르기 어렵다.
+        if (v.reading === v.word || v.reading.length < 2) continue;
+        out.push({ id: v.id, markup: v.ruby ?? v.word, reading: v.reading, ko: v.koreanMeanings[0] ?? "", plain: v.word });
+      }
+    }
+    return out;
+  }, [source, expressions, sentences, vocab]);
+}
+
 function Dictation() {
   const mounted = useIsClient();
-  const { expressionById, deck, index, setIndex } = useExpressionDeck("dict");
+  const [source, setSource] = useLocalPref<DictSource>("jikari-dict-source", "expression", isDictSource);
+  const items = useDictItems(source);
+  const prefix = DICT_PREFIX[source];
+  const getBox = useStore((s) => s.getBox);
+  const [seed] = useState(seedOnce);
+  const [index, setIndex] = useState(0);
+  const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
+  const deck = useMemo(
+    () => weightedShuffleIds(items.map((i) => i.id), (id) => getBox("listening", `${prefix}:${id}`), seed),
+    [items, prefix, getBox, seed],
+  );
   const run = useQuizRun(deck.length);
   const record = useListenRecord();
-  const shell = (children?: React.ReactNode) => <Shell active="dictation">{children}</Shell>;
+  const shell = (children?: React.ReactNode) => (
+    <Shell active="dictation">
+      <div role="tablist" aria-label="받아쓰기 출처" className="flex gap-2 -mt-4 mb-6">
+        {(Object.keys(DICT_SOURCE_LABEL) as DictSource[]).map((k) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={source === k}
+            onClick={() => {
+              setSource(k);
+              setIndex(0);
+              run.next();
+            }}
+            className={`min-h-[36px] px-3 rounded-sm border text-caption tracking-wide transition-colors ${
+              source === k
+                ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+                : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
+            }`}
+          >
+            {DICT_SOURCE_LABEL[k]}
+          </button>
+        ))}
+      </div>
+      {children}
+    </Shell>
+  );
 
   if (!mounted) return shell();
   if (!("speechSynthesis" in window)) return shell(noSpeech);
   if (deck.length === 0)
-    return shell(<EmptyCardsState label="받아쓰기할 표현이 아직 없어요." hint="표현 카드 시드 필요" />);
+    return shell(<EmptyCardsState label="받아쓰기할 카드가 아직 없어요." hint="카드 시드 필요" />);
   if (run.summary)
     return shell(<SessionSummary summary={run.summary} onRetry={run.retryMissed} onNext={run.next} />);
 
-  const card = expressionById.get(run.retryId ?? deck[index % deck.length]);
-  const markup = card && (card.ruby ?? card.expression_jp);
-  const reading = markup ? dictationReading(markup) : null;
-  if (!card || !markup || !reading) return shell();
+  const item = byId.get(run.retryId ?? deck[index % deck.length]);
+  if (!item) return shell();
   return shell(
     <DictationCard
-      key={card.id}
-      card={card}
-      reading={reading}
-      prompt={<ListenPrompt text={reading} label="들리는 대로 가나로 써 보세요" />}
+      key={`${source}:${item.id}`}
+      item={item}
+      reading={item.reading}
+      prompt={<ListenPrompt text={item.reading} label="들리는 대로 써 보세요" />}
       onResolved={(ok) => {
-        if (!run.retrying) record(`dict:${card.id}`, ok, true);
-        run.record(card.id, ok, card.expression_jp, card.translation_ko);
+        if (!run.retrying) record(`${prefix}:${item.id}`, ok, true);
+        run.record(item.id, ok, item.plain, item.ko);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,
@@ -473,7 +557,7 @@ function ListenPrompt({ text, label = "들리는 말의 뜻은?" }: { text: stri
 }
 
 /** 탭별 듣기 복습 대기 수 — cardId 접두어로 나눈다. */
-const PREFIX_TAB: Record<string, Kind> = { word: "word", sent: "sentence", pair: "pair", num: "number", dict: "dictation" };
+const PREFIX_TAB: Record<string, Kind> = { word: "word", sent: "sentence", pair: "pair", num: "number", dict: "dictation", dicts: "dictation", dictw: "dictation" };
 
 function useDueByTab(): Partial<Record<Kind, number>> {
   const states = useStore((s) => s.learningStates);
