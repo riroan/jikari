@@ -59,6 +59,7 @@ export function MixRun({ entries, onExit }: { entries: MixEntry[]; onExit: () =>
   if (run.summary)
     return (
       <SessionSummary
+        endlessAvailable={false}
         summary={run.summary}
         breakdown={retried ? undefined : breakdown}
         onRetry={() => { setRetried(true); run.retryMissed(); }}

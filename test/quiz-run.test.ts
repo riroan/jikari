@@ -68,3 +68,20 @@ describe("quiz-run short deck", () => {
     expect(s.done).toBe(true);
   });
 });
+
+describe("무한 판", () => {
+  test("길이 Infinity면 끝나지 않고, finishRun으로 요약에 들어간다", async () => {
+    const { finishRun } = await import("@/lib/quiz-run");
+    let s = initialRun;
+    for (let i = 0; i < 50; i++) s = recordAnswer(s, { id: `c${i}`, correct: i % 3 !== 0, front: "", back: "" }, Infinity);
+    expect(s.done).toBe(false);
+    s = finishRun(s);
+    expect(s.done).toBe(true);
+    expect(summarize(s.answers).total).toBe(50);
+  });
+
+  test("푼 문제가 없으면 finishRun은 그대로", async () => {
+    const { finishRun } = await import("@/lib/quiz-run");
+    expect(finishRun(initialRun)).toBe(initialRun);
+  });
+});

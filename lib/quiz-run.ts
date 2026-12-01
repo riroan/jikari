@@ -83,6 +83,11 @@ export function retryMissed(s: RunState): RunState {
   return ids.length ? { answers: [], retry: ids, pos: 0, done: false } : s;
 }
 
+/** 무한 판을 여기서 끝내고 요약으로 (푼 문제가 없으면 그대로). */
+export function finishRun(s: RunState): RunState {
+  return s.answers.length > 0 && !s.done ? { ...s, done: true } : s;
+}
+
 /** 요약 화면에서 "계속" — 새 판 시작. */
 export function nextRun(): RunState {
   return initialRun;

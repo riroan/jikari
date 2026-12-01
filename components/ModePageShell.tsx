@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { QuizStats } from "./QuizStats";
 import { useDueByKey } from "@/lib/use-due-by-key";
+import { useActiveRun } from "@/lib/active-run";
 import type { QuizStatKey } from "@/lib/types";
 
 /**
@@ -63,6 +64,7 @@ export function ModePageShell({
   children,
 }: ModePageShellProps) {
   const dueByKey = useDueByKey();
+  const activeRun = useActiveRun();
   const dueCount = dueKey ? dueByKey[dueKey] ?? 0 : 0;
   const titleClass =
     titleVariant === "subdued"
@@ -110,6 +112,20 @@ export function ModePageShell({
           </h1>
         </header>
         {afterHeader}
+        {activeRun && activeRun.count > 0 && (
+          // 무한 판: 끝이 없으니 여기서 멈추고 요약을 본다.
+          <div className="-mt-2 mb-3 flex items-center justify-end gap-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
+            <span>∞ {activeRun.count}문제</span>
+            <span aria-hidden>·</span>
+            <button
+              type="button"
+              onClick={activeRun.finish}
+              className="min-h-[44px] px-1 underline underline-offset-4 hover:text-[color:var(--fg)]"
+            >
+              그만하기
+            </button>
+          </div>
+        )}
         {children}
       </div>
     </main>
