@@ -183,6 +183,7 @@ export default function Home() {
           {[
             { href: "/chapters", ko: "단원", jp: "単元" },
             { href: "/mix", ko: "종합 퀴즈", jp: "混合" },
+            { href: "/quick", ko: "순발력 말하기", jp: "瞬発" },
             { href: "/build", ko: "문장 만들기", jp: "組立" },
             ...(missCount > 0
               ? [{ href: "/mistakes", ko: "오답 노트", jp: "誤答", trail: `${missCount}장 →` }]
@@ -197,11 +198,7 @@ export default function Home() {
         {/* Subject rows — one per subject with 공부 / 퀴즈 actions */}
         <section className="flex flex-col gap-px bg-[color:var(--line)] rounded-sm overflow-hidden mb-12 lg:col-start-2 lg:row-start-1 lg:row-span-2">
           {SUBJECTS.map((s) => (
-            <SubjectRow
-              key={s.base}
-              {...s}
-              dueCount={dueByKey[s.dueKey] ?? 0}
-            />
+            <SubjectRow key={s.base} {...s} />
           ))}
         </section>
 
@@ -229,20 +226,9 @@ export default function Home() {
   );
 }
 
-function SubjectRow({
-  ko,
-  jp,
-  base,
-  dueCount,
-}: {
-  ko: string;
-  jp: string;
-  base: string;
-  dueCount: number;
-}) {
+function SubjectRow({ ko, jp, base }: { ko: string; jp: string; base: string }) {
   return (
     <div className="relative bg-[color:var(--bg)] flex items-center px-4 py-4 active:bg-[color:var(--bg-deep)] transition-colors">
-      {/* 칩은 이름 아래 둘째 줄에 쌓는다: iOS 실기기 폰트가 넓어도 이름이 잘리지 않는다. */}
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-body font-medium text-[color:var(--fg)]">
@@ -256,11 +242,6 @@ function SubjectRow({
             {jp}
           </span>
         </div>
-        {dueCount > 0 && (
-          <div className="text-tiny tabular-nums tracking-wide text-[color:var(--accent-progress-text)] font-medium whitespace-nowrap">
-            {dueCount}장 대기
-          </div>
-        )}
       </div>
       <div className="flex items-center gap-1 shrink-0">
         {base !== "/listening" && (
