@@ -6,6 +6,8 @@ import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { useEffect, useRef, useState } from "react";
 import { ChapterQuizDeck } from "@/components/ChapterQuizDeck";
 import { ModePageShell } from "@/components/ModePageShell";
+import { MixedScript } from "@/components/MixedScript";
+import { SpeakButton } from "@/components/SpeakButton";
 import { useCardsStore } from "@/lib/cards-store";
 import { useClientNow } from "@/lib/use-is-client";
 import { groupByRecency, missCard, splitLeeches, removeMiss, restoreMiss, type Miss } from "@/lib/misses";
@@ -35,6 +37,15 @@ function faceBack(c: AnyCard): { front: string; back: string; serif: boolean } {
   return c.type === "pattern"
     ? { front: c.pattern, back: c.meaningKo, serif: false }
     : { front: c.particles.join(" / "), back: c.rule, serif: false };
+}
+
+/** 펼친 줄에서 들려줄 일본어 (한자 한 글자·문법 패턴은 읽기가 하나로 정해지지 않아 뺀다). */
+function speakOf(c: AnyCard): string | null {
+  if ("expression_jp" in c) return c.expression_jp;
+  if ("kanji" in c) return null;
+  if ("word" in c) return c.reading;
+  if ("blank" in c) return c.sentence.replace("＿＿＿", c.blank);
+  return null;
 }
 
 export default function MistakesPage() {
@@ -137,6 +148,7 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
   const [draft, setDraft] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const { front, back, serif } = faceBack(r.card);
+  const speech = speakOf(r.card);
   // 펼쳤을 때만 읽는다 (localStorage) — 목록 렌더마다 읽지 않게.
   const confused = open ? preferredFor(r.miss.key).map((l) => stripMarkup(parseMarkup(l))).slice(0, 3) : [];
   return (
@@ -176,7 +188,10 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
       )}
       {open && (
         <div className="pb-3 flex flex-col gap-2">
-          <p className="text-caption leading-relaxed text-[color:var(--accent-progress-text)]">{back}</p>
+          <div className="flex items-start gap-1">
+            <p className="flex-1 min-w-0 pt-3 text-caption leading-relaxed text-[color:var(--accent-progress-text)]"><MixedScript text={back} /></p>
+            {speech && <SpeakButton text={speech} />}
+          </div>
           {confused.length > 0 && (
             // 이 카드에서 실제로 골랐던 오답 (기기 로컬 혼동 기록) — 무엇과 헷갈렸는지
             <p className="text-caption leading-relaxed text-[color:var(--fg-soft)]">

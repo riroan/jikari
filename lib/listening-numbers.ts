@@ -188,3 +188,22 @@ export function makeNumQuiz(kind: NumKind, seed: number): NumQuiz {
     }
   }
 }
+
+/** 화면 표기(3,580円 · 7時15分 · 4月8日 · 3本)를 가나 읽기로 되돌린다 — 오답 비교용. 모르면 null. */
+export function readShown(kind: NumKind, shown: string): string | null {
+  let m: RegExpMatchArray | null;
+  switch (kind) {
+    case "price":
+      return (m = shown.match(/^([\d,]+)円$/)) ? readYen(Number(m[1].replace(/,/g, ""))) : null;
+    case "time":
+      if (!(m = shown.match(/^(\d+)時(?:(\d+)分)?$/))) return null;
+      return Number(m[1]) >= 1 && Number(m[1]) <= 12 && Number(m[2] ?? 0) < 60 ? readTime(Number(m[1]), Number(m[2] ?? 0)) : null;
+    case "date":
+      if (!(m = shown.match(/^(\d+)月(\d+)日$/))) return null;
+      return Number(m[1]) >= 1 && Number(m[1]) <= 12 && Number(m[2]) >= 1 && Number(m[2]) <= 31 ? readDate(Number(m[1]), Number(m[2])) : null;
+    case "counter": {
+      if (!(m = shown.match(/^(\d+)(.+)$/))) return null;
+      return COUNTERS[m[2]]?.readings[Number(m[1]) - 1] ?? null;
+    }
+  }
+}

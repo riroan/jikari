@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { NUM_KINDS, makeNumQuiz, readDate, readNumber, readTime, readYen } from "@/lib/listening-numbers";
+import { NUM_KINDS, makeNumQuiz, readDate, readShown, readNumber, readTime, readYen } from "@/lib/listening-numbers";
 import { MINIMAL_PAIRS } from "@/lib/minimal-pairs";
 
 describe("숫자 읽기", () => {
@@ -50,5 +50,23 @@ describe("MINIMAL_PAIRS", () => {
   it("id가 유일하고 두 단어의 가나가 다르다", () => {
     expect(new Set(MINIMAL_PAIRS.map((p) => p.id)).size).toBe(MINIMAL_PAIRS.length);
     for (const p of MINIMAL_PAIRS) expect(p.a.kana).not.toBe(p.b.kana);
+  });
+});
+
+describe("readShown", () => {
+  it("turns a shown value back into kana", () => {
+    expect(readShown("price", "3,800円")).toBe("さんぜんはっぴゃくえん");
+    expect(readShown("time", "4時")).toBe("よじ");
+    expect(readShown("time", "7時10分")).toBe("しちじじゅっぷん");
+    expect(readShown("date", "4月8日")).toBe("しがつようか");
+    expect(readShown("counter", "3本")).toBe("さんぼん");
+  });
+  it("every distractor of every kind is readable", () => {
+    for (const kind of NUM_KINDS)
+      for (let s = 0; s < 200; s++) {
+        const q = makeNumQuiz(kind, s);
+        expect(readShown(kind, q.answer)).toBe(q.reading);
+        for (const d of q.distractors) expect(readShown(kind, d)).not.toBeNull();
+      }
   });
 });

@@ -161,7 +161,7 @@ export function BuildCard({
             <RubyText text={item.markup} />
           </div>
           <div className="flex items-center justify-between gap-3">
-            <SpeakButton text={item.markup} />
+            <SpeakButton text={item.markup} slow />
             <button
               type="button"
               onClick={() => onResolved(result, assisted)}

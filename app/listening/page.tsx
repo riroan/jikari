@@ -29,7 +29,8 @@ import { useStore } from "@/lib/store";
 import { takeSlow } from "@/lib/srs";
 import { seededRandom } from "@/lib/prng";
 import { MINIMAL_PAIRS, PAIR_KIND_KO, pairById, type PairWord } from "@/lib/minimal-pairs";
-import { NUM_KINDS, makeNumQuiz, type NumKind } from "@/lib/listening-numbers";
+import { NUM_KINDS, makeNumQuiz, readShown, type NumKind } from "@/lib/listening-numbers";
+import { SpeakButton } from "@/components/SpeakButton";
 
 /*
  * 듣기 결과는 SRS 모드 "listening"에 따로 쌓는다 (cardId = `word:…` · `sent:…` ·
@@ -347,6 +348,18 @@ function Numbers() {
       question={<ListenPrompt text={q.reading} label={NUM_PROMPT[kind]} />}
       minQuestionHeight={0}
       input={{ mode: "choice", choices, correct, choiceFontFamily: "var(--font-jp-sans)" }}
+      explainChoice={(choice) => {
+        // 고른 수는 어떻게 들리는지 — 정답 소리와 번갈아 들어 보며 귀로 구별한다.
+        const r = readShown(kind, choice);
+        return r ? (
+          <span className="inline-flex items-center gap-1 align-middle">
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">
+              {choice} = {r}
+            </span>
+            <SpeakButton text={r} />
+          </span>
+        ) : null;
+      }}
       back={
         <div className="flex flex-col gap-1">
           <div className="text-h1 font-semibold tabular-nums text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>

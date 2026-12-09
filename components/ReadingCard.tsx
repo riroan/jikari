@@ -110,7 +110,7 @@ export function ReadingCard({
             {item.ko}
           </p>
           <div className="flex items-center justify-between gap-3">
-            <SpeakButton text={plainText} />
+            <SpeakButton text={plainText} slow />
             {missed && (
               <span role="status" className="text-caption text-[color:var(--fg-faint)]">
                 엿봤어요 · 다시 나와요

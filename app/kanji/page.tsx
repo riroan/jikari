@@ -283,6 +283,24 @@ function KanjiQuiz({
         }
         subtitle="이 읽기의 한자는?"
         input={{ mode: "choice", choices, correct, choiceFontFamily: "var(--font-jp-serif)" }}
+        explainChoice={(choice) => {
+          // 고른 한자의 같은 종류 읽기 + 한국 훈음 — 비슷한 모양·소리를 구별하는 단서.
+          const k = allKanji.find((x) => x.kanji === choice);
+          if (!k) return null;
+          const rs = (qType === "on" ? k.onReadings : k.kunReadings).slice(0, 3);
+          return (
+            <>
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">{choice}</span>
+              {rs.length > 0 && (
+                <>
+                  {" = "}
+                  <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{rs.join("・")}</span>
+                </>
+              )}
+              {k.koreanMeaning && ` · ${k.koreanMeaning} ${k.koreanSound[0] ?? ""}`.trimEnd()}
+            </>
+          );
+        }}
         back={<KanjiBack card={card} />}
         onResolved={(correct, wrongPick) => {
           settleConfusion(`kanji-r:${card.id}`, correct, wrongPick);

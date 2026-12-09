@@ -24,7 +24,7 @@ export function SpeakButton({ text, slow = false }: { text: string; slow?: boole
   );
   if (!slow) return main;
   return (
-    <>
+    <span className="inline-flex items-center">
       {main}
       <button
         type="button"
@@ -34,6 +34,6 @@ export function SpeakButton({ text, slow = false }: { text: string; slow?: boole
       >
         느리게
       </button>
-    </>
+    </span>
   );
 }
