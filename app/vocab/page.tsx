@@ -22,13 +22,15 @@ import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
+  generateDictionaryFormQuiz,
+  hashSeed,
   generateVocabReadingChoices,
   generateVocabChoices,
   getVocab,
   pickVocabDirection,
   type VocabDirection,
 } from "@/lib/data";
-import { conjugate } from "@/lib/conjugation";
+import { conjugate, FORM_LABELS_KO } from "@/lib/conjugation";
 import { conjugateAdj } from "@/lib/adjective";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
@@ -175,6 +177,7 @@ function VocabPageInner() {
           seed={seed + index + epoch * 977}
           answerMode={pickMode(getBox("vocab", card.id), threshold)}
           direction={pickVocabDirection(card, getBox("vocab", card.id), epoch)}
+          box={getBox("vocab", card.id)}
           expected={expectedScore(ratingTier, jlptDifficulty(card))}
           onResolved={(wasCorrect, answerMode) => {
             if (!run.retrying) {
@@ -269,6 +272,7 @@ function VocabQuiz({
   answerMode,
   direction,
   expected,
+  box = 1,
   onResolved,
 }: {
   card: VocabCard;
@@ -277,6 +281,8 @@ function VocabQuiz({
   direction: VocabDirection;
   /** 이 카드를 맞힐 기대 확률 — 선지의 닮은 정도를 조절한다. */
   expected: number;
+  /** 지금 상자 — 익숙한 동사(3+)에만 활용형 → 원형 문제를 섞는다. */
+  box?: number;
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
 }) {
   const missExample = useVocabMissExample(card);
@@ -324,6 +330,42 @@ function VocabQuiz({
             lang: "ko" as const,
             acceptableAnswers: card.koreanMeanings,
           };
+
+  // 익숙한 동사는 가끔 「行った → 行く」로 — 활용된 꼴을 원형으로 되돌리는 연습
+  const dict =
+    answerMode === "choice" && box >= 3 && hashSeed(card.id, seed + 31) % 5 === 0
+      ? generateDictionaryFormQuiz(card, seed)
+      : null;
+  if (dict) {
+    return (
+      <QuizCard
+        memoKey={`vocab:${card.id}`}
+        explainChoice={(choice) => explainVocabChoice(allVocab, card, "recall", choice)}
+        speak={dict.shownReading}
+        question={
+          <div>
+            <div
+              lang="ja"
+              className="text-[44px] leading-tight font-semibold"
+              style={{ fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em", color: "var(--fg)" }}
+            >
+              {dict.shown}
+            </div>
+            <div lang="ja" className="mt-1 text-meta text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+              {dict.shownReading}
+            </div>
+          </div>
+        }
+        subtitle={`원형은? · ${FORM_LABELS_KO[dict.form]}`}
+        input={{ mode: "choice", choices: dict.choices, correct: dict.correct, choiceFontFamily: "var(--font-jp-sans)" }}
+        onResolved={(correct, wrongPick) => {
+          settleConfusion(`vocab:${card.id}`, correct, wrongPick);
+          onResolved(correct, "choice");
+        }}
+        minQuestionHeight={0}
+      />
+    );
+  }
 
   return (
     <QuizCard

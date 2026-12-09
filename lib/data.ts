@@ -7,6 +7,8 @@ import type {
   SentenceCard,
   VocabCard,
 } from "./types";
+import type { ConjugationForm } from "./types";
+import { conjugate, conjugateAll } from "./conjugation";
 import { useCardsStore } from "./cards-store";
 import { seededShuffle } from "./prng";
 import { partsOf } from "./kanji-parts";
@@ -689,3 +691,52 @@ function sampleScored<T>(
 }
 
 const shuffle = seededShuffle;
+
+/** 활용형 → 원형 문제에 쓰는 형 (기본형 위주, 수동·가능까지). */
+const DICT_QUIZ_FORMS: readonly ConjugationForm[] = ["ta", "te", "nai", "masu", "potential", "passive", "volitional", "conditional"];
+
+function producesForm(v: VocabCard, form: ConjugationForm, shown: string): boolean {
+  if (!v.verbGroup || v.verbGroup === "not_verb") return false;
+  try {
+    return conjugateAll(v.word, v.reading, v.verbGroup, form).includes(shown);
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 활용형 → 원형: 「行った」를 보여 주고 원형을 고른다. 실제 문장·듣기에서 만나는 건
+ * 활용된 꼴이라, 원형으로 되돌리는 연습이 따로 필요하다. 오답은 같은 어미·같은 그룹
+ * 동사를 우선(고르기 어렵게), 같은 꼴이 나오는 동사(行く/行う → 行った)는 뺀다.
+ * 동사가 아니거나 오답이 모자라면 null.
+ */
+export function generateDictionaryFormQuiz(
+  card: VocabCard,
+  seed: number,
+): { form: ConjugationForm; shown: string; shownReading: string; correct: string; choices: string[] } | null {
+  const g = card.verbGroup;
+  if (!g || g === "not_verb") return null;
+  const form = DICT_QUIZ_FORMS[hashSeed(card.id, seed) % DICT_QUIZ_FORMS.length];
+  let shown: string;
+  let shownReading: string;
+  try {
+    shown = conjugate(card.word, g, form);
+    shownReading = conjugate(card.reading, g, form);
+  } catch {
+    return null;
+  }
+  const label = (v: VocabCard) => v.ruby ?? v.word;
+  const seen = new Set([card.word]);
+  const candidates = cards().vocab.filter((v) => {
+    if (v.id === card.id || seen.has(v.word) || !v.verbGroup || v.verbGroup === "not_verb") return false;
+    if (producesForm(v, form, shown) || producesForm(v, form, shownReading)) return false;
+    seen.add(v.word);
+    return true;
+  });
+  const ending = card.reading.slice(-1);
+  const alike = seededShuffle(candidates.filter((v) => v.verbGroup === g && v.reading.slice(-1) === ending), seed + 5);
+  const rest = seededShuffle(candidates.filter((v) => !alike.includes(v)), seed + 6);
+  const picked = [...alike.slice(0, 2), ...rest].slice(0, 3);
+  if (picked.length < 3) return null;
+  return { form, shown, shownReading, ...generateChoices(label(card), picked.map(label), seed + 7) };
+}
