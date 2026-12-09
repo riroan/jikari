@@ -22,6 +22,8 @@ import {
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { useCardsStore } from "@/lib/cards-store";
 import { relatedPatterns } from "@/lib/grammar-lookup";
+import { passagesUsing } from "@/lib/passage-grammar";
+import { passageById } from "@/lib/passages";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { fitFontSize } from "@/lib/fit-text";
@@ -354,6 +356,30 @@ function PatternStudyBody({
 
       <RelatedPatterns card={card} onJump={onJump} />
       <ConfusableNote kind="grammar" refId={card.id} onJump={onJump} />
+      <InPassages card={card} />
+    </div>
+  );
+}
+
+/** 이 문형이 쓰인 짧은 글 — 카드에서 배운 꼴을 이어진 글 속에서 다시 만난다. */
+function InPassages({ card }: { card: GrammarPatternCard }) {
+  const passages = passagesUsing(card.id).slice(0, 3).flatMap((id) => passageById.get(id) ?? []);
+  if (!passages.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3" data-testid="grammar-in-passages">
+      <div className="text-caption text-[color:var(--fg-faint)] tracking-label">글에서 보기</div>
+      {passages.map((p) => (
+        <Link
+          key={p.id}
+          href={`/passages?id=${p.id}`}
+          className="flex min-h-[44px] items-baseline gap-3 text-left"
+        >
+          <span className="text-meta text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4">{p.title}</span>
+          <span className="text-caption text-[color:var(--fg-faint)]">
+            {p.kind} · N{p.level}
+          </span>
+        </Link>
+      ))}
     </div>
   );
 }

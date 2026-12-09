@@ -21,3 +21,13 @@ describe("PASSAGE_GRAMMAR", () => {
     }
   });
 });
+
+describe("passagesUsing", () => {
+  it("lists every passage that names the pattern, in passage order", async () => {
+    const { passagesUsing } = await import("@/lib/passage-grammar");
+    const ids = passagesUsing("pattern-sasete-itadaku");
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) expect(PASSAGE_GRAMMAR[id]).toContain("pattern-sasete-itadaku");
+    expect(passagesUsing("no-such-pattern")).toEqual([]);
+  });
+});

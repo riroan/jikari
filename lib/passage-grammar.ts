@@ -40,3 +40,8 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd38: ["pattern-naide-kudasai", "pattern-kara-made", "pattern-te-kudasai"],
   rd39: ["pattern-conj-sorekara", "pattern-conj-jaa"],
 };
+
+/** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
+export function passagesUsing(grammarId: string): string[] {
+  return Object.keys(PASSAGE_GRAMMAR).filter((pid) => PASSAGE_GRAMMAR[pid].includes(grammarId));
+}
