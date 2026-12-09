@@ -1,3 +1,4 @@
+import { JpNote } from "@/components/JpNote";
 import type { GrammarCard } from "@/lib/types";
 import { lookupPattern, patternIndexFor } from "@/lib/grammar-lookup";
 import { PARTICLE_INFO } from "@/lib/particle-info";
@@ -38,7 +39,7 @@ export function explainGrammarChoice(
   return other && other.id !== card.id ? (
     <>
       <span lang="ja" style={jp} className="text-[color:var(--fg)]">{other.pattern}</span>
-      {" "}· {other.meaningKo}
+      {" "}· <JpNote text={other.meaningKo} />
     </>
   ) : null;
 }

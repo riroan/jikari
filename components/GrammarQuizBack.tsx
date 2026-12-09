@@ -1,5 +1,6 @@
 "use client";
 
+import { JpNote } from "@/components/JpNote";
 import { RubyText } from "@/components/Furigana";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
@@ -50,7 +51,7 @@ export function GrammarQuizBack({
               .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())
               .join("  ·  ")}
           </div>
-          {card.rule}
+          <JpNote text={card.rule} />
         </div>
       )}
     </div>

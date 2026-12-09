@@ -1,5 +1,6 @@
 "use client";
 
+import { JpNote } from "@/components/JpNote";
 import { useMemo, useState } from "react";
 import { StudyCard } from "@/components/StudyCard";
 import { RubyText } from "@/components/Furigana";
@@ -142,7 +143,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
             {isPattern ? g.koreanStructure : g.rule}
           </div>
           {isPattern && (
-            <div className="text-meta text-[color:var(--fg-soft)]">{g.meaningKo}</div>
+            <div className="text-meta text-[color:var(--fg-soft)]"><JpNote text={g.meaningKo} /></div>
           )}
           <ul className="border-t border-[color:var(--line)]">
             {g.examples.slice(0, 2).map((ex, idx) => (

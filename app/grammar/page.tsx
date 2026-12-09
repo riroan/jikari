@@ -1,5 +1,6 @@
 "use client";
 
+import { JpNote } from "@/components/JpNote";
 import { explainGrammarChoice } from "@/components/explain-grammar-choice";
 import { GrammarQuizBack } from "@/components/GrammarQuizBack";
 import { Suspense, useMemo, useState } from "react";
@@ -324,7 +325,7 @@ function PatternStudyBody({
           意味
         </div>
         <div data-answer className="text-meta text-[color:var(--fg-soft)]">
-          {card.meaningKo}
+          <JpNote text={card.meaningKo} />
         </div>
       </div>
 
@@ -374,7 +375,7 @@ function ParticleStudyBody({ card }: { card: ParticleContrastCard }) {
           規則
         </div>
         <div className="text-meta text-[color:var(--accent-korean)] leading-relaxed">
-          {card.rule}
+          <JpNote text={card.rule} />
         </div>
       </div>
 
