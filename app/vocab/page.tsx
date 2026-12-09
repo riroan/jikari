@@ -234,7 +234,17 @@ function PosChips() {
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
           }`}
         >
-          {VOCAB_POS_LABEL[p]}
+          {/^[いな]/.test(VOCAB_POS_LABEL[p]) ? (
+            // い/な는 가나라 Noto Sans JP, 나머지 한국어는 기본 글꼴
+            <span>
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                {VOCAB_POS_LABEL[p][0]}
+              </span>
+              {VOCAB_POS_LABEL[p].slice(1)}
+            </span>
+          ) : (
+            VOCAB_POS_LABEL[p]
+          )}
           <span className="tabular-nums text-tiny opacity-70">{counts[p]}</span>
         </Link>
       ))}
