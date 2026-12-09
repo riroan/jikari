@@ -1,5 +1,6 @@
 "use client";
 
+import { MixedScript } from "@/components/MixedScript";
 import Link from "next/link";
 import { intensityBg, ratioToIntensity } from "@/lib/intensity";
 import type {
@@ -99,7 +100,16 @@ export function ChapterOverview({
             ABOUT
           </div>
           <p className="text-meta text-[color:var(--fg-soft)] leading-relaxed">
-            {chapter.intro}
+            {/* *강조* 는 굵게, 일본어는 일본어 폰트로 */}
+            {chapter.intro.split(/\*([^*]+)\*/).map((part, i) =>
+              i % 2 ? (
+                <strong key={i} className="font-medium text-[color:var(--fg)]">
+                  <MixedScript text={part} />
+                </strong>
+              ) : (
+                <MixedScript key={i} text={part} />
+              ),
+            )}
           </p>
         </section>
       )}
