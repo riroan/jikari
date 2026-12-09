@@ -1,6 +1,7 @@
 "use client";
 
 import { explainGrammarChoice } from "@/components/explain-grammar-choice";
+import { GrammarQuizBack } from "@/components/GrammarQuizBack";
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
@@ -18,7 +19,6 @@ import {
   getGrammar,
 } from "@/lib/data";
 import { ConfusableNote } from "@/components/ConfusableNote";
-import { PARTICLE_INFO } from "@/lib/particle-info";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
@@ -464,45 +464,7 @@ function GrammarQuiz({
         choiceFontFamily: "var(--font-jp-sans)",
       }}
       explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice)}
-      back={
-        <div className="flex flex-col gap-3">
-          <div
-            className="text-[19px] leading-[1.85] font-medium"
-            style={{
-              fontFamily: "var(--font-jp-serif)",
-              color: "var(--fg)",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            <RubyText text={filledBack} />
-          </div>
-          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
-            {quiz.translation}
-          </div>
-          {card.type === "pattern" && (
-            <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--accent-korean)]">
-              {/* 문형 이름 + 한국어 구조 — 빈칸에 들어간 꼴이 어느 문형인지 이름으로 묶어 기억한다 */}
-              <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {card.pattern}
-              </span>
-              <span>{card.koreanStructure}</span>
-            </div>
-          )}
-          {card.type === "pattern" && (
-            <ConfusableNote kind="grammar" refId={card.id} defaultOpen />
-          )}
-          {card.type === "particle_contrast" && (
-            <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5 text-caption text-[color:var(--accent-korean)]">
-              <div className="text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {card.particles
-                  .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())
-                  .join("  ·  ")}
-              </div>
-              {card.rule}
-            </div>
-          )}
-        </div>
-      }
+      back={<GrammarQuizBack card={card} filledBack={filledBack} translation={quiz.translation} />}
       onResolved={onResolved}
       minQuestionHeight={180}
     />

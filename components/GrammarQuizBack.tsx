@@ -1,0 +1,58 @@
+"use client";
+
+import { RubyText } from "@/components/Furigana";
+import { ConfusableNote } from "@/components/ConfusableNote";
+import { PARTICLE_INFO } from "@/lib/particle-info";
+import type { GrammarCard } from "@/lib/types";
+
+/** 문법 퀴즈 정답 면: 채운 문장 · 번역 · 문형 이름과 구조 (또는 조사 대조 규칙). 문법 퀴즈와 복습·단원 퀴즈가 함께 쓴다. */
+export function GrammarQuizBack({
+  card,
+  filledBack,
+  translation,
+}: {
+  card: GrammarCard;
+  /** 빈칸에 정답을 [[ ]]로 채운 문장 (루비 마크업 가능) */
+  filledBack: string;
+  translation: string;
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div
+        className="text-[19px] leading-[1.85] font-medium"
+        style={{
+          fontFamily: "var(--font-jp-serif)",
+          color: "var(--fg)",
+          letterSpacing: "-0.01em",
+        }}
+      >
+        <RubyText text={filledBack} />
+      </div>
+      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+        {translation}
+      </div>
+      {card.type === "pattern" && (
+        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--accent-korean)]">
+          {/* 문형 이름 + 한국어 구조 — 빈칸에 들어간 꼴이 어느 문형인지 이름으로 묶어 기억한다 */}
+          <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {card.pattern}
+          </span>
+          <span>{card.koreanStructure}</span>
+        </div>
+      )}
+      {card.type === "pattern" && (
+        <ConfusableNote kind="grammar" refId={card.id} defaultOpen />
+      )}
+      {card.type === "particle_contrast" && (
+        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5 text-caption text-[color:var(--accent-korean)]">
+          <div className="text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {card.particles
+              .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())
+              .join("  ·  ")}
+          </div>
+          {card.rule}
+        </div>
+      )}
+    </div>
+  );
+}

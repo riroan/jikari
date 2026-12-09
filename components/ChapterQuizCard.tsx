@@ -1,5 +1,7 @@
 "use client";
 
+import { GrammarQuizBack } from "@/components/GrammarQuizBack";
+import { KanjiBack } from "@/components/KanjiBack";
 import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
 import { explainGrammarChoice, explainParticleChoice } from "@/components/explain-grammar-choice";
 import { QuizCard } from "@/components/QuizCard";
@@ -143,6 +145,7 @@ function KanjiSlot({
       }
       subtitle={qType === "on" ? "音読み" : "訓読み"}
       input={input}
+      back={<KanjiBack card={card} />}
       onResolved={(correct) => onResolved("kanji", card.id, correct, answerMode)}
     />
   );
@@ -292,6 +295,13 @@ function GrammarSlot({
   return (
     <QuizCard
       memoKey={`grammar:${subtypedId}`}
+      back={
+        <GrammarQuizBack
+          card={card}
+          filledBack={sentenceSrc.replace("＿＿＿", `[[${correct}]]`)}
+          translation={quiz.translation}
+        />
+      }
       explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice)}
       speak={sentenceSrc.replace("＿＿＿", `[[${correct}]]`)}
       question={
