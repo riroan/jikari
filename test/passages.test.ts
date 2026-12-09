@@ -14,6 +14,7 @@ const KANJI = /[一-鿿々]/;
 describe("passages", () => {
   it("has unique ids and well-formed questions", () => {
     expect(new Set(PASSAGES.map((p) => p.id)).size).toBe(PASSAGES.length);
+    expect(new Set(PASSAGES.map((p) => p.title)).size, "목록에서 구별되게 제목도 겹치지 않는다").toBe(PASSAGES.length);
     for (const p of PASSAGES)
       for (const q of p.questions) {
         expect(q.at, `${p.id}: ${q.q}`).toBeLessThan(p.lines.length);

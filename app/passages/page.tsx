@@ -98,15 +98,37 @@ function Inner() {
 
 function PassageList() {
   const [scores] = useState(loadScores);
+  // 쉬운 레벨부터 아직 안 읽은 첫 글 — 하나라도 읽었을 때만 보인다 (처음엔 목록 맨 위가 곧 시작점)
+  const started = Object.keys(scores).length > 0;
+  const nextUp = started ? ORDERED.find((p) => scores[p.id] === undefined) : undefined;
   return (
     <ModePageShell title="読解">
       <p className="mb-6 text-small leading-relaxed text-[color:var(--fg-soft)]">
         메모·메일·공지처럼 생활에서 읽는 짧은 글. 끝까지 읽고 필요한 정보를 찾는 연습이에요. 듣고 풀기는 글을 가린 채 소리로만 풀어요.
       </p>
       <ModeChips />
+      {nextUp && (
+        <Link
+          href={`/passages?id=${nextUp.id}`}
+          data-testid="passage-next-up"
+          className="mb-6 flex min-h-11 items-baseline gap-3 border-b border-[color:var(--line)] pb-3"
+        >
+          <span className="shrink-0 text-label text-[color:var(--fg-faint)]">이어서 읽기</span>
+          <span className="min-w-0 truncate text-body font-medium text-[color:var(--fg)]">{nextUp.title}</span>
+          <span className="shrink-0 text-label text-[color:var(--fg-faint)]">
+            {LEVEL[nextUp.level]} · {nextUp.kind}
+          </span>
+        </Link>
+      )}
       {LEVELS.map((level) => (
         <section key={level} aria-label={LEVEL[level]} className="mb-6">
-          <h2 className="mb-2 text-label tracking-label text-[color:var(--fg-faint)]">{LEVEL[level]}</h2>
+          <h2 className="mb-2 flex justify-between text-label tracking-label text-[color:var(--fg-faint)]">
+            <span>{LEVEL[level]}</span>
+            <span className="tabular-nums">
+              {ORDERED.filter((p) => p.level === level && scores[p.id] !== undefined).length}/
+              {ORDERED.filter((p) => p.level === level).length}
+            </span>
+          </h2>
           <nav className="flex flex-col gap-px overflow-hidden rounded-sm border border-[color:var(--line)] bg-[color:var(--line)]">
             {ORDERED.filter((p) => p.level === level).map((p) => {
               const done = scores[p.id];

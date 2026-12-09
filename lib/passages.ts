@@ -651,7 +651,7 @@ export const PASSAGES: Passage[] = [
   {
     id: "rd36",
     kind: "일기",
-    title: "일요일",
+    title: "공원에 간 날",
     level: 5,
     lines: [
       ["{日曜日|にちようび}に{家族|かぞく}と{公園|こうえん}へ{行|い}きました。", "일요일에 가족과 공원에 갔습니다."],
