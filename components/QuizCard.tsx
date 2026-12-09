@@ -375,6 +375,7 @@ function ChoicePanel({
           <button
             key={choice}
             onClick={() => onChoice(choice)}
+            aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
             disabled={disabled}
             data-state={state}
             className={`quiz-choice flex w-full items-baseline gap-3 text-left px-4 py-3.5 text-body text-[color:var(--fg)] border rounded-sm transition-colors ${stateClass} disabled:cursor-not-allowed`}
