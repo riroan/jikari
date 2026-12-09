@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { compoundParts } from "@/lib/compound-verbs";
+import { compoundParts, compoundWordsFor } from "@/lib/compound-verbs";
 import type { VocabCard } from "@/lib/types";
 
 const dir = path.join(__dirname, "..", "data", "seeds");
@@ -24,5 +24,12 @@ describe("compoundParts", () => {
     expect(parts("出かける")).toBeNull();
     expect(parts("間に合う")).toBeNull();
     expect(parts("話す")).toBeNull();
+  });
+
+  test("문형 카드에서 그 짜임의 단어를 모은다", () => {
+    const words = compoundWordsFor("pattern-au", vocab).map((v) => v.word);
+    expect(words).toEqual(expect.arrayContaining(["話し合う", "助け合う", "付き合う"]));
+    expect(words).not.toContain("間に合う");
+    expect(compoundWordsFor("pattern-tate", vocab)).toEqual([]);
   });
 });

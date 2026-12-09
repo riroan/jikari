@@ -61,3 +61,20 @@ export function compoundParts(card: VocabCard, vocab: readonly VocabCard[]): Com
   }
   return null;
 }
+
+/** 복합동사 문형 카드 → 그 뒷동사. 문형 카드에서 "이 짜임의 단어"를 모을 때 쓴다. */
+export const SUFFIX_OF_PATTERN: Readonly<Record<string, string>> = {
+  "pattern-au": "合う",
+  "pattern-dasu": "出す",
+  "pattern-naosu": "直す",
+  "pattern-kiru": "切る",
+  "pattern-tsuzukeru": "続ける",
+  "pattern-kakeru": "かける",
+};
+
+/** 그 문형의 뒷동사로 끝나는 복합동사 단어들 (단어장 순서). */
+export function compoundWordsFor(grammarId: string, vocab: readonly VocabCard[]): VocabCard[] {
+  const suffix = SUFFIX_OF_PATTERN[grammarId];
+  if (!suffix) return [];
+  return vocab.filter((v) => v.word.endsWith(suffix) && compoundParts(v, vocab)?.suffix === suffix);
+}

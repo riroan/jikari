@@ -20,6 +20,7 @@ import {
   getGrammar,
 } from "@/lib/data";
 import { ConfusableNote } from "@/components/ConfusableNote";
+import { compoundWordsFor } from "@/lib/compound-verbs";
 import { useCardsStore } from "@/lib/cards-store";
 import { relatedPatterns } from "@/lib/grammar-lookup";
 import { passagesUsing } from "@/lib/passage-grammar";
@@ -357,6 +358,7 @@ function PatternStudyBody({
       <RelatedPatterns card={card} onJump={onJump} />
       <ConfusableNote kind="grammar" refId={card.id} onJump={onJump} />
       <InPassages card={card} />
+      <CompoundWords card={card} />
     </div>
   );
 }
@@ -379,6 +381,26 @@ function InPassages({ card }: { card: GrammarPatternCard }) {
             {p.kind} · N{p.level}
           </span>
         </Link>
+      ))}
+    </div>
+  );
+}
+
+/** 복합동사 문형 (〜合う) — 단어장에 있는 그 짜임의 단어 (話し合う · 助け合う …). */
+function CompoundWords({ card }: { card: GrammarPatternCard }) {
+  const vocab = useCardsStore((s) => s.vocab);
+  const words = useMemo(() => compoundWordsFor(card.id, vocab).slice(0, 6), [card.id, vocab]);
+  if (!words.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3" data-testid="grammar-compound-words">
+      <div className="text-caption text-[color:var(--fg-faint)] tracking-label">이 짜임의 단어</div>
+      {words.map((w) => (
+        <div key={w.id} className="flex min-h-[32px] items-baseline gap-3">
+          <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {w.word}
+          </span>
+          <span className="min-w-0 text-caption text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
+        </div>
       ))}
     </div>
   );
