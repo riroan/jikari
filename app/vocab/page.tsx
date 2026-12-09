@@ -158,6 +158,7 @@ function VocabPageInner() {
           body={<VocabStudyBody key={card.id} card={card} />}
           speak={card.reading}
           grade={{ mode: "vocab", cardId: card.id, difficulty: jlptDifficulty(card) }}
+          hideable
           again={studyAgain.dueId === card.id}
           onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           position={index + 1}
@@ -417,7 +418,7 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
                 >
                   <RubyText text={ex.ruby} />
                 </span>
-                <span className="text-small text-[color:var(--fg-soft)]">{ex.ko}</span>
+                <span data-answer className="text-small text-[color:var(--fg-soft)]">{ex.ko}</span>
               </div>
               <SpeakButton text={ex.plain} />
             </li>
@@ -443,13 +444,14 @@ function VocabBack({ card }: { card: VocabCard }) {
       </div>
       {!card.ruby && (
         <div
+          data-answer
           className="text-[16px] text-[color:var(--fg-faint)]"
           style={{ fontFamily: "var(--font-jp-sans)" }}
         >
           {card.reading}
         </div>
       )}
-      <div className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
+      <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
         {card.koreanMeanings.join(", ")}
       </div>
     </div>
