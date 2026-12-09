@@ -1,6 +1,6 @@
 import { MixedScript } from "@/components/MixedScript";
 import { counterReading } from "@/lib/counter-reading";
-import { dictionaryFormOf } from "@/lib/inflect";
+import { baseWordOf } from "@/lib/base-word";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import type { VocabCard } from "@/lib/types";
 
@@ -15,10 +15,10 @@ export function explainSentenceChoice(
   choice: string,
 ): React.ReactNode | null {
   const word = stripMarkup(parseMarkup(choice));
-  // 정답이 가나면 오답도 가나로 나온다 (ながい) — 읽기로도 찾는다
-  const plain = vocabByWord.get(word) ?? vocab.find((v) => v.reading === word && v.word !== word);
-  const conj = plain ? null : dictionaryFormOf(word, vocab);
-  const base = plain ?? conj?.card;
+  // 활용형은 원형과 꼴, 어간·가나 표기·명사 꼬리도 원래 단어로 (切り → 切る, ながい → 長い, 地震のため → 地震)
+  const found = baseWordOf(word, vocab, vocabByWord);
+  const base = found?.card;
+  const conj = found?.label ? { label: found.label } : null;
   if (!base) {
     // 단어 카드에 없는 「수 + 조수사」는 읽기만 (三冊 さんさつ)
     const counted = counterReading(word);

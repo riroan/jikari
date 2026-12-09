@@ -17,6 +17,7 @@ import { normalizeKorean } from "./normalize";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
 import { pairedSurface } from "./verb-pairs";
 import { inflectedRuby } from "./inflected-ruby";
+import { baseWordOf } from "./base-word";
 import { counterReading } from "./counter-reading";
 
 export type QuizDirection = "recall" | "recognition";
@@ -61,25 +62,17 @@ function wordToRuby(word: string): string {
   if (direct?.ruby) return direct.ruby;
   if (direct) return word;
 
-  // 활용형 (止めます, 開いて, 動かない) 과 어간만 남은 꼴 (切り＋ます, 泳が＋ない) — 원형 카드의 한자 루비를 쓴다
-  const { vocab } = cards();
-  // 歌いませんか → 歌います, 運べない → 運べる (가능형 부정)
-  const tries = [word, word + "ます", word + "ない", word + "た", word.replace(/ませんか$/, "ます"), word.replace(/ない$/, "る")];
-  for (const s of tries) {
-    const base = dictionaryFormOf(s, vocab)?.card;
-    const ruby = base && inflectedRuby(base, word);
-    if (ruby) return ruby;
-  }
-
   // 三冊 · 九百円 · 七時半
   const counted = counterReading(word);
   if (counted) return `{${word}|${counted}}`;
 
-  // 명사 + 가나 꼬리 (辞書のため, 複雑だ)
-  for (let i = word.length - 1; i > 0; i--) {
-    if (!/^[぀-ゟ]+$/.test(word.slice(i))) break;
-    const head = byWord.get(word.slice(0, i));
-    if (head?.ruby?.includes("{")) return head.ruby + word.slice(i);
+  // 활용형 (止めます, 開いて), 어간만 남은 꼴 (切り, 泳が), 명사 + 가나 (辞書のため) — 원형 카드의 한자 루비를 쓴다
+  const base = baseWordOf(word, cards().vocab, byWord);
+  if (base?.tail !== undefined) {
+    if (base.card.ruby?.includes("{")) return base.card.ruby + base.tail;
+  } else if (base) {
+    const ruby = inflectedRuby(base.card, word);
+    if (ruby) return ruby;
   }
 
   const conjugations: Array<[RegExp, string]> = [
