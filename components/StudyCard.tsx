@@ -187,10 +187,11 @@ export function StudyCard({
             <Link
               href="/mistakes"
               onClick={(e) => e.stopPropagation()}
-              className="ml-2 mr-auto inline-flex items-center min-h-[32px] px-2 text-tiny tracking-wide text-[color:var(--accent-korean)] underline underline-offset-4"
+              className="ml-2 mr-auto inline-flex items-center min-h-[32px] px-2 whitespace-nowrap text-tiny tracking-wide text-[color:var(--accent-korean)] underline underline-offset-4"
               title="오답 노트에서 연상 메모를 남겨 보세요"
+              aria-label={`자주 틀리는 카드 (${leechCount}번) — 오답 노트에서 메모 남기기`}
             >
-              자주 틀림 {leechCount} · 메모
+              자주 틀림 {leechCount}
             </Link>
           )}
           <div className="flex items-center">
