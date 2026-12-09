@@ -25,6 +25,7 @@ import { wordsWithKanji } from "@/lib/kanji-words";
 import { useKanjiMissExample } from "@/lib/use-miss-example";
 import type { KanjiCard, VocabCard } from "@/lib/types";
 import { splitOkurigana } from "@/lib/joyo";
+import { partsOf, sharingParts } from "@/lib/kanji-parts";
 import { speak } from "@/lib/tts";
 
 type StudyMode = "study" | "quiz";
@@ -340,7 +341,42 @@ function KanjiStudyBody({ card }: { card: KanjiCard }) {
         <ReadingChips label="훈독" kanji={card.kanji} readings={card.kunReadings} okurigana />
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
       </div>
+      <KanjiPartsRow kanji={card.kanji} />
       {words.length > 0 && <WordPager words={words} />}
+    </div>
+  );
+}
+
+/**
+ * 구성: 한 단계 아래 부품(語 = 言 + 吾)과, 같은 부품을 쓰는 덱의 다른 한자.
+ * 부품 데이터는 KanjiVG (CC BY-SA 3.0) — lib/kanji-parts.
+ */
+function KanjiPartsRow({ kanji }: { kanji: string }) {
+  const kanjiIds = useCardsStore((s) => s.kanjiIds);
+  const parts = partsOf(kanji);
+  const kin = sharingParts(kanji, kanjiIds);
+  if (parts.length === 0) return null;
+  const serif = { fontFamily: "var(--font-jp-serif)" } as const;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-baseline gap-3">
+        <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-tiny text-[color:var(--fg-faint)]">
+          구성
+        </span>
+        <span lang="ja" className="text-body text-[color:var(--fg)]" style={serif}>
+          {parts.join(" + ")}
+        </span>
+      </div>
+      {kin.length > 0 && (
+        <div className="flex items-baseline gap-3">
+          <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] text-tiny text-[color:var(--fg-faint)]">
+            같은 부품
+          </span>
+          <span lang="ja" className="text-body text-[color:var(--fg-soft)] tracking-wide" style={serif}>
+            {kin.join("・")}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

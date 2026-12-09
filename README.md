@@ -71,6 +71,11 @@ bun scripts/import-chapters.ts   # 챕터 ↔ 카드 매핑 (data/chapters.confi
 - 문장 빈칸의 오답은 그 문맥에서 **성립하지 않는** 같은 품사 단어로 고르고, 몇 단어에 쏠리지 않게 합니다.
 - 같은 id를 두 시드 파일에 넣지 않습니다. `data/seeds/`의 vocab 파일끼리도 id가 겹치면 안 됩니다(테스트가 막습니다). 먼저 import한 쪽만 남기 때문입니다.
 
+## 데이터 출처
+
+- `data/joyo.json`: 常用漢字表 (2010, 문화청)
+- `data/kanji-parts.json`: 한자 구성요소. [KanjiVG](https://kanjivg.tagaini.net/) © Ulrich Apel, CC BY-SA 3.0 — 자세한 내용은 `data/kanji-parts.NOTICE.md`
+
 ## 테스트
 
 ```bash
