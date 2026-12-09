@@ -117,7 +117,7 @@ describe("all tracked seed cards", () => {
         expect(plain(it.markup), it.id).not.toContain(plain(x));
       }
     }
-  });
+  }, 30_000); // 전 카드 × 전 카드 훑기 — 콘텐츠가 늘면 기본 5초를 넘는다
 
   test("never throws on any card", () => {
     for (const c of [...sentences, ...expressions]) {

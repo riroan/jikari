@@ -14,7 +14,7 @@
     "expression_jp": "保険証はこれです。",
     "register": "polite",
     "translation_ko": "보험증은 이거예요.",
-    "note_ko": "일본 병원은 보험증을 매달 한 번 보여 줘요",
+    "note_ko": "지금은 종이 보험증 대신 マイナ保険証(마이넘버 카드)나 資格確認書를 보여 줘요",
     "ruby": "{保険証|ほけんしょう}はこれです。"
   },
   {
@@ -139,7 +139,7 @@
     "situation_ko": "외근에서 회사로 돌아왔을 때",
     "expression_jp": "ただいま戻りました。",
     "register": "humble",
-    "translation_ko": "지금 돌아왔습니다.",
+    "translation_ko": "다녀왔습니다.",
     "note_ko": "회사에서는 「ただいま」만 말하지 않고 이렇게",
     "ruby": "ただいま{戻|もど}りました。"
   },
@@ -280,11 +280,11 @@
   },
   {
     "id": "e239",
-    "situation_ko": "가게에서 영수증 대신 교환 방법을 물을 때",
+    "situation_ko": "가게에서 산 물건을 교환할 수 있는지 물을 때",
     "expression_jp": "交換はできますか。",
     "register": "polite",
     "translation_ko": "교환할 수 있나요?",
-    "note_ko": "환불은 「返品」",
+    "note_ko": "환불은 「返品」. 영수증(レシート)이 필요할 때가 많아요",
     "ruby": "{交換|こうかん}はできますか。"
   },
   {
