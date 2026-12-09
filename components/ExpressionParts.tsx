@@ -2,6 +2,7 @@
 
 import { QuizCard } from "@/components/QuizCard";
 import { RubyText } from "@/components/Furigana";
+import { useCardsStore } from "@/lib/cards-store";
 import { generateExpressionChoices, type QuizDirection } from "@/lib/data";
 import type { ExpressionCard, Register } from "@/lib/types";
 
@@ -37,6 +38,7 @@ export function ExpressionQuiz({
   onResolved: (correct: boolean) => void;
 }) {
   const choices = generateExpressionChoices(card, direction, seed, expected);
+  const expressions = useCardsStore((st) => st.expressions);
 
   return (
     <QuizCard
@@ -50,6 +52,20 @@ export function ExpressionQuiz({
         )
       }
       subtitle={direction === "recall" ? "어떤 표현?" : "어떤 뜻?"}
+      explainChoice={(choice) => {
+        // 고른 오답이 실제로 어떤 표현인지: 표현 선지면 그 뜻, 뜻 선지면 그 표현.
+        const other = expressions.find(
+          (e) => e.id !== card.id && (direction === "recall" ? (e.ruby ?? e.expression_jp) === choice : e.translation_ko === choice),
+        );
+        if (!other) return null;
+        return direction === "recall" ? (
+          <>{other.translation_ko}</>
+        ) : (
+          <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">
+            {other.expression_jp}
+          </span>
+        );
+      }}
       input={{
         mode: "choice",
         choices: choices.choices,

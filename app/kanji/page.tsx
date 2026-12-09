@@ -210,6 +210,7 @@ function KanjiQuiz({
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
 }) {
   const missExample = useKanjiMissExample(card);
+  const allKanji = useCardsStore((st) => st.kanji);
   // 전에 고른 오답을 선지에 다시 올린다 (카드가 바뀔 때만 읽음).
   const prefer = useMemo(() => preferredFor(`kanji:${card.id}`), [card.id]);
   const qType: QType =
@@ -290,6 +291,21 @@ function KanjiQuiz({
       }
       subtitle={qType === "on" ? "音読み" : "訓読み"}
       input={input}
+      explainChoice={(choice) => {
+        // 고른 읽기는 어느 한자의 읽기인지 (최대 3자) — 비슷한 소리를 구별하는 단서.
+        const owners = allKanji
+          .filter((k) => k.id !== card.id && (qType === "on" ? k.onReadings : k.kunReadings).includes(choice))
+          .slice(0, 3)
+          .map((k) => k.kanji);
+        return owners.length ? (
+          <>
+            {choice} →{" "}
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+              {owners.join("・")}
+            </span>
+          </>
+        ) : null;
+      }}
       back={<KanjiBack card={card} />}
       onResolved={(correct, wrongPick) => {
         settleConfusion(`kanji:${card.id}`, correct, wrongPick);
