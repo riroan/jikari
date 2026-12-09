@@ -40,6 +40,7 @@ import { INITIAL_RATING, updateRating } from "./rating";
 import type { EquipSlot } from "./cosmetics";
 import { remoteStorage } from "./remote-storage";
 import { recordMissAnswer } from "./misses";
+import { appendReviewLog } from "./review-log";
 import { collectExtras } from "./extras";
 
 interface StoreActions {
@@ -149,6 +150,7 @@ export const useStore = create<Store>()(
         const states = get().learningStates;
         const existing = states[key];
         const base = existing ?? newLearningState(mode, cardId, now);
+        appendReviewLog({ k: key, t: now, ok: correct, m: answerMode === "typed" ? "t" : "c", b: base.box });
         const next = srsAdvance(base, correct, now, answerMode, takeSlow());
         // 오늘 첫 답이면 그 전의 빈 날을 휴식권으로 메운 뒤 연속을 센다.
         let progression = consumeFreezes(progOf(get()), get().heatmap, now);
