@@ -1,0 +1,184 @@
+[
+ {
+  "id": "ss01",
+  "sentence": "天ぷらを＿＿＿。",
+  "sentenceRuby": "{天|てん}ぷらを＿＿＿。",
+  "blank": "揚げる",
+  "blankRuby": "{揚|あ}げる",
+  "distractors": [
+   "座る",
+   "泳ぐ",
+   "笑う"
+  ],
+  "translation": "튀김을 튀긴다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss02",
+  "sentence": "壁にカレンダーを＿＿＿。",
+  "sentenceRuby": "{壁|かべ}にカレンダーを＿＿＿。",
+  "blank": "掛けた",
+  "blankRuby": "{掛|か}けた",
+  "distractors": [
+   "走った",
+   "寝た",
+   "晴れた"
+  ],
+  "translation": "벽에 달력을 걸었다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss03",
+  "sentence": "パンにバターを＿＿＿。",
+  "sentenceRuby": "パンにバターを＿＿＿。",
+  "blank": "塗る",
+  "blankRuby": "{塗|ぬ}る",
+  "distractors": [
+   "待つ",
+   "死ぬ",
+   "休む"
+  ],
+  "translation": "빵에 버터를 바른다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss04",
+  "sentence": "髪がずいぶん＿＿＿ね。",
+  "sentenceRuby": "{髪|かみ}がずいぶん＿＿＿ね。",
+  "blank": "伸びた",
+  "blankRuby": "{伸|の}びた",
+  "distractors": [
+   "降りた",
+   "閉めた",
+   "勝った"
+  ],
+  "translation": "머리가 꽤 길었네.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss05",
+  "sentence": "夜、＿＿＿が鳴って怖かった。",
+  "sentenceRuby": "{夜|よる}、＿＿＿が{鳴|な}って{怖|こわ}かった。",
+  "blank": "雷",
+  "blankRuby": "{雷|かみなり}",
+  "distractors": [
+   "霧",
+   "滝",
+   "袖"
+  ],
+  "translation": "밤에 천둥이 쳐서 무서웠다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss06",
+  "sentence": "＿＿＿で前がよく見えない。",
+  "sentenceRuby": "＿＿＿で{前|まえ}がよく{見|み}えない。",
+  "blank": "霧",
+  "blankRuby": "{霧|きり}",
+  "distractors": [
+   "肉",
+   "塩",
+   "歌"
+  ],
+  "translation": "안개 때문에 앞이 잘 안 보인다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss07",
+  "sentence": "取れたボタンを＿＿＿。",
+  "sentenceRuby": "{取|と}れたボタンを＿＿＿。",
+  "blank": "縫った",
+  "blankRuby": "{縫|ぬ}った",
+  "distractors": [
+   "飲んだ",
+   "泣いた",
+   "乗った"
+  ],
+  "translation": "떨어진 단추를 꿰맸다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss08",
+  "sentence": "今日は風が強く＿＿＿いる。",
+  "sentenceRuby": "{今日|きょう}は{風|かぜ}が{強|つよ}く＿＿＿いる。",
+  "blank": "吹いて",
+  "blankRuby": "{吹|ふ}いて",
+  "distractors": [
+   "書いて",
+   "聞いて",
+   "置いて"
+  ],
+  "translation": "오늘은 바람이 세게 불고 있다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss09",
+  "sentence": "赤ちゃんを＿＿＿。",
+  "sentenceRuby": "{赤|あか}ちゃんを＿＿＿。",
+  "blank": "抱いた",
+  "blankRuby": "{抱|だ}いた",
+  "distractors": [
+   "降った",
+   "開いた",
+   "焼けた"
+  ],
+  "translation": "아기를 안았다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss10",
+  "sentence": "子どもの手をしっかり＿＿＿。",
+  "sentenceRuby": "{子|こ}どもの{手|て}をしっかり＿＿＿。",
+  "blank": "握った",
+  "blankRuby": "{握|にぎ}った",
+  "distractors": [
+   "消した",
+   "吸った",
+   "貸した"
+  ],
+  "translation": "아이의 손을 꼭 잡았다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss11",
+  "sentence": "鉛筆をナイフで＿＿＿。",
+  "sentenceRuby": "{鉛筆|えんぴつ}をナイフで＿＿＿。",
+  "blank": "削る",
+  "blankRuby": "{削|けず}る",
+  "distractors": [
+   "曲がる",
+   "似る",
+   "光る"
+  ],
+  "translation": "연필을 칼로 깎는다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss12",
+  "sentence": "寒いので、長い＿＿＿のシャツを着る。",
+  "sentenceRuby": "{寒|さむ}いので、{長|なが}い＿＿＿のシャツを{着|き}る。",
+  "blank": "袖",
+  "blankRuby": "{袖|そで}",
+  "distractors": [
+   "箸",
+   "雲",
+   "島"
+  ],
+  "translation": "추워서 긴소매 셔츠를 입는다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "ss13",
+  "sentence": "びっくりして大きな声で＿＿＿。",
+  "sentenceRuby": "びっくりして{大|おお}きな{声|こえ}で＿＿＿。",
+  "blank": "叫んだ",
+  "blankRuby": "{叫|さけ}んだ",
+  "distractors": [
+   "住んだ",
+   "選んだ",
+   "並んだ"
+  ],
+  "translation": "깜짝 놀라 큰 소리로 외쳤다.",
+  "jlptLevel": 3
+ }
+]

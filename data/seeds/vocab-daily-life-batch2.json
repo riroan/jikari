@@ -1,0 +1,291 @@
+[
+  {
+    "id": "煙",
+    "word": "煙",
+    "reading": "けむり",
+    "meanings": [
+      "smoke"
+    ],
+    "koreanMeanings": [
+      "피어오르는 연기"
+    ],
+    "ruby": "{煙|けむり}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "揚げる",
+    "word": "揚げる",
+    "reading": "あげる",
+    "meanings": [
+      "deep-fry"
+    ],
+    "koreanMeanings": [
+      "튀기다"
+    ],
+    "ruby": "{揚|あ}げる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "掛ける",
+    "word": "掛ける",
+    "reading": "かける",
+    "meanings": [
+      "hang"
+    ],
+    "koreanMeanings": [
+      "걸다"
+    ],
+    "ruby": "{掛|か}ける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貼る",
+    "word": "貼る",
+    "reading": "はる",
+    "meanings": [
+      "stick, paste"
+    ],
+    "koreanMeanings": [
+      "붙여 놓다"
+    ],
+    "ruby": "{貼|は}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "塗る",
+    "word": "塗る",
+    "reading": "ぬる",
+    "meanings": [
+      "paint, spread"
+    ],
+    "koreanMeanings": [
+      "바르다",
+      "칠하다"
+    ],
+    "ruby": "{塗|ぬ}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "伸びる",
+    "word": "伸びる",
+    "reading": "のびる",
+    "meanings": [
+      "stretch, grow"
+    ],
+    "koreanMeanings": [
+      "늘어나다",
+      "길어지다"
+    ],
+    "ruby": "{伸|の}びる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "嵐",
+    "word": "嵐",
+    "reading": "あらし",
+    "meanings": [
+      "storm"
+    ],
+    "koreanMeanings": [
+      "폭풍"
+    ],
+    "ruby": "{嵐|あらし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "雷",
+    "word": "雷",
+    "reading": "かみなり",
+    "meanings": [
+      "thunder"
+    ],
+    "koreanMeanings": [
+      "천둥",
+      "벼락"
+    ],
+    "ruby": "{雷|かみなり}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "霧",
+    "word": "霧",
+    "reading": "きり",
+    "meanings": [
+      "fog"
+    ],
+    "koreanMeanings": [
+      "안개"
+    ],
+    "ruby": "{霧|きり}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "滝",
+    "word": "滝",
+    "reading": "たき",
+    "meanings": [
+      "waterfall"
+    ],
+    "koreanMeanings": [
+      "폭포"
+    ],
+    "ruby": "{滝|たき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "袖",
+    "word": "袖",
+    "reading": "そで",
+    "meanings": [
+      "sleeve"
+    ],
+    "koreanMeanings": [
+      "소매"
+    ],
+    "ruby": "{袖|そで}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "縫う",
+    "word": "縫う",
+    "reading": "ぬう",
+    "meanings": [
+      "sew"
+    ],
+    "koreanMeanings": [
+      "꿰매다"
+    ],
+    "ruby": "{縫|ぬ}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "吹く",
+    "word": "吹く",
+    "reading": "ふく",
+    "meanings": [
+      "blow"
+    ],
+    "koreanMeanings": [
+      "불다"
+    ],
+    "ruby": "{吹|ふ}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "叫ぶ",
+    "word": "叫ぶ",
+    "reading": "さけぶ",
+    "meanings": [
+      "shout"
+    ],
+    "koreanMeanings": [
+      "외치다"
+    ],
+    "ruby": "{叫|さけ}ぶ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "抱く",
+    "word": "抱く",
+    "reading": "だく",
+    "meanings": [
+      "hold in arms"
+    ],
+    "koreanMeanings": [
+      "안다"
+    ],
+    "ruby": "{抱|だ}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "握る",
+    "word": "握る",
+    "reading": "にぎる",
+    "meanings": [
+      "grip"
+    ],
+    "koreanMeanings": [
+      "쥐다"
+    ],
+    "ruby": "{握|にぎ}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "跳ぶ",
+    "word": "跳ぶ",
+    "reading": "とぶ",
+    "meanings": [
+      "jump"
+    ],
+    "koreanMeanings": [
+      "뛰어오르다"
+    ],
+    "ruby": "{跳|と}ぶ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "恐ろしい",
+    "word": "恐ろしい",
+    "reading": "おそろしい",
+    "meanings": [
+      "terrible, frightening"
+    ],
+    "koreanMeanings": [
+      "끔찍하다",
+      "무시무시하다"
+    ],
+    "ruby": "{恐|おそ}ろしい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "削る",
+    "word": "削る",
+    "reading": "けずる",
+    "meanings": [
+      "shave, cut down"
+    ],
+    "koreanMeanings": [
+      "깎다"
+    ],
+    "ruby": "{削|けず}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  }
+]
