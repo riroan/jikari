@@ -351,7 +351,7 @@ export default function SettingsPage() {
           <span className="text-[color:var(--fg-soft)]">
             한 판 문제 수
             <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              무한이면 요약 없이 계속 이어서 출제 (믹스 제외, 이 기기만)
+              무한이면 「그만하기」를 누를 때까지 계속 (믹스 제외, 이 기기만)
             </span>
           </span>
           <select
@@ -379,8 +379,8 @@ export default function SettingsPage() {
             className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
             style={{ minHeight: 44, minWidth: 64 }}
           >
-            <option value="on">켜기</option>
-            <option value="off">끄기</option>
+            <option value="on">켬</option>
+            <option value="off">끔</option>
           </select>
         </label>
         <label className="flex justify-between items-center text-small py-2">
@@ -397,8 +397,8 @@ export default function SettingsPage() {
             className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
             style={{ minHeight: 44, minWidth: 64 }}
           >
-            <option value="off">끄기</option>
-            <option value="on">켜기</option>
+            <option value="off">끔</option>
+            <option value="on">켬</option>
           </select>
         </label>
         <label className="flex justify-between items-center text-small py-2">
@@ -483,6 +483,11 @@ export default function SettingsPage() {
           모든 학습 기록 초기화
         </button>
       </section>
+
+      {/* 데이터 출처 — CC BY-SA 3.0 표시 의무 (data/kanji-parts.NOTICE.md) */}
+      <p className="mt-10 text-tiny leading-relaxed text-[color:var(--fg-faint)]">
+        상용한자표: 문화청 (2010) · 한자 구성: KanjiVG © Ulrich Apel, CC BY-SA 3.0
+      </p>
 
       {pending && (
         <RestoreDialog
