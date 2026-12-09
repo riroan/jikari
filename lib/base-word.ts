@@ -22,8 +22,8 @@ export function baseWordOf(
   if (direct) return { card: direct, label: null };
   const conj = dictionaryFormOf(word, vocab);
   if (conj) return { card: conj.card, label: conj.label };
-  // 어간만 남은 꼴 (切り＋ます, 泳が＋ない, 洗っ＋た), 歌いませんか → 歌います, 運べない → 運べる
-  for (const s of [word + "ます", word + "ない", word + "た", word.replace(/ませんか$/, "ます"), word.replace(/ない$/, "る")]) {
+  // 어간만 남은 꼴 (切り＋ます, 泳が＋ない, 洗っ＋た), 歌いませんか·歌いましょう → 歌います, 運べない → 運べる
+  for (const s of [word + "ます", word + "ない", word + "た", word.replace(/ませんか$/, "ます"), word.replace(/ましょう$/, "ます"), word.replace(/ない$/, "る")]) {
     if (s === word) continue;
     const hit = dictionaryFormOf(s, vocab);
     if (hit) return { card: hit.card, label: null };
@@ -32,6 +32,12 @@ export function baseWordOf(
   const m = word.match(/^(.+?)(の(?:ため)?|だ(?:った)?|です|でした|な|に|で|が|を|は|も|と)$/);
   const head = m && byWord.get(m[1]);
   if (m && head && head.verbGroup === "not_verb") return { card: head, label: null, tail: m[2] };
+  // 정중체 꼬리 (高かったです → 高かった 과거형)
+  const polite = word.match(/^(.+[いた])です$/);
+  if (polite) {
+    const inner = baseWordOf(polite[1], vocab, byWord);
+    if (inner) return inner;
+  }
   // 가나로 쓴 말 (ながい → 長い)
   const byReading = vocab.find((v) => v.reading === word && v.word !== word);
   return byReading ? { card: byReading, label: null } : null;

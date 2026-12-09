@@ -28,3 +28,14 @@ describe("baseWordOf", () => {
     expect(baseWordOf("空いて", [v("空", "そら")], new Map([["空", v("空", "そら")]]))).toBeNull();
   });
 });
+
+describe("baseWordOf polite tails", () => {
+  const v = (word: string, reading: string, extra = {}) =>
+    ({ id: word, word, reading, meanings: [], koreanMeanings: [], jlptLevel: 5, verbGroup: "not_verb", adjGroup: "not_adj", ...extra }) as VocabCard;
+  const vocab = [v("吸う", "すう", { verbGroup: "godan" }), v("細い", "ほそい", { adjGroup: "i_adj" })];
+  const by = new Map(vocab.map((c) => [c.word, c]));
+  it("reads 〜ましょう back to the verb and 〜かったです to the adjective", () => {
+    expect(baseWordOf("吸いましょう", vocab, by)?.card.word).toBe("吸う");
+    expect(baseWordOf("細かったです", vocab, by)).toMatchObject({ card: { word: "細い" }, label: "과거형" });
+  });
+});
