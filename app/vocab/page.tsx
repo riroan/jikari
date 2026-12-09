@@ -30,7 +30,7 @@ import {
   pickVocabDirection,
   type VocabDirection,
 } from "@/lib/data";
-import { conjugate, FORM_LABELS_KO } from "@/lib/conjugation";
+import { conjugate } from "@/lib/conjugation";
 import { conjugateAdj } from "@/lib/adjective";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
@@ -331,7 +331,7 @@ function VocabQuiz({
             acceptableAnswers: card.koreanMeanings,
           };
 
-  // 익숙한 동사는 가끔 「行った → 行く」로 — 활용된 꼴을 원형으로 되돌리는 연습
+  // 익숙한 동사·형용사는 가끔 「行った → 行く」로 — 활용된 꼴을 원형으로 되돌리는 연습
   const dict =
     answerMode === "choice" && box >= 3 && hashSeed(card.id, seed + 31) % 5 === 0
       ? generateDictionaryFormQuiz(card, seed)
@@ -356,7 +356,7 @@ function VocabQuiz({
             </div>
           </div>
         }
-        subtitle={`원형은? · ${FORM_LABELS_KO[dict.form]}`}
+        subtitle={`원형은? · ${dict.formLabel}`}
         input={{ mode: "choice", choices: dict.choices, correct: dict.correct, choiceFontFamily: "var(--font-jp-sans)" }}
         onResolved={(correct, wrongPick) => {
           settleConfusion(`vocab:${card.id}`, correct, wrongPick);

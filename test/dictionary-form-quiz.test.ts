@@ -37,7 +37,21 @@ describe("generateDictionaryFormQuiz", () => {
     }
   });
 
-  it("null for non-verbs", () => {
+  it("null for words that don't inflect", () => {
     expect(generateDictionaryFormQuiz(verbs[7], 1)).toBeNull();
+  });
+
+  it("adjectives too, with adjective distractors only", () => {
+    const a = (id: string, word: string, reading: string, adjGroup: "i_adj" | "na_adj"): VocabCard => ({
+      id, word, reading, adjGroup, meanings: [], koreanMeanings: [id], jlptLevel: 5,
+    });
+    const adjs = [a("takai", "高い", "たかい", "i_adj"), a("yasui", "安い", "やすい", "i_adj"), a("hayai", "早い", "はやい", "i_adj"), a("shizuka", "静か", "しずか", "na_adj")];
+    useCardsStore.setState({ vocab: [...verbs, ...adjs] });
+    for (let seed = 0; seed < 20; seed++) {
+      const q = generateDictionaryFormQuiz(adjs[0], seed)!;
+      expect(q.choices.sort()).toEqual(["安い", "早い", "静か", "高い"].sort());
+      expect(q.shown.startsWith("高")).toBe(true);
+      expect(q.formLabel).toBeTruthy();
+    }
   });
 });
