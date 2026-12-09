@@ -14,7 +14,9 @@ test("/build: assemble a sentence, check, and finish the run summary", async ({ 
   // 확인은 언제나 눌린다 (조각 수와 상관없이 채점).
   const check = page.getByRole("button", { name: "확인", exact: true });
   await expect(check).toBeEnabled();
-  for (let q = 0; q < 10; q++) {
+  // 틀린 문제는 판 안에서 한 번 더 나오므로(재학습) 요약이 뜰 때까지 푼다.
+  const summary = page.getByRole("region", { name: "세션 요약" });
+  for (let q = 0; q < 30 && !(await summary.isVisible()); q++) {
     const bank = page.getByLabel("청크").getByRole("button");
     await expect(bank.first()).toBeVisible();
     const n = await bank.count();
@@ -24,7 +26,7 @@ test("/build: assemble a sentence, check, and finish the run summary", async ({ 
     await expect(page.getByText(/正解|不正解/)).toBeVisible();
     await page.getByRole("button", { name: "다음 문제" }).click();
   }
-  await expect(page.getByRole("region", { name: "세션 요약" })).toBeVisible();
+  await expect(summary).toBeVisible();
 });
 
 test("/build: tapping a placed chunk removes it", async ({ page }) => {

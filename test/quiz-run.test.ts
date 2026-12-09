@@ -85,3 +85,36 @@ describe("무한 판", () => {
     expect(finishRun(initialRun)).toBe(initialRun);
   });
 });
+
+describe("판 안 재학습", () => {
+  const rec = (s: RunState, id: string, ok: boolean, len = 5) => recordAnswer(s, a(id, ok), len, true);
+
+  test("틀린 카드는 3문제 뒤에 다시 나오고, 그 답은 통계·길이에 들어가지 않는다", () => {
+    let s = rec(initialRun, "a", false);
+    expect(retryId(s, 5)).toBeNull();
+    s = rec(rec(rec(s, "b", true), "c", true), "d", true);
+    expect(retryId(s, 5)).toBe("a"); // 4번째 답 뒤 → a 차례
+    s = rec(s, "a", true);
+    expect(retryId(s, 5)).toBeNull();
+    expect(s.done).toBe(false); // 새 문제는 아직 4개
+    s = rec(s, "e", true);
+    expect(s.done).toBe(true);
+    const sum = summarize(s.answers);
+    expect(sum.total).toBe(5);
+    expect(sum.missed.map((m) => m.id)).toEqual(["a"]); // 처음 답 기준
+  });
+
+  test("판 끝에 남은 재학습은 앞당겨 묻고, 다시 묻는 건 한 번뿐", () => {
+    let s = rec(initialRun, "a", true, 2);
+    s = rec(s, "b", false, 2);
+    expect(s.done).toBe(false);
+    expect(retryId(s, 2)).toBe("b");
+    s = rec(s, "b", false, 2);
+    expect(s.done).toBe(true);
+  });
+
+  test("relearn을 끄면 예전처럼 길이에서 끝난다", () => {
+    const s = recordAnswer(recordAnswer(initialRun, a("a", false), 2), a("b", true), 2);
+    expect(s.done).toBe(true);
+  });
+});

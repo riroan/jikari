@@ -28,3 +28,24 @@ function subscribe(cb: () => void) {
 export function useActiveRun(): ActiveRun | null {
   return useSyncExternalStore(subscribe, () => active, () => null);
 }
+
+/** 지금 문제가 판 안 재학습(아까 틀린 문제를 다시 묻는 중)인지 — 머리에 작게 표시한다. */
+let relearning = false;
+const relearnListeners = new Set<() => void>();
+
+export function setRelearning(next: boolean): void {
+  if (relearning === next) return;
+  relearning = next;
+  for (const l of relearnListeners) l();
+}
+
+export function useRelearning(): boolean {
+  return useSyncExternalStore(
+    (cb) => {
+      relearnListeners.add(cb);
+      return () => relearnListeners.delete(cb);
+    },
+    () => relearning,
+    () => false,
+  );
+}
