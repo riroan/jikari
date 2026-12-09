@@ -296,7 +296,7 @@ function GrammarSlot({
           translation={quiz.translation}
         />
       }
-      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab)}
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab, correct)}
       speak={sentenceSrc.replace("＿＿＿", `[[${correct}]]`)}
       question={
         <div>

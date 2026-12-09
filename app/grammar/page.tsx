@@ -465,7 +465,7 @@ function GrammarQuiz({
         correct,
         choiceFontFamily: "var(--font-jp-sans)",
       }}
-      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab)}
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab, correct)}
       back={<GrammarQuizBack card={card} filledBack={filledBack} translation={quiz.translation} />}
       onResolved={onResolved}
       minQuestionHeight={180}

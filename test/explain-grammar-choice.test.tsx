@@ -54,6 +54,12 @@ describe("explainGrammarChoice", () => {
     const own = render(<>{explainGrammarChoice(mou, mou[0], "もう", vocab)}</>);
     expect(own.container.textContent).toBe("もう · 벌써");
   });
+  it("explains a particle swapped in front of the same ending", () => {
+    const { container } = render(<>{explainGrammarChoice(all, all[0], "を{言|い}いました", [], "と{言|い}いました")}</>);
+    expect(container.textContent).toMatch(/^を /);
+    expect(explainGrammarChoice(all, all[0], "ばかりです", [], "と言います")).toBeNull();
+    expect(explainGrammarChoice(all, all[0], "やっと", [], "ずっと")).toBeNull();
+  });
   it("explains a particle choice", () => {
     const { container } = render(<>{explainParticleChoice("を")}</>);
     expect(container.textContent).toMatch(/^を /);

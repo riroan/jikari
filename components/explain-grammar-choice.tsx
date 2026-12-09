@@ -27,6 +27,8 @@ export function explainGrammarChoice(
   choice: string,
   /** 문형도 조사도 아닌 단어 선지(とても · すぐ)의 뜻을 찾을 단어 카드 */
   vocab: readonly VocabCard[] = [],
+  /** 정답 — 뒤가 같고 앞의 조사만 다른 선지(を言いました ↔ と言いました)면 그 조사를 설명 */
+  correct?: string,
 ): React.ReactNode | null {
   if (card.type === "particle_contrast") {
     const gloss = PARTICLE_INFO[choice]?.gloss;
@@ -46,6 +48,8 @@ export function explainGrammarChoice(
       </>
     );
   }
+  const swapped = correct ? swappedParticle(choice, correct) : null;
+  if (swapped) return explainParticleChoice(swapped);
   // 문형이 아닌 조사 선지 (〜までに 자리에 まで, 〜から 자리에 ので)
   const particle = explainParticleChoice(choice);
   if (particle) return particle;
@@ -63,6 +67,19 @@ export function explainGrammarChoice(
       ))}
     </>
   );
+}
+
+const plainText = (s: string) => s.replace(/\{([^|}]*)\|[^}]*\}/g, "$1");
+
+/** 정답과 뒤 두 글자 이상이 같고 남는 앞부분이 양쪽 다 조사 하나면 고른 쪽 조사 (を言いました vs と言いました → を). */
+function swappedParticle(choice: string, correct: string): string | null {
+  const a = plainText(choice);
+  const b = plainText(correct);
+  let k = 0;
+  while (k < a.length && k < b.length && a[a.length - 1 - k] === b[b.length - 1 - k]) k++;
+  const head = a.slice(0, a.length - k);
+  // 정답 쪽 앞부분도 조사여야 한다 (ようだ vs そうだ의 よ는 조사가 아니다)
+  return k >= 2 && head && PARTICLE_INFO[head] && PARTICLE_INFO[b.slice(0, b.length - k)] ? head : null;
 }
 
 /**
