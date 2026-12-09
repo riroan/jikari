@@ -34,6 +34,10 @@ describe("baseWordOf polite tails", () => {
     ({ id: word, word, reading, meanings: [], koreanMeanings: [], jlptLevel: 5, verbGroup: "not_verb", adjGroup: "not_adj", ...extra }) as VocabCard;
   const vocab = [v("吸う", "すう", { verbGroup: "godan" }), v("細い", "ほそい", { adjGroup: "i_adj" })];
   const by = new Map(vocab.map((c) => [c.word, c]));
+  it("reads a noun + する form back to the noun", () => {
+    const n = [v("入学", "にゅうがく")];
+    expect(baseWordOf("入学しました", n, new Map(n.map((c) => [c.word, c])))).toMatchObject({ card: { word: "入学" }, tail: "しました" });
+  });
   it("reads 〜ましょう back to the verb and 〜かったです to the adjective", () => {
     expect(baseWordOf("吸いましょう", vocab, by)?.card.word).toBe("吸う");
     expect(baseWordOf("細かったです", vocab, by)).toMatchObject({ card: { word: "細い" }, label: "과거형" });
