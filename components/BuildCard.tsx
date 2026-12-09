@@ -5,7 +5,7 @@ import { AnswerFeedback } from "@/components/AnswerFeedback";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
 import { shuffleIds } from "@/lib/deck";
-import { isAssembled } from "@/lib/build-chunks";
+import { isAssembled, misplacedTiles } from "@/lib/build-chunks";
 import { isParticleTile, type BuildItem } from "@/lib/build-deck";
 
 const pill =
@@ -47,6 +47,10 @@ export function BuildCard({
     nextRef.current?.scrollIntoView?.({ block: "nearest" });
   }, [done]);
 
+  // 오답이면 자리가 틀린 조각을 점선으로 표시한다 (어디서 어긋났는지 보이게).
+  const wrongAt =
+    result === false ? misplacedTiles(placed.map((s) => all[order[s]]), item.chunks) : null;
+  const missing = result === false && placed.length < n;
   const check = () => {
     if (done) return;
     setResult(isAssembled(placed.map((s) => all[order[s]]), item.chunks));
@@ -78,14 +82,14 @@ export function BuildCard({
         className="flex flex-wrap content-start gap-2 min-h-[116px] py-3 border-y border-[color:var(--line)]"
         style={{ fontFamily: "var(--font-jp-serif)" }}
       >
-        {placed.map((s) => (
+        {placed.map((s, i) => (
           <button
             key={s}
             type="button"
             disabled={done}
             onClick={() => setPlaced((p) => p.filter((x) => x !== s))}
-            aria-label={`빼기 ${all[order[s]].replace(/\{([^|]+)\|[^}]+\}/g, "$1")}`}
-            className={`${pill} border-[color:var(--fg)] ${isParticleTile(all[order[s]]) ? "bg-[color:var(--bg-deep)] min-w-[44px]" : ""}`}
+            aria-label={`${wrongAt?.[i] ? "자리 틀림 " : done ? "" : "빼기 "}${all[order[s]].replace(/\{([^|]+)\|[^}]+\}/g, "$1")}`}
+            className={`${pill} ${wrongAt?.[i] ? "border-dashed border-[color:var(--accent-korean)]" : "border-[color:var(--fg)]"} ${isParticleTile(all[order[s]]) ? "bg-[color:var(--bg-deep)] min-w-[44px]" : ""}`}
           >
             <RubyText text={all[order[s]]} />
           </button>
@@ -132,6 +136,13 @@ export function BuildCard({
 
       <div className="flex flex-col gap-3">
         <div role="status">{done && <AnswerFeedback correct={result} />}</div>
+        {wrongAt && (
+          <p className="text-caption text-[color:var(--fg-soft)]">
+            {wrongAt.some(Boolean)
+              ? `점선 조각이 자리가 달라요${missing ? " · 빠진 조각도 있어요" : ""}.`
+              : "빠진 조각이 있어요."}
+          </p>
+        )}
       {!done ? (
         <button
           type="button"

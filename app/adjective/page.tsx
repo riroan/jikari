@@ -10,7 +10,7 @@ import { MixedScript } from "@/components/MixedScript";
 import { adjRule } from "@/lib/conjugation-rule";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
-import { RubyText } from "@/components/Furigana";
+import { KeepReadings, RubyText } from "@/components/Furigana";
 import { useStore } from "@/lib/store";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -245,7 +245,7 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
             color: "var(--fg)",
           }}
         >
-          {adj.ruby ? <RubyText text={adj.ruby} /> : adj.word}
+          {adj.ruby ? <KeepReadings><RubyText text={adj.ruby} /></KeepReadings> : adj.word}
         </div>
         {!adj.ruby && (
           <div

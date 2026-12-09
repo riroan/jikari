@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, test } from "vitest";
-import { isAssembled, MAX_CHUNKS, MIN_CHUNKS, segmentSentence } from "@/lib/build-chunks";
+import { isAssembled, misplacedTiles, MAX_CHUNKS, MIN_CHUNKS, segmentSentence } from "@/lib/build-chunks";
 import { buildItems, pickDistractors } from "@/lib/build-deck";
 
 describe("segmentSentence", () => {
@@ -116,5 +116,14 @@ describe("all tracked seed cards", () => {
       const m = c.sentenceRuby ?? c.ruby ?? c.sentence ?? c.expression_jp;
       expect(() => segmentSentence(m)).not.toThrow();
     }
+  });
+});
+
+describe("misplacedTiles", () => {
+  test("marks tiles whose text differs from the same slot", () => {
+    expect(misplacedTiles(["私は", "{水|みず}を", "飲む"], ["私は", "{水|みず}を", "飲む"])).toEqual([false, false, false]);
+    expect(misplacedTiles(["{水|みず}を", "私は", "飲む"], ["私は", "{水|みず}を", "飲む"])).toEqual([true, true, false]);
+    // 함정 조각으로 남는 자리
+    expect(misplacedTiles(["私は", "水を", "飲む", "が"], ["私は", "水を", "飲む"])).toEqual([false, false, false, true]);
   });
 });

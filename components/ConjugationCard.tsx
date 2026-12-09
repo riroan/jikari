@@ -1,6 +1,6 @@
 "use client";
 
-import { RubyText } from "./Furigana";
+import { KeepReadings, RubyText } from "./Furigana";
 import { TypedChallengeCard } from "./TypedChallengeCard";
 import {
   conjugateAll,
@@ -50,7 +50,7 @@ export function ConjugationCard({
       categoryLabel="活用"
       formLabelKo={FORM_LABELS_KO[form]}
       formLabelJp={FORM_LABELS_JP[form]}
-      hero={verb.ruby ? <RubyText text={verb.ruby} /> : verb.word}
+      hero={verb.ruby ? <KeepReadings><RubyText text={verb.ruby} /></KeepReadings> : verb.word}
       heroText={verb.word}
       heroFontSizePx={96}
       groupLabelKo={GROUP_LABELS_KO[verb.verbGroup]}

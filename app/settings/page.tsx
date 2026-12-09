@@ -15,6 +15,7 @@ import { AUDIO_FIRST_KEY, isOnOff } from "@/components/AudioFirstPrompt";
 import { SPEED_KEY, SPEED_RATES, isSpeechSpeed, type SpeechSpeed } from "@/lib/tts-speed";
 import { AUTO_NEXT_KEY } from "@/components/QuizCard";
 import { STUDY_AUTOPLAY_KEY } from "@/components/StudyCard";
+import { FURIGANA_ADAPTIVE_KEY } from "@/components/FuriganaBoundary";
 import { RELEARN_KEY, RUN_LENGTH_KEY, isOnOffPref, isRunLengthPref, type RunLengthPref } from "@/lib/use-quiz-run";
 import { speak } from "@/lib/tts";
 import {
@@ -66,6 +67,7 @@ export default function SettingsPage() {
   const [runLength, setRunLength] = useLocalPref<RunLengthPref>(RUN_LENGTH_KEY, "10", isRunLengthPref);
   const [relearn, setRelearn] = useLocalPref<"on" | "off">(RELEARN_KEY, "on", isOnOffPref);
   const [autoNext, setAutoNext] = useLocalPref<"on" | "off">(AUTO_NEXT_KEY, "off", isOnOffPref);
+  const [furiganaAdaptive, setFuriganaAdaptive] = useLocalPref<"on" | "off">(FURIGANA_ADAPTIVE_KEY, "off", isOnOffPref);
   const [studyAutoplay, setStudyAutoplay] = useLocalPref<"on" | "off">(STUDY_AUTOPLAY_KEY, "off", isOnOffPref);
   const [message, setMessage] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [pending, setPending] = useState<PersistedState | null>(null);
@@ -295,6 +297,27 @@ export default function SettingsPage() {
             ariaLabel="후리가나 표시"
           />
         </label>
+        {settings.showFurigana && (
+          <label className="flex justify-between items-center text-small py-2 gap-4">
+            <span className="text-[color:var(--fg-soft)]">
+              아는 한자는 후리가나 숨기기
+              <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+                4단계 이상 익힌 한자로 읽히는 말은 읽기를 빼요 (
+                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>今日</span>처럼 특별한 읽기는 남김, 이 기기만)
+              </span>
+            </span>
+            <select
+              value={furiganaAdaptive}
+              onChange={(e) => setFuriganaAdaptive(e.target.value as "on" | "off")}
+              aria-label="아는 한자는 후리가나 숨기기"
+              className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+              style={{ minHeight: 44, minWidth: 64 }}
+            >
+              <option value="off">끔</option>
+              <option value="on">켬</option>
+            </select>
+          </label>
+        )}
       </section>
 
       <section className="mb-10">

@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useMemo } from "react";
 import { parseMarkup, stripMarkup, type Segment } from "@/lib/jp-markup";
+import { readingIsKnown, type KnownKanji } from "@/lib/furigana-known";
 
 /**
  * Furigana ruby rendering with a global on/off switch.
@@ -18,20 +19,24 @@ import { parseMarkup, stripMarkup, type Segment } from "@/lib/jp-markup";
  */
 
 const FuriganaContext = createContext<boolean>(true);
+/** 「아는 한자는 후리가나 숨기기」가 켜져 있을 때만 값이 있다. */
+const KnownKanjiContext = createContext<KnownKanji | null>(null);
 
 // Only tag as Japanese when kana/kanji present (RubyText also renders Korean choices).
 const JA_RE = /[぀-ヿ一-鿿]/;
 
 export function FuriganaProvider({
   show,
+  known = null,
   children,
 }: {
   show: boolean;
+  known?: KnownKanji | null;
   children: React.ReactNode;
 }) {
   return (
     <FuriganaContext.Provider value={show}>
-      {children}
+      <KnownKanjiContext.Provider value={known}>{children}</KnownKanjiContext.Provider>
     </FuriganaContext.Provider>
   );
 }
@@ -54,13 +59,16 @@ export function RubyText({
   forceShow?: boolean;
 }) {
   const contextShow = useContext(FuriganaContext);
+  const contextKnown = useContext(KnownKanjiContext);
   const show = forceShow ?? contextShow;
+  // 강제로 보일 때(정답 공개 등)는 아는 한자라도 읽기를 숨기지 않는다
+  const known = forceShow ? null : contextKnown;
 
   const segments = useMemo(() => parseMarkup(text), [text]);
 
   return (
     <span className={className} lang={JA_RE.test(text) ? "ja" : undefined}>
-      {renderSegments(segments, show, rtClassName)}
+      {renderSegments(segments, show, rtClassName, known)}
     </span>
   );
 }
@@ -70,13 +78,15 @@ function renderSegments(
   segments: Segment[],
   showRuby: boolean,
   rtClassName?: string,
+  known: KnownKanji | null = null,
 ): React.ReactNode {
   return segments.map((seg, idx) => {
     if (seg.kind === "text") {
       return <span key={idx}>{seg.text}</span>;
     }
     if (seg.kind === "ruby") {
-      if (!showRuby) return <span key={idx}>{seg.base}</span>;
+      if (!showRuby || (known && readingIsKnown(seg.base, seg.furigana, known)))
+        return <span key={idx}>{seg.base}</span>;
       return (
         <ruby key={idx} style={{ rubyPosition: "over" }}>
           {seg.base}
@@ -99,7 +109,7 @@ function renderSegments(
         key={idx}
         className="jp-highlight"
       >
-        {renderSegments(seg.children, showRuby, rtClassName)}
+        {renderSegments(seg.children, showRuby, rtClassName, known)}
       </mark>
     );
   });
@@ -125,4 +135,12 @@ export function Furigana({
       <rt style={{ fontSize: "0.4em", letterSpacing: "0.04em" }}>{reading}</rt>
     </ruby>
   );
+}
+
+/**
+ * 「아는 한자는 후리가나 숨기기」를 이 안에서만 끈다 — 단어 자체를 배우는 자리(단어
+ * 공부·정답 면, 활용 표의 단어)에선 읽기가 곧 배울 거리라 남긴다.
+ */
+export function KeepReadings({ children }: { children: React.ReactNode }) {
+  return <KnownKanjiContext.Provider value={null}>{children}</KnownKanjiContext.Provider>;
 }

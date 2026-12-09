@@ -12,6 +12,8 @@ import { splitDue, topDueKey, totalDue } from "@/lib/due";
 import { REVIEW_DUE_KEYS } from "@/lib/review-deck";
 import { useDueByKey } from "@/lib/use-due-by-key";
 import { SUBJECTS } from "@/lib/subjects";
+import { describeVisit, isLastVisit, LAST_VISIT_KEY } from "@/lib/last-visit";
+import { useLocalPref } from "@/lib/use-local-pref";
 import { forecastDue } from "@/lib/forecast";
 import { DailyPhrase } from "@/components/DailyPhrase";
 import { useLiveMisses } from "@/lib/use-misses";
@@ -50,6 +52,8 @@ export default function Home() {
   // call needed here.
   const now = useClientNow();
   const hydrated = now !== null;
+  const [lastVisit] = useLocalPref<string>(LAST_VISIT_KEY, "", isLastVisit);
+  const lastLabel = lastVisit ? describeVisit(lastVisit) : null;
 
   const heatmap = useStore((s) => s.heatmap);
   const DAILY_GOAL = useStore((s) => s.settings.dailyGoal);
@@ -206,6 +210,15 @@ export default function Home() {
               </span>
             </span>
             <span className="text-caption tracking-wide">→</span>
+          </Link>
+        )}
+
+        {hydrated && lastLabel && (
+          <Link
+            href={lastVisit}
+            className="-mt-1 mb-3 inline-flex items-center self-start min-h-[44px] text-caption tracking-wide text-[color:var(--fg-soft)] hover:text-[color:var(--fg)]"
+          >
+            이어서 · {lastLabel} →
           </Link>
         )}
 

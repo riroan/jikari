@@ -25,4 +25,14 @@ describe("BuildCard 확인 버튼", () => {
     fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
     expect(onResolved).toHaveBeenCalledWith(true, false);
   });
+
+  it("오답이면 자리가 틀린 조각을 표시한다", () => {
+    render(<BuildCard item={item} seed={1} onResolved={vi.fn()} />);
+    for (const c of ["がくせい", "わたしは", "です"]) fireEvent.click(screen.getByRole("button", { name: c }));
+    fireEvent.click(screen.getByRole("button", { name: "확인" }));
+    expect(screen.getByRole("button", { name: "자리 틀림 がくせい" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "자리 틀림 わたしは" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "자리 틀림 です" })).toBeNull();
+    expect(screen.getByText(/점선 조각이 자리가 달라요/)).toBeTruthy();
+  });
 });

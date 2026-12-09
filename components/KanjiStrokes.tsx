@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { loadStrokes, strokeStart } from "@/lib/kanji-strokes";
+import { useLocalPref } from "@/lib/use-local-pref";
+import { isOnOffPref } from "@/lib/use-quiz-run";
+
+export const STROKES_OPEN_KEY = "jikari-strokes-open";
 
 /**
  * 획순 한 줄: 「획순 N획 · 보기」. 열면 한 획씩 그려지고, 그림을 누르면 다시 그린다.
@@ -9,7 +13,9 @@ import { loadStrokes, strokeStart } from "@/lib/kanji-strokes";
  */
 export function KanjiStrokes({ kanji }: { kanji: string }) {
   const [loaded, setLoaded] = useState<{ kanji: string; strokes: string[] | null } | null>(null);
-  const [open, setOpen] = useState(false);
+  // 한 번 펼치면 다음 한자에서도 펼친 채로 (이 기기만)
+  const [openPref, setOpenPref] = useLocalPref<"on" | "off">(STROKES_OPEN_KEY, "off", isOnOffPref);
+  const open = openPref === "on";
   const [play, setPlay] = useState(0);
 
   useEffect(() => {
@@ -37,7 +43,7 @@ export function KanjiStrokes({ kanji }: { kanji: string }) {
           aria-expanded={open}
           onClick={(e) => {
             e.stopPropagation();
-            setOpen((o) => !o);
+            setOpenPref(open ? "off" : "on");
             setPlay((n) => n + 1);
           }}
           className="min-h-[32px] px-1 text-caption text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
