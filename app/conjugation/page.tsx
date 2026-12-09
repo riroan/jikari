@@ -292,7 +292,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
               className="text-label text-[color:var(--fg-faint)] tracking-tab font-medium min-w-[56px]"
               style={{ fontFamily: "var(--font-kr-sans)" }}
             >
-              {FORM_LABELS_KO[form]}
+              <MixedScript text={FORM_LABELS_KO[form]} />
             </span>
             <span
               className="ml-auto text-em text-[color:var(--fg)] text-right whitespace-nowrap"

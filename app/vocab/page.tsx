@@ -1,5 +1,6 @@
 "use client";
 
+import { MixedScript } from "@/components/MixedScript";
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useIsClient } from "@/lib/use-is-client";
@@ -357,7 +358,7 @@ function VocabQuiz({
             </div>
           </div>
         }
-        subtitle={`원형은? · ${dict.formLabel}`}
+        subtitle={<>원형은? · <MixedScript text={dict.formLabel} /></>}
         input={{ mode: "choice", choices: dict.choices, correct: dict.correct, choiceFontFamily: "var(--font-jp-sans)" }}
         onResolved={(correct, wrongPick) => {
           settleConfusion(`vocab:${card.id}`, correct, wrongPick);
