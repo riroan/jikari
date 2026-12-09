@@ -1,0 +1,212 @@
+[
+ {
+  "id": "話し合う",
+  "word": "話し合う",
+  "reading": "はなしあう",
+  "meanings": [
+   "talk over"
+  ],
+  "koreanMeanings": [
+   "서로 이야기하다"
+  ],
+  "ruby": "{話|はな}し{合|あ}う",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "書き直す",
+  "word": "書き直す",
+  "reading": "かきなおす",
+  "meanings": [
+   "rewrite"
+  ],
+  "koreanMeanings": [
+   "다시 쓰다"
+  ],
+  "ruby": "{書|か}き{直|なお}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "やり直す",
+  "word": "やり直す",
+  "reading": "やりなおす",
+  "meanings": [
+   "redo"
+  ],
+  "koreanMeanings": [
+   "다시 하다"
+  ],
+  "ruby": "やり{直|なお}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "読み切る",
+  "word": "読み切る",
+  "reading": "よみきる",
+  "meanings": [
+   "read through"
+  ],
+  "koreanMeanings": [
+   "끝까지 읽다"
+  ],
+  "ruby": "{読|よ}み{切|き}る",
+  "jlptLevel": 2,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "使い切る",
+  "word": "使い切る",
+  "reading": "つかいきる",
+  "meanings": [
+   "use up"
+  ],
+  "koreanMeanings": [
+   "남김없이 쓰다"
+  ],
+  "ruby": "{使|つか}い{切|き}る",
+  "jlptLevel": 2,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "助け合う",
+  "word": "助け合う",
+  "reading": "たすけあう",
+  "meanings": [
+   "help each other"
+  ],
+  "koreanMeanings": [
+   "서로 돕다"
+  ],
+  "ruby": "{助|たす}け{合|あ}う",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "泣き出す",
+  "word": "泣き出す",
+  "reading": "なきだす",
+  "meanings": [
+   "burst into tears"
+  ],
+  "koreanMeanings": [
+   "울음을 터뜨리다"
+  ],
+  "ruby": "{泣|な}き{出|だ}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "言い出す",
+  "word": "言い出す",
+  "reading": "いいだす",
+  "meanings": [
+   "bring up"
+  ],
+  "koreanMeanings": [
+   "말을 꺼내다"
+  ],
+  "ruby": "{言|い}い{出|だ}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "思い出す",
+  "word": "思い出す",
+  "reading": "おもいだす",
+  "meanings": [
+   "recall"
+  ],
+  "koreanMeanings": [
+   "떠올리다"
+  ],
+  "ruby": "{思|おも}い{出|だ}す",
+  "jlptLevel": 4,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "話しかける",
+  "word": "話しかける",
+  "reading": "はなしかける",
+  "meanings": [
+   "talk to"
+  ],
+  "koreanMeanings": [
+   "말을 걸다"
+  ],
+  "ruby": "{話|はな}しかける",
+  "jlptLevel": 3,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "付き合う",
+  "word": "付き合う",
+  "reading": "つきあう",
+  "meanings": [
+   "go out with"
+  ],
+  "koreanMeanings": [
+   "사귀다"
+  ],
+  "ruby": "{付|つ}き{合|あ}う",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "似合う",
+  "word": "似合う",
+  "reading": "にあう",
+  "meanings": [
+   "suit"
+  ],
+  "koreanMeanings": [
+   "잘 어울리다"
+  ],
+  "ruby": "{似合|にあ}う",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "取り出す",
+  "word": "取り出す",
+  "reading": "とりだす",
+  "meanings": [
+   "take out"
+  ],
+  "koreanMeanings": [
+   "끄집어내다"
+  ],
+  "ruby": "{取|と}り{出|だ}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "見直す",
+  "word": "見直す",
+  "reading": "みなおす",
+  "meanings": [
+   "reassess"
+  ],
+  "koreanMeanings": [
+   "다시 보다"
+  ],
+  "ruby": "{見直|みなお}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ }
+]

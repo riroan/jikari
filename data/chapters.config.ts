@@ -478,6 +478,24 @@ export const CHAPTERS: ChapterDef[] = [
   },
 
   {
+    id: "c6-compound-verbs",
+    name: "복합동사",
+    intro:
+      "ます형 어간에 동사를 하나 더 붙여 뜻을 보태는 말. 〜かける(하다 만)·〜切る(끝까지)·〜直す(다시)·〜合う(서로)·〜出す(갑자기 시작)·〜続ける(계속). 뒤에 붙는 동사만 알면 처음 보는 복합동사도 뜻이 짐작돼요.",
+    sortOrder: 255,
+    match: {
+      grammarIds: [
+        "pattern-kakeru", "pattern-kiru", "pattern-naosu", "pattern-au", "pattern-dasu", "pattern-tsuzukeru",
+      ],
+      vocabWords: [
+        "話し合う", "書き直す", "やり直す", "読み切る", "使い切る", "助け合う", "泣き出す",
+        "言い出す", "思い出す", "話しかける", "付き合う", "似合う", "取り出す", "見直す", "降り出す",
+      ],
+      sentenceIds: ["sc01", "sc02", "sc03", "sc04", "sc05", "sc06", "sc07", "sc08", "sc09", "sc10", "sc11", "sc12", "sc13", "sc14"],
+    },
+  },
+
+  {
     id: "c5-n3-nuance",
     name: "N3 회화 문형",
     intro:
@@ -491,7 +509,6 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-wake-da", "pattern-ni-taishite", "pattern-te-tamaranai", "pattern-hodo-nai",
         "pattern-sase-rareru", "pattern-tokoro-datta", "pattern-temo-kamawanai",
         "pattern-tate", "pattern-houdai", "pattern-gachi", "pattern-gimi", "pattern-ppanashi", "pattern-darake", "pattern-oki-ni", "pattern-ni-shite-wa",
-        "pattern-kakeru", "pattern-kiru", "pattern-naosu", "pattern-au", "pattern-dasu", "pattern-tsuzukeru",
       ],
     },
   },
