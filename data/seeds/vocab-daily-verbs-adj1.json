@@ -94,7 +94,7 @@
   "word": "譲る",
   "reading": "ゆずる",
   "meanings": [
-   "give up a seat"
+   "give up (a seat), yield"
   ],
   "koreanMeanings": [
    "양보하다"
@@ -127,7 +127,8 @@
    "shiver"
   ],
   "koreanMeanings": [
-   "떨리다"
+   "떨리다",
+   "떨다"
   ],
   "ruby": "{震|ふる}える",
   "jlptLevel": 3,
@@ -175,7 +176,7 @@
    "쌀쌀하다"
   ],
   "ruby": "{肌寒|はださむ}い",
-  "jlptLevel": 3,
+  "jlptLevel": 2,
   "verbGroup": "not_verb",
   "adjGroup": "i_adj"
  },
@@ -217,6 +218,7 @@
    "clever"
   ],
   "koreanMeanings": [
+   "똑똑하다",
    "현명하다"
   ],
   "ruby": "{賢|かしこ}い",
@@ -232,7 +234,8 @@
    "loose"
   ],
   "koreanMeanings": [
-   "헐렁하다"
+   "헐렁하다",
+   "느슨하다"
   ],
   "ruby": "{緩|ゆる}い",
   "jlptLevel": 2,
