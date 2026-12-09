@@ -209,9 +209,6 @@ export default function Home() {
         <section className="mb-8">
           <div className="text-xs text-[color:var(--fg-faint)] tracking-label mb-2.5 font-medium">
             7 WEEKS
-            <span className="ml-2 font-normal tracking-wide">
-              칸 하나 = 하루 · 테두리 = 오늘
-            </span>
           </div>
           {hydrated ? (
             <div className="max-w-[210px]">

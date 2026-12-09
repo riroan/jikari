@@ -114,14 +114,14 @@ export default function ProgressPage() {
   const subjects = useMemo(() => {
     if (!mounted) return [];
     const pools = [
-      { ko: "한자", mode: "kanji", ids: cards.kanjiIds },
-      { ko: "단어", mode: "vocab", ids: cards.vocabIds },
-      { ko: "문장", mode: "sentence", ids: cards.sentenceIds },
-      { ko: "일상표현", mode: "expression", ids: cards.expressionIds },
+      { ko: "한자", mode: "kanji", href: "/kanji", ids: cards.kanjiIds },
+      { ko: "단어", mode: "vocab", href: "/vocab", ids: cards.vocabIds },
+      { ko: "문장", mode: "sentence", href: "/sentence", ids: cards.sentenceIds },
+      { ko: "일상표현", mode: "expression", href: "/expressions", ids: cards.expressionIds },
     ] as const;
     return pools
       .filter((p) => p.ids.length > 0)
-      .map((p) => ({ ko: p.ko, ...subjectMastery(states, p.mode, p.ids) }));
+      .map((p) => ({ ko: p.ko, href: p.href, ...subjectMastery(states, p.mode, p.ids) }));
   }, [mounted, states, cards]);
 
   // 머리 숫자는 전 과목 합계. 예전엔 한자만 셌는데 라벨이 없어 전체 진도로 읽혔고,
@@ -212,8 +212,19 @@ export default function ProgressPage() {
                   <span style={{ width: `${(s.mastered / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 65%, transparent)" }} />
                   <span style={{ width: `${(s.learning / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 25%, transparent)" }} />
                 </div>
-                <div className="mt-1 text-caption text-[color:var(--fg-faint)] tabular-nums">
-                  학습 중 {s.learning} · 미학습 {s.fresh}
+                <div className="mt-1 flex items-center justify-between gap-3 text-caption text-[color:var(--fg-faint)] tabular-nums">
+                  <span>
+                    학습 중 {s.learning} · 미학습 {s.fresh}
+                  </span>
+                  {s.fresh > 0 && (
+                    // 아직 안 본 카드만 모아 공부 (?new=1)
+                    <Link
+                      href={`${s.href}?mode=study&new=1`}
+                      className="inline-flex items-center min-h-[44px] -my-3 pl-3 text-[color:var(--accent-progress-text)] font-medium tracking-wide"
+                    >
+                      새 카드 →
+                    </Link>
+                  )}
                 </div>
               </li>
             ))}
