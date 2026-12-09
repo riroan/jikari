@@ -66,6 +66,17 @@ export function plainEndings(choice: string): string[] {
     const back: Record<string, string[]> = { って: ["う", "つ", "る"], んで: ["む", "ぶ", "ぬ"], いて: ["く"], いで: ["ぐ"], して: ["す", "する"] };
     for (const e of back[end]) add(head + e);
   }
+  // 보통체 과거 (おいた → おく, しまった → しまう, 忘れすぎた → 忘れすぎる)
+  const ta = choice.match(/^(.*)(った|んだ|いた|いだ|した|た)$/);
+  if (ta) {
+    const [, head, end] = ta;
+    const back: Record<string, string[]> = { った: ["う", "つ", "る"], んだ: ["む", "ぶ", "ぬ"], いた: ["く"], いだ: ["ぐ"], した: ["す", "する"], た: ["る"] };
+    for (const e of back[end]) add(head + e);
+  }
+  // 의지형 (しまおう → しまう, おこう → おく, 見よう → 見る)
+  const vol = choice.match(/^(.*)([おこごそとのぼもろ])う$/);
+  if (vol) add(vol[1] + ({ お: "う", こ: "く", ご: "ぐ", そ: "す", と: "つ", の: "ぬ", ぼ: "ぶ", も: "む", ろ: "る" } as Record<string, string>)[vol[2]]);
+  if (choice.endsWith("よう")) add(`${choice.slice(0, -2)}る`);
   const m = choice.match(/^(.*)(ませんでした|ません|ました|ましょう|ます)$/);
   if (m) {
     const [, stem, end] = m;
@@ -117,6 +128,8 @@ export function lookupPattern(
       let hit = head === "" || head === "し" || head.length >= 2 || /\p{Script=Han}/u.test(head);
       // 전문 そうだ는 보통형 뒤 (降るそうだ), 어간 뒤면 모양 そう (辛そうだ, 降りそうだ)
       if (hit && key === "そうだ" && head && !/[うくぐすつぬぶむるいただ]$/.test(head)) hit = false;
+      // 住みたい·飲みたくない는 〜たい (어간 + たい). 〜みたい(같다)는 みたく로 활용하지 않고, 한자 한 글자 어간 뒤에도 오지 않는다
+      if (hit && key === "みたい" && (/みたく|みたかっ/.test(choice) || /^\p{Script=Han}$/u.test(head))) hit = false;
       if (hit && (!best || key.length > best.key.length)) best = { key, card };
     }
   return best?.card;

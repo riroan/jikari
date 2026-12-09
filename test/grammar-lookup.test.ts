@@ -88,5 +88,21 @@ describe("grammar pattern lookup", () => {
     expect(lookupPattern(idx, "まで")).toBeUndefined();
     expect(lookupPattern(idx, "それ")).toBeUndefined();
   });
+
+  it("reads plain past and volitional endings, and keeps 〜たい apart from 〜みたい", () => {
+    const idx = buildPatternIndex([
+      card("miru", "〜てみる", "시도"),
+      card("oku", "〜ておく", "준비"),
+      card("shimau", "〜てしまう", "완료"),
+      card("tai", "〜たい", "희망"),
+      card("mitai", "〜みたい", "~같다"),
+    ]);
+    expect(lookupPattern(idx, "忘れてみた")?.id).toBe("miru");
+    expect(lookupPattern(idx, "行っておこう")?.id).toBe("oku");
+    expect(lookupPattern(idx, "行ってしまおう")?.id).toBe("shimau");
+    expect(lookupPattern(idx, "住みたい")?.id).toBe("tai");
+    expect(lookupPattern(idx, "飲みたくないです")?.id).toBe("tai");
+    expect(lookupPattern(idx, "子供みたい")?.id).toBe("mitai");
+  });
 });
 
