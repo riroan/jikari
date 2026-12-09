@@ -29,6 +29,7 @@ import {
   FORM_LABELS_KO,
   GROUP_LABELS_JP,
   GROUP_LABELS_KO,
+  formsFor,
   srsCardId,
 } from "@/lib/conjugation";
 import type { ConjugationForm, VerbGroup, VocabCard } from "@/lib/types";
@@ -70,7 +71,15 @@ function ConjugationPageInner() {
     useStore((s) => s.ratings.conjugation ?? INITIAL_RATING),
   );
 
-  const verbs = useMemo(() => vocab.filter(isConjugatable), [vocab]);
+  const formParam = searchParams.get("form");
+  // 고급형 칩을 고르면 그 형을 못 묻는 경어 동사는 덱에서 뺀다
+  const verbs = useMemo(
+    () =>
+      vocab
+        .filter(isConjugatable)
+        .filter((v) => !formParam || formsFor(v.word).some((f) => f === formParam)),
+    [vocab, formParam],
+  );
   const verbIds = useMemo(() => verbs.map((v) => v.id), [verbs]);
   const verbById = useMemo(
     () => new Map(verbs.map((v) => [v.id, v])),
@@ -148,12 +157,11 @@ function ConjugationPageInner() {
   // 나오지 않도록 θ 근처의 형을 뽑는다.
   const formSeed = seed + index + epoch * 977;
   const picked = pickByDifficulty(
-    ALL_CONJUGATION_FORMS,
+    formsFor(verb.word),
     conjugationFormDifficulty,
     ratingTier,
     formSeed,
   );
-  const formParam = searchParams.get("form");
   const form =
     ALL_CONJUGATION_FORMS.find((f) => f === retryForm) ??
     ALL_CONJUGATION_FORMS.find((f) => f === formParam) ??
@@ -226,7 +234,7 @@ function EmptyState() {
 function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
   // Compute all 10 forms once. Use reading variant (hiragana) as the primary
   // display — the study card is a reference view, so kana is easier to scan.
-  const rows = ALL_CONJUGATION_FORMS.map((form) => {
+  const rows = formsFor(verb.word).map((form) => {
     let answer: string;
     try {
       answer = conjugate(verb.reading, verb.verbGroup, form);
