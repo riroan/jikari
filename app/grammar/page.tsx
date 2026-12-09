@@ -480,8 +480,12 @@ function GrammarQuiz({
             {quiz.translation}
           </div>
           {card.type === "pattern" && (
-            <div className="mt-2 pt-3 border-t border-[color:var(--line)] text-caption text-[color:var(--accent-korean)]">
-              {card.koreanStructure}
+            <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--accent-korean)]">
+              {/* 문형 이름 + 한국어 구조 — 빈칸에 들어간 꼴이 어느 문형인지 이름으로 묶어 기억한다 */}
+              <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                {card.pattern}
+              </span>
+              <span>{card.koreanStructure}</span>
             </div>
           )}
           {card.type === "pattern" && (
