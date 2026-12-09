@@ -39,7 +39,13 @@ describe("explainGrammarChoice", () => {
       v("少し", "すこし", "조금", noun),
       v("安い", "やすい", "싸다", { verbGroup: "not_verb", adjGroup: "i_adj" }),
       v("もう", "もう", "벌써", noun),
+      v("場合", "ばあい", "경우", noun),
+      v("後", "あと", "뒤", noun),
     ];
+    const tail = render(<>{explainGrammarChoice(all, all[0], "場合です", vocab)}</>);
+    expect(tail.container.textContent).toBe("場合ばあい · 경우");
+    const short = render(<>{explainGrammarChoice(all, all[0], "あと", vocab)}</>);
+    expect(short.container.textContent).toBe("後あと · 뒤");
     const { container } = render(<>{explainGrammarChoice(all, all[0], "すこし", vocab)}</>);
     expect(container.textContent).toBe("少しすこし · 조금");
     expect(explainGrammarChoice(all, all[0], "やすい", vocab)).toBeNull();

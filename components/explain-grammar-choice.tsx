@@ -70,9 +70,15 @@ export function explainGrammarChoice(
  * (すこし → 少し). やすい·て 같은 짧은/활용 가나는 문형 조각이라 건드리지 않는다.
  */
 function explainWordChoice(vocab: readonly VocabCard[], choice: string): React.ReactNode | null {
+  // 명사 + だ·です (場合です → 場合)
+  const bare = choice.replace(/(?:です|でした|だった|だ)$/, "");
+  if (bare !== choice && bare) {
+    const n = vocab.find((c) => c.word === bare && (c.verbGroup ?? "not_verb") === "not_verb" && (c.adjGroup ?? "not_adj") === "not_adj");
+    if (n) return explainWordChoice(vocab, bare);
+  }
   const v =
     vocab.find((c) => c.word === choice) ??
-    (choice.length >= 3
+    (choice.length >= 2
       ? vocab.find(
           (c) =>
             c.reading === choice &&

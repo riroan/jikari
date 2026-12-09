@@ -130,6 +130,8 @@ export function lookupPattern(
       // する의 어간 し는 예외 (しながら, してはいけない)
       const head = cand.slice(0, -tail.length);
       let hit = head === "" || head === "し" || head.length >= 2 || /\p{Script=Han}/u.test(head);
+      // 명사 + の (のために → 〜ために)
+      if (!hit && head === "の" && key.startsWith("ため")) hit = true;
       // 전문 そうだ는 보통형 뒤 (降るそうだ), 어간 뒤면 모양 そう (辛そうだ, 降りそうだ)
       if (hit && key === "そうだ" && head && !/[うくぐすつぬぶむるいただ]$/.test(head)) hit = false;
       // 住みたい·飲みたくない는 〜たい (어간 + たい). 〜みたい(같다)는 みたく로 활용하지 않고, 한자 한 글자 어간 뒤에도 오지 않는다

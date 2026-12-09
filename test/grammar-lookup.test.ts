@@ -106,6 +106,8 @@ describe("grammar pattern lookup", () => {
     // おいた는 おい+た가 아니라 お+いた (〜ておく), 2단 て형 みて → みる
     expect(lookupPattern(idx, "忘れておいた")?.id).toBe("oku");
     expect(lookupPattern(idx, "飲んでみて")?.id).toBe("miru");
+    const tame = buildPatternIndex([card("tame", "〜ために", "목적")]);
+    expect(lookupPattern(tame, "のために")?.id).toBe("tame");
   });
 });
 
