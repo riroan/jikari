@@ -3,6 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -372,8 +373,18 @@ function KanjiPartsRow({ kanji }: { kanji: string }) {
           <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] text-tiny text-[color:var(--fg-faint)]">
             같은 부품
           </span>
-          <span lang="ja" className="text-body text-[color:var(--fg-soft)] tracking-wide" style={serif}>
-            {kin.join("・")}
+          <span lang="ja" className="flex flex-wrap gap-x-1 text-body text-[color:var(--fg-soft)]" style={serif}>
+            {kin.map((k) => (
+              // 눌러서 그 한자를 검색으로 바로 본다
+              <Link
+                key={k}
+                href={`/search?q=${encodeURIComponent(k)}`}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+              >
+                {k}
+              </Link>
+            ))}
           </span>
         </div>
       )}
