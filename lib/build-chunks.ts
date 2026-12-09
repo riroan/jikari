@@ -119,3 +119,12 @@ export function isAssembled(chosen: readonly string[], original: readonly string
   const plain = (cs: readonly string[]) => stripMarkup(parseMarkup(cs.join("")));
   return plain(chosen) === plain(original);
 }
+
+/**
+ * 오답일 때 어느 조각이 틀렸는지: 같은 자리의 정답 청크와 글자가 다르면 true.
+ * 함정 조각이나 남는 조각은 정답 자리가 없으니 항상 틀린 것으로 본다.
+ */
+export function misplacedTiles(chosen: readonly string[], original: readonly string[]): boolean[] {
+  const plain = (c: string | undefined) => (c === undefined ? null : stripMarkup(parseMarkup(c)));
+  return chosen.map((c, i) => plain(c) !== plain(original[i]));
+}
