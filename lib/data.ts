@@ -16,6 +16,7 @@ import { partsOf } from "./kanji-parts";
 import { normalizeKorean } from "./normalize";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
 import { pairedSurface, verbPairsOf } from "./verb-pairs";
+import { parseMarkup, stripMarkup } from "./jp-markup";
 import { inflectedRuby } from "./inflected-ruby";
 import { baseWordOf } from "./base-word";
 import { counterReading } from "./counter-reading";
@@ -648,12 +649,18 @@ export function generateExpressionChoices(
     const label = recall ? (e.ruby ?? e.expression_jp) : e.translation_ko;
     if (label !== correct && !byLabel.has(label)) byLabel.set(label, e);
   }
+  // 길이·한자 유무는 루비 표기({願|ねが})가 아니라 보이는 글자로 잰다. 한자 없는 표현 옆에
+  // 한자 표현만 서면(혹은 그 반대) 읽지 않고 모양으로 고른다.
+  const shown = (s: string) => (recall ? stripMarkup(parseMarkup(s)) : s);
+  const correctShown = shown(correct);
   const distractors = sampleScored(
     [...byLabel.keys()],
     3,
     seed,
     (label) =>
-      (byLabel.get(label)!.register === card.register ? 3 : 0) + shapeScore(correct, label),
+      (byLabel.get(label)!.register === card.register ? 3 : 0) +
+      shapeScore(correctShown, shown(label)) +
+      (recall && hasKanji(correctShown) === hasKanji(shown(label)) ? 2 : 0),
     windowForExpected(expected),
   );
   return { correct, choices: shuffle([correct, ...distractors], seed + 1) };
