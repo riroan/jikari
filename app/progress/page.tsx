@@ -470,26 +470,87 @@ export default function ProgressPage() {
         )}
       </section>
 
-      <section aria-labelledby="progress-grid-heading">
-        <div
-          id="progress-grid-heading"
-          className="text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium"
-        >
-          KANJI ({kanjiCards.length})
-        </div>
+      <KanjiGrid
+        cards={kanjiCards}
+        levelOf={(card) => (mounted ? masteryLevel(states[`kanji:${card.id}`]) : "new")}
+      />
+
+    </ModePageShell>
+  );
+}
+
+type Level = "new" | "learning" | "mastered";
+type GridFilter = "seen" | "learning" | "mastered" | "all";
+const GRID_FILTERS: { key: GridFilter; label: string }[] = [
+  { key: "seen", label: "배운 것" },
+  { key: "learning", label: "학습 중" },
+  { key: "mastered", label: "마스터" },
+  { key: "all", label: "전체" },
+];
+const GRID_PAGE = 200;
+
+/**
+ * 한자 격자. 2,000자를 다 펼치면 화면이 수천 px라 기본은 배운 것만, 많으면 200자씩 더 본다.
+ * 칸을 누르면 그 한자를 검색으로 연다 (읽기·단어·획순).
+ */
+function KanjiGrid({ cards, levelOf }: { cards: readonly KanjiCard[]; levelOf: (c: KanjiCard) => Level }) {
+  const [filter, setFilter] = useState<GridFilter>("seen");
+  const [limit, setLimit] = useState(GRID_PAGE);
+  const leveled = cards.map((card) => ({ card, level: levelOf(card) }));
+  const match = (f: GridFilter, l: Level) =>
+    f === "all" || (f === "seen" ? l !== "new" : l === f);
+  const count = (f: GridFilter) => leveled.filter((x) => match(f, x.level)).length;
+  const shown = leveled.filter((x) => match(filter, x.level));
+  return (
+    <section aria-labelledby="progress-grid-heading">
+      <div
+        id="progress-grid-heading"
+        className="text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium"
+      >
+        KANJI ({cards.length})
+      </div>
+      <div role="group" aria-label="한자 보기" className="flex flex-wrap gap-2 mb-3">
+        {GRID_FILTERS.map(({ key, label }) => (
+          <button
+            key={key}
+            type="button"
+            aria-pressed={filter === key}
+            onClick={() => {
+              setFilter(key);
+              setLimit(GRID_PAGE);
+            }}
+            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 border rounded-sm text-caption transition-colors ${
+              filter === key
+                ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+                : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"
+            }`}
+          >
+            {label}
+            <span className="text-tiny tabular-nums text-[color:var(--fg-faint)]">{count(key)}</span>
+          </button>
+        ))}
+      </div>
+      {shown.length === 0 ? (
+        <p className="text-caption text-[color:var(--fg-faint)]">아직 없어요.</p>
+      ) : (
         <ul role="list" className="grid grid-cols-10 lg:grid-cols-[repeat(auto-fill,minmax(40px,1fr))] gap-1">
-          {kanjiCards.map((card) => (
+          {shown.slice(0, limit).map(({ card, level }) => (
             <li key={card.id}>
-              <KanjiCell
-                card={card}
-                level={mounted ? masteryLevel(states[`kanji:${card.id}`]) : "new"}
-              />
+              <KanjiCell card={card} level={level} />
             </li>
           ))}
         </ul>
-      </section>
-
-    </ModePageShell>
+      )}
+      {shown.length > limit && (
+        <button
+          type="button"
+          onClick={() => setLimit((l) => l + GRID_PAGE)}
+          className="mt-3 w-full min-h-[44px] text-caption text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
+        >
+          더 보기 ({shown.length - limit})
+        </button>
+      )}
+    </section>
   );
 }
 
@@ -516,11 +577,11 @@ function KanjiCell({
   const meaning = card.meanings.slice(0, 2).join(", ");
   const ariaLabel = `${card.kanji}${meaning ? ` (${meaning})` : ""} — ${LEVEL_LABEL_KO[level]}`;
   return (
-    <div
-      role="img"
+    <Link
+      href={`/search?q=${encodeURIComponent(card.kanji)}`}
       aria-label={ariaLabel}
       title={ariaLabel}
-      className="aspect-square flex items-center justify-center rounded-[2px] text-em font-semibold"
+      className="aspect-square flex items-center justify-center rounded-[2px] text-em font-semibold hover:outline hover:outline-1 hover:outline-[color:var(--fg-faint)]"
       style={{
         fontFamily: "var(--font-jp-serif)",
         background: bg,
@@ -529,6 +590,6 @@ function KanjiCell({
       }}
     >
       <span aria-hidden="true">{card.kanji}</span>
-    </div>
+    </Link>
   );
 }
