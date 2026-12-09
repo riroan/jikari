@@ -1,0 +1,152 @@
+[
+ {
+  "id": "落ち込む",
+  "word": "落ち込む",
+  "reading": "おちこむ",
+  "meanings": [
+   "be depressed"
+  ],
+  "koreanMeanings": [
+   "우울해지다"
+  ],
+  "ruby": "{落|お}ち{込|こ}む",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "飛び込む",
+  "word": "飛び込む",
+  "reading": "とびこむ",
+  "meanings": [
+   "jump into"
+  ],
+  "koreanMeanings": [
+   "뛰어들다"
+  ],
+  "ruby": "{飛|と}び{込|こ}む",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "振り込む",
+  "word": "振り込む",
+  "reading": "ふりこむ",
+  "meanings": [
+   "transfer money"
+  ],
+  "koreanMeanings": [
+   "입금하다"
+  ],
+  "ruby": "{振|ふ}り{込|こ}む",
+  "jlptLevel": 2,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "飛び出す",
+  "word": "飛び出す",
+  "reading": "とびだす",
+  "meanings": [
+   "rush out"
+  ],
+  "koreanMeanings": [
+   "뛰어나가다"
+  ],
+  "ruby": "{飛|と}び{出|だ}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "呼び出す",
+  "word": "呼び出す",
+  "reading": "よびだす",
+  "meanings": [
+   "call out"
+  ],
+  "koreanMeanings": [
+   "불러내다"
+  ],
+  "ruby": "{呼|よ}び{出|だ}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "走り出す",
+  "word": "走り出す",
+  "reading": "はしりだす",
+  "meanings": [
+   "start running"
+  ],
+  "koreanMeanings": [
+   "달리기 시작하다"
+  ],
+  "ruby": "{走|はし}り{出|だ}す",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "売り切れる",
+  "word": "売り切れる",
+  "reading": "うりきれる",
+  "meanings": [
+   "sell out"
+  ],
+  "koreanMeanings": [
+   "매진되다"
+  ],
+  "ruby": "{売|う}り{切|き}れる",
+  "jlptLevel": 3,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "乗り遅れる",
+  "word": "乗り遅れる",
+  "reading": "のりおくれる",
+  "meanings": [
+   "miss a ride"
+  ],
+  "koreanMeanings": [
+   "차를 놓치다"
+  ],
+  "ruby": "{乗|の}り{遅|おく}れる",
+  "jlptLevel": 3,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "言い忘れる",
+  "word": "言い忘れる",
+  "reading": "いいわすれる",
+  "meanings": [
+   "forget to say"
+  ],
+  "koreanMeanings": [
+   "말하는 걸 깜빡하다"
+  ],
+  "ruby": "{言|い}い{忘|わす}れる",
+  "jlptLevel": 3,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "買い忘れる",
+  "word": "買い忘れる",
+  "reading": "かいわすれる",
+  "meanings": [
+   "forget to buy"
+  ],
+  "koreanMeanings": [
+   "사는 걸 깜빡하다"
+  ],
+  "ruby": "{買|か}い{忘|わす}れる",
+  "jlptLevel": 3,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ }
+]

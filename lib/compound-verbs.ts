@@ -16,6 +16,9 @@ export const COMPOUND_SUFFIXES: readonly { suffix: string; reading: string; glos
   { suffix: "込む", reading: "こむ", gloss: "안으로 ~하다" },
   { suffix: "換える", reading: "かえる", gloss: "바꿔 ~하다" },
   { suffix: "過ぎる", reading: "すぎる", gloss: "지나쳐 ~하다" },
+  { suffix: "切れる", reading: "きれる", gloss: "다 ~되어 없다" },
+  { suffix: "遅れる", reading: "おくれる", gloss: "~할 때를 놓치다" },
+  { suffix: "忘れる", reading: "わすれる", gloss: "~하는 것을 깜빡하다" },
 ];
 
 /** 뒷동사 모양은 같지만 복합동사로 읽으면 틀리는 단어 (出かける = 외출하다). */
