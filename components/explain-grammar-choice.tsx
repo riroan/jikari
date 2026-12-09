@@ -1,0 +1,44 @@
+import type { GrammarCard } from "@/lib/types";
+import { lookupPattern, patternIndexFor } from "@/lib/grammar-lookup";
+import { PARTICLE_INFO } from "@/lib/particle-info";
+
+const jp = { fontFamily: "var(--font-jp-sans)" } as const;
+
+/** 조사 선지의 쓰임 한 줄 (は · 주제 …). 조사 사전에 없으면 null. */
+export function explainParticleChoice(choice: string): React.ReactNode | null {
+  const key = choice.replace(/\{[^|]*\|[^}]*\}/g, "").trim() || choice;
+  const info = PARTICLE_INFO[key];
+  return info ? (
+    <>
+      <span lang="ja" style={jp} className="text-[color:var(--fg)]">{choice}</span>{" "}
+      {info.gloss} · {info.label}
+    </>
+  ) : null;
+}
+
+/**
+ * 문법 퀴즈 오답 설명: 조사 대조 카드면 고른 조사의 뜻, 문형 카드면 고른 선지가 어느
+ * 다른 문형인지 (활용된 꼴도 끝 맞춤으로 찾는다 — lib/grammar-lookup).
+ */
+export function explainGrammarChoice(
+  all: readonly GrammarCard[],
+  card: GrammarCard,
+  choice: string,
+): React.ReactNode | null {
+  if (card.type === "particle_contrast") {
+    const gloss = PARTICLE_INFO[choice]?.gloss;
+    return gloss ? (
+      <>
+        <span lang="ja" style={jp} className="text-[color:var(--fg)]">{choice}</span>
+        {" "}· {gloss}
+      </>
+    ) : null;
+  }
+  const other = lookupPattern(patternIndexFor(all), choice);
+  return other && other.id !== card.id ? (
+    <>
+      <span lang="ja" style={jp} className="text-[color:var(--fg)]">{other.pattern}</span>
+      {" "}· {other.meaningKo}
+    </>
+  ) : null;
+}

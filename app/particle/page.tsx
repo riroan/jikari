@@ -1,5 +1,6 @@
 "use client";
 
+import { explainParticleChoice } from "@/components/explain-grammar-choice";
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
@@ -210,18 +211,8 @@ function ParticleQuiz({
         </div>
       }
       subtitle="빈칸에 들어갈 조사는?"
-      explainChoice={(choice) => {
-        // 고른 조사의 쓰임 한 줄 — 정답 조사의 설명(정답 면)과 나란히 비교된다.
-        const info = PARTICLE_INFO[choice.replace(/\{[^|]*\|[^}]*\}/g, "").trim() || choice];
-        return info ? (
-          <>
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">
-              {choice}
-            </span>{" "}
-            {info.gloss} · {info.label}
-          </>
-        ) : null;
-      }}
+      // 고른 조사의 쓰임 한 줄 — 정답 조사의 설명(정답 면)과 나란히 비교된다.
+      explainChoice={explainParticleChoice}
       input={{
         mode: "choice",
         choices: choices.choices,

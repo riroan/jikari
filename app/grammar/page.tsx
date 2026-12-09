@@ -1,5 +1,6 @@
 "use client";
 
+import { explainGrammarChoice } from "@/components/explain-grammar-choice";
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
@@ -19,7 +20,6 @@ import {
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 import { useCardsStore } from "@/lib/cards-store";
-import { lookupPattern, patternIndexFor } from "@/lib/grammar-lookup";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { fitFontSize } from "@/lib/fit-text";
@@ -463,24 +463,7 @@ function GrammarQuiz({
         correct,
         choiceFontFamily: "var(--font-jp-sans)",
       }}
-      explainChoice={(choice) => {
-        if (card.type === "particle_contrast") {
-          const gloss = PARTICLE_INFO[choice]?.gloss;
-          return gloss ? (
-            <>
-              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{choice}</span>
-              {" "}· {gloss}
-            </>
-          ) : null;
-        }
-        const other = lookupPattern(patternIndexFor(allGrammar), choice);
-        return other && other.id !== card.id ? (
-          <>
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{other.pattern}</span>
-            {" "}· {other.meaningKo}
-          </>
-        ) : null;
-      }}
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice)}
       back={
         <div className="flex flex-col gap-3">
           <div

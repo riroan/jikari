@@ -1,5 +1,6 @@
 "use client";
 
+import { explainGrammarChoice, explainParticleChoice } from "@/components/explain-grammar-choice";
 import { QuizCard } from "@/components/QuizCard";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
@@ -236,7 +237,8 @@ function SentenceSlot({
   return (
     <QuizCard
       explainChoice={(choice) => {
-        // 고른 오답 단어의 읽기·뜻 (단어 카드에 있을 때)
+        // 조사 빈칸이면 고른 조사의 쓰임, 아니면 고른 오답 단어의 읽기·뜻 (단어 카드에 있을 때)
+        if (isParticle) return explainParticleChoice(choice);
         const v = vocabByWord.get(stripMarkup(parseMarkup(choice)));
         return v ? (
           <>
@@ -292,6 +294,7 @@ function GrammarSlot({
   seed,
   onResolved,
 }: Omit<ChapterQuizContext, "card" | "member"> & { card: GrammarCard }) {
+  const allGrammar = useCardsStore((st) => st.grammar);
   const quizIndex = Math.abs(seed) % card.quizzes.length;
   const quiz = card.quizzes[quizIndex];
   const { correct, choices } = generateGrammarQuizChoices(quiz, seed);
@@ -302,6 +305,7 @@ function GrammarSlot({
   return (
     <QuizCard
       memoKey={`grammar:${subtypedId}`}
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice)}
       speak={sentenceSrc.replace("＿＿＿", `[[${correct}]]`)}
       question={
         <div>
