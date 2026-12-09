@@ -604,6 +604,9 @@ function ReadingRow({
 }
 
 function KanjiBack({ card }: { card: KanjiCard }) {
+  // 정답 면에도 이 한자가 들어간 단어 3개 — 읽기가 실제 단어에서 어떻게 쓰이는지 바로 이어 본다.
+  const vocab = useCardsStore((s) => s.vocab);
+  const words = wordsWithKanji(card.kanji, vocab, 3);
   return (
     <div
       className="flex flex-col gap-4 text-[color:var(--fg-soft)]"
@@ -648,6 +651,11 @@ function KanjiBack({ card }: { card: KanjiCard }) {
           <KanjiPartsRow kanji={card.kanji} />
           <KanjiStrokes kanji={card.kanji} />
         </div>
+        {words.length > 0 && (
+          <div className="mt-2">
+            <WordPager words={words} />
+          </div>
+        )}
       </div>
     </div>
   );
