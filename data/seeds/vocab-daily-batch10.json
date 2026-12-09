@@ -1,0 +1,660 @@
+[
+  {
+    "id": "王様",
+    "word": "王様",
+    "reading": "おうさま",
+    "meanings": [
+      "king"
+    ],
+    "koreanMeanings": [
+      "임금님"
+    ],
+    "ruby": "{王様|おうさま}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "追加",
+    "word": "追加",
+    "reading": "ついか",
+    "meanings": [
+      "addition"
+    ],
+    "koreanMeanings": [
+      "추가"
+    ],
+    "ruby": "{追加|ついか}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "新幹線",
+    "word": "新幹線",
+    "reading": "しんかんせん",
+    "meanings": [
+      "bullet train"
+    ],
+    "koreanMeanings": [
+      "신칸센"
+    ],
+    "ruby": "{新幹線|しんかんせん}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "年賀状",
+    "word": "年賀状",
+    "reading": "ねんがじょう",
+    "meanings": [
+      "New Year's card"
+    ],
+    "koreanMeanings": [
+      "연하장"
+    ],
+    "ruby": "{年賀状|ねんがじょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "講義",
+    "word": "講義",
+    "reading": "こうぎ",
+    "meanings": [
+      "lecture"
+    ],
+    "koreanMeanings": [
+      "강의"
+    ],
+    "ruby": "{講義|こうぎ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "逆",
+    "word": "逆",
+    "reading": "ぎゃく",
+    "meanings": [
+      "reverse",
+      "opposite"
+    ],
+    "koreanMeanings": [
+      "반대",
+      "거꾸로"
+    ],
+    "ruby": "{逆|ぎゃく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "平均",
+    "word": "平均",
+    "reading": "へいきん",
+    "meanings": [
+      "average"
+    ],
+    "koreanMeanings": [
+      "평균"
+    ],
+    "ruby": "{平均|へいきん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "文句",
+    "word": "文句",
+    "reading": "もんく",
+    "meanings": [
+      "complaint"
+    ],
+    "koreanMeanings": [
+      "불평"
+    ],
+    "ruby": "{文句|もんく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "熊",
+    "word": "熊",
+    "reading": "くま",
+    "meanings": [
+      "bear"
+    ],
+    "koreanMeanings": [
+      "곰"
+    ],
+    "ruby": "{熊|くま}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "結構",
+    "word": "結構",
+    "reading": "けっこう",
+    "meanings": [
+      "quite",
+      "fine",
+      "no thank you"
+    ],
+    "koreanMeanings": [
+      "꽤",
+      "충분함"
+    ],
+    "ruby": "{結構|けっこう}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "災害",
+    "word": "災害",
+    "reading": "さいがい",
+    "meanings": [
+      "disaster"
+    ],
+    "koreanMeanings": [
+      "재해"
+    ],
+    "ruby": "{災害|さいがい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "現在",
+    "word": "現在",
+    "reading": "げんざい",
+    "meanings": [
+      "present",
+      "now"
+    ],
+    "koreanMeanings": [
+      "현재"
+    ],
+    "ruby": "{現在|げんざい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "大勢",
+    "word": "大勢",
+    "reading": "おおぜい",
+    "meanings": [
+      "many people"
+    ],
+    "koreanMeanings": [
+      "많은 사람"
+    ],
+    "ruby": "{大勢|おおぜい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "直接",
+    "word": "直接",
+    "reading": "ちょくせつ",
+    "meanings": [
+      "direct"
+    ],
+    "koreanMeanings": [
+      "직접"
+    ],
+    "ruby": "{直接|ちょくせつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "損",
+    "word": "損",
+    "reading": "そん",
+    "meanings": [
+      "loss"
+    ],
+    "koreanMeanings": [
+      "손해"
+    ],
+    "ruby": "{損|そん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "程度",
+    "word": "程度",
+    "reading": "ていど",
+    "meanings": [
+      "degree",
+      "extent"
+    ],
+    "koreanMeanings": [
+      "정도"
+    ],
+    "ruby": "{程度|ていど}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "沖縄",
+    "word": "沖縄",
+    "reading": "おきなわ",
+    "meanings": [
+      "Okinawa"
+    ],
+    "koreanMeanings": [
+      "오키나와"
+    ],
+    "ruby": "{沖縄|おきなわ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貧しい",
+    "word": "貧しい",
+    "reading": "まずしい",
+    "meanings": [
+      "poor"
+    ],
+    "koreanMeanings": [
+      "가난하다"
+    ],
+    "ruby": "{貧|まず}しい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "梨",
+    "word": "梨",
+    "reading": "なし",
+    "meanings": [
+      "pear"
+    ],
+    "koreanMeanings": [
+      "배"
+    ],
+    "ruby": "{梨|なし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "故郷",
+    "word": "故郷",
+    "reading": "こきょう",
+    "meanings": [
+      "hometown"
+    ],
+    "koreanMeanings": [
+      "고향"
+    ],
+    "ruby": "{故郷|こきょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "自己紹介",
+    "word": "自己紹介",
+    "reading": "じこしょうかい",
+    "meanings": [
+      "self-introduction"
+    ],
+    "koreanMeanings": [
+      "자기소개"
+    ],
+    "ruby": "{自己紹介|じこしょうかい}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "動詞",
+    "word": "動詞",
+    "reading": "どうし",
+    "meanings": [
+      "verb"
+    ],
+    "koreanMeanings": [
+      "동사"
+    ],
+    "ruby": "{動詞|どうし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "名詞",
+    "word": "名詞",
+    "reading": "めいし",
+    "meanings": [
+      "noun"
+    ],
+    "koreanMeanings": [
+      "명사"
+    ],
+    "ruby": "{名詞|めいし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "注射",
+    "word": "注射",
+    "reading": "ちゅうしゃ",
+    "meanings": [
+      "injection"
+    ],
+    "koreanMeanings": [
+      "주사"
+    ],
+    "ruby": "{注射|ちゅうしゃ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "蒸し暑い",
+    "word": "蒸し暑い",
+    "reading": "むしあつい",
+    "meanings": [
+      "hot and humid"
+    ],
+    "koreanMeanings": [
+      "무덥다"
+    ],
+    "ruby": "{蒸|む}し{暑|あつ}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "体操",
+    "word": "体操",
+    "reading": "たいそう",
+    "meanings": [
+      "exercises",
+      "gymnastics"
+    ],
+    "koreanMeanings": [
+      "체조"
+    ],
+    "ruby": "{体操|たいそう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "保存",
+    "word": "保存",
+    "reading": "ほぞん",
+    "meanings": [
+      "saving",
+      "preservation"
+    ],
+    "koreanMeanings": [
+      "저장",
+      "보존"
+    ],
+    "ruby": "{保存|ほぞん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "俳優",
+    "word": "俳優",
+    "reading": "はいゆう",
+    "meanings": [
+      "actor"
+    ],
+    "koreanMeanings": [
+      "배우"
+    ],
+    "ruby": "{俳優|はいゆう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "宝物",
+    "word": "宝物",
+    "reading": "たからもの",
+    "meanings": [
+      "treasure"
+    ],
+    "koreanMeanings": [
+      "보물"
+    ],
+    "ruby": "{宝物|たからもの}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "幼い",
+    "word": "幼い",
+    "reading": "おさない",
+    "meanings": [
+      "very young"
+    ],
+    "koreanMeanings": [
+      "어리다"
+    ],
+    "ruby": "{幼|おさな}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "気候",
+    "word": "気候",
+    "reading": "きこう",
+    "meanings": [
+      "climate"
+    ],
+    "koreanMeanings": [
+      "기후"
+    ],
+    "ruby": "{気候|きこう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "億",
+    "word": "億",
+    "reading": "おく",
+    "meanings": [
+      "hundred million"
+    ],
+    "koreanMeanings": [
+      "억"
+    ],
+    "ruby": "{億|おく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "辞典",
+    "word": "辞典",
+    "reading": "じてん",
+    "meanings": [
+      "dictionary"
+    ],
+    "koreanMeanings": [
+      "사전"
+    ],
+    "ruby": "{辞典|じてん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "参加",
+    "word": "参加",
+    "reading": "さんか",
+    "meanings": [
+      "participation"
+    ],
+    "koreanMeanings": [
+      "참가"
+    ],
+    "ruby": "{参加|さんか}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "警察官",
+    "word": "警察官",
+    "reading": "けいさつかん",
+    "meanings": [
+      "police officer"
+    ],
+    "koreanMeanings": [
+      "경찰관"
+    ],
+    "ruby": "{警察官|けいさつかん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目標",
+    "word": "目標",
+    "reading": "もくひょう",
+    "meanings": [
+      "goal"
+    ],
+    "koreanMeanings": [
+      "목표"
+    ],
+    "ruby": "{目標|もくひょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "牧場",
+    "word": "牧場",
+    "reading": "ぼくじょう",
+    "meanings": [
+      "ranch"
+    ],
+    "koreanMeanings": [
+      "목장"
+    ],
+    "ruby": "{牧場|ぼくじょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "胃",
+    "word": "胃",
+    "reading": "い",
+    "meanings": [
+      "stomach"
+    ],
+    "koreanMeanings": [
+      "위"
+    ],
+    "ruby": "{胃|い}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お願い",
+    "word": "お願い",
+    "reading": "おねがい",
+    "meanings": [
+      "request",
+      "favor"
+    ],
+    "koreanMeanings": [
+      "부탁"
+    ],
+    "ruby": "お{願|ねが}い",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お風呂",
+    "word": "お風呂",
+    "reading": "おふろ",
+    "meanings": [
+      "bath"
+    ],
+    "koreanMeanings": [
+      "목욕",
+      "욕조"
+    ],
+    "ruby": "お{風呂|ふろ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "緊張",
+    "word": "緊張",
+    "reading": "きんちょう",
+    "meanings": [
+      "nervousness"
+    ],
+    "koreanMeanings": [
+      "긴장"
+    ],
+    "ruby": "{緊張|きんちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "遠慮",
+    "word": "遠慮",
+    "reading": "えんりょ",
+    "meanings": [
+      "holding back",
+      "reserve"
+    ],
+    "koreanMeanings": [
+      "사양"
+    ],
+    "ruby": "{遠慮|えんりょ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "挨拶",
+    "word": "挨拶",
+    "reading": "あいさつ",
+    "meanings": [
+      "greeting"
+    ],
+    "koreanMeanings": [
+      "인사"
+    ],
+    "ruby": "{挨拶|あいさつ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

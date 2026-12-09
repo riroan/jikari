@@ -1,0 +1,492 @@
+[
+  {
+    "id": "s1061",
+    "sentence": "「お茶をもう一杯いかがですか。」「いえ、もう＿＿＿です。」",
+    "sentenceRuby": "「お{茶|ちゃ}をもう{一杯|いっぱい}いかがですか。」「いえ、もう＿＿＿です。」",
+    "blank": "結構",
+    "blankRuby": "{結構|けっこう}",
+    "distractors": [
+      "程度",
+      "現在",
+      "損"
+    ],
+    "translation": "\"차 한 잔 더 어떠세요?\" \"아뇨, 이제 됐습니다.\"",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1062",
+    "sentence": "新しいクラスで、一人ずつ＿＿＿をしました。",
+    "sentenceRuby": "{新|あたら}しいクラスで、{一人|ひとり}ずつ＿＿＿をしました。",
+    "blank": "自己紹介",
+    "blankRuby": "{自己紹介|じこしょうかい}",
+    "distractors": [
+      "年賀状",
+      "平均",
+      "文句"
+    ],
+    "translation": "새 반에서 한 명씩 자기소개를 했습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1063",
+    "sentence": "来週のマラソン大会に＿＿＿します。",
+    "sentenceRuby": "{来週|らいしゅう}のマラソン{大会|たいかい}に＿＿＿します。",
+    "blank": "参加",
+    "blankRuby": "{参加|さんか}",
+    "distractors": [
+      "追加",
+      "保存",
+      "注射"
+    ],
+    "translation": "다음 주 마라톤 대회에 참가합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1064",
+    "sentence": "昔々、ある国に優しい＿＿＿がいました。",
+    "sentenceRuby": "{昔々|むかしむかし}、ある{国|くに}に{優|やさ}しい＿＿＿がいました。",
+    "blank": "王様",
+    "blankRuby": "{王様|おうさま}",
+    "distractors": [
+      "梨",
+      "胃",
+      "億"
+    ],
+    "translation": "옛날 옛적 어느 나라에 상냥한 임금님이 있었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1065",
+    "sentence": "すみません、ビールを一つ＿＿＿でお願いします。",
+    "sentenceRuby": "すみません、ビールを{一|ひと}つ＿＿＿でお{願|ねが}いします。",
+    "blank": "追加",
+    "blankRuby": "{追加|ついか}",
+    "distractors": [
+      "保存",
+      "参加",
+      "注射"
+    ],
+    "translation": "저기요, 맥주 하나 추가해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1066",
+    "sentence": "お正月に友だちから＿＿＿が届きました。",
+    "sentenceRuby": "お{正月|しょうがつ}に{友|とも}だちから＿＿＿が{届|とど}きました。",
+    "blank": "年賀状",
+    "blankRuby": "{年賀状|ねんがじょう}",
+    "distractors": [
+      "警察官",
+      "自己紹介",
+      "講義"
+    ],
+    "translation": "설날에 친구에게서 연하장이 왔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1067",
+    "sentence": "大学の＿＿＿は九十分です。",
+    "sentenceRuby": "{大学|だいがく}の＿＿＿は{九十分|きゅうじゅっぷん}です。",
+    "blank": "講義",
+    "blankRuby": "{講義|こうぎ}",
+    "distractors": [
+      "胃",
+      "熊",
+      "梨"
+    ],
+    "translation": "대학 강의는 90분입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1068",
+    "sentence": "地図を＿＿＿に持っていました。",
+    "sentenceRuby": "{地図|ちず}を＿＿＿に{持|も}っていました。",
+    "blank": "逆",
+    "blankRuby": "{逆|ぎゃく}",
+    "distractors": [
+      "損",
+      "胃",
+      "億"
+    ],
+    "translation": "지도를 거꾸로 들고 있었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1069",
+    "sentence": "クラスの＿＿＿点は七十点でした。",
+    "sentenceRuby": "クラスの＿＿＿{点|てん}は{七十点|ななじゅってん}でした。",
+    "blank": "平均",
+    "blankRuby": "{平均|へいきん}",
+    "distractors": [
+      "文句",
+      "損",
+      "熊"
+    ],
+    "translation": "반 평균 점수는 70점이었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1070",
+    "sentence": "彼はいつも料理に＿＿＿を言います。",
+    "sentenceRuby": "{彼|かれ}はいつも{料理|りょうり}に＿＿＿を{言|い}います。",
+    "blank": "文句",
+    "blankRuby": "{文句|もんく}",
+    "distractors": [
+      "平均",
+      "程度",
+      "熊"
+    ],
+    "translation": "그는 늘 요리에 불평을 합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1071",
+    "sentence": "山で大きな＿＿＿を見ました。",
+    "sentenceRuby": "{山|やま}で{大|おお}きな＿＿＿を{見|み}ました。",
+    "blank": "熊",
+    "blankRuby": "{熊|くま}",
+    "distractors": [
+      "梨",
+      "胃",
+      "億"
+    ],
+    "translation": "산에서 큰 곰을 봤습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1072",
+    "sentence": "地震などの＿＿＿に備えて、水を買っておきます。",
+    "sentenceRuby": "{地震|じしん}などの＿＿＿に{備|そな}えて、{水|みず}を{買|か}っておきます。",
+    "blank": "災害",
+    "blankRuby": "{災害|さいがい}",
+    "distractors": [
+      "程度",
+      "平均",
+      "損"
+    ],
+    "translation": "지진 같은 재해에 대비해 물을 사 둡니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1073",
+    "sentence": "＿＿＿の時刻は午後三時です。",
+    "sentenceRuby": "＿＿＿の{時刻|じこく}は{午後|ごご}{三時|さんじ}です。",
+    "blank": "現在",
+    "blankRuby": "{現在|げんざい}",
+    "distractors": [
+      "故郷",
+      "損",
+      "熊"
+    ],
+    "translation": "현재 시각은 오후 3시입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1074",
+    "sentence": "駅前に人が＿＿＿集まっています。",
+    "sentenceRuby": "{駅前|えきまえ}に{人|ひと}が＿＿＿{集|あつ}まっています。",
+    "blank": "大勢",
+    "blankRuby": "{大勢|おおぜい}",
+    "distractors": [
+      "直接",
+      "程度",
+      "平均"
+    ],
+    "translation": "역 앞에 사람이 많이 모여 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1075",
+    "sentence": "先生に＿＿＿聞いてみてください。",
+    "sentenceRuby": "{先生|せんせい}に＿＿＿{聞|き}いてみてください。",
+    "blank": "直接",
+    "blankRuby": "{直接|ちょくせつ}",
+    "distractors": [
+      "大勢",
+      "程度",
+      "現在"
+    ],
+    "translation": "선생님께 직접 물어보세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1076",
+    "sentence": "安いと思って買ったら、＿＿＿をしました。",
+    "sentenceRuby": "{安|やす}いと{思|おも}って{買|か}ったら、＿＿＿をしました。",
+    "blank": "損",
+    "blankRuby": "{損|そん}",
+    "distractors": [
+      "胃",
+      "熊",
+      "梨"
+    ],
+    "translation": "싸다고 생각해서 샀더니 손해를 봤습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1077",
+    "sentence": "三十分＿＿＿で終わると思います。",
+    "sentenceRuby": "{三十分|さんじゅっぷん}＿＿＿で{終|お}わると{思|おも}います。",
+    "blank": "程度",
+    "blankRuby": "{程度|ていど}",
+    "distractors": [
+      "現在",
+      "直接",
+      "損"
+    ],
+    "translation": "30분 정도면 끝날 것 같습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1078",
+    "sentence": "冬休みに、暖かい＿＿＿へ旅行しました。",
+    "sentenceRuby": "{冬休|ふゆやす}みに、{暖|あたた}かい＿＿＿へ{旅行|りょこう}しました。",
+    "blank": "沖縄",
+    "blankRuby": "{沖縄|おきなわ}",
+    "distractors": [
+      "熊",
+      "胃",
+      "億"
+    ],
+    "translation": "겨울방학에 따뜻한 오키나와로 여행했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1079",
+    "sentence": "子どものころ、家は＿＿＿です。",
+    "sentenceRuby": "{子|こ}どものころ、{家|いえ}は＿＿＿です。",
+    "blank": "貧しかった",
+    "blankRuby": "{貧|まず}しかった",
+    "distractors": [
+      "幼かった",
+      "固かった",
+      "易しかった"
+    ],
+    "translation": "어릴 때 집은 가난했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1080",
+    "sentence": "秋になると、甘い＿＿＿がおいしいです。",
+    "sentenceRuby": "{秋|あき}になると、{甘|あま}い＿＿＿がおいしいです。",
+    "blank": "梨",
+    "blankRuby": "{梨|なし}",
+    "distractors": [
+      "胃",
+      "熊",
+      "億"
+    ],
+    "translation": "가을이 되면 단 배가 맛있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1081",
+    "sentence": "年末は＿＿＿に帰ります。",
+    "sentenceRuby": "{年末|ねんまつ}は＿＿＿に{帰|かえ}ります。",
+    "blank": "故郷",
+    "blankRuby": "{故郷|こきょう}",
+    "distractors": [
+      "胃",
+      "熊",
+      "億"
+    ],
+    "translation": "연말에는 고향에 돌아갑니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1082",
+    "sentence": "「食べる」は＿＿＿です。",
+    "sentenceRuby": "「{食|た}べる」は＿＿＿です。",
+    "blank": "動詞",
+    "blankRuby": "{動詞|どうし}",
+    "distractors": [
+      "名詞",
+      "辞典",
+      "程度"
+    ],
+    "translation": "'먹다'는 동사입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1083",
+    "sentence": "「本」や「机」は＿＿＿です。",
+    "sentenceRuby": "「{本|ほん}」や「{机|つくえ}」は＿＿＿です。",
+    "blank": "名詞",
+    "blankRuby": "{名詞|めいし}",
+    "distractors": [
+      "動詞",
+      "辞典",
+      "程度"
+    ],
+    "translation": "'책'이나 '책상'은 명사입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1084",
+    "sentence": "日本の夏は＿＿＿です。",
+    "sentenceRuby": "{日本|にほん}の{夏|なつ}は＿＿＿です。",
+    "blank": "蒸し暑い",
+    "blankRuby": "{蒸|む}し{暑|あつ}い",
+    "distractors": [
+      "幼い",
+      "貧しい",
+      "易しい"
+    ],
+    "translation": "일본의 여름은 무덥습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1085",
+    "sentence": "毎朝、ラジオ＿＿＿をしています。",
+    "sentenceRuby": "{毎朝|まいあさ}、ラジオ＿＿＿をしています。",
+    "blank": "体操",
+    "blankRuby": "{体操|たいそう}",
+    "distractors": [
+      "講義",
+      "保存",
+      "程度"
+    ],
+    "translation": "매일 아침 라디오 체조를 하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1086",
+    "sentence": "書いた文章をパソコンに＿＿＿しました。",
+    "sentenceRuby": "{書|か}いた{文章|ぶんしょう}をパソコンに＿＿＿しました。",
+    "blank": "保存",
+    "blankRuby": "{保存|ほぞん}",
+    "distractors": [
+      "参加",
+      "注射",
+      "遠慮"
+    ],
+    "translation": "쓴 글을 컴퓨터에 저장했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1087",
+    "sentence": "姉は将来、＿＿＿になりたいそうです。",
+    "sentenceRuby": "{姉|あね}は{将来|しょうらい}、＿＿＿になりたいそうです。",
+    "blank": "俳優",
+    "blankRuby": "{俳優|はいゆう}",
+    "distractors": [
+      "熊",
+      "梨",
+      "胃"
+    ],
+    "translation": "언니는 장래에 배우가 되고 싶다고 합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1088",
+    "sentence": "この写真は私の＿＿＿です。",
+    "sentenceRuby": "この{写真|しゃしん}は{私|わたし}の＿＿＿です。",
+    "blank": "宝物",
+    "blankRuby": "{宝物|たからもの}",
+    "distractors": [
+      "胃",
+      "損",
+      "億"
+    ],
+    "translation": "이 사진은 제 보물입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1089",
+    "sentence": "＿＿＿ころ、よく祖母の家に遊びに行きました。",
+    "sentenceRuby": "＿＿＿ころ、よく{祖母|そぼ}の{家|いえ}に{遊|あそ}びに{行|い}きました。",
+    "blank": "幼い",
+    "blankRuby": "{幼|おさな}い",
+    "distractors": [
+      "蒸し暑い",
+      "易しい",
+      "固い"
+    ],
+    "translation": "어릴 적에 자주 할머니 댁에 놀러 갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1090",
+    "sentence": "この町は一年中、＿＿＿が穏やかです。",
+    "sentenceRuby": "この{町|まち}は{一年中|いちねんじゅう}、＿＿＿が{穏|おだ}やかです。",
+    "blank": "気候",
+    "blankRuby": "{気候|きこう}",
+    "distractors": [
+      "程度",
+      "平均",
+      "損"
+    ],
+    "translation": "이 마을은 일 년 내내 기후가 온화합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1091",
+    "sentence": "この家は一＿＿＿円もするそうです。",
+    "sentenceRuby": "この{家|いえ}は{一|いち}＿＿＿{円|えん}もするそうです。",
+    "blank": "億",
+    "blankRuby": "{億|おく}",
+    "distractors": [
+      "熊",
+      "胃",
+      "梨"
+    ],
+    "translation": "이 집은 1억 엔이나 한다고 합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1092",
+    "sentence": "分からない言葉は＿＿＿で調べます。",
+    "sentenceRuby": "{分|わ}からない{言葉|ことば}は＿＿＿で{調|しら}べます。",
+    "blank": "辞典",
+    "blankRuby": "{辞典|じてん}",
+    "distractors": [
+      "熊",
+      "胃",
+      "梨"
+    ],
+    "translation": "모르는 말은 사전에서 찾습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1093",
+    "sentence": "道が分からなかったので、＿＿＿に聞きました。",
+    "sentenceRuby": "{道|みち}が{分|わ}からなかったので、＿＿＿に{聞|き}きました。",
+    "blank": "警察官",
+    "blankRuby": "{警察官|けいさつかん}",
+    "distractors": [
+      "年賀状",
+      "宝物",
+      "動詞"
+    ],
+    "translation": "길을 몰라서 경찰관에게 물었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1094",
+    "sentence": "今年の＿＿＿は、毎日運動することです。",
+    "sentenceRuby": "{今年|ことし}の＿＿＿は、{毎日|まいにち}{運動|うんどう}することです。",
+    "blank": "目標",
+    "blankRuby": "{目標|もくひょう}",
+    "distractors": [
+      "文句",
+      "損",
+      "胃"
+    ],
+    "translation": "올해 목표는 매일 운동하는 것입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1095",
+    "sentence": "食べすぎて、＿＿＿が痛いです。",
+    "sentenceRuby": "{食|た}べすぎて、＿＿＿が{痛|いた}いです。",
+    "blank": "胃",
+    "blankRuby": "{胃|い}",
+    "distractors": [
+      "熊",
+      "梨",
+      "億"
+    ],
+    "translation": "너무 먹어서 위가 아픕니다.",
+    "jlptLevel": 3
+  }
+]
