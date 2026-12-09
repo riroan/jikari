@@ -3,13 +3,14 @@
  * 듣기 탭에서 둘 중 하나를 들려주고 어느 쪽인지 고르게 한다. TTS는 `kana`를 읽는다
  * (한자를 넘기면 家→うち처럼 다른 읽기로 읽을 수 있어서).
  */
-export type PairKind = "long" | "sokuon" | "voicing" | "youon";
+export type PairKind = "long" | "sokuon" | "voicing" | "youon" | "nasal";
 
 export const PAIR_KIND_KO: Record<PairKind, string> = {
   long: "장음",
   sokuon: "촉음(っ)",
   voicing: "청음·탁음",
   youon: "요음",
+  nasal: "발음(ん)",
 };
 
 export interface PairWord {
@@ -75,6 +76,19 @@ export const MINIMAL_PAIRS: readonly MinimalPair[] = [
   p("kyaku", "youon", w("きゃく", "客", "손님"), w("きやく", "規約", "규약")),
   p("ryuu", "youon", w("りゅう", "竜", "용"), w("りゆう", "理由", "이유")),
   p("hyaku", "youon", w("ひゃく", "百", "100"), w("ひやく", "飛躍", "비약")),
+  p("biru", "long", w("ビル", "ビル", "빌딩"), w("ビール", "ビール", "맥주")),
+  p("e", "long", w("え", "絵", "그림"), w("ええ", "ええ", "네 (대답)")),
+  p("kuro", "long", w("くろ", "黒", "검정"), w("くろう", "苦労", "고생")),
+  p("kata", "sokuon", w("かた", "肩", "어깨"), w("かった", "勝った", "이겼다")),
+  p("machi", "sokuon", w("まち", "町", "동네"), w("マッチ", "マッチ", "성냥")),
+  p("biyou", "youon", w("びよう", "美容", "미용"), w("びょう", "秒", "초 (시간)")),
+  // 撥音 ん — 한국어 받침 ㄴ처럼 짧게 넘기면 한 박자가 사라진다 (きんえん ↔ きねん)
+  p("kona", "nasal", w("こな", "粉", "가루"), w("こんな", "こんな", "이런")),
+  p("mina", "nasal", w("みな", "みな", "모두 (격식)"), w("みんな", "みんな", "모두")),
+  p("koya", "nasal", w("こや", "小屋", "오두막"), w("こんや", "今夜", "오늘 밤")),
+  p("kaji", "nasal", w("かじ", "火事", "화재"), w("かんじ", "漢字", "한자")),
+  p("kinen", "nasal", w("きねん", "記念", "기념"), w("きんえん", "禁煙", "금연")),
+  p("tani", "nasal", w("たに", "谷", "골짜기"), w("たんい", "単位", "단위, 학점")),
 ];
 
 export const pairById = new Map(MINIMAL_PAIRS.map((x) => [x.id, x]));
