@@ -28,6 +28,8 @@ import {
   pickVocabDirection,
   type VocabDirection,
 } from "@/lib/data";
+import { conjugate } from "@/lib/conjugation";
+import { conjugateAdj } from "@/lib/adjective";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
@@ -417,6 +419,7 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
     .filter((g): g is { ch: string; gloss: string } => g !== null);
   const koreanReading =
     koreanReadingRaw && !card.koreanMeanings.some((m) => m.replace(/\s/g, "") === koreanReadingRaw) ? koreanReadingRaw : null;
+  const basicForms = basicFormsOf(card);
   const sentences = useCardsStore((s) => s.sentences);
   const expressions = useCardsStore((s) => s.expressions);
   const examples = useMemo(
@@ -456,6 +459,20 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
               <span>{g.gloss}</span>
             </span>
           ))}
+        </div>
+      )}
+      {basicForms.length > 0 && (
+        // 동사·형용사의 기본 활용 — 단어를 외울 때 꼴이 바뀌는 모습도 함께 본다
+        <div className="-mt-2 flex items-baseline gap-2.5 text-caption">
+          <span className="shrink-0 text-[color:var(--fg-faint)]">활용</span>
+          <span lang="ja" className="flex flex-wrap gap-x-1 text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {basicForms.map((f, i) => (
+              <span key={f} className="whitespace-nowrap">
+                {f}
+                {i < basicForms.length - 1 && <span className="text-[color:var(--fg-faint)]"> ·</span>}
+              </span>
+            ))}
+          </span>
         </div>
       )}
       {examples.length > 0 && (
@@ -511,4 +528,21 @@ function VocabBack({ card }: { card: VocabCard }) {
       </div>
     </div>
   );
+}
+
+/** 공부 카드에 붙일 기본 활용 (한자 표기로 — 가린 읽기가 새지 않게). 활용 안 되면 []. */
+function basicFormsOf(card: VocabCard): string[] {
+  const out: string[] = [];
+  try {
+    if (card.verbGroup && card.verbGroup !== "not_verb") {
+      const g = card.verbGroup;
+      for (const f of ["masu", "te", "ta", "nai"] as const) out.push(conjugate(card.word, g, f));
+    } else if (card.adjGroup && card.adjGroup !== "not_adj") {
+      const g = card.adjGroup;
+      for (const f of ["negative", "past", "te"] as const) out.push(conjugateAdj(card.word, g, f));
+    }
+  } catch {
+    return [];
+  }
+  return out;
 }
