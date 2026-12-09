@@ -13,6 +13,10 @@ describe("explainGrammarChoice", () => {
     const { container } = render(<>{explainGrammarChoice(all, all[0], "撮ってはいけません")}</>);
     expect(container.textContent).toBe("〜てはいけない · 금지");
   });
+  it("reads through furigana markup, as the quiz passes choices", () => {
+    const { container } = render(<>{explainGrammarChoice(all, all[0], "{撮|と}ってはいけない")}</>);
+    expect(container.textContent).toBe("〜てはいけない · 금지");
+  });
   it("says nothing when the choice is the card's own pattern or unknown", () => {
     expect(explainGrammarChoice(all, all[1], "撮ってはいけない")).toBeNull();
     expect(explainGrammarChoice(all, all[0], "食べながら")).toBeNull();

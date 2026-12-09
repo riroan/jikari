@@ -39,6 +39,9 @@ export function explainGrammarChoice(
       </>
     ) : null;
   }
+  // 선지는 후리가나 마크업째로 온다 ({食|た}べてみました) — 찾기는 글자만으로
+  const raw = choice;
+  choice = plainText(choice);
   const other = lookupPattern(patternIndexFor(all), choice);
   if (other && other.id !== card.id) {
     return (
@@ -48,7 +51,7 @@ export function explainGrammarChoice(
       </>
     );
   }
-  const swapped = correct ? swappedParticle(choice, correct) : null;
+  const swapped = correct ? swappedParticle(raw, correct) : null;
   if (swapped) return explainParticleChoice(swapped);
   // 문형이 아닌 조사 선지 (〜までに 자리에 まで, 〜から 자리에 ので)
   const particle = explainParticleChoice(choice);
