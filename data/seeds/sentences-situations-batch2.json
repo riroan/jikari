@@ -76,9 +76,9 @@
     "blank": "追いつく",
     "blankRuby": "{追|お}いつく",
     "distractors": [
-      "売る",
-      "歌う",
-      "泳ぐ"
+      "引っ越す",
+      "生まれる",
+      "間違える"
     ],
     "translation": "먼저 가 있어. 금방 따라잡을게.",
     "jlptLevel": 3
@@ -555,9 +555,9 @@
     "blank": "連絡する",
     "blankRuby": "{連絡|れんらく}する",
     "distractors": [
-      "洗う",
-      "歌う",
-      "眠る"
+      "掃除する",
+      "洗濯する",
+      "練習する"
     ],
     "translation": "나중에 LINE으로 연락할게.",
     "jlptLevel": 4
