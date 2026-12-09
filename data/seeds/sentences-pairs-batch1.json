@@ -1,0 +1,478 @@
+[
+  {
+    "id": "sv01",
+    "sentence": "風で窓が＿＿＿。",
+    "sentenceRuby": "{風|かぜ}で{窓|まど}が＿＿＿。",
+    "blank": "開いた",
+    "blankRuby": "{開|あ}いた",
+    "distractors": [
+      "開けた",
+      "閉めた",
+      "割った"
+    ],
+    "translation": "바람에 창문이 열렸다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv02",
+    "sentence": "暑いので、窓を＿＿＿ください。",
+    "sentenceRuby": "{暑|あつ}いので、{窓|まど}を＿＿＿ください。",
+    "blank": "開けて",
+    "blankRuby": "{開|あ}けて",
+    "distractors": [
+      "開いて",
+      "閉まって",
+      "割れて"
+    ],
+    "translation": "더우니까 창문을 열어 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv03",
+    "sentence": "会議は九時に＿＿＿。",
+    "sentenceRuby": "{会議|かいぎ}は{九時|くじ}に＿＿＿。",
+    "blank": "始まります",
+    "blankRuby": "{始|はじ}まります",
+    "distractors": [
+      "始めます",
+      "集めます",
+      "続けます"
+    ],
+    "translation": "회의는 9시에 시작됩니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv04",
+    "sentence": "では、授業を＿＿＿。",
+    "sentenceRuby": "では、{授業|じゅぎょう}を＿＿＿。",
+    "blank": "始めます",
+    "blankRuby": "{始|はじ}めます",
+    "distractors": [
+      "始まります",
+      "集まります",
+      "続きます"
+    ],
+    "translation": "그럼 수업을 시작하겠습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv05",
+    "sentence": "お湯が＿＿＿よ。",
+    "sentenceRuby": "お{湯|ゆ}が＿＿＿よ。",
+    "blank": "沸いた",
+    "blankRuby": "{沸|わ}いた",
+    "distractors": [
+      "沸かした",
+      "焼いた",
+      "冷やした"
+    ],
+    "translation": "물이 끓었어.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv06",
+    "sentence": "お茶を飲むので、お湯を＿＿＿。",
+    "sentenceRuby": "お{茶|ちゃ}を{飲|の}むので、お{湯|ゆ}を＿＿＿。",
+    "blank": "沸かします",
+    "blankRuby": "{沸|わ}かします",
+    "distractors": [
+      "沸きます",
+      "冷えます",
+      "焼けます"
+    ],
+    "translation": "차를 마시려고 물을 끓입니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv07",
+    "sentence": "寒くなって、気温が＿＿＿。",
+    "sentenceRuby": "{寒|さむ}くなって、{気温|きおん}が＿＿＿。",
+    "blank": "下がった",
+    "blankRuby": "{下|さ}がった",
+    "distractors": [
+      "下げた",
+      "減らした",
+      "増やした"
+    ],
+    "translation": "추워져서 기온이 내려갔다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv08",
+    "sentence": "エアコンの温度を少し＿＿＿ください。",
+    "sentenceRuby": "エアコンの{温度|おんど}を{少|すこ}し＿＿＿ください。",
+    "blank": "下げて",
+    "blankRuby": "{下|さ}げて",
+    "distractors": [
+      "下がって",
+      "減って",
+      "増えて"
+    ],
+    "translation": "에어컨 온도를 조금 낮춰 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv09",
+    "sentence": "子どもがコップを＿＿＿しまった。",
+    "sentenceRuby": "{子|こ}どもがコップを＿＿＿しまった。",
+    "blank": "割って",
+    "blankRuby": "{割|わ}って",
+    "distractors": [
+      "割れて",
+      "折れて",
+      "倒れて"
+    ],
+    "translation": "아이가 컵을 깨 버렸다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv10",
+    "sentence": "地震で皿が＿＿＿。",
+    "sentenceRuby": "{地震|じしん}で{皿|さら}が＿＿＿。",
+    "blank": "割れた",
+    "blankRuby": "{割|わ}れた",
+    "distractors": [
+      "割った",
+      "折った",
+      "倒した"
+    ],
+    "translation": "지진으로 접시가 깨졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv11",
+    "sentence": "強い風で木が＿＿＿。",
+    "sentenceRuby": "{強|つよ}い{風|かぜ}で{木|き}が＿＿＿。",
+    "blank": "倒れた",
+    "blankRuby": "{倒|たお}れた",
+    "distractors": [
+      "倒した",
+      "割った",
+      "流した"
+    ],
+    "translation": "강한 바람에 나무가 쓰러졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv12",
+    "sentence": "最近、体重が＿＿＿。",
+    "sentenceRuby": "{最近|さいきん}、{体重|たいじゅう}が＿＿＿。",
+    "blank": "増えた",
+    "blankRuby": "{増|ふ}えた",
+    "distractors": [
+      "増やした",
+      "減らした",
+      "冷やした"
+    ],
+    "translation": "요즘 체중이 늘었다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv13",
+    "sentence": "健康のために、お酒を＿＿＿います。",
+    "sentenceRuby": "{健康|けんこう}のために、お{酒|さけ}を＿＿＿います。",
+    "blank": "減らして",
+    "blankRuby": "{減|へ}らして",
+    "distractors": [
+      "減って",
+      "増えて",
+      "冷えて"
+    ],
+    "translation": "건강을 위해 술을 줄이고 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv14",
+    "sentence": "ビールを冷蔵庫で＿＿＿おきます。",
+    "sentenceRuby": "ビールを{冷蔵庫|れいぞうこ}で＿＿＿おきます。",
+    "blank": "冷やして",
+    "blankRuby": "{冷|ひ}やして",
+    "distractors": [
+      "冷えて",
+      "冷めて",
+      "沸いて"
+    ],
+    "translation": "맥주를 냉장고에 차갑게 해 둡니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv15",
+    "sentence": "早く食べないと、スープが＿＿＿よ。",
+    "sentenceRuby": "{早|はや}く{食|た}べないと、スープが＿＿＿よ。",
+    "blank": "冷める",
+    "blankRuby": "{冷|さ}める",
+    "distractors": [
+      "冷ます",
+      "冷やす",
+      "沸かす"
+    ],
+    "translation": "빨리 안 먹으면 수프가 식어.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv16",
+    "sentence": "髪をドライヤーで＿＿＿。",
+    "sentenceRuby": "{髪|かみ}をドライヤーで＿＿＿。",
+    "blank": "乾かす",
+    "blankRuby": "{乾|かわ}かす",
+    "distractors": [
+      "乾く",
+      "冷める",
+      "焼ける"
+    ],
+    "translation": "머리를 드라이어로 말린다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv17",
+    "sentence": "パソコンが＿＿＿、修理に出した。",
+    "sentenceRuby": "パソコンが＿＿＿、{修理|しゅうり}に{出|だ}した。",
+    "blank": "壊れて",
+    "blankRuby": "{壊|こわ}れて",
+    "distractors": [
+      "壊して",
+      "割って",
+      "倒して"
+    ],
+    "translation": "컴퓨터가 고장 나서 수리를 맡겼다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv18",
+    "sentence": "弟が私のカメラを＿＿＿。",
+    "sentenceRuby": "{弟|おとうと}が{私|わたし}のカメラを＿＿＿。",
+    "blank": "壊した",
+    "blankRuby": "{壊|こわ}した",
+    "distractors": [
+      "壊れた",
+      "倒れた",
+      "割れた"
+    ],
+    "translation": "남동생이 내 카메라를 망가뜨렸다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv19",
+    "sentence": "先週出した手紙が、やっと＿＿＿。",
+    "sentenceRuby": "{先週|せんしゅう}{出|だ}した{手紙|てがみ}が、やっと＿＿＿。",
+    "blank": "届いた",
+    "blankRuby": "{届|とど}いた",
+    "distractors": [
+      "届けた",
+      "渡した",
+      "集めた"
+    ],
+    "translation": "지난주에 보낸 편지가 드디어 도착했다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv20",
+    "sentence": "この本を先生に＿＿＿ください。",
+    "sentenceRuby": "この{本|ほん}を{先生|せんせい}に＿＿＿ください。",
+    "blank": "届けて",
+    "blankRuby": "{届|とど}けて",
+    "distractors": [
+      "届いて",
+      "集まって",
+      "続いて"
+    ],
+    "translation": "이 책을 선생님께 갖다 드려 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv21",
+    "sentence": "道で財布を＿＿＿しまった。",
+    "sentenceRuby": "{道|みち}で{財布|さいふ}を＿＿＿しまった。",
+    "blank": "落として",
+    "blankRuby": "{落|お}として",
+    "distractors": [
+      "落ちて",
+      "倒れて",
+      "流れて"
+    ],
+    "translation": "길에서 지갑을 떨어뜨려 버렸다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv22",
+    "sentence": "机の上からペンが＿＿＿。",
+    "sentenceRuby": "{机|つくえ}の{上|うえ}からペンが＿＿＿。",
+    "blank": "落ちた",
+    "blankRuby": "{落|お}ちた",
+    "distractors": [
+      "落とした",
+      "倒した",
+      "流した"
+    ],
+    "translation": "책상 위에서 펜이 떨어졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv23",
+    "sentence": "駅の前に人がたくさん＿＿＿います。",
+    "sentenceRuby": "{駅|えき}の{前|まえ}に{人|ひと}がたくさん＿＿＿います。",
+    "blank": "集まって",
+    "blankRuby": "{集|あつ}まって",
+    "distractors": [
+      "集めて",
+      "並べて",
+      "続けて"
+    ],
+    "translation": "역 앞에 사람이 많이 모여 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv24",
+    "sentence": "店の前に人が＿＿＿います。",
+    "sentenceRuby": "{店|みせ}の{前|まえ}に{人|ひと}が＿＿＿います。",
+    "blank": "並んで",
+    "blankRuby": "{並|なら}んで",
+    "distractors": [
+      "並べて",
+      "集めて",
+      "届けて"
+    ],
+    "translation": "가게 앞에 사람이 줄 서 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv25",
+    "sentence": "テーブルにお皿を＿＿＿ください。",
+    "sentenceRuby": "テーブルにお{皿|さら}を＿＿＿ください。",
+    "blank": "並べて",
+    "blankRuby": "{並|なら}べて",
+    "distractors": [
+      "並んで",
+      "集まって",
+      "続いて"
+    ],
+    "translation": "테이블에 접시를 늘어놓아 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv26",
+    "sentence": "雨が三日も＿＿＿います。",
+    "sentenceRuby": "{雨|あめ}が{三日|みっか}も＿＿＿います。",
+    "blank": "続いて",
+    "blankRuby": "{続|つづ}いて",
+    "distractors": [
+      "続けて",
+      "集めて",
+      "並べて"
+    ],
+    "translation": "비가 사흘이나 계속되고 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv27",
+    "sentence": "毎日、日本語の勉強を＿＿＿います。",
+    "sentenceRuby": "{毎日|まいにち}、{日本語|にほんご}の{勉強|べんきょう}を＿＿＿います。",
+    "blank": "続けて",
+    "blankRuby": "{続|つづ}けて",
+    "distractors": [
+      "続いて",
+      "集まって",
+      "並んで"
+    ],
+    "translation": "매일 일본어 공부를 계속하고 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv28",
+    "sentence": "なくした鍵が＿＿＿。",
+    "sentenceRuby": "なくした{鍵|かぎ}が＿＿＿。",
+    "blank": "見つかった",
+    "blankRuby": "{見|み}つかった",
+    "distractors": [
+      "見つけた",
+      "届けた",
+      "集めた"
+    ],
+    "translation": "잃어버린 열쇠가 나왔다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv29",
+    "sentence": "子どもを七時に＿＿＿。",
+    "sentenceRuby": "{子|こ}どもを{七時|しちじ}に＿＿＿。",
+    "blank": "起こした",
+    "blankRuby": "{起|お}こした",
+    "distractors": [
+      "起きた",
+      "落ちた",
+      "倒れた"
+    ],
+    "translation": "아이를 7시에 깨웠다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv30",
+    "sentence": "彼の気持ちがよく＿＿＿。",
+    "sentenceRuby": "{彼|かれ}の{気持|きも}ちがよく＿＿＿。",
+    "blank": "伝わった",
+    "blankRuby": "{伝|つた}わった",
+    "distractors": [
+      "伝えた",
+      "助けた",
+      "届けた"
+    ],
+    "translation": "그의 마음이 잘 전해졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv31",
+    "sentence": "手伝ってくれて、本当に＿＿＿。",
+    "sentenceRuby": "{手伝|てつだ}ってくれて、{本当|ほんとう}に＿＿＿。",
+    "blank": "助かった",
+    "blankRuby": "{助|たす}かった",
+    "distractors": [
+      "助けた",
+      "伝えた",
+      "届けた"
+    ],
+    "translation": "도와줘서 정말 큰 도움이 됐어.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv32",
+    "sentence": "次の角を右に＿＿＿ください。",
+    "sentenceRuby": "{次|つぎ}の{角|かど}を{右|みぎ}に＿＿＿ください。",
+    "blank": "曲がって",
+    "blankRuby": "{曲|ま}がって",
+    "distractors": [
+      "曲げて",
+      "回して",
+      "割って"
+    ],
+    "translation": "다음 모퉁이에서 오른쪽으로 돌아 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv33",
+    "sentence": "雨で川の水が速く＿＿＿います。",
+    "sentenceRuby": "{雨|あめ}で{川|かわ}の{水|みず}が{速|はや}く＿＿＿います。",
+    "blank": "流れて",
+    "blankRuby": "{流|なが}れて",
+    "distractors": [
+      "流して",
+      "倒して",
+      "割って"
+    ],
+    "translation": "비 때문에 강물이 빠르게 흐르고 있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv34",
+    "sentence": "トイレの水を＿＿＿ください。",
+    "sentenceRuby": "トイレの{水|みず}を＿＿＿ください。",
+    "blank": "流して",
+    "blankRuby": "{流|なが}して",
+    "distractors": [
+      "流れて",
+      "倒れて",
+      "割れて"
+    ],
+    "translation": "화장실 물을 내려 주세요.",
+    "jlptLevel": 4
+  }
+]
