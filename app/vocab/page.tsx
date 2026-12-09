@@ -398,6 +398,13 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
   const kanjiById = useCardsStore((st) => st.kanjiById);
   // 뜻과 똑같으면(病院 → 병원) 같은 말을 두 번 쓰는 셈이라 숨긴다.
   const koreanReadingRaw = koreanReadingOfWord(card.word, kanjiById);
+  // 단어 안의 한자마다 훈음 (중복 글자는 한 번만)
+  const kanjiGloss = [...new Set([...card.word])]
+    .map((ch) => {
+      const k = kanjiById.get(ch);
+      return k ? { ch, gloss: `${k.koreanMeaning} ${k.koreanSound[0] ?? ""}`.trim() } : null;
+    })
+    .filter((g): g is { ch: string; gloss: string } => g !== null);
   const koreanReading =
     koreanReadingRaw && !card.koreanMeanings.some((m) => m.replace(/\s/g, "") === koreanReadingRaw) ? koreanReadingRaw : null;
   const sentences = useCardsStore((s) => s.sentences);
@@ -419,6 +426,19 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
             韓
           </span>
           <span className="text-small text-[color:var(--fg-soft)]">{koreanReading}</span>
+        </div>
+      )}
+      {kanjiGloss.length > 0 && (
+        // 글자별 한자 훈음 (病 병 병 · 院 집 원) — 단어 뜻을 한자로 쪼개 보는 단서
+        <div data-answer className="-mt-2 flex flex-wrap gap-x-3 gap-y-1 text-caption text-[color:var(--fg-soft)]">
+          {kanjiGloss.map((g) => (
+            <span key={g.ch} className="inline-flex items-baseline gap-1">
+              <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+                {g.ch}
+              </span>
+              <span>{g.gloss}</span>
+            </span>
+          ))}
         </div>
       )}
       {examples.length > 0 && (
