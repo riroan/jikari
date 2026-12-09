@@ -25,6 +25,7 @@ import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
+import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import type { SentenceCard } from "@/lib/types";
@@ -212,6 +213,26 @@ function SentenceQuiz({
   onResolved: (correct: boolean) => void;
 }) {
   const choices = generateSentenceChoices(card, seed);
+  const vocabByWord = useCardsStore((st) => st.vocabByWord);
+  // 고른 오답 단어가 무슨 뜻인지 (단어 카드에 있으면): "切符 きっぷ · 표"
+  const explainChoice = (choice: string) => {
+    const word = stripMarkup(parseMarkup(choice));
+    const v = vocabByWord.get(word);
+    if (!v) return null;
+    return (
+      <>
+        <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+          {v.word}
+        </span>
+        {v.reading !== v.word && (
+          <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="ml-1 text-[color:var(--fg-faint)]">
+            {v.reading}
+          </span>
+        )}{" "}
+        · {v.koreanMeanings[0]}
+      </>
+    );
+  };
   const sentenceText = (
     <div
       className="text-h2 leading-[1.8] font-medium mb-3"
@@ -243,6 +264,7 @@ function SentenceQuiz({
         </div>
       }
       subtitle="빈칸에 들어갈 말은?"
+      explainChoice={explainChoice}
       input={{
         mode: "choice",
         choices: choices.choices,
