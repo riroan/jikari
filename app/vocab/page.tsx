@@ -18,6 +18,7 @@ import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
+import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
@@ -394,6 +395,11 @@ function VocabRecallQuestion({ card }: { card: VocabCard }) {
 }
 
 function VocabStudyBody({ card }: { card: VocabCard }) {
+  const kanjiById = useCardsStore((st) => st.kanjiById);
+  // 뜻과 똑같으면(病院 → 병원) 같은 말을 두 번 쓰는 셈이라 숨긴다.
+  const koreanReadingRaw = koreanReadingOfWord(card.word, kanjiById);
+  const koreanReading =
+    koreanReadingRaw && !card.koreanMeanings.some((m) => m.replace(/\s/g, "") === koreanReadingRaw) ? koreanReadingRaw : null;
   const sentences = useCardsStore((s) => s.sentences);
   const expressions = useCardsStore((s) => s.expressions);
   const examples = useMemo(
@@ -403,6 +409,18 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
   return (
     <div className="flex flex-col gap-6">
       <VocabBack card={card} />
+      {koreanReading && (
+        // 한자어의 한국 한자음 — 학생 ↔ がくせい처럼 소리 대응을 잡는 단서
+        <div data-answer className="-mt-3 flex items-baseline gap-2.5">
+          <span
+            className="text-xs font-semibold tracking-[0.1em] text-[color:var(--accent-korean)]"
+            style={{ fontFamily: "var(--font-jp-serif)" }}
+          >
+            韓
+          </span>
+          <span className="text-small text-[color:var(--fg-soft)]">{koreanReading}</span>
+        </div>
+      )}
       {examples.length > 0 && (
         <ul className="border-t border-[color:var(--line)]">
           {examples.map((ex, i) => (
