@@ -8,7 +8,7 @@ import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
-import { RubyText } from "@/components/Furigana";
+import { KeepReadings, RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
 import { findExamples, getExampleIndex } from "@/lib/examples";
 import { useVocabMissExample } from "@/lib/use-miss-example";
@@ -423,7 +423,7 @@ function VocabRecognitionQuestion({ card }: { card: VocabCard }) {
           color: "var(--fg)",
         }}
       >
-        {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+        {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
       </div>
       {!card.ruby && (
         <div
@@ -554,7 +554,7 @@ function VocabBack({ card }: { card: VocabCard }) {
           letterSpacing: "-0.02em",
         }}
       >
-        {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+        {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
       </div>
       {!card.ruby && (
         <div

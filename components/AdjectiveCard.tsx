@@ -1,6 +1,6 @@
 "use client";
 
-import { RubyText } from "./Furigana";
+import { KeepReadings, RubyText } from "./Furigana";
 import { TypedChallengeCard } from "./TypedChallengeCard";
 import {
   ADJ_FORM_LABELS_JP,
@@ -46,7 +46,7 @@ export function AdjectiveCard({ adj, form, onResolved }: AdjectiveCardProps) {
       categoryLabel="形容詞"
       formLabelKo={ADJ_FORM_LABELS_KO[form]}
       formLabelJp={ADJ_FORM_LABELS_JP[form]}
-      hero={adj.ruby ? <RubyText text={adj.ruby} /> : adj.word}
+      hero={adj.ruby ? <KeepReadings><RubyText text={adj.ruby} /></KeepReadings> : adj.word}
       heroText={adj.word}
       heroFontSizePx={84}
       groupLabelKo={ADJ_GROUP_LABELS_KO[adj.adjGroup]}

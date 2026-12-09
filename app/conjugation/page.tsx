@@ -10,7 +10,7 @@ import { MixedScript } from "@/components/MixedScript";
 import { verbRule } from "@/lib/conjugation-rule";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
-import { RubyText } from "@/components/Furigana";
+import { KeepReadings, RubyText } from "@/components/Furigana";
 import { useStore } from "@/lib/store";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -254,7 +254,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
             color: "var(--fg)",
           }}
         >
-          {verb.ruby ? <RubyText text={verb.ruby} /> : verb.word}
+          {verb.ruby ? <KeepReadings><RubyText text={verb.ruby} /></KeepReadings> : verb.word}
         </div>
         {!verb.ruby && (
           <div
