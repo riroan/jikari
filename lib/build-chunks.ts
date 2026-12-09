@@ -48,7 +48,7 @@ export function segmentSentence(markup: string, minChunks: number = MIN_CHUNKS):
     else if (u === "て" && i > 0 && (isKanji(units[i + 1]) || isKata(units[i + 1]))) cut[i] = true;
     // 문장 첫 글자는 조사가 아니다 (もう·では·のど)
     else if (u && i > 0 && PARTICLES_AFTER_ANY.includes(u)) {
-      const afterKana = !!prev && !isKanji(prev) && !isKata(prev);
+      const afterKana = /^[ぁ-ゟ]$/u.test(prev); // 영문·숫자 뒤(SNSに)도 단어 끝
       const toNo = "にでとへ".includes(u) && next === "の"; // での, への: の까지 한 덩어리
       if (!toNo && (!afterKana || PARTICLES_AFTER_KANA.includes(u))) cut[i] = true;
     }
