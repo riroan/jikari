@@ -215,6 +215,16 @@ export function StudyCard({
           data-hide-answers={hidden ? "" : undefined}
           className="select-none touch-pan-y [-webkit-touch-callout:none]"
           onClick={() => hidden && setRevealedFor(cardTag)}
+          // 가려져 있을 때는 키보드·낭독기로도 펼칠 수 있게 버튼처럼 동작
+          role={hidden ? "button" : undefined}
+          tabIndex={hidden ? 0 : undefined}
+          aria-label={hidden ? "가린 답 보기" : undefined}
+          onKeyDown={(e) => {
+            if (hidden && (e.key === "Enter" || e.key === " ")) {
+              e.preventDefault();
+              setRevealedFor(cardTag);
+            }
+          }}
           onTouchStart={(e) => {
             const t = e.touches[0];
             if (t.clientX < 20) return; // 왼쪽 끝은 iOS 뒤로 가기 몫
