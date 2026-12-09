@@ -1,5 +1,8 @@
 "use client";
 
+
+import { preferredFor } from "@/lib/confusion";
+import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { useRef, useState } from "react";
 import { ChapterQuizDeck } from "@/components/ChapterQuizDeck";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -124,6 +127,8 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
   const [draft, setDraft] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const { front, back, serif } = faceBack(r.card);
+  // 펼쳤을 때만 읽는다 (localStorage) — 목록 렌더마다 읽지 않게.
+  const confused = open ? preferredFor(r.miss.key).map((l) => stripMarkup(parseMarkup(l))).slice(0, 3) : [];
   return (
     <li className="border-b border-[color:var(--line)]">
       <div className="flex items-center gap-2">
@@ -162,6 +167,24 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
       {open && (
         <div className="pb-3 flex flex-col gap-2">
           <p className="text-caption leading-relaxed text-[color:var(--accent-progress-text)]">{back}</p>
+          {confused.length > 0 && (
+            // 이 카드에서 실제로 골랐던 오답 (기기 로컬 혼동 기록) — 무엇과 헷갈렸는지
+            <p className="text-caption leading-relaxed text-[color:var(--fg-soft)]">
+              헷갈린 것:{" "}
+              {confused.map((c, i) => {
+                // 일본어 선지면 Noto Sans JP, 한국어 뜻 선지면 기본(Pretendard)
+                const jp = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(c);
+                return (
+                  <span key={c}>
+                    {i > 0 && " · "}
+                    <span lang={jp ? "ja" : "ko"} style={jp ? { fontFamily: "var(--font-jp-sans)" } : undefined}>
+                      {c}
+                    </span>
+                  </span>
+                );
+              })}
+            </p>
+          )}
           <input
             ref={input}
             lang="ko"
