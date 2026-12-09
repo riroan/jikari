@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import { explainGrammarChoice, explainParticleChoice } from "@/components/explain-grammar-choice";
-import type { GrammarCard } from "@/lib/types";
+import type { GrammarCard, VocabCard } from "@/lib/types";
 
 const pattern = (id: string, p: string, meaningKo: string): GrammarCard => ({
   id, type: "pattern", pattern: p, meaningKo, koreanStructure: "", examples: [], quizzes: [], jlptLevel: 5,
@@ -29,6 +29,14 @@ describe("explainGrammarChoice", () => {
     const { container } = render(<>{explainGrammarChoice(set, set[2], "ばかりです")}</>);
     expect(container.textContent).toBe("〜たばかり · 막 ~함 / 〜てばかりいる · ~만 함");
     expect(explainGrammarChoice(set, set[0], "ことです")).toBeNull();
+  });
+  it("falls back to the word card for a plain word choice", () => {
+    const v = (word: string, reading: string, ko: string, extra = {}) =>
+      ({ id: word, word, reading, meanings: [], koreanMeanings: [ko], jlptLevel: 5, ...extra }) as VocabCard;
+    const vocab = [v("少し", "すこし", "조금"), v("安い", "やすい", "싸다", { adjGroup: "i" })];
+    const { container } = render(<>{explainGrammarChoice(all, all[0], "すこし", vocab)}</>);
+    expect(container.textContent).toBe("少しすこし · 조금");
+    expect(explainGrammarChoice(all, all[0], "やすい", vocab)).toBeNull();
   });
   it("explains a particle choice", () => {
     const { container } = render(<>{explainParticleChoice("を")}</>);

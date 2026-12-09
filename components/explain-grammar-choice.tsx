@@ -1,5 +1,5 @@
 import { JpNote } from "@/components/JpNote";
-import type { GrammarCard } from "@/lib/types";
+import type { GrammarCard, VocabCard } from "@/lib/types";
 import { lookupPattern, patternIndexFor, patternsContaining } from "@/lib/grammar-lookup";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 
@@ -25,6 +25,8 @@ export function explainGrammarChoice(
   all: readonly GrammarCard[],
   card: GrammarCard,
   choice: string,
+  /** 문형도 조사도 아닌 단어 선지(とても · すぐ)의 뜻을 찾을 단어 카드 */
+  vocab: readonly VocabCard[] = [],
 ): React.ReactNode | null {
   if (card.type === "particle_contrast") {
     const gloss = PARTICLE_INFO[choice]?.gloss;
@@ -49,7 +51,8 @@ export function explainGrammarChoice(
   if (particle) return particle;
   // 핵심만 남은 선지 (ばかりです → 〜たばかり / 〜てばかりいる)
   const near = patternsContaining(patternIndexFor(all), choice).filter((p) => p.id !== card.id);
-  return near.length ? (
+  if (!near.length) return explainWordChoice(vocab, choice);
+  return (
     <>
       {near.map((p, i) => (
         <span key={p.id}>
@@ -59,5 +62,29 @@ export function explainGrammarChoice(
         </span>
       ))}
     </>
-  ) : null;
+  );
+}
+
+/**
+ * 단어 그대로인 선지: 표기가 같거나, 세 글자 이상 가나 표기가 같은 활용 없는 단어
+ * (すこし → 少し). やすい·て 같은 짧은/활용 가나는 문형 조각이라 건드리지 않는다.
+ */
+function explainWordChoice(vocab: readonly VocabCard[], choice: string): React.ReactNode | null {
+  const v =
+    vocab.find((c) => c.word === choice) ??
+    (choice.length >= 3
+      ? vocab.find((c) => c.reading === choice && !c.verbGroup && !c.adjGroup)
+      : undefined);
+  if (!v) return null;
+  return (
+    <>
+      <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+        {v.word}
+      </span>
+      {v.word !== v.reading && (
+        <span lang="ja" style={jp} className="ml-1 text-[color:var(--fg-faint)]">{v.reading}</span>
+      )}{" "}
+      · {v.koreanMeanings[0]}
+    </>
+  );
 }

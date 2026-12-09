@@ -433,6 +433,7 @@ function GrammarQuiz({
   const { correct, choices } = generateGrammarQuizChoices(quiz, seed);
 
   const allGrammar = useCardsStore((s) => s.grammar);
+  const allVocab = useCardsStore((s) => s.vocab);
   const sentenceSrc = quiz.sentenceRuby ?? quiz.sentence;
   const filledBack = sentenceSrc.replace("＿＿＿", `[[${correct}]]`);
 
@@ -464,7 +465,7 @@ function GrammarQuiz({
         correct,
         choiceFontFamily: "var(--font-jp-sans)",
       }}
-      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice)}
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab)}
       back={<GrammarQuizBack card={card} filledBack={filledBack} translation={quiz.translation} />}
       onResolved={onResolved}
       minQuestionHeight={180}

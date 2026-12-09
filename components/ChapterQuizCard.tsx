@@ -278,6 +278,7 @@ function GrammarSlot({
   onResolved,
 }: Omit<ChapterQuizContext, "card" | "member"> & { card: GrammarCard }) {
   const allGrammar = useCardsStore((st) => st.grammar);
+  const allVocab = useCardsStore((st) => st.vocab);
   const quizIndex = Math.abs(seed) % card.quizzes.length;
   const quiz = card.quizzes[quizIndex];
   const { correct, choices } = generateGrammarQuizChoices(quiz, seed);
@@ -295,7 +296,7 @@ function GrammarSlot({
           translation={quiz.translation}
         />
       }
-      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice)}
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab)}
       speak={sentenceSrc.replace("＿＿＿", `[[${correct}]]`)}
       question={
         <div>
