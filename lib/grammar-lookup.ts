@@ -21,11 +21,74 @@ export function buildPatternIndex(cards: readonly GrammarCard[]): Map<string, Gr
   return index;
 }
 
+const I_TO_U: Record<string, string> = {
+  い: "う", き: "く", ぎ: "ぐ", し: "す", ち: "つ", に: "ぬ", び: "ぶ", み: "む", り: "る",
+};
+
+/**
+ * 선지를 문형 이름과 비교할 수 있게 보통체 끝으로 되돌린 후보들.
+ * 行ったことがあります → 行ったことがある, 会ってはいけません → 会ってはいけない, 行きたいです → 行きたい
+ */
+export function plainEndings(choice: string): string[] {
+  const out = [choice];
+  const add = (s: string) => out.includes(s) || out.push(s);
+  if (choice.endsWith("です")) add(choice.slice(0, -2));
+  if (choice.endsWith("でした")) add(`${choice.slice(0, -3)}だった`);
+  if (choice.endsWith("くありません")) add(`${choice.slice(0, -6)}い`);
+  if (choice.endsWith("くないです")) add(`${choice.slice(0, -5)}い`);
+  // て형으로 이어진 끝 (しまって → しまう, 読んで → 読む)
+  const te = choice.match(/^(.*)(って|んで|いて|いで|して)$/);
+  if (te) {
+    const [, head, end] = te;
+    const back: Record<string, string[]> = { って: ["う", "つ", "る"], んで: ["む", "ぶ", "ぬ"], いて: ["く"], いで: ["ぐ"], して: ["す", "する"] };
+    for (const e of back[end]) add(head + e);
+  }
+  const m = choice.match(/^(.*)(ませんでした|ません|ました|ましょう|ます)$/);
+  if (m) {
+    const [, stem, end] = m;
+    if (end === "ません") add(`${stem}ない`);
+    if (end === "ません" || end === "ませんでした" || end === "ましょう") {
+      // 부정·권유도 같은 문형이라 긍정 사전형으로도 찾는다 (できません → できる)
+      const last = stem.slice(-1);
+      if (I_TO_U[last]) add(stem.slice(0, -1) + I_TO_U[last]);
+      add(`${stem}る`);
+    }
+    if (end === "ませんでした") add(`${stem}なかった`);
+    if (end === "ましょう") add(`${stem}よう`);
+    if (end === "ます" || end === "ました") {
+      const last = stem.slice(-1);
+      if (I_TO_U[last]) add(stem.slice(0, -1) + I_TO_U[last]);
+      if (last === "し") add(`${stem.slice(0, -1)}する`);
+      add(`${stem}る`); // 一段 (食べ → 食べる)
+    }
+  }
+  return out;
+}
+
+/**
+ * 선지가 어느 문형인지. 정확히 같은 이름이 먼저, 없으면 보통체로 되돌린 선지의
+ * 끝과 가장 길게 겹치는 문형 이름 (撮ってはいけない → 〜てはいけない). 두 글자 미만 이름은 끝 맞춤에 쓰지 않는다.
+ */
 export function lookupPattern(
   index: ReadonlyMap<string, GrammarPatternCard>,
   choice: string,
 ): GrammarPatternCard | undefined {
-  return index.get(normalize(choice));
+  const exact = index.get(normalize(choice));
+  if (exact) return exact;
+  let best: { key: string; card: GrammarPatternCard } | undefined;
+  for (const cand of plainEndings(normalize(choice)))
+    for (const [key, card] of index) {
+      if (key.length < 2) continue;
+      // 음편으로 탁음이 되는 て·た (飲んで·飲んだ)도 같은 문형
+      const voiced = key.replace(/^て/, "で").replace(/^た/, "だ");
+      const tail = cand.endsWith(key) ? key : voiced !== key && cand.endsWith(voiced) ? voiced : null;
+      if (!tail) continue;
+      // 남는 앞부분이 한 글자 가나뿐이면 다른 말이다 (みたい ≠ 〜たい, いでいる ≠ 〜ている)
+      const head = cand.slice(0, -tail.length);
+      const hit = head === "" || head.length >= 2 || /\p{Script=Han}/u.test(head);
+      if (hit && (!best || key.length > best.key.length)) best = { key, card };
+    }
+  return best?.card;
 }
 
 const cache = new WeakMap<readonly GrammarCard[], Map<string, GrammarPatternCard>>();

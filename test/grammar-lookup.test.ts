@@ -27,4 +27,24 @@ describe("grammar pattern lookup", () => {
     expect(lookupPattern(index, "は")).toBeUndefined();
     expect(lookupPattern(index, "食べましょう")).toBeUndefined();
   });
+
+  it("finds the pattern at the end of a conjugated choice", () => {
+    const idx = buildPatternIndex([
+      card("te", "〜てはいけない", "금지"),
+      card("exp", "〜たことがある", "경험"),
+      card("can", "〜ことができる", "가능"),
+      card("want", "〜たい", "희망"),
+      card("shimau", "〜てしまう", "완료"),
+      card("quote", "〜って", "인용"),
+    ]);
+    expect(lookupPattern(idx, "撮ってはいけない")?.id).toBe("te");
+    expect(lookupPattern(idx, "飲んではいけません")?.id).toBe("te");
+    expect(lookupPattern(idx, "行ったことがあります")?.id).toBe("exp");
+    expect(lookupPattern(idx, "会うことができません")?.id).toBe("can");
+    expect(lookupPattern(idx, "行きたいです")?.id).toBe("want");
+    expect(lookupPattern(idx, "会いたくありません")?.id).toBe("want");
+    expect(lookupPattern(idx, "暖めてしまって")?.id).toBe("shimau");
+    // 한 글자 가나 앞부분은 다른 말
+    expect(lookupPattern(idx, "みたい")).toBeUndefined();
+  });
 });
