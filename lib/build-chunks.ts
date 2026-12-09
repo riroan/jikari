@@ -77,9 +77,10 @@ export function segmentSentence(markup: string, minChunks: number = MIN_CHUNKS):
         for (let k = -1; k < w.length - 1; k++) cut[s + k] = false;
         cut[s + w.length - 1] = true;
       }
-  // て형 + ください 사이 (呼んで|ください)
-  for (let i = 1; i < n - 4; i++)
-    if ("てで".includes(plainAt(i)) && [..."ください"].every((c, k) => plainAt(i + 1 + k) === c)) cut[i] = true;
+  // て형 + ください·補助動詞 사이 (呼んで|ください, 忘れて|しまいました, 書いて|もらえますか)
+  const AUX = ["ください", "しま", "もら", "おき", "おい", "おく"];
+  for (let i = 1; i < n - 2; i++)
+    if ("てで".includes(plainAt(i)) && AUX.some((w) => [...w].every((c, k) => plainAt(i + 1 + k) === c))) cut[i] = true;
   const baseAt = (i: number) => rubyBase(units[i]) || units[i];
   for (let s = 0; s < n; s++) {
     if (s > 0 && !cut[s - 1]) continue;

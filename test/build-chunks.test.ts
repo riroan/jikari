@@ -68,6 +68,7 @@ describe("quality rules", () => {
     expect(plainOf(segmentSentence("タクシーを{呼|よ}んでください。")!)).toEqual(["タクシーを", "呼んで", "ください。"]);
     expect(plainOf(segmentSentence("この{店|みせ}はとても{安|やす}いです。")!)).toEqual(["この店は", "とても", "安いです。"]);
     expect(plainOf(segmentSentence("もう{少|すこ}しゆっくり{話|はな}してもらえますか。")!)[0]).toBe("もう少し");
+    expect(plainOf(segmentSentence("パスワードを{忘|わす}れてしまいました。")!)).toEqual(["パスワードを", "忘れて", "しまいました。"]);
   });
   test("a sentence-initial particle letter and a lone comma are not chunks", () => {
     expect(segmentSentence("では、{始|はじ}めましょう。")).toBeNull();
