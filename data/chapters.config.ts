@@ -456,6 +456,22 @@ export const CHAPTERS: ChapterDef[] = [
   },
 
   {
+    id: "c5-n3-nuance",
+    name: "N3 회화 문형",
+    intro:
+      "〜わけがない(그럴 리 없다)·〜ことはない(할 필요 없다)·〜くせに(~인 주제에)·〜わりに(~에 비해)처럼, 말하는 사람의 판단과 감정을 한 단어로 얹는 N3 문형. 일상 대화에서 자주 들리는 것만 골랐어요.",
+    sortOrder: 250,
+    match: {
+      grammarIds: [
+        "pattern-you-to-suru", "pattern-wake-ga-nai", "pattern-koto-wa-nai", "pattern-toori-ni",
+        "pattern-kuse-ni", "pattern-kawari-ni", "pattern-wari-ni", "pattern-saichuu-ni",
+        "pattern-ta-totan", "pattern-suru-shika-nai", "pattern-sae", "pattern-koto-ni-shite-iru",
+        "pattern-wake-da", "pattern-ni-taishite", "pattern-te-tamaranai", "pattern-hodo-nai",
+      ],
+    },
+  },
+
+  {
     id: "c4-casual-speech",
     name: "반말·회화체",
     intro:
