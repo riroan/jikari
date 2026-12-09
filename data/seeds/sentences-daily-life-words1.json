@@ -7,11 +7,11 @@
   "blankRuby": "{歯|は}{磨|みが}き",
   "distractors": [
    "渋滞",
-   "再配達",
+   "ごみ袋",
    "送料"
   ],
   "translation": "자기 전에 양치질을 한다",
-  "jlptLevel": 4
+  "jlptLevel": 3
  },
  {
   "id": "sw02",
@@ -25,7 +25,7 @@
    "割り箸"
   ],
   "translation": "추워서 담요를 한 장 더 덮었다",
-  "jlptLevel": 4
+  "jlptLevel": 3
  },
  {
   "id": "sw03",
@@ -178,7 +178,7 @@
    "歯磨き",
    "保険証"
   ],
-  "translation": "사고 때문에 길이 막히고 있다",
+  "translation": "사고 때문에 길이 막혀 있다",
   "jlptLevel": 3
  },
  {
@@ -206,7 +206,7 @@
    "遅延",
    "天気"
   ],
-  "translation": "식후에 잠깐 낮잠을 자면 오후 일이 잘된다",
+  "translation": "식후에 잠깐 낮잠을 자면 오후 일이 잘 진행된다",
   "jlptLevel": 3
  },
  {

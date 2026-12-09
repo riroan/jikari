@@ -10,7 +10,7 @@
    "양치질"
   ],
   "ruby": "{歯|は}{磨|みが}き",
-  "jlptLevel": 4,
+  "jlptLevel": 3,
   "verbGroup": "not_verb",
   "adjGroup": "not_adj"
  },
@@ -25,7 +25,7 @@
    "담요"
   ],
   "ruby": "{毛布|もうふ}",
-  "jlptLevel": 4,
+  "jlptLevel": 3,
   "verbGroup": "not_verb",
   "adjGroup": "not_adj"
  },
@@ -81,6 +81,7 @@
    "paid leave"
   ],
   "koreanMeanings": [
+   "연차",
    "유급 휴가"
   ],
   "ruby": "{有給|ゆうきゅう}",
@@ -96,7 +97,8 @@
    "utility bills"
   ],
   "koreanMeanings": [
-   "공과금"
+   "공과금",
+   "전기·가스 요금"
   ],
   "ruby": "{光熱費|こうねつひ}",
   "jlptLevel": 2,
