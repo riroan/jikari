@@ -46,6 +46,7 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd44: ["pattern-kakeru", "pattern-kiru", "pattern-casual-chau", "pattern-te-miru"],
   rd45: ["pattern-baai-wa", "pattern-koto-ga-aru-sometimes", "pattern-wake-ni-wa-ikanai", "pattern-beki"],
   rd48: ["pattern-houdai", "pattern-tate", "pattern-gimi", "pattern-gachi"],
+  rd49: ["pattern-ki-ga-suru", "pattern-ni-kurabete", "pattern-naku-naru", "pattern-tara-ii"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
