@@ -55,16 +55,15 @@ export function StudyCard({
   hideable?: boolean;
 }) {
   const start = useRef<{ x: number; y: number } | null>(null);
-  const nav = useRef({ onPrev, onNext });
-  useEffect(() => {
-    nav.current = { onPrev, onNext };
-  });
+  // 데스크톱: ← / → 넘겨 보기, 1 = 다시 학습, 2 = 알고있음 (판정 버튼이 있을 때)
+  const nav = useRef<{ onPrev: () => void; onNext: () => void; judge?: (known: boolean) => void }>({ onPrev, onNext });
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
       if ((e.target as HTMLElement | null)?.closest?.("input,textarea,select,[contenteditable]")) return;
       if (e.key === "ArrowRight") nav.current.onNext();
       else if (e.key === "ArrowLeft") nav.current.onPrev();
+      else if ((e.key === "1" || e.key === "2") && nav.current.judge) nav.current.judge(e.key === "2");
       else return;
       e.preventDefault();
     };
@@ -100,6 +99,9 @@ export function StudyCard({
     setHistory((h) => [...h.slice(-19), snap]);
     onNext();
   };
+  useEffect(() => {
+    nav.current = { onPrev, onNext, judge: grade ? judge : undefined };
+  });
   const undo = () => {
     const snap = history[history.length - 1];
     if (!snap) return;

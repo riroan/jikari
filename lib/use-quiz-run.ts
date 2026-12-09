@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
+  finishRun,
   initialRun,
   RUN_LENGTH,
   nextRun,
@@ -13,6 +14,7 @@ import {
 } from "./quiz-run";
 import { useLocalPref } from "./use-local-pref";
 import { useStore } from "./store";
+import { setActiveRun, setRelearning } from "./active-run";
 
 /** 설정의 "한 판 문제 수". endless면 판이 끝나지 않는다 (덱은 페이지가 순환). */
 export const RUN_LENGTH_KEY = "jikari-run-length";
@@ -34,13 +36,32 @@ export function useQuizRun(deckLength = RUN_LENGTH, maxLength = RUN_LENGTH, allo
   const xpNow = () => useStore.getState().progression?.xp ?? 0;
   const [xpStart, setXpStart] = useState(xpNow);
   const summary: RunSummary | null = s.done ? { ...summarize(s.answers), xpStart } : null;
+  const endless = length === Infinity;
+  // 무한 판은 스스로 끝나지 않으므로 화면 머리(ModePageShell)에 "그만하기"를 띄운다.
+  const count = s.answers.filter((x) => !x.relearn).length;
+  const live = endless && !s.done && s.retry === null;
+  // (판 안 재학습 중에도 무한 판은 이어진다)
+  // 판 안 재학습 문제(재시도 큐가 아니라 "아까 틀린 문제")면 머리에 표시한다.
+  const relearnNow = s.retry === null && retryId(s, length) !== null;
+  useEffect(() => {
+    setRelearning(relearnNow);
+    return () => setRelearning(false);
+  }, [relearnNow]);
+  useEffect(() => {
+    if (!live) return;
+    setActiveRun({ count, finish: () => setS(finishRun) });
+    return () => setActiveRun(null);
+  }, [live, count]);
   return {
     summary,
-    retryId: retryId(s),
-    retrying: s.retry !== null && !s.done,
+    retryId: retryId(s, length),
+    retrying: retryId(s, length) !== null,
     record: (id: string, correct: boolean, front: string, back: string) =>
-      setS((p) => recordAnswer(p, { id, correct, front, back }, length)),
+      setS((p) => recordAnswer(p, { id, correct, front, back }, length, true)),
     retryMissed: () => setS(retryMissed),
+    /** 무한 판을 끝내고 요약으로. */
+    finish: () => setS(finishRun),
+    endless,
     next: () => {
       setXpStart(xpNow());
       setS(nextRun());

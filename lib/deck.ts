@@ -66,6 +66,9 @@ function difficultyWeight(difficulty: number, rating: number): number {
   return 1 / (1 + z * z);
 }
 
+/** 실력보다 쉬운 1단계 카드의 난이도 가중치 하한 — 두 판에 한 번은 나온다. */
+export const BOX1_FLOOR = 0.5;
+
 /** hashSeedId is a uint32; divide to get a deterministic [0, 1) draw. */
 const UINT32 = 0x1_0000_0000;
 
@@ -92,11 +95,14 @@ export function weightedShuffleIds(
 ): string[] {
   const kept: string[] = [];
   for (const id of ids) {
-    const p =
-      (1 / BOX_INTERVAL[getBox(id)]) *
-      (weighting
-        ? difficultyWeight(weighting.difficultyOf(id), weighting.rating)
-        : 1);
+    const box = getBox(id);
+    const d = weighting ? weighting.difficultyOf(id) : 0;
+    const w = weighting ? difficultyWeight(d, weighting.rating) : 1;
+    // 실력보다 쉬운 1단계 카드(처음 보는 카드·틀려서 돌아온 카드)는 실력이 올라도
+    // 덜 나오면 안 된다: N3 수준이 되면 남은 N5 미학습 단어가 판마다 17%로만 나와
+    // 다 보기까지 오래 걸렸다. 어려운 쪽에는 걸지 않는다 (초보에게 N1 새 카드가 쏟아지면 안 됨).
+    const floored = weighting && box === 1 && d <= weighting.rating ? Math.max(w, BOX1_FLOOR) : w;
+    const p = (1 / BOX_INTERVAL[box]) * floored;
     if (hashSeedId(seed, id) / UINT32 < p) kept.push(id);
   }
   if (kept.length === 0) return shuffleIds(ids, seed);

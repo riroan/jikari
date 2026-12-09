@@ -53,7 +53,9 @@ test("listening dictation: type kana, see feedback with meaning", async ({ page 
 test("vocab quiz shows SessionSummary after 10 answers", async ({ page }) => {
   await page.goto("/vocab");
   const next = page.getByRole("button", { name: "다음 문제" });
-  for (let i = 0; i < 10; i++) {
+  const summary = page.getByRole("region", { name: "세션 요약" });
+  // 틀린 답은 판 안에서 한 번 더 나오므로(재학습) 요약이 뜰 때까지 푼다.
+  for (let i = 0; i < 30 && !(await summary.isVisible()); i++) {
     // Cards alternate between typed and multiple-choice; any answer counts.
     const box = page.getByRole("textbox");
     const choice = page.locator("div.flex.flex-col.gap-2 > button").first();
@@ -66,7 +68,6 @@ test("vocab quiz shows SessionSummary after 10 answers", async ({ page }) => {
     }
     await next.click();
   }
-  const summary = page.getByRole("region", { name: "세션 요약" });
   await expect(summary).toBeVisible();
   await expect(summary.getByText(/10문제 중 \d+개 정답/)).toBeVisible();
   await expect(summary.getByRole("link", { name: "홈으로" })).toBeVisible();

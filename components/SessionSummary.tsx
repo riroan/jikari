@@ -12,6 +12,8 @@ import { forecastDue } from "@/lib/forecast";
 import { toLocalDateKey } from "@/lib/heatmap";
 import { useLiveMisses } from "@/lib/use-misses";
 import type { RunSummary } from "@/lib/quiz-run";
+import { useLocalPref } from "@/lib/use-local-pref";
+import { RUN_LENGTH_KEY, isRunLengthPref } from "@/lib/use-quiz-run";
 import { rankOf } from "@/lib/progression";
 import { hookOf } from "@/lib/cosmetics";
 
@@ -57,14 +59,20 @@ export function SessionSummary({
   onRetry,
   onNext,
   breakdown,
+  endlessAvailable = true,
 }: {
   summary: RunSummary;
   onRetry: () => void;
   onNext: () => void;
   /** 과목별 정답 한 줄 (종합 퀴즈). */
   breakdown?: string;
+  /** false면 "끝없이 풀기"를 숨긴다 (무한 설정을 따르지 않는 판). */
+  endlessAvailable?: boolean;
 }) {
   const { total, correct, accuracy, bestStreak, missed } = summary;
+  const [runPrefRaw, setRunPref] = useLocalPref(RUN_LENGTH_KEY, "10", isRunLengthPref);
+  // 순환하지 않는 판(종합 퀴즈)은 무한 설정을 무시하므로 버튼도 숨긴다.
+  const runPref = endlessAvailable ? runPrefRaw : "endless";
   const ref = useRef<HTMLElement>(null);
   const pathname = usePathname();
   const dueByKey = useDueByKey();
@@ -101,6 +109,12 @@ export function SessionSummary({
         <p className="mt-2 text-caption tracking-tab tabular-nums text-[color:var(--fg-faint)]">
           {total}문제 중 {correct}개 정답 · 최고 연속 {bestStreak}
         </p>
+        {(summary.relearned ?? 0) > 0 && (
+          // 틀린 문제를 판 안에서 다시 물은 결과 — 바로 다시 떠올렸는지가 학습 신호다.
+          <p className="mt-1 text-caption tabular-nums text-[color:var(--fg-faint)]">
+            다시 물은 {summary.relearned}문제 중 {summary.relearnedCorrect}개 기억
+          </p>
+        )}
         {breakdown && (
           <p className="mt-1 text-caption tabular-nums text-[color:var(--fg-faint)]">
             {breakdown}
@@ -189,6 +203,20 @@ export function SessionSummary({
         >
           {reached ? "더 풀기" : "계속하기"}
         </button>
+        {runPref === "10" && (
+          // 10문제로 끝나는 게 아쉬우면 여기서 바로 무한으로 (설정 › 한 판 문제 수와 같은 값).
+          <button
+            type="button"
+            onClick={() => {
+              setRunPref("endless");
+              onNext();
+            }}
+            style={{ minHeight: 44 }}
+            className="text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4 hover:text-[color:var(--fg)]"
+          >
+            끝없이 풀기
+          </button>
+        )}
         {!reached && (
           <Link
             href="/"

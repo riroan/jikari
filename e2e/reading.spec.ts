@@ -26,13 +26,13 @@ test("/reading: peek counts as a miss and resurfaces; clean reads finish the run
   const weak = await page.evaluate(() => JSON.parse(localStorage.getItem("jikari:reading-weak") ?? "[]"));
   expect(weak).toHaveLength(1);
 
-  // Q2..Q10: read cleanly.
-  for (let q = 1; q < 10; q++) {
+  // 나머지는 깨끗하게 읽는다. 엿본 Q1은 판 안 재학습으로 한 번 더 나오므로 요약까지 푼다.
+  const summary = page.getByRole("region", { name: "세션 요약" });
+  for (let q = 1; q < 20 && !(await summary.isVisible()); q++) {
     await page.getByRole("button", { name: "정답 확인" }).click();
     await expect(page.getByRole("button", { name: "발음 듣기" })).toBeVisible();
     await page.getByRole("button", { name: "맞았어요" }).click();
   }
-  const summary = page.getByRole("region", { name: "세션 요약" });
   await expect(summary).toBeVisible();
-  await expect(summary).toContainText("90");
+  await expect(summary).toContainText("90"); // 재학습 답은 정답률에 넣지 않는다
 });

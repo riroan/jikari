@@ -106,10 +106,11 @@ test("speaking: permission denied -> quiet message + self-check fallback", async
   await expect(page.getByRole("button", { name: "다음 문제" })).toBeVisible();
 });
 
-test("speaking: skipping 10 cards ends in SessionSummary", async ({ page }) => {
+test("speaking: skipping cards ends in SessionSummary", async ({ page }) => {
   await fakeRecognition(page);
   await openCard(page);
-  for (let i = 0; i < 10; i++) {
+  // 건너뛴(틀린) 카드는 판 안에서 한 번 더 나온다 → 10문제 + 재학습 10 = 20.
+  for (let i = 0; i < 20; i++) {
     await page.getByRole("button", { name: "건너뛰기" }).click();
     await page.getByRole("button", { name: "다음 문제" }).click();
   }
