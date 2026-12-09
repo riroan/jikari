@@ -1,0 +1,108 @@
+[
+  {
+    "id": "いたす",
+    "word": "いたす",
+    "reading": "いたす",
+    "meanings": [
+      "do (humble)"
+    ],
+    "koreanMeanings": [
+      "하다의 겸양어"
+    ],
+    "ruby": "いたす",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "おる",
+    "word": "おる",
+    "reading": "おる",
+    "meanings": [
+      "be, exist (humble)"
+    ],
+    "koreanMeanings": [
+      "있다의 겸양어"
+    ],
+    "ruby": "おる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "申し上げる",
+    "word": "申し上げる",
+    "reading": "もうしあげる",
+    "meanings": [
+      "say, tell (humble)"
+    ],
+    "koreanMeanings": [
+      "말씀 올리다"
+    ],
+    "ruby": "{申|もう}し{上|あ}げる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "差し上げる",
+    "word": "差し上げる",
+    "reading": "さしあげる",
+    "meanings": [
+      "give (humble)"
+    ],
+    "koreanMeanings": [
+      "드리다"
+    ],
+    "ruby": "{差|さ}し{上|あ}げる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "存じる",
+    "word": "存じる",
+    "reading": "ぞんじる",
+    "meanings": [
+      "know, think (humble)"
+    ],
+    "koreanMeanings": [
+      "알다의 겸양어",
+      "생각하다의 겸양어"
+    ],
+    "ruby": "{存|ぞん}じる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ご覧になる",
+    "word": "ご覧になる",
+    "reading": "ごらんになる",
+    "meanings": [
+      "see, look (honorific)"
+    ],
+    "koreanMeanings": [
+      "보시다"
+    ],
+    "ruby": "ご{覧|らん}になる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お目にかかる",
+    "word": "お目にかかる",
+    "reading": "おめにかかる",
+    "meanings": [
+      "meet (humble)"
+    ],
+    "koreanMeanings": [
+      "뵙다"
+    ],
+    "ruby": "お{目|め}にかかる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  }
+]

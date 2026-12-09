@@ -466,6 +466,10 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-sonkeigo-verbs", "pattern-kenjougo-verbs", "pattern-o-ni-naru",
         "pattern-o-suru", "pattern-sasete-itadaku",
       ],
+      vocabWords: [
+        "いらっしゃる", "おっしゃる", "召し上がる", "なさる", "くださる", "ご覧になる",
+        "申す", "参る", "伺う", "拝見する", "頂く", "いたす", "おる", "申し上げる", "差し上げる", "存じる", "お目にかかる",
+      ],
     },
   },
 
