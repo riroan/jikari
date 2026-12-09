@@ -68,6 +68,8 @@ export function explainSentenceChoice(
   }
   const answer = blank ? baseWordOf(blank, vocab, vocabByWord)?.card : undefined;
   const isPartner = answer ? verbPairsOf(answer, vocab).some((p) => p.id === base.id) : false;
+  // 정답과 소리만 같은 다른 한자 (会った 자리에 合った, 箸 자리에 橋) — 뜻으로 한자를 골라야 한다
+  const sameSound = !!answer && answer.id !== base.id && answer.word !== base.word && answer.reading === base.reading;
   return (
     <>
       <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
@@ -84,6 +86,9 @@ export function explainSentenceChoice(
           {" "}
           · <MixedScript text={conj.label} />
         </span>
+      )}
+      {sameSound && (
+        <span className="whitespace-nowrap text-[color:var(--fg-faint)]"> · 같은 소리</span>
       )}
       {isPartner && answer && (
         <span className="whitespace-nowrap text-[color:var(--fg-faint)]">

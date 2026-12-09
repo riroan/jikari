@@ -39,6 +39,12 @@ describe("explainSentenceChoice", () => {
     const { container } = render(<>{explainSentenceChoice(verbs, m, "{止|と}めた", "止まった")}</>);
     expect(container.textContent).toMatch(/· 짝 동사 〜を$/);
   });
+  it("marks a pick that only sounds like the blank (会った ↔ 合った)", () => {
+    const pair = [v("会う", "あう", "만나다", "godan"), v("合う", "あう", "맞다", "godan")];
+    const m = new Map(pair.map((c) => [c.word, c]));
+    const { container } = render(<>{explainSentenceChoice(pair, m, "{合|あ}った", "会った")}</>);
+    expect(container.textContent).toMatch(/· 같은 소리$/);
+  });
   it("returns null for words without a card", () => {
     expect(explainSentenceChoice(vocab, byWord, "泳いで")).toBeNull();
   });

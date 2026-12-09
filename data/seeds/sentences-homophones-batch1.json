@@ -1,0 +1,492 @@
+[
+  {
+    "id": "sh01",
+    "sentence": "友達に駅で＿＿＿。",
+    "sentenceRuby": "{友達|ともだち}に{駅|えき}で＿＿＿。",
+    "blank": "会った",
+    "blankRuby": "{会|あ}った",
+    "distractors": [
+      "合った",
+      "洗った",
+      "切った"
+    ],
+    "translation": "친구를 역에서 만났다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sh02",
+    "sentence": "このくつはサイズが＿＿＿。",
+    "sentenceRuby": "このくつはサイズが＿＿＿。",
+    "blank": "合わない",
+    "blankRuby": "{合|あ}わない",
+    "distractors": [
+      "会わない",
+      "書かない",
+      "飲まない"
+    ],
+    "translation": "이 신발은 사이즈가 맞지 않는다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh03",
+    "sentence": "答えが＿＿＿いるか確認してください。",
+    "sentenceRuby": "{答|こた}えが＿＿＿いるか{確認|かくにん}してください。",
+    "blank": "合って",
+    "blankRuby": "{合|あ}って",
+    "distractors": [
+      "会って",
+      "泳いで",
+      "笑って"
+    ],
+    "translation": "답이 맞는지 확인해 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh04",
+    "sentence": "部屋のドアが＿＿＿います。",
+    "sentenceRuby": "{部屋|へや}のドアが＿＿＿います。",
+    "blank": "開いて",
+    "blankRuby": "{開|あ}いて",
+    "distractors": [
+      "空いて",
+      "咲いて",
+      "泣いて"
+    ],
+    "translation": "방문이 열려 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh05",
+    "sentence": "この席は＿＿＿いますか。",
+    "sentenceRuby": "この{席|せき}は＿＿＿いますか。",
+    "blank": "空いて",
+    "blankRuby": "{空|あ}いて",
+    "distractors": [
+      "開いて",
+      "泣いて",
+      "降って"
+    ],
+    "translation": "이 자리는 비어 있습니까?",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh06",
+    "sentence": "今日はとても＿＿＿ですね。",
+    "sentenceRuby": "{今日|きょう}はとても＿＿＿ですね。",
+    "blank": "暑い",
+    "blankRuby": "{暑|あつ}い",
+    "distractors": [
+      "熱い",
+      "厚い",
+      "古い"
+    ],
+    "translation": "오늘은 아주 덥네요.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sh07",
+    "sentence": "このスープは＿＿＿から気をつけて。",
+    "sentenceRuby": "このスープは＿＿＿から{気|き}をつけて。",
+    "blank": "熱い",
+    "blankRuby": "{熱|あつ}い",
+    "distractors": [
+      "暑い",
+      "厚い",
+      "細い"
+    ],
+    "translation": "이 수프는 뜨거우니까 조심해.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sh08",
+    "sentence": "冬は＿＿＿コートを着ます。",
+    "sentenceRuby": "{冬|ふゆ}は＿＿＿コートを{着|き}ます。",
+    "blank": "厚い",
+    "blankRuby": "{厚|あつ}い",
+    "distractors": [
+      "暑い",
+      "熱い",
+      "若い"
+    ],
+    "translation": "겨울에는 두꺼운 코트를 입습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh09",
+    "sentence": "寒い日は＿＿＿スープが飲みたいです。",
+    "sentenceRuby": "{寒|さむ}い{日|ひ}は＿＿＿スープが{飲|の}みたいです。",
+    "blank": "温かい",
+    "blankRuby": "{温|あたた}かい",
+    "distractors": [
+      "暖かい",
+      "細い",
+      "若い"
+    ],
+    "translation": "추운 날에는 따끈한 수프가 먹고 싶어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh10",
+    "sentence": "今日は春のように＿＿＿です。",
+    "sentenceRuby": "{今日|きょう}は{春|はる}のように＿＿＿です。",
+    "blank": "暖かい",
+    "blankRuby": "{暖|あたた}かい",
+    "distractors": [
+      "温かい",
+      "細い",
+      "若い"
+    ],
+    "translation": "오늘은 봄처럼 따뜻합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh11",
+    "sentence": "信号が赤に＿＿＿。",
+    "sentenceRuby": "{信号|しんごう}が{赤|あか}に＿＿＿。",
+    "blank": "変わった",
+    "blankRuby": "{変|か}わった",
+    "distractors": [
+      "代わった",
+      "泳いだ",
+      "笑った"
+    ],
+    "translation": "신호가 빨간불로 바뀌었다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh12",
+    "sentence": "田中さんに＿＿＿、私が説明します。",
+    "sentenceRuby": "{田中|たなか}さんに＿＿＿、{私|わたし}が{説明|せつめい}します。",
+    "blank": "代わって",
+    "blankRuby": "{代|か}わって",
+    "distractors": [
+      "変わって",
+      "泳いで",
+      "咲いて"
+    ],
+    "translation": "다나카 씨 대신 제가 설명하겠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh13",
+    "sentence": "黒板の字をノートに＿＿＿。",
+    "sentenceRuby": "{黒板|こくばん}の{字|じ}をノートに＿＿＿。",
+    "blank": "写す",
+    "blankRuby": "{写|うつ}す",
+    "distractors": [
+      "映す",
+      "干す",
+      "消す"
+    ],
+    "translation": "칠판 글씨를 공책에 베껴 쓴다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh14",
+    "sentence": "鏡に顔を＿＿＿。",
+    "sentenceRuby": "{鏡|かがみ}に{顔|かお}を＿＿＿。",
+    "blank": "映す",
+    "blankRuby": "{映|うつ}す",
+    "distractors": [
+      "写す",
+      "干す",
+      "貸す"
+    ],
+    "translation": "거울에 얼굴을 비춘다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh15",
+    "sentence": "駅に＿＿＿ら、電話してください。",
+    "sentenceRuby": "{駅|えき}に＿＿＿ら、{電話|でんわ}してください。",
+    "blank": "着いた",
+    "blankRuby": "{着|つ}いた",
+    "distractors": [
+      "付いた",
+      "泣いた",
+      "咲いた"
+    ],
+    "translation": "역에 도착하면 전화해 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh16",
+    "sentence": "シャツにコーヒーが＿＿＿しまいました。",
+    "sentenceRuby": "シャツにコーヒーが＿＿＿しまいました。",
+    "blank": "付いて",
+    "blankRuby": "{付|つ}いて",
+    "distractors": [
+      "着いて",
+      "咲いて",
+      "泣いて"
+    ],
+    "translation": "셔츠에 커피가 묻어 버렸습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh17",
+    "sentence": "駅の前に新しい家が＿＿＿。",
+    "sentenceRuby": "{駅|えき}の{前|まえ}に{新|あたら}しい{家|いえ}が＿＿＿。",
+    "blank": "建った",
+    "blankRuby": "{建|た}った",
+    "distractors": [
+      "立った",
+      "泣いた",
+      "咲いた"
+    ],
+    "translation": "역 앞에 새 집이 지어졌다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh18",
+    "sentence": "バスの中でずっと＿＿＿いました。",
+    "sentenceRuby": "バスの{中|なか}でずっと＿＿＿いました。",
+    "blank": "立って",
+    "blankRuby": "{立|た}って",
+    "distractors": [
+      "建って",
+      "咲いて",
+      "降って"
+    ],
+    "translation": "버스 안에서 계속 서 있었습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sh19",
+    "sentence": "庭にきれいな＿＿＿が咲いています。",
+    "sentenceRuby": "{庭|にわ}にきれいな＿＿＿が{咲|さ}いています。",
+    "blank": "花",
+    "blankRuby": "{花|はな}",
+    "distractors": [
+      "鼻",
+      "歯",
+      "葉"
+    ],
+    "translation": "정원에 예쁜 꽃이 피어 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sh20",
+    "sentence": "風邪で＿＿＿がつまっています。",
+    "sentenceRuby": "{風邪|かぜ}で＿＿＿がつまっています。",
+    "blank": "鼻",
+    "blankRuby": "{鼻|はな}",
+    "distractors": [
+      "花",
+      "葉",
+      "木"
+    ],
+    "translation": "감기로 코가 막혀 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh21",
+    "sentence": "秋になると木の＿＿＿が赤くなります。",
+    "sentenceRuby": "{秋|あき}になると{木|き}の＿＿＿が{赤|あか}くなります。",
+    "blank": "葉",
+    "blankRuby": "{葉|は}",
+    "distractors": [
+      "歯",
+      "鼻",
+      "箸"
+    ],
+    "translation": "가을이 되면 나뭇잎이 빨개집니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh22",
+    "sentence": "寝る前に＿＿＿をみがきます。",
+    "sentenceRuby": "{寝|ね}る{前|まえ}に＿＿＿をみがきます。",
+    "blank": "歯",
+    "blankRuby": "{歯|は}",
+    "distractors": [
+      "葉",
+      "花",
+      "鼻"
+    ],
+    "translation": "자기 전에 이를 닦습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sh23",
+    "sentence": "＿＿＿でご飯を食べます。",
+    "sentenceRuby": "＿＿＿でご{飯|はん}を{食|た}べます。",
+    "blank": "箸",
+    "blankRuby": "{箸|はし}",
+    "distractors": [
+      "橋",
+      "紙",
+      "髪"
+    ],
+    "translation": "젓가락으로 밥을 먹습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh24",
+    "sentence": "川に大きな＿＿＿がかかっています。",
+    "sentenceRuby": "{川|かわ}に{大|おお}きな＿＿＿がかかっています。",
+    "blank": "橋",
+    "blankRuby": "{橋|はし}",
+    "distractors": [
+      "箸",
+      "紙",
+      "髪"
+    ],
+    "translation": "강에 큰 다리가 놓여 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh25",
+    "sentence": "美容院で＿＿＿を切ってもらいました。",
+    "sentenceRuby": "{美容院|びよういん}で＿＿＿を{切|き}ってもらいました。",
+    "blank": "髪",
+    "blankRuby": "{髪|かみ}",
+    "distractors": [
+      "紙",
+      "橋",
+      "箸"
+    ],
+    "translation": "미용실에서 머리를 잘랐습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh26",
+    "sentence": "この＿＿＿に名前を書いてください。",
+    "sentenceRuby": "この＿＿＿に{名前|なまえ}を{書|か}いてください。",
+    "blank": "紙",
+    "blankRuby": "{紙|かみ}",
+    "distractors": [
+      "髪",
+      "鼻",
+      "歯"
+    ],
+    "translation": "이 종이에 이름을 써 주세요.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sh27",
+    "sentence": "また話す＿＿＿があるといいですね。",
+    "sentenceRuby": "また{話|はな}す＿＿＿があるといいですね。",
+    "blank": "機会",
+    "blankRuby": "{機会|きかい}",
+    "distractors": [
+      "機械",
+      "時計",
+      "番号"
+    ],
+    "translation": "또 이야기할 기회가 있으면 좋겠네요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh28",
+    "sentence": "この＿＿＿は使い方が難しいです。",
+    "sentenceRuby": "この＿＿＿は{使|つか}い{方|かた}が{難|むずか}しいです。",
+    "blank": "機械",
+    "blankRuby": "{機械|きかい}",
+    "distractors": [
+      "機会",
+      "天気",
+      "季節"
+    ],
+    "translation": "이 기계는 사용법이 어렵습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh29",
+    "sentence": "テストは＿＿＿に簡単でした。",
+    "sentenceRuby": "テストは＿＿＿に{簡単|かんたん}でした。",
+    "blank": "意外",
+    "blankRuby": "{意外|いがい}",
+    "distractors": [
+      "以外",
+      "自信",
+      "記者"
+    ],
+    "translation": "시험은 의외로 쉬웠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh30",
+    "sentence": "私＿＿＿はみんな行きます。",
+    "sentenceRuby": "{私|わたし}＿＿＿はみんな{行|い}きます。",
+    "blank": "以外",
+    "blankRuby": "{以外|いがい}",
+    "distractors": [
+      "意外",
+      "自信",
+      "記者"
+    ],
+    "translation": "저 말고는 모두 갑니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh31",
+    "sentence": "時間は＿＿＿に教えてください。",
+    "sentenceRuby": "{時間|じかん}は＿＿＿に{教|おし}えてください。",
+    "blank": "正確",
+    "blankRuby": "{正確|せいかく}",
+    "distractors": [
+      "性格",
+      "記者",
+      "番号"
+    ],
+    "translation": "시간은 정확하게 알려 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh32",
+    "sentence": "彼は＿＿＿が明るいです。",
+    "sentenceRuby": "{彼|かれ}は＿＿＿が{明|あか}るいです。",
+    "blank": "性格",
+    "blankRuby": "{性格|せいかく}",
+    "distractors": [
+      "正確",
+      "番号",
+      "意見"
+    ],
+    "translation": "그는 성격이 밝습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh33",
+    "sentence": "試験には＿＿＿があります。",
+    "sentenceRuby": "{試験|しけん}には＿＿＿があります。",
+    "blank": "自信",
+    "blankRuby": "{自信|じしん}",
+    "distractors": [
+      "地震",
+      "記者",
+      "番号"
+    ],
+    "translation": "시험에는 자신이 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh34",
+    "sentence": "昨日の夜、大きな＿＿＿がありました。",
+    "sentenceRuby": "{昨日|きのう}の{夜|よる}、{大|おお}きな＿＿＿がありました。",
+    "blank": "地震",
+    "blankRuby": "{地震|じしん}",
+    "distractors": [
+      "自信",
+      "番号",
+      "記者"
+    ],
+    "translation": "어젯밤에 큰 지진이 있었습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh35",
+    "sentence": "＿＿＿が社長に質問しました。",
+    "sentenceRuby": "＿＿＿が{社長|しゃちょう}に{質問|しつもん}しました。",
+    "blank": "記者",
+    "blankRuby": "{記者|きしゃ}",
+    "distractors": [
+      "汽車",
+      "地震",
+      "番号"
+    ],
+    "translation": "기자가 사장에게 질문했습니다.",
+    "jlptLevel": 3
+  }
+]
