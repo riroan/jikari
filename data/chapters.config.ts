@@ -307,7 +307,10 @@ export const CHAPTERS: ChapterDef[] = [
       sentenceIds: [
         "sv01", "sv02", "sv03", "sv04", "sv05", "sv06", "sv07", "sv08", "sv09", "sv10", "sv11", "sv12",
         "sv13", "sv14", "sv15", "sv16", "sv17", "sv18", "sv19", "sv20", "sv21", "sv22", "sv23", "sv24",
-        "sv25", "sv26", "sv27", "sv28", "sv29", "sv30", "sv31", "sv32", "sv33", "sv34",
+        "sv25", "sv26", "sv27", "sv28", "sv29", "sv30", "sv31", "sv32", "sv33", "sv34", "sv35", "sv36",
+        "sv37", "sv38", "sv39", "sv40", "sv41", "sv42", "sv43", "sv44", "sv45", "sv46", "sv47", "sv48",
+        "sv49", "sv50", "sv51", "sv52", "sv53", "sv54", "sv55", "sv56", "sv57", "sv58", "sv59", "sv60",
+        "sv61", "sv62",
       ],
     },
   },
