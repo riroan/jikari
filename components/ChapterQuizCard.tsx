@@ -1,6 +1,7 @@
 "use client";
 
 import { QuizCard } from "@/components/QuizCard";
+import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { useCardsStore } from "@/lib/cards-store";
 import { ExpressionQuiz } from "@/components/ExpressionParts";
@@ -229,10 +230,23 @@ function SentenceSlot({
   seed,
   onResolved,
 }: Omit<ChapterQuizContext, "card" | "member"> & { card: SentenceCard }) {
+  const vocabByWord = useCardsStore((st) => st.vocabByWord);
   const choices = generateSentenceChoices(card, seed);
   const isParticle = card.category === "particle";
   return (
     <QuizCard
+      explainChoice={(choice) => {
+        // 고른 오답 단어의 읽기·뜻 (단어 카드에 있을 때)
+        const v = vocabByWord.get(stripMarkup(parseMarkup(choice)));
+        return v ? (
+          <>
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+              {v.word}
+            </span>{" "}
+            · {v.koreanMeanings[0]}
+          </>
+        ) : null;
+      }}
       memoKey={`sentence:${card.id}`}
       speak={card.sentence.replace("＿＿＿", card.blank)}
       question={
