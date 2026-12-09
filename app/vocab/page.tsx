@@ -22,7 +22,7 @@ import { useStudyAgain } from "@/lib/use-study-again";
 import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { relatedByKanji } from "@/lib/kanji-words";
 import { counterIrregulars } from "@/lib/counter-reading";
-import { verbPairsOf } from "@/lib/verb-pairs";
+import { particleFrame, verbPairsOf } from "@/lib/verb-pairs";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
@@ -535,6 +535,12 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
           <span className="flex flex-wrap gap-x-3 gap-y-1">
             {pairs.map((w) => (
               <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+                {/* 타동사는 〜を, 자동사는 〜が — 짝 안에서 무엇을 쓰는지가 요점 (窓が開く / 窓を開ける) */}
+                {particleFrame(w, card) && (
+                  <span lang="ja" className="text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                    {particleFrame(w, card)}
+                  </span>
+                )}
                 <Link
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
@@ -547,6 +553,14 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
                 <span data-answer className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
               </span>
             ))}
+            {particleFrame(card, pairs[0]) && (
+              <span className="whitespace-nowrap text-[color:var(--fg-faint)]">
+                이 말은{" "}
+                <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                  {particleFrame(card, pairs[0])}
+                </span>
+              </span>
+            )}
           </span>
         </div>
       )}

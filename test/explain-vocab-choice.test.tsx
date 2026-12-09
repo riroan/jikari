@@ -31,7 +31,7 @@ describe("explainVocabChoice", () => {
       { ...v("tomaru", "止まる", "とまる", "멈추다", "{止|と}まる"), verbGroup: "godan" },
       { ...v("tomeru", "止める", "とめる", "세우다", "{止|と}める"), verbGroup: "ichidan" },
     ] as VocabCard[];
-    expect(text(explainVocabChoice(verbs, verbs[0], "recall", "{止|と}める"))).toBe("止めるとめる → 세우다 · 짝 동사");
+    expect(text(explainVocabChoice(verbs, verbs[0], "recall", "{止|と}める"))).toBe("止めるとめる → 세우다 · 짝 동사 〜を");
     expect(text(explainVocabChoice(verbs, verbs[0], "recognition", "세우다"))).toContain("짝 동사");
   });
 });

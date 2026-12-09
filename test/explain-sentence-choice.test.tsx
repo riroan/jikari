@@ -32,7 +32,7 @@ describe("explainSentenceChoice", () => {
     ] as VocabCard[];
     const m = new Map(verbs.map((c) => [c.word, c]));
     const { container } = render(<>{explainSentenceChoice(verbs, m, "{止|と}めた", "止まった")}</>);
-    expect(container.textContent).toMatch(/· 짝 동사$/);
+    expect(container.textContent).toMatch(/· 짝 동사 〜を$/);
   });
   it("returns null for words without a card", () => {
     expect(explainSentenceChoice(vocab, byWord, "泳いで")).toBeNull();

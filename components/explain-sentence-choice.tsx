@@ -1,7 +1,7 @@
 import { MixedScript } from "@/components/MixedScript";
 import { counterReading } from "@/lib/counter-reading";
 import { baseWordOf } from "@/lib/base-word";
-import { verbPairsOf } from "@/lib/verb-pairs";
+import { particleFrame, verbPairsOf } from "@/lib/verb-pairs";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import type { VocabCard } from "@/lib/types";
 
@@ -55,7 +55,17 @@ export function explainSentenceChoice(
           · <MixedScript text={conj.label} />
         </span>
       )}
-      {isPartner && <span className="whitespace-nowrap text-[color:var(--fg-faint)]"> · 짝 동사</span>}
+      {isPartner && answer && (
+        <span className="whitespace-nowrap text-[color:var(--fg-faint)]">
+          {" "}· 짝 동사
+          {particleFrame(base, answer) && (
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
+              {" "}
+              {particleFrame(base, answer)}
+            </span>
+          )}
+        </span>
+      )}
     </>
   );
 }

@@ -78,3 +78,29 @@ export function pairedSurface(
   return { surface, ruby: inflectedRuby(pair, surface) ?? surface };
 }
 
+
+/*
+ * 짝의 타동사 쪽. 꼴로는 못 가린다 — 開ける는 타동사인데 焼ける는 자동사다.
+ * 둘 다 타동사인 짝(預かる/預ける, 見る/見せる)과 を를 쓰는 이동 자동사(道を渡る)는 넣지 않는다.
+ */
+const TRANSITIVE = new Set(
+  (
+    "決める 変える 通す 動かす 止める 戻す 直す 汚す 増やす 減らす 乗せる 温める 曲げる 折る 切る " +
+    "伝える 助ける 乾かす 下げる 回す 割る 倒す 冷ます 混ぜる 流す 隠す 外す 当てる 育てる 沸かす 焼く " +
+    "壊す 見つける 冷やす 届ける 残す 続ける 並べる 起こす 開ける 閉める 始める 集める 落とす"
+  ).split(" "),
+);
+
+/** 짝 안에서 이 동사가 타동사(〜を)인지 자동사(〜が)인지. 정해 둔 짝이 아니면 null. */
+export function transitivity(card: VocabCard, partner: VocabCard): "vt" | "vi" | null {
+  const a = TRANSITIVE.has(card.word);
+  const b = TRANSITIVE.has(partner.word);
+  if (a === b) return null;
+  return a ? "vt" : "vi";
+}
+
+/** 〜を / 〜が — 짝 동사 옆에 붙이는 조사 틀 */
+export function particleFrame(card: VocabCard, partner: VocabCard): "〜を" | "〜が" | null {
+  const t = transitivity(card, partner);
+  return t === "vt" ? "〜を" : t === "vi" ? "〜が" : null;
+}
