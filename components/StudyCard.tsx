@@ -20,6 +20,7 @@ import { useStore, type UndoSnapshot } from "@/lib/store";
 import { cardKey, previewKnownDays } from "@/lib/srs";
 import { toLocalDateKey } from "@/lib/heatmap";
 import { useLocalPref } from "@/lib/use-local-pref";
+import { speak as speakText } from "@/lib/tts";
 import type { CardMode } from "@/lib/types";
 
 export interface StudyGrade {
@@ -30,6 +31,9 @@ export interface StudyGrade {
 }
 
 const isOnOff = (r: string): r is "on" | "off" => r === "on" || r === "off";
+
+/** 설정 "공부 카드 자동 발음" (이 기기만). 카드가 바뀔 때마다 발음을 한 번 재생한다. */
+export const STUDY_AUTOPLAY_KEY = "jikari-study-autoplay";
 
 export function StudyCard({
   body,
@@ -120,6 +124,12 @@ export function StudyCard({
     setHistory((h) => h.slice(0, -1));
     onPrev();
   };
+
+  // 카드가 바뀔 때 발음 자동 재생 (설정에서 켰을 때). iOS는 첫 탭 이후부터 소리가 난다.
+  const [autoplay] = useLocalPref(STUDY_AUTOPLAY_KEY, "off", isOnOff);
+  useEffect(() => {
+    if (autoplay === "on" && speak) speakText(speak);
+  }, [autoplay, speak]);
 
   const icon =
     "inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[color:var(--fg-faint)] hover:text-[color:var(--fg)] transition-colors";
