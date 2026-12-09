@@ -59,3 +59,20 @@ export function counterReading(word: string): string | null {
   const n = kanjiNumber(m[1]);
   return n ? counted(n, m[2]) : null;
 }
+
+/**
+ * 단어 카드가 「수 + 조수사」(三冊, 一本, 何人)면 그 조수사의 1~10 중 소리가 바뀌는 것만:
+ * 本 → 1 いっぽん · 3 さんぼん · 6 ろっぽん · 8 はっぽん · 10 じゅっぽん. 규칙대로면 빼고, 없으면 null.
+ */
+export function counterIrregulars(word: string): { counter: string; items: { n: number; reading: string }[] } | null {
+  const m = word.match(/^(?:[一二三四五六七八九十]+|何)(.+)$/);
+  const readings = m && TABLE[m[1]];
+  if (!m || !readings) return null;
+  const five = readings[4];
+  const base = five?.startsWith("ご") ? five.slice(1) : null;
+  const items = readings
+    .map((reading, i) => ({ n: i + 1, reading }))
+    .filter(({ n, reading }) => !base || reading !== readNumber(n) + base);
+  if (m[1] === "歳") items.push({ n: 20, reading: "はたち" });
+  return items.length ? { counter: m[1], items } : null;
+}

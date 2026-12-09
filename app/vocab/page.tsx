@@ -21,6 +21,7 @@ import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { relatedByKanji } from "@/lib/kanji-words";
+import { counterIrregulars } from "@/lib/counter-reading";
 import { verbPairsOf } from "@/lib/verb-pairs";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
@@ -467,6 +468,7 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
   const basicForms = basicFormsOf(card);
   const vocab = useCardsStore((s) => s.vocab);
   const pairs = useMemo(() => verbPairsOf(card, vocab), [card, vocab]);
+  const counter = counterIrregulars(card.word);
   const related = useMemo(
     () => relatedByKanji(card, vocab).filter((w) => !pairs.includes(w)),
     [card, vocab, pairs],
@@ -543,6 +545,27 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
                   {w.word}
                 </Link>
                 <span data-answer className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
+              </span>
+            ))}
+          </span>
+        </div>
+      )}
+      {counter && (
+        // 조수사는 1~10 중 소리가 바뀌는 수만 외우면 된다 (本: いっぽん · さんぼん · ろっぽん …)
+        <div data-answer className="-mt-2 flex items-baseline gap-2.5 text-caption">
+          <span className="shrink-0 text-[color:var(--fg-faint)]">
+            조수사{" "}
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              {counter.counter}
+            </span>
+          </span>
+          <span className="flex flex-wrap gap-x-3 gap-y-1">
+            {counter.items.map(({ n, reading }) => (
+              <span key={n} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+                <span className="tabular-nums text-[color:var(--fg-faint)]">{n}</span>
+                <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                  {reading}
+                </span>
               </span>
             ))}
           </span>

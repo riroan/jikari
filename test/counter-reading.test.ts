@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { counterReading, kanjiNumber } from "@/lib/counter-reading";
+import { counterIrregulars, counterReading, kanjiNumber } from "@/lib/counter-reading";
 
 describe("kanjiNumber", () => {
   it("parses kanji numerals", () => {
@@ -36,5 +36,20 @@ describe("counterReading", () => {
     expect(counterReading("三日")).toBeNull();
     expect(counterReading("景色")).toBeNull();
     expect(counterReading("百冊")).toBeNull();
+  });
+});
+
+describe("counterIrregulars", () => {
+  it("lists only the sound-changed counts", () => {
+    expect(counterIrregulars("三本")?.items.map((i) => `${i.n}${i.reading}`)).toEqual([
+      "1いっぽん", "3さんぼん", "6ろっぽん", "8はっぽん", "10じゅっぽん",
+    ]);
+    expect(counterIrregulars("二十歳")?.items.at(-1)).toEqual({ n: 20, reading: "はたち" });
+    expect(counterIrregulars("何人")?.items.map((i) => i.reading)).toEqual(["ひとり", "ふたり", "よにん"]);
+  });
+  it("is null for regular counters and non-counters", () => {
+    expect(counterIrregulars("一台")).toBeNull();
+    expect(counterIrregulars("景色")).toBeNull();
+    expect(counterIrregulars("三")).toBeNull();
   });
 });
