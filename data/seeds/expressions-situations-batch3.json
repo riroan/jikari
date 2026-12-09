@@ -138,9 +138,9 @@
     "id": "e223",
     "situation_ko": "외근에서 회사로 돌아왔을 때",
     "expression_jp": "ただいま戻りました。",
-    "register": "humble",
+    "register": "polite",
     "translation_ko": "다녀왔습니다.",
-    "note_ko": "회사에서는 「ただいま」만 말하지 않고 이렇게",
+    "note_ko": "회사에서는 「ただいま」만 말하지 않고 이렇게. 「ただいま」는 여기서 '지금 막'이라는 뜻",
     "ruby": "ただいま{戻|もど}りました。"
   },
   {
