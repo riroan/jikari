@@ -532,6 +532,14 @@ UPDATE sentence_cards
   WHERE id = 's79';
 
 UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('提出', '検査', '通訳')
+  WHERE id = 's1047';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('秒', '門', '坂')
+  WHERE id = 's887';
+
+UPDATE sentence_cards
   SET distractors = JSON_ARRAY('天気', '理由', '電話')
   WHERE id = 's110';
 
