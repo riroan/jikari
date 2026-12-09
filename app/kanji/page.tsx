@@ -23,6 +23,7 @@ import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@
 import { pickMode } from "@/lib/srs";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
 import { normalizeJapanese } from "@/lib/normalize";
+import { explainKanjiReading } from "@/lib/kanji-reading-explain";
 import { wordsWithKanji } from "@/lib/kanji-words";
 import { useKanjiMissExample } from "@/lib/use-miss-example";
 import type { KanjiCard, VocabCard } from "@/lib/types";
@@ -349,19 +350,24 @@ function KanjiQuiz({
       subtitle={qType === "on" ? "音読み" : "訓読み"}
       input={input}
       explainChoice={(choice) => {
-        // 고른 읽기는 어느 한자의 읽기인지 (최대 3자) — 비슷한 소리를 구별하는 단서.
-        const owners = allKanji
-          .filter((k) => k.id !== card.id && (qType === "on" ? k.onReadings : k.kunReadings).includes(choice))
-          .slice(0, 3)
-          .map((k) => k.kanji);
-        return owners.length ? (
+        // 이 한자의 다른 종류 읽기면 짚어 주고 (음독 자리에 훈독), 아니면 그렇게 읽는 다른 한자 (최대 3자).
+        const note = explainKanjiReading(allKanji, card, qType, choice);
+        if (!note) return null;
+        return (
           <>
-            {choice} →{" "}
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
-              {owners.join("・")}
-            </span>
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>{choice}</span>
+            {note.kind === "other-type" ? (
+              <> — 이 한자의 {note.label}이에요</>
+            ) : (
+              <>
+                {" "}→{" "}
+                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+                  {note.kanji.join("・")}
+                </span>
+              </>
+            )}
           </>
-        ) : null;
+        );
       }}
       back={<KanjiBack card={card} />}
       onResolved={(correct, wrongPick) => {
