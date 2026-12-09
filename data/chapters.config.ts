@@ -332,6 +332,7 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-kata",
         "pattern-te-iru",
         "pattern-to-omou",
+        "pattern-to-iu",
         "pattern-nakereba-naranai",
         "pattern-naide-kudasai",
         "pattern-hou-ga-ii",
