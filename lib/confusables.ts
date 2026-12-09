@@ -151,6 +151,10 @@ export const CONFUSABLES: ConfusablePair[] = [
     { ref: "pattern-koto-ga-aru-sometimes", label: "〜ることがある", diff: "사전형 + ことがある. 가끔 그럴 때가 있다 (빈도).", jp: "朝ごはんを食べない[[ことがある]]。", ko: "아침을 안 먹을 때가 있다." },
     { ref: "pattern-koto-ga-aru", label: "〜たことがある", diff: "た형 + ことがある. 해 본 적이 있다 (경험).", jp: "富士山に登った[[ことがある]]。", ko: "후지산에 올라간 적이 있다." },
   ),
+  g(
+    { ref: "pattern-tara-ii", label: "〜たらいい", diff: "방법·조언을 묻고 답하는 회화의 기본형. 「どうしたらいい？」", jp: "どう行っ[[たらいい]]ですか。", ko: "어떻게 가면 되나요?" },
+    { ref: "pattern-ba-ii", label: "〜ばいい", diff: "뜻은 거의 같지만 '그것만 하면 된다'는 조건 쪽에 힘이 실린다.", jp: "ボタンを押せ[[ばいい]]です。", ko: "버튼만 누르면 돼요." },
+  ),
   // ---- particles (keyed by blanked particle) ----
   p(
     { ref: "は", label: "は", diff: "이미 화제가 된 것. '~은/는', 다른 것과 대비.", jp: "田中さん[[は]]学生です。", ko: "다나카 씨는 학생이에요." },
