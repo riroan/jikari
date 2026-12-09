@@ -1,5 +1,6 @@
 import type { VocabCard } from "@/lib/types";
 import type { VocabDirection } from "@/lib/data";
+import { normalizeJapanese } from "@/lib/normalize";
 
 /**
  * 틀린 선지가 실제로 어떤 단어인지: 뜻 선지면 그 뜻의 단어, 단어 선지면 그 단어의 뜻,
@@ -27,11 +28,15 @@ export function explainVocabChoice(
     const v = vocab.find((x) => x.id !== card.id && x.koreanMeanings.includes(choice));
     return v ? <>{choice} → {jp(v)}</> : null;
   }
+  // 선지는 원문 그대로, 타이핑은 가나로 정규화해서 비교 (カタカナ로 쳐도 같은 단어).
+  const kana = normalizeJapanese(choice);
   if (direction === "reading") {
-    const v = vocab.find((x) => x.id !== card.id && x.reading === choice);
+    const v = vocab.find((x) => x.id !== card.id && (x.reading === choice || normalizeJapanese(x.reading) === kana));
     return v ? <>{jp(v)} · {v.koreanMeanings[0]}</> : null;
   }
-  const v = vocab.find((x) => x.id !== card.id && (x.ruby ?? x.word) === choice);
+  const v = vocab.find(
+    (x) => x.id !== card.id && ((x.ruby ?? x.word) === choice || x.word === choice || normalizeJapanese(x.reading) === kana),
+  );
   return v ? <>{jp(v)} → {v.koreanMeanings[0]}</> : null;
 }
 
