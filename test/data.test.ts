@@ -690,6 +690,12 @@ describe("sentence seeds", () => {
     }
   });
 
+  // 빈칸 정답은 단어 공부 카드의 예문에도 채워져 나온다 — 루비가 없으면 그 자리만 후리가나가 빠진다.
+  test("한자가 든 빈칸은 blankRuby가 있다", () => {
+    const bare = files.flatMap((f) => load(f).filter((c) => /[一-鿿]/.test(c.blank) && !c.blankRuby).map((c) => `${f} ${c.id}`));
+    expect(bare).toEqual([]);
+  });
+
   test("ruby를 벗기면 원문과 같다", () => {
     for (const f of files) {
       for (const c of load(f)) {
