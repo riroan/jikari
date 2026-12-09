@@ -5,9 +5,25 @@ import { ModePageShell } from "@/components/ModePageShell";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useCardsStore } from "@/lib/cards-store";
+import { useLocalPref } from "@/lib/use-local-pref";
 import { SUBJECT_LABEL, buildIndex, search, type SearchEntry, type SearchSource } from "@/lib/search";
 
 const PAGE = 30;
+
+/** 최근 검색어: 결과를 펼쳐 본 검색만 남긴다 (기기에만, 최대 RECENT_CAP개). */
+const RECENT_KEY = "jikari-search-recent";
+const RECENT_CAP = 8;
+const isRecentJson = (raw: string): raw is string => {
+  try {
+    return Array.isArray(JSON.parse(raw));
+  } catch {
+    return false;
+  }
+};
+const parseRecent = (raw: string): string[] =>
+  (JSON.parse(raw) as unknown[])
+    .filter((x): x is string => typeof x === "string" && x.length <= 40)
+    .slice(0, RECENT_CAP);
 
 let cache: { src: SearchSource; idx: SearchEntry[] } | null = null;
 function cachedIndex(src: SearchSource) {
@@ -33,6 +49,14 @@ export default function SearchPage() {
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
+  // useLocalPref: 서버 렌더에선 빈 목록, 마운트 뒤 기기 값 (hydration 불일치 없음).
+  const [recentRaw, setRecentRaw] = useLocalPref<string>(RECENT_KEY, "[]", isRecentJson);
+  const recent = useMemo(() => parseRecent(recentRaw), [recentRaw]);
+  const remember = (q: string) => {
+    const t = q.trim();
+    if (!t) return;
+    setRecentRaw(JSON.stringify([t, ...recent.filter((x) => x !== t)].slice(0, RECENT_CAP)));
+  };
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -63,8 +87,11 @@ export default function SearchPage() {
       />
       {!trimmed && (
         <div className="pt-3">
+          {recent.length > 0 && (
+            <p className="text-tiny tracking-label text-[color:var(--fg-faint)]">최근</p>
+          )}
           <div className="flex flex-wrap gap-x-5">
-            {["たべる", "taberu", "먹다"].map((ex) => (
+            {(recent.length > 0 ? recent : ["たべる", "taberu", "먹다"]).map((ex) => (
               <button
                 key={ex}
                 type="button"
@@ -89,7 +116,15 @@ export default function SearchPage() {
       )}
       <ul>
         {hits.map((h) => (
-          <Row key={h.key} e={h} open={open === h.key} onToggle={() => setOpen(open === h.key ? null : h.key)} />
+          <Row
+            key={h.key}
+            e={h}
+            open={open === h.key}
+            onToggle={() => {
+              if (open !== h.key) remember(trimmed);
+              setOpen(open === h.key ? null : h.key);
+            }}
+          />
         ))}
       </ul>
       {total > hits.length && (
