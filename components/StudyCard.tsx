@@ -229,6 +229,7 @@ export function StudyCard({
               onClick={() => judge(false)}
               className="min-h-[56px] rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-body text-[color:var(--fg)] active:opacity-80 transition-opacity"
             >
+              <span className="hidden lg:inline mr-2 text-tiny tabular-nums text-[color:var(--fg-faint)]">1</span>
               다시 학습
             </button>
             <button
@@ -236,7 +237,10 @@ export function StudyCard({
               onClick={() => judge(true)}
               className="min-h-[56px] rounded-sm bg-[color:var(--fg)] text-[color:var(--bg)] flex flex-col items-center justify-center active:opacity-80 transition-opacity"
             >
-              <span className="text-body font-semibold">알고있음</span>
+              <span className="text-body font-semibold">
+                <span className="hidden lg:inline mr-2 text-tiny tabular-nums opacity-60">2</span>
+                알고있음
+              </span>
               <span className="text-tiny opacity-80 tabular-nums">{knownDays}일 후 복습</span>
             </button>
           </div>
