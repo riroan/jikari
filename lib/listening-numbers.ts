@@ -75,7 +75,7 @@ export function readDay(d: number): string {
 
 export const readDate = (mo: number, d: number) => MONTHS[mo] + readDay(d);
 
-const COUNTERS: Record<string, { ko: string; readings: string[] }> = {
+export const COUNTERS: Record<string, { ko: string; readings: string[] }> = {
   本: { ko: "길쭉한 것 (병·연필)", readings: ["いっぽん", "にほん", "さんぼん", "よんほん", "ごほん", "ろっぽん", "ななほん", "はっぽん", "きゅうほん", "じゅっぽん"] },
   匹: { ko: "작은 동물", readings: ["いっぴき", "にひき", "さんびき", "よんひき", "ごひき", "ろっぴき", "ななひき", "はっぴき", "きゅうひき", "じゅっぴき"] },
   杯: { ko: "잔·그릇", readings: ["いっぱい", "にはい", "さんばい", "よんはい", "ごはい", "ろっぱい", "ななはい", "はっぱい", "きゅうはい", "じゅっぱい"] },

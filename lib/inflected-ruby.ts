@@ -5,8 +5,11 @@ import type { VocabCard } from "./types";
  * 꼴이 카드의 한자 부분으로 시작하지 않으면(가나 표기 등) null.
  */
 export function inflectedRuby(card: VocabCard, surface: string): string | null {
-  const head = card.ruby?.match(/^(?:\{[^}]+\})+/)?.[0];
-  const lead = head?.replace(/\{([^|}]+)\|[^}]*\}/g, "$1");
-  if (!head || !lead || !surface.startsWith(lead)) return null;
+  const end = card.ruby?.lastIndexOf("}") ?? -1;
+  if (end < 0) return null;
+  // 마지막 루비 묶음까지: {召|め}し{上|あ}がる → {召|め}し{上|あ}
+  const head = card.ruby!.slice(0, end + 1);
+  const lead = head.replace(/\{([^|}]+)\|[^}]*\}/g, "$1");
+  if (!surface.startsWith(lead)) return null;
   return head + surface.slice(lead.length);
 }
