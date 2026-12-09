@@ -1009,3 +1009,22 @@ describe("영어 뜻이 겹치는 유의어는 선지에서 제외", () => {
     }
   });
 });
+
+describe("읽기 → 한자 선지", () => {
+  test("같은 읽기를 가진 다른 한자는 오답에서 빠지고, 정답 포함 4개", async () => {
+    const { generateKanjiFromReadingChoices } = await import("@/lib/data");
+    const k = (id: string, on: string[], kun: string[] = [], lvl = 5) =>
+      ({ id, kanji: id, onReadings: on, kunReadings: kun, jlptLevel: lvl, koreanMeaning: "", koreanSound: [], koreanHanja: id }) as unknown as KanjiCard;
+    const gold = k("金", ["きん", "こん"], ["かね"]);
+    const deck = [gold, k("近", ["きん"]), k("勤", ["きん"]), k("木", ["もく"]), k("月", ["げつ"]), k("火", ["か"]), k("水", ["すい"]), k("土", ["ど"])];
+    useCardsStore.setState({ kanji: deck });
+    for (let seed = 0; seed < 30; seed++) {
+      const { correct, choices } = generateKanjiFromReadingChoices(gold, "きん", seed);
+      expect(correct).toBe("金");
+      expect(choices).toHaveLength(4);
+      expect(choices).toContain("金");
+      expect(choices).not.toContain("近");
+      expect(choices).not.toContain("勤");
+    }
+  });
+});

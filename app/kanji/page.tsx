@@ -14,7 +14,7 @@ import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
-import { generateKanjiChoices, getKanji } from "@/lib/data";
+import { generateKanjiChoices, generateKanjiFromReadingChoices, getKanji, hashSeed } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
@@ -222,6 +222,36 @@ function KanjiQuiz({
       : "kun";
 
   const readings = qType === "on" ? card.onReadings : card.kunReadings;
+  // 익숙한 카드(3단계 이상)는 넷 중 하나꼴로 반대 방향: 읽기를 보고 한자 고르기 (항상 4지선다).
+  const box = useStore((s) => s.getBox("kanji", card.id));
+  const fromReading = box >= 3 && readings.length > 0 && hashSeed(card.id, seed) % 4 === 0;
+  if (fromReading) {
+    const { choices, correct } = generateKanjiFromReadingChoices(card, readings[0], seed);
+    return (
+      <QuizCard
+        memoKey={`kanji:${card.id}`}
+        missExample={missExample}
+        question={
+          <div className="flex items-baseline gap-3">
+            <span className="text-caption tracking-label text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              {qType === "on" ? "音" : "訓"}
+            </span>
+            <span lang="ja" className="text-[44px] leading-tight font-medium text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+              {readings[0]}
+            </span>
+          </div>
+        }
+        subtitle="이 읽기의 한자는?"
+        input={{ mode: "choice", choices, correct, choiceFontFamily: "var(--font-jp-serif)" }}
+        back={<KanjiBack card={card} />}
+        onResolved={(correct, wrongPick) => {
+          settleConfusion(`kanji-r:${card.id}`, correct, wrongPick);
+          onResolved(correct, "choice");
+        }}
+        minQuestionHeight={0}
+      />
+    );
+  }
   const input =
     answerMode === "choice"
       ? (() => {
