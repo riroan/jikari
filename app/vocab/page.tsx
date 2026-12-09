@@ -23,6 +23,7 @@ import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { relatedByKanji } from "@/lib/kanji-words";
 import { counterIrregulars } from "@/lib/counter-reading";
 import { particleFrame, verbPairsOf } from "@/lib/verb-pairs";
+import { homophonesOf } from "@/lib/homophones";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
@@ -468,10 +469,11 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
   const basicForms = basicFormsOf(card);
   const vocab = useCardsStore((s) => s.vocab);
   const pairs = useMemo(() => verbPairsOf(card, vocab), [card, vocab]);
+  const homophones = useMemo(() => homophonesOf(card, vocab), [card, vocab]);
   const counter = counterIrregulars(card.word);
   const related = useMemo(
-    () => relatedByKanji(card, vocab).filter((w) => !pairs.includes(w)),
-    [card, vocab, pairs],
+    () => relatedByKanji(card, vocab).filter((w) => !pairs.includes(w) && !homophones.some((h) => h.word === w.word)),
+    [card, vocab, pairs, homophones],
   );
   const sentences = useCardsStore((s) => s.sentences);
   const expressions = useCardsStore((s) => s.expressions);
@@ -561,6 +563,28 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
                 </span>
               </span>
             )}
+          </span>
+        </div>
+      )}
+      {homophones.length > 0 && (
+        // 같은 소리 다른 단어 (暑い · 熱い · 厚い) — 들어서는 못 가르고 쓸 때는 한자를 골라야 한다
+        <div className="-mt-2 flex items-baseline gap-2.5 text-caption" data-testid="homophones">
+          <span className="shrink-0 text-[color:var(--fg-faint)]">같은 소리</span>
+          <span className="flex flex-wrap gap-x-3 gap-y-1">
+            {homophones.map((w) => (
+              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+                <Link
+                  href={`/search?q=${encodeURIComponent(w.word)}`}
+                  onClick={(e) => e.stopPropagation()}
+                  lang="ja"
+                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  style={{ fontFamily: "var(--font-jp-serif)" }}
+                >
+                  {w.word}
+                </Link>
+                <span data-answer className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
+              </span>
+            ))}
           </span>
         </div>
       )}
