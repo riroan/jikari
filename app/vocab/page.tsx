@@ -443,9 +443,16 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
         <div data-answer className="-mt-2 flex flex-wrap gap-x-3 gap-y-1 text-caption text-[color:var(--fg-soft)]">
           {kanjiGloss.map((g) => (
             <span key={g.ch} className="inline-flex items-baseline gap-1">
-              <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              {/* 누르면 그 한자로 검색 (한자 카드·그 한자를 쓰는 단어) */}
+              <Link
+                href={`/search?q=${encodeURIComponent(g.ch)}`}
+                onClick={(e) => e.stopPropagation()}
+                lang="ja"
+                className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                style={{ fontFamily: "var(--font-jp-serif)" }}
+              >
                 {g.ch}
-              </span>
+              </Link>
               <span>{g.gloss}</span>
             </span>
           ))}
