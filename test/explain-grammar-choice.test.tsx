@@ -21,6 +21,15 @@ describe("explainGrammarChoice", () => {
     const { container } = render(<>{explainGrammarChoice(all, all[0], "ので")}</>);
     expect(container.textContent).toMatch(/^ので ~\(이\)라서/);
   });
+  it("lists at most two patterns that contain a bare core", () => {
+    const set = [
+      pattern("x", "〜たばかり", "막 ~함"), pattern("y", "〜てばかりいる", "~만 함"),
+      pattern("c1", "〜ことができる", "가능"), pattern("c2", "〜ことにする", "결정"), pattern("c3", "〜ことになる", "결과"),
+    ];
+    const { container } = render(<>{explainGrammarChoice(set, set[2], "ばかりです")}</>);
+    expect(container.textContent).toBe("〜たばかり · 막 ~함 / 〜てばかりいる · ~만 함");
+    expect(explainGrammarChoice(set, set[0], "ことです")).toBeNull();
+  });
   it("explains a particle choice", () => {
     const { container } = render(<>{explainParticleChoice("を")}</>);
     expect(container.textContent).toMatch(/^を /);

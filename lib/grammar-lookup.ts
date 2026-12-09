@@ -146,3 +146,19 @@ export function patternIndexFor(cards: readonly GrammarCard[]): Map<string, Gram
   }
   return index;
 }
+
+/**
+ * 끝 맞춤으로 못 찾은 선지의 핵심이 들어 있는 문형들 (ばかり → 〜たばかり · 〜てばかりいる).
+ * 두 개까지만 — 더 많으면(こと → 〜ことができる·〜ことにする…) 설명이 되지 않는다.
+ */
+export function patternsContaining(
+  index: ReadonlyMap<string, GrammarPatternCard>,
+  choice: string,
+): GrammarPatternCard[] {
+  const found = new Map<string, GrammarPatternCard>();
+  for (const cand of plainEndings(normalize(choice))) {
+    if (cand.length < 2) continue;
+    for (const [key, card] of index) if (key !== cand && key.includes(cand)) found.set(card.id, card);
+  }
+  return found.size <= 2 ? [...found.values()] : [];
+}

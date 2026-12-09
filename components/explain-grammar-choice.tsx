@@ -1,6 +1,6 @@
 import { JpNote } from "@/components/JpNote";
 import type { GrammarCard } from "@/lib/types";
-import { lookupPattern, patternIndexFor } from "@/lib/grammar-lookup";
+import { lookupPattern, patternIndexFor, patternsContaining } from "@/lib/grammar-lookup";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 
 const jp = { fontFamily: "var(--font-jp-sans)" } as const;
@@ -45,5 +45,19 @@ export function explainGrammarChoice(
     ) : null;
   }
   // 문형이 아닌 조사 선지 (〜までに 자리에 まで, 〜から 자리에 ので)
-  return explainParticleChoice(choice);
+  const particle = explainParticleChoice(choice);
+  if (particle) return particle;
+  // 핵심만 남은 선지 (ばかりです → 〜たばかり / 〜てばかりいる)
+  const near = patternsContaining(patternIndexFor(all), choice).filter((p) => p.id !== card.id);
+  return near.length ? (
+    <>
+      {near.map((p, i) => (
+        <span key={p.id}>
+          {i > 0 && " / "}
+          <span lang="ja" style={jp} className="text-[color:var(--fg)]">{p.pattern}</span>
+          {" "}· <JpNote text={p.meaningKo} />
+        </span>
+      ))}
+    </>
+  ) : null;
 }
