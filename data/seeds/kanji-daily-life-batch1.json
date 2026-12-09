@@ -1,1 +1,377 @@
-[{"id": "僕", "kanji": "僕", "onReadings": ["ぼく"], "kunReadings": [], "meanings": ["I (male)"], "jlptLevel": 3, "koreanHanja": "僕", "koreanSound": ["복"], "koreanMeaning": "종"}, {"id": "俺", "kanji": "俺", "onReadings": [], "kunReadings": ["おれ"], "meanings": ["I (rough male)"], "jlptLevel": 3, "koreanHanja": "俺", "koreanSound": ["엄"], "koreanMeaning": "나"}, {"id": "皆", "kanji": "皆", "onReadings": ["かい"], "kunReadings": ["みな"], "meanings": ["all, everyone"], "jlptLevel": 3, "koreanHanja": "皆", "koreanSound": ["개"], "koreanMeaning": "다"}, {"id": "鍋", "kanji": "鍋", "onReadings": [], "kunReadings": ["なべ"], "meanings": ["pot"], "jlptLevel": 3, "koreanHanja": "鍋", "koreanSound": ["과"], "koreanMeaning": "노구솥"}, {"id": "缶", "kanji": "缶", "onReadings": ["かん"], "kunReadings": [], "meanings": ["can"], "jlptLevel": 3, "koreanHanja": "罐", "koreanSound": ["관"], "koreanMeaning": "두레박"}, {"id": "瓶", "kanji": "瓶", "onReadings": ["びん"], "kunReadings": [], "meanings": ["bottle"], "jlptLevel": 3, "koreanHanja": "甁", "koreanSound": ["병"], "koreanMeaning": "병"}, {"id": "汗", "kanji": "汗", "onReadings": ["かん"], "kunReadings": ["あせ"], "meanings": ["sweat"], "jlptLevel": 3, "koreanHanja": "汗", "koreanSound": ["한"], "koreanMeaning": "땀"}, {"id": "腰", "kanji": "腰", "onReadings": ["よう"], "kunReadings": ["こし"], "meanings": ["lower back"], "jlptLevel": 3, "koreanHanja": "腰", "koreanSound": ["요"], "koreanMeaning": "허리"}, {"id": "爪", "kanji": "爪", "onReadings": [], "kunReadings": ["つめ"], "meanings": ["nail, claw"], "jlptLevel": 3, "koreanHanja": "爪", "koreanSound": ["조"], "koreanMeaning": "손톱"}, {"id": "膝", "kanji": "膝", "onReadings": [], "kunReadings": ["ひざ"], "meanings": ["knee"], "jlptLevel": 3, "koreanHanja": "膝", "koreanSound": ["슬"], "koreanMeaning": "무릎"}, {"id": "湿", "kanji": "湿", "onReadings": ["しつ"], "kunReadings": ["しめる"], "meanings": ["damp"], "jlptLevel": 3, "koreanHanja": "濕", "koreanSound": ["습"], "koreanMeaning": "젖을"}, {"id": "悩", "kanji": "悩", "onReadings": ["のう"], "kunReadings": ["なやむ"], "meanings": ["worry"], "jlptLevel": 3, "koreanHanja": "惱", "koreanSound": ["뇌"], "koreanMeaning": "번뇌할"}, {"id": "麺", "kanji": "麺", "onReadings": ["めん"], "kunReadings": [], "meanings": ["noodles"], "jlptLevel": 3, "koreanHanja": "麵", "koreanSound": ["면"], "koreanMeaning": "국수"}, {"id": "畳", "kanji": "畳", "onReadings": ["じょう"], "kunReadings": ["たたむ", "たたみ"], "meanings": ["tatami, fold"], "jlptLevel": 3, "koreanHanja": "疊", "koreanSound": ["첩"], "koreanMeaning": "겹쳐질"}, {"id": "扉", "kanji": "扉", "onReadings": ["ひ"], "kunReadings": ["とびら"], "meanings": ["door"], "jlptLevel": 3, "koreanHanja": "扉", "koreanSound": ["비"], "koreanMeaning": "문짝"}, {"id": "床", "kanji": "床", "onReadings": ["しょう"], "kunReadings": ["とこ", "ゆか"], "meanings": ["floor, bed"], "jlptLevel": 3, "koreanHanja": "床", "koreanSound": ["상"], "koreanMeaning": "평상"}, {"id": "壁", "kanji": "壁", "onReadings": ["へき"], "kunReadings": ["かべ"], "meanings": ["wall"], "jlptLevel": 3, "koreanHanja": "壁", "koreanSound": ["벽"], "koreanMeaning": "벽"}, {"id": "棚", "kanji": "棚", "onReadings": [], "kunReadings": ["たな"], "meanings": ["shelf"], "jlptLevel": 3, "koreanHanja": "棚", "koreanSound": ["붕"], "koreanMeaning": "시렁"}, {"id": "贈", "kanji": "贈", "onReadings": ["ぞう"], "kunReadings": ["おくる"], "meanings": ["give, present"], "jlptLevel": 3, "koreanHanja": "贈", "koreanSound": ["증"], "koreanMeaning": "줄"}, {"id": "嫁", "kanji": "嫁", "onReadings": ["か"], "kunReadings": ["よめ", "とつぐ"], "meanings": ["bride, marry into"], "jlptLevel": 3, "koreanHanja": "嫁", "koreanSound": ["가"], "koreanMeaning": "시집갈"}]
+[
+  {
+    "id": "僕",
+    "kanji": "僕",
+    "onReadings": [
+      "ぼく"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "I (male)"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "僕",
+    "koreanSound": [
+      "복"
+    ],
+    "koreanMeaning": "종"
+  },
+  {
+    "id": "俺",
+    "kanji": "俺",
+    "onReadings": [],
+    "kunReadings": [
+      "おれ"
+    ],
+    "meanings": [
+      "I (rough male)"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "俺",
+    "koreanSound": [
+      "엄"
+    ],
+    "koreanMeaning": "나"
+  },
+  {
+    "id": "皆",
+    "kanji": "皆",
+    "onReadings": [
+      "かい"
+    ],
+    "kunReadings": [
+      "みな"
+    ],
+    "meanings": [
+      "all",
+      "everyone"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "皆",
+    "koreanSound": [
+      "개"
+    ],
+    "koreanMeaning": "다"
+  },
+  {
+    "id": "鍋",
+    "kanji": "鍋",
+    "onReadings": [],
+    "kunReadings": [
+      "なべ"
+    ],
+    "meanings": [
+      "pot"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "鍋",
+    "koreanSound": [
+      "과"
+    ],
+    "koreanMeaning": "노구솥"
+  },
+  {
+    "id": "缶",
+    "kanji": "缶",
+    "onReadings": [
+      "かん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "can"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "罐",
+    "koreanSound": [
+      "관"
+    ],
+    "koreanMeaning": "두레박"
+  },
+  {
+    "id": "瓶",
+    "kanji": "瓶",
+    "onReadings": [
+      "びん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "bottle"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "甁",
+    "koreanSound": [
+      "병"
+    ],
+    "koreanMeaning": "병"
+  },
+  {
+    "id": "汗",
+    "kanji": "汗",
+    "onReadings": [
+      "かん"
+    ],
+    "kunReadings": [
+      "あせ"
+    ],
+    "meanings": [
+      "sweat"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "汗",
+    "koreanSound": [
+      "한"
+    ],
+    "koreanMeaning": "땀"
+  },
+  {
+    "id": "腰",
+    "kanji": "腰",
+    "onReadings": [
+      "よう"
+    ],
+    "kunReadings": [
+      "こし"
+    ],
+    "meanings": [
+      "lower back"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "腰",
+    "koreanSound": [
+      "요"
+    ],
+    "koreanMeaning": "허리"
+  },
+  {
+    "id": "爪",
+    "kanji": "爪",
+    "onReadings": [],
+    "kunReadings": [
+      "つめ",
+      "つま"
+    ],
+    "meanings": [
+      "nail",
+      "claw"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "爪",
+    "koreanSound": [
+      "조"
+    ],
+    "koreanMeaning": "손톱"
+  },
+  {
+    "id": "膝",
+    "kanji": "膝",
+    "onReadings": [],
+    "kunReadings": [
+      "ひざ"
+    ],
+    "meanings": [
+      "knee"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "膝",
+    "koreanSound": [
+      "슬"
+    ],
+    "koreanMeaning": "무릎"
+  },
+  {
+    "id": "湿",
+    "kanji": "湿",
+    "onReadings": [
+      "しつ"
+    ],
+    "kunReadings": [
+      "しめる",
+      "しめす"
+    ],
+    "meanings": [
+      "damp"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "濕",
+    "koreanSound": [
+      "습"
+    ],
+    "koreanMeaning": "젖을"
+  },
+  {
+    "id": "悩",
+    "kanji": "悩",
+    "onReadings": [
+      "のう"
+    ],
+    "kunReadings": [
+      "なやむ",
+      "なやます"
+    ],
+    "meanings": [
+      "worry"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "惱",
+    "koreanSound": [
+      "뇌"
+    ],
+    "koreanMeaning": "번뇌할"
+  },
+  {
+    "id": "麺",
+    "kanji": "麺",
+    "onReadings": [
+      "めん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "noodles"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "麵",
+    "koreanSound": [
+      "면"
+    ],
+    "koreanMeaning": "국수"
+  },
+  {
+    "id": "畳",
+    "kanji": "畳",
+    "onReadings": [
+      "じょう"
+    ],
+    "kunReadings": [
+      "たたむ",
+      "たたみ"
+    ],
+    "meanings": [
+      "tatami",
+      "fold"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "疊",
+    "koreanSound": [
+      "첩"
+    ],
+    "koreanMeaning": "겹쳐질"
+  },
+  {
+    "id": "扉",
+    "kanji": "扉",
+    "onReadings": [
+      "ひ"
+    ],
+    "kunReadings": [
+      "とびら"
+    ],
+    "meanings": [
+      "door"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "扉",
+    "koreanSound": [
+      "비"
+    ],
+    "koreanMeaning": "사립문"
+  },
+  {
+    "id": "床",
+    "kanji": "床",
+    "onReadings": [
+      "しょう"
+    ],
+    "kunReadings": [
+      "とこ",
+      "ゆか"
+    ],
+    "meanings": [
+      "floor",
+      "bed"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "床",
+    "koreanSound": [
+      "상"
+    ],
+    "koreanMeaning": "평상"
+  },
+  {
+    "id": "壁",
+    "kanji": "壁",
+    "onReadings": [
+      "へき"
+    ],
+    "kunReadings": [
+      "かべ"
+    ],
+    "meanings": [
+      "wall"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "壁",
+    "koreanSound": [
+      "벽"
+    ],
+    "koreanMeaning": "벽"
+  },
+  {
+    "id": "棚",
+    "kanji": "棚",
+    "onReadings": [],
+    "kunReadings": [
+      "たな"
+    ],
+    "meanings": [
+      "shelf"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "棚",
+    "koreanSound": [
+      "붕"
+    ],
+    "koreanMeaning": "시렁"
+  },
+  {
+    "id": "贈",
+    "kanji": "贈",
+    "onReadings": [
+      "ぞう",
+      "そう"
+    ],
+    "kunReadings": [
+      "おくる"
+    ],
+    "meanings": [
+      "give",
+      "present"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "贈",
+    "koreanSound": [
+      "증"
+    ],
+    "koreanMeaning": "줄"
+  },
+  {
+    "id": "嫁",
+    "kanji": "嫁",
+    "onReadings": [
+      "か"
+    ],
+    "kunReadings": [
+      "よめ",
+      "とつぐ"
+    ],
+    "meanings": [
+      "bride",
+      "marry into"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "嫁",
+    "koreanSound": [
+      "가"
+    ],
+    "koreanMeaning": "시집갈"
+  }
+]

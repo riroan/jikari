@@ -1,0 +1,170 @@
+[
+ {
+  "id": "sl01",
+  "sentence": "暑くて、＿＿＿をたくさんかいた。",
+  "sentenceRuby": "{暑|あつ}くて、＿＿＿をたくさんかいた。",
+  "blank": "汗",
+  "blankRuby": "{汗|あせ}",
+  "distractors": [
+   "水",
+   "声",
+   "風"
+  ],
+  "translation": "더워서 땀을 많이 흘렸다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl02",
+  "sentence": "重い荷物を持って、＿＿＿が痛くなった。",
+  "sentenceRuby": "{重|おも}い{荷物|にもつ}を{持|も}って、＿＿＿が{痛|いた}くなった。",
+  "blank": "腰",
+  "blankRuby": "{腰|こし}",
+  "distractors": [
+   "髪",
+   "星",
+   "空"
+  ],
+  "translation": "무거운 짐을 들어서 허리가 아파졌다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl03",
+  "sentence": "本を＿＿＿に並べる。",
+  "sentenceRuby": "{本|ほん}を＿＿＿に{並|なら}べる。",
+  "blank": "棚",
+  "blankRuby": "{棚|たな}",
+  "distractors": [
+   "鍋",
+   "雪",
+   "海"
+  ],
+  "translation": "책을 선반에 늘어놓는다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl04",
+  "sentence": "ジュースの＿＿＿を開ける。",
+  "sentenceRuby": "ジュースの＿＿＿を{開|あ}ける。",
+  "blank": "缶",
+  "blankRuby": "{缶|かん}",
+  "distractors": [
+   "棚",
+   "橋",
+   "道"
+  ],
+  "translation": "주스 캔을 딴다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl05",
+  "sentence": "冬は家族で＿＿＿を食べる。",
+  "sentenceRuby": "{冬|ふゆ}は{家族|かぞく}で＿＿＿を{食|た}べる。",
+  "blank": "鍋",
+  "blankRuby": "{鍋|なべ}",
+  "distractors": [
+   "壁",
+   "窓",
+   "紙"
+  ],
+  "translation": "겨울에는 가족과 전골을 먹는다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl06",
+  "sentence": "＿＿＿の部屋で寝る。",
+  "sentenceRuby": "＿＿＿の{部屋|へや}で{寝|ね}る。",
+  "blank": "畳",
+  "blankRuby": "{畳|たたみ}",
+  "distractors": [
+   "汗",
+   "川",
+   "雨"
+  ],
+  "translation": "다다미방에서 잔다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl07",
+  "sentence": "将来のことで＿＿＿いる。",
+  "sentenceRuby": "{将来|しょうらい}のことで＿＿＿いる。",
+  "blank": "悩んで",
+  "blankRuby": "{悩|なや}んで",
+  "distractors": [
+   "飲んで",
+   "呼んで",
+   "泳いで"
+  ],
+  "translation": "장래 일로 고민하고 있다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl08",
+  "sentence": "母の日に花を＿＿＿。",
+  "sentenceRuby": "{母|はは}の{日|ひ}に{花|はな}を＿＿＿。",
+  "blank": "贈った",
+  "blankRuby": "{贈|おく}った",
+  "distractors": [
+   "座った",
+   "歩いた",
+   "走った"
+  ],
+  "translation": "어머니날에 꽃을 선물했다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl09",
+  "sentence": "＿＿＿が長くなったので切った。",
+  "sentenceRuby": "＿＿＿が{長|なが}くなったので{切|き}った。",
+  "blank": "爪",
+  "blankRuby": "{爪|つめ}",
+  "distractors": [
+   "膝",
+   "山",
+   "駅"
+  ],
+  "translation": "손톱이 길어져서 잘랐다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl10",
+  "sentence": "夏の日本は＿＿＿が多い。",
+  "sentenceRuby": "{夏|なつ}の{日本|にほん}は＿＿＿が{多|おお}い。",
+  "blank": "湿気",
+  "blankRuby": "{湿気|しっけ}",
+  "distractors": [
+   "扉",
+   "耳",
+   "箱"
+  ],
+  "translation": "여름의 일본은 습기가 많다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl11",
+  "sentence": "＿＿＿、こんにちは。",
+  "sentenceRuby": "＿＿＿、こんにちは。",
+  "blank": "皆さん",
+  "blankRuby": "{皆|みな}さん",
+  "distractors": [
+   "教室",
+   "電車",
+   "手紙"
+  ],
+  "translation": "여러분, 안녕하세요.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sl12",
+  "sentence": "ラーメンの＿＿＿は細いのが好きだ。",
+  "sentenceRuby": "ラーメンの＿＿＿は{細|ほそ}いのが{好|す}きだ。",
+  "blank": "麺",
+  "blankRuby": "{麺|めん}",
+  "distractors": [
+   "瓶",
+   "服",
+   "傘"
+  ],
+  "translation": "라멘 면은 가는 게 좋다.",
+  "jlptLevel": 3
+ }
+]
