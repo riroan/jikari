@@ -253,3 +253,24 @@ describe("QuizCard — 맞히면 자동으로 다음", () => {
     }
   });
 });
+
+describe("QuizCard — 자주 틀리는 카드", () => {
+  it("기록상 4번 이상 틀린 카드를 또 틀리면 메모를 권한다", async () => {
+    const { REVIEW_LOG_KEY } = await import("@/lib/review-log");
+    localStorage.setItem(
+      REVIEW_LOG_KEY,
+      JSON.stringify(Array.from({ length: 4 }, (_, i) => ({ k: "kanji:日", t: i, ok: false, m: "c", b: 1 }))),
+    );
+    render(
+      <QuizCard
+        memoKey="kanji:日"
+        question={<div>日</div>}
+        input={{ mode: "choice", choices: ["にち", "ひ"], correct: "にち" }}
+        onResolved={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByText("ひ"));
+    expect(await screen.findByText(/자주 틀리는 카드예요 \(5번째\)/)).toBeDefined();
+    localStorage.removeItem(REVIEW_LOG_KEY);
+  });
+});
