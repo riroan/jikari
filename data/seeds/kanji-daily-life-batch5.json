@@ -96,5 +96,104 @@
    "감"
   ],
   "koreanMeaning": "거울"
+ },
+ {
+  "id": "譲",
+  "kanji": "譲",
+  "onReadings": [
+   "じょう"
+  ],
+  "kunReadings": [
+   "ゆずる"
+  ],
+  "meanings": [
+   "yield",
+   "hand over"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "讓",
+  "koreanSound": [
+   "양"
+  ],
+  "koreanMeaning": "사양할"
+ },
+ {
+  "id": "腫",
+  "kanji": "腫",
+  "onReadings": [
+   "しゅ"
+  ],
+  "kunReadings": [
+   "はれる",
+   "はらす"
+  ],
+  "meanings": [
+   "swelling"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "腫",
+  "koreanSound": [
+   "종"
+  ],
+  "koreanMeaning": "종기"
+ },
+ {
+  "id": "肌",
+  "kanji": "肌",
+  "onReadings": [],
+  "kunReadings": [
+   "はだ"
+  ],
+  "meanings": [
+   "skin"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "肌",
+  "koreanSound": [
+   "기"
+  ],
+  "koreanMeaning": "살가죽"
+ },
+ {
+  "id": "賢",
+  "kanji": "賢",
+  "onReadings": [
+   "けん"
+  ],
+  "kunReadings": [
+   "かしこい"
+  ],
+  "meanings": [
+   "wise"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "賢",
+  "koreanSound": [
+   "현"
+  ],
+  "koreanMeaning": "어질"
+ },
+ {
+  "id": "緩",
+  "kanji": "緩",
+  "onReadings": [
+   "かん"
+  ],
+  "kunReadings": [
+   "ゆるい",
+   "ゆるやか",
+   "ゆるむ",
+   "ゆるめる"
+  ],
+  "meanings": [
+   "loose",
+   "slow"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "緩",
+  "koreanSound": [
+   "완"
+  ],
+  "koreanMeaning": "느릴"
  }
 ]
