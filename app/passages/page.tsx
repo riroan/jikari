@@ -10,12 +10,14 @@ import { SpeakButton } from "@/components/SpeakButton";
 import { generateChoices } from "@/lib/data";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { PASSAGES, passageById, type Passage } from "@/lib/passages";
+import type { GrammarPatternCard } from "@/lib/types";
 import { useIsClient } from "@/lib/use-is-client";
 import { useStore } from "@/lib/store";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { speak, speakSlow } from "@/lib/tts";
 import { useCardsStore } from "@/lib/cards-store";
 import { wordsInText } from "@/lib/passage-words";
+import { PASSAGE_GRAMMAR } from "@/lib/passage-grammar";
 
 /*
  * 짧은 글 읽기(読解): 여러 문장을 이어 읽고 내용 확인 문제를 푼다. 글은 정적 데이터(lib/passages)라
@@ -267,10 +269,44 @@ function PassageRun({ passage }: { passage: Passage }) {
               다음 글 →
             </Link>
           </div>
+          <PassageGrammar passage={passage} />
           <PassageWords passage={passage} />
         </section>
       )}
     </ModePageShell>
+  );
+}
+
+/** 이 글에 쓰인 문형 — 글 속에서 본 문형을 문법 카드로 이어 준다 (손으로 고른 목록, lib/passage-grammar). */
+function PassageGrammar({ passage }: { passage: Passage }) {
+  const grammar = useCardsStore((s) => s.grammar);
+  const cards = useMemo(
+    () =>
+      (PASSAGE_GRAMMAR[passage.id] ?? [])
+        .map((id) => grammar.find((g) => g.id === id))
+        .filter((g): g is GrammarPatternCard => g?.type === "pattern"),
+    [passage, grammar],
+  );
+  if (!cards.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3" data-testid="passage-grammar">
+      <span className="text-label text-[color:var(--fg-faint)]">이 글의 문법</span>
+      <ul className="flex flex-col gap-1.5">
+        {cards.map((g) => (
+          <li key={g.id} className="flex flex-wrap items-baseline gap-x-2 text-caption">
+            <Link
+              href={`/search?q=${encodeURIComponent(plain(g.pattern).replace(/[〜~]/g, ""))}`}
+              lang="ja"
+              className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+              style={{ fontFamily: "var(--font-jp-sans)" }}
+            >
+              <RubyText text={g.pattern} />
+            </Link>
+            <span className="text-[color:var(--fg-soft)]">{g.koreanStructure}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
