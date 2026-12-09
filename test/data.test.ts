@@ -15,6 +15,7 @@ import {
   generateExpressionChoices,
   generateGrammarQuizChoices,
   generateKanjiChoices,
+  generateSentenceChoices,
   generateVocabChoices,
   hashSeed,
   kanaDistance,
@@ -26,6 +27,7 @@ import type {
   GrammarPatternQuiz,
   KanjiCard,
   ParticleContrastQuiz,
+  SentenceCard,
   VocabCard,
 } from "@/lib/types";
 import { useCardsStore } from "@/lib/cards-store";
@@ -660,6 +662,22 @@ describe("sentence seeds", () => {
   );
   type S = { id: string; sentence: string; sentenceRuby?: string; blank: string; blankRuby?: string; distractors: string[] };
   const load = (f: string) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as S[];
+
+  // 정답에만 후리가나가 달리면 읽지 않고도 정답이 보인다 — 한자 선지는 전부 루비가 있어야 한다.
+  test("선지의 한자는 모두 후리가나가 달린다", () => {
+    const vocab = readdirSync(dir)
+      .filter((f) => f.startsWith("vocab-") && f.endsWith(".json"))
+      .flatMap((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as VocabCard[]);
+    useCardsStore.setState({ vocab, vocabByWord: new Map(vocab.map((v) => [v.word, v])) });
+    const bare: string[] = [];
+    for (const f of files)
+      for (const c of load(f)) {
+        const card = { category: f.startsWith("particles-") ? "particle" : "vocab", ...c } as unknown as SentenceCard;
+        for (const choice of generateSentenceChoices(card, 1).choices)
+          if (/[一-鿿]/.test(choice.replace(/\{[^}]*\}/g, ""))) bare.push(`${c.id}: ${choice}`);
+      }
+    expect(bare).toEqual([]);
+  });
 
   test("빈칸은 하나, 오답은 서로 다른 3개이고 정답과 다르다", () => {
     for (const f of files) {

@@ -484,5 +484,20 @@
     "jlptLevel": 3,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
+  },
+  {
+    "id": "申す",
+    "word": "申す",
+    "reading": "もうす",
+    "meanings": [
+      "say, be called (humble)"
+    ],
+    "koreanMeanings": [
+      "말씀드리다"
+    ],
+    "ruby": "{申|もう}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
   }
 ]

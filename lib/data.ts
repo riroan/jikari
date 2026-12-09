@@ -64,7 +64,7 @@ function wordToRuby(word: string): string {
   // 활용형 (止めます, 開いて, 動かない) 과 어간만 남은 꼴 (切り＋ます, 泳が＋ない) — 원형 카드의 한자 루비를 쓴다
   const { vocab } = cards();
   // 歌いませんか → 歌います, 運べない → 運べる (가능형 부정)
-  const tries = [word, word + "ます", word + "ない", word.replace(/ませんか$/, "ます"), word.replace(/ない$/, "る")];
+  const tries = [word, word + "ます", word + "ない", word + "た", word.replace(/ませんか$/, "ます"), word.replace(/ない$/, "る")];
   for (const s of tries) {
     const base = dictionaryFormOf(s, vocab)?.card;
     const ruby = base && inflectedRuby(base, word);
