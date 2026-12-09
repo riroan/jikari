@@ -366,6 +366,7 @@ export const CHAPTERS: ChapterDef[] = [
     sortOrder: 210,
     match: {
       grammarIds: [
+        "pattern-ni-suru-choice", "pattern-nai-hou-ga-ii", "pattern-to-itte-ita",
         "pattern-tai",
         "pattern-mashou",
         "pattern-mashou-ka",
@@ -419,6 +420,7 @@ export const CHAPTERS: ChapterDef[] = [
     sortOrder: 230,
     match: {
       grammarIds: [
+        "pattern-ga-suru-sense", "pattern-node", "pattern-no-wa-da",
         "pattern-tsumori",
         "pattern-yotei",
         "pattern-bakari",
