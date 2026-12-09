@@ -488,5 +488,33 @@
     ],
     "translation": "기자가 사장에게 질문했습니다.",
     "jlptLevel": 3
+  },
+  {
+    "id": "sh36",
+    "sentence": "汚れたテーブルを＿＿＿。",
+    "sentenceRuby": "{汚|よご}れたテーブルを＿＿＿。",
+    "blank": "拭く",
+    "blankRuby": "{拭|ふ}く",
+    "distractors": [
+      "吹く",
+      "泣く",
+      "弾く"
+    ],
+    "translation": "더러워진 테이블을 닦는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sh37",
+    "sentence": "外は冷たい風が＿＿＿いる。",
+    "sentenceRuby": "{外|そと}は{冷|つめ}たい{風|かぜ}が＿＿＿いる。",
+    "blank": "吹いて",
+    "blankRuby": "{吹|ふ}いて",
+    "distractors": [
+      "拭いて",
+      "磨いて",
+      "歩いて"
+    ],
+    "translation": "밖에는 차가운 바람이 불고 있다.",
+    "jlptLevel": 3
   }
 ]
