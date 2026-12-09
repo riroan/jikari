@@ -307,7 +307,11 @@ export function generateKanjiFromReadingChoices(
   const byKanji = new Map(pool.map((k) => [k.kanji, k]));
   const mora = moraCount(reading);
   const myParts = new Set(partsOf(card.kanji));
-  const distractors = sampleScored([...byKanji.keys()], 3, seed, (ch) => {
+  // 부품을 공유하는 한자가 있으면 한 자는 반드시 넣는다 (생김새로 헷갈리는 쌍을 구별하게).
+  const lookalikes = [...byKanji.keys()].filter((ch) => partsOf(ch).some((p) => myParts.has(p)));
+  const forced = lookalikes.length ? [seededShuffle(lookalikes, seed + 3)[0]] : [];
+  const rest = [...byKanji.keys()].filter((ch) => !forced.includes(ch));
+  const distractors = [...forced, ...sampleScored(rest, 3 - forced.length, seed, (ch) => {
     const k = byKanji.get(ch)!;
     const rs = [...k.onReadings, ...k.kunReadings];
     let score = k.jlptLevel === card.jlptLevel ? 2 : 0;
@@ -316,7 +320,7 @@ export function generateKanjiFromReadingChoices(
     // 생김새가 비슷한(부품을 공유하는) 한자 — 語·話·読처럼 눈으로 헷갈리는 쌍
     if (partsOf(ch).some((p) => myParts.has(p))) score += 3;
     return score;
-  });
+  })];
   return { correct, choices: shuffle([correct, ...distractors], seed + 1) };
 }
 
