@@ -1,0 +1,660 @@
+[
+  {
+    "id": "s1014",
+    "sentence": "この本は＿＿＿日本語で書いてあります。",
+    "sentenceRuby": "この{本|ほん}は＿＿＿{日本語|にほんご}で{書|か}いてあります。",
+    "blank": "易しい",
+    "blankRuby": "{易|やさ}しい",
+    "distractors": [
+      "痛い",
+      "狭い",
+      "細い"
+    ],
+    "translation": "이 책은 쉬운 일본어로 쓰여 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1015",
+    "sentence": "紙は火にすぐ＿＿＿。",
+    "sentenceRuby": "{紙|かみ}は{火|ひ}にすぐ＿＿＿。",
+    "blank": "燃えます",
+    "blankRuby": "{燃|も}えます",
+    "distractors": [
+      "沈みます",
+      "余ります",
+      "巻きます"
+    ],
+    "translation": "종이는 불에 금방 탑니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1016",
+    "sentence": "父は＿＿＿の会社で働いています。",
+    "sentenceRuby": "{父|ちち}は＿＿＿の{会社|かいしゃ}で{働|はたら}いています。",
+    "blank": "貿易",
+    "blankRuby": "{貿易|ぼうえき}",
+    "distractors": [
+      "納豆",
+      "鹿",
+      "墓"
+    ],
+    "translation": "아버지는 무역 회사에서 일하고 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1017",
+    "sentence": "兄は銀行に＿＿＿います。",
+    "sentenceRuby": "{兄|あに}は{銀行|ぎんこう}に＿＿＿います。",
+    "blank": "勤めて",
+    "blankRuby": "{勤|つと}めて",
+    "distractors": [
+      "余って",
+      "巻いて",
+      "沈んで"
+    ],
+    "translation": "형은 은행에 근무하고 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1018",
+    "sentence": "本屋で料理の＿＿＿を買いました。",
+    "sentenceRuby": "{本屋|ほんや}で{料理|りょうり}の＿＿＿を{買|か}いました。",
+    "blank": "雑誌",
+    "blankRuby": "{雑誌|ざっし}",
+    "distractors": [
+      "墓",
+      "穴",
+      "枝"
+    ],
+    "translation": "서점에서 요리 잡지를 샀습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1019",
+    "sentence": "祖父は来週＿＿＿できるそうです。",
+    "sentenceRuby": "{祖父|そふ}は{来週|らいしゅう}＿＿＿できるそうです。",
+    "blank": "退院",
+    "blankRuby": "{退院|たいいん}",
+    "distractors": [
+      "提出",
+      "貯金",
+      "通訳"
+    ],
+    "translation": "할아버지는 다음 주에 퇴원할 수 있다고 합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1020",
+    "sentence": "先生からお手紙を＿＿＿。",
+    "sentenceRuby": "{先生|せんせい}からお{手紙|てがみ}を＿＿＿。",
+    "blank": "頂きました",
+    "blankRuby": "{頂|いただ}きました",
+    "distractors": [
+      "暮らしました",
+      "余りました",
+      "沈みました"
+    ],
+    "translation": "선생님께 편지를 받았습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1021",
+    "sentence": "祖母は去年の冬に＿＿＿。",
+    "sentenceRuby": "{祖母|そぼ}は{去年|きょねん}の{冬|ふゆ}に＿＿＿。",
+    "blank": "亡くなりました",
+    "blankRuby": "{亡|な}くなりました",
+    "distractors": [
+      "暮らしました",
+      "見つかりました",
+      "余りました"
+    ],
+    "translation": "할머니는 작년 겨울에 돌아가셨습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1022",
+    "sentence": "この学校には＿＿＿が五百人います。",
+    "sentenceRuby": "この{学校|がっこう}には＿＿＿が{五百人|ごひゃくにん}います。",
+    "blank": "生徒",
+    "blankRuby": "{生徒|せいと}",
+    "distractors": [
+      "墓",
+      "穴",
+      "枝"
+    ],
+    "translation": "이 학교에는 학생이 500명 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1023",
+    "sentence": "何度＿＿＿しても、あきらめません。",
+    "sentenceRuby": "{何度|なんど}＿＿＿しても、あきらめません。",
+    "blank": "失敗",
+    "blankRuby": "{失敗|しっぱい}",
+    "distractors": [
+      "成功",
+      "提出",
+      "貯金"
+    ],
+    "translation": "몇 번 실패해도 포기하지 않습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1024",
+    "sentence": "この＿＿＿の使い方を教えてください。",
+    "sentenceRuby": "この＿＿＿の{使|つか}い{方|かた}を{教|おし}えてください。",
+    "blank": "機械",
+    "blankRuby": "{機械|きかい}",
+    "distractors": [
+      "墓",
+      "穴",
+      "鹿"
+    ],
+    "translation": "이 기계 사용법을 가르쳐 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1025",
+    "sentence": "動物園で大きな＿＿＿を見ました。",
+    "sentenceRuby": "{動物園|どうぶつえん}で{大|おお}きな＿＿＿を{見|み}ました。",
+    "blank": "象",
+    "blankRuby": "{象|ぞう}",
+    "distractors": [
+      "墓",
+      "穴",
+      "枝"
+    ],
+    "translation": "동물원에서 큰 코끼리를 봤습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1026",
+    "sentence": "この店は夜十時まで＿＿＿しています。",
+    "sentenceRuby": "この{店|みせ}は{夜|よる}{十時|じゅうじ}まで＿＿＿しています。",
+    "blank": "営業",
+    "blankRuby": "{営業|えいぎょう}",
+    "distractors": [
+      "提出",
+      "就職",
+      "通訳"
+    ],
+    "translation": "이 가게는 밤 10시까지 영업합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1027",
+    "sentence": "新しい部屋はとても＿＿＿です。",
+    "sentenceRuby": "{新|あたら}しい{部屋|へや}はとても＿＿＿です。",
+    "blank": "快適",
+    "blankRuby": "{快適|かいてき}",
+    "distractors": [
+      "基本",
+      "秘密",
+      "未来"
+    ],
+    "translation": "새 방은 아주 쾌적합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1028",
+    "sentence": "何でも＿＿＿が大切です。",
+    "sentenceRuby": "{何|なん}でも＿＿＿が{大切|たいせつ}です。",
+    "blank": "基本",
+    "blankRuby": "{基本|きほん}",
+    "distractors": [
+      "墓",
+      "穴",
+      "枝"
+    ],
+    "translation": "무엇이든 기본이 중요합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1029",
+    "sentence": "病院で目の＿＿＿を受けました。",
+    "sentenceRuby": "{病院|びょういん}で{目|め}の＿＿＿を{受|う}けました。",
+    "blank": "検査",
+    "blankRuby": "{検査|けんさ}",
+    "distractors": [
+      "提出",
+      "通訳",
+      "貯金"
+    ],
+    "translation": "병원에서 눈 검사를 받았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1030",
+    "sentence": "このお茶はいい＿＿＿がします。",
+    "sentenceRuby": "このお{茶|ちゃ}はいい＿＿＿がします。",
+    "blank": "香り",
+    "blankRuby": "{香|かお}り",
+    "distractors": [
+      "墓",
+      "穴",
+      "枝"
+    ],
+    "translation": "이 차는 좋은 향기가 납니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1031",
+    "sentence": "毎年、この町で＿＿＿交流のイベントがあります。",
+    "sentenceRuby": "{毎年|まいとし}、この{町|まち}で＿＿＿{交流|こうりゅう}のイベントがあります。",
+    "blank": "国際",
+    "blankRuby": "{国際|こくさい}",
+    "distractors": [
+      "基本",
+      "秘密",
+      "未来"
+    ],
+    "translation": "매년 이 마을에서 국제 교류 행사가 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1032",
+    "sentence": "鳥が木の＿＿＿に止まっています。",
+    "sentenceRuby": "{鳥|とり}が{木|き}の＿＿＿に{止|と}まっています。",
+    "blank": "枝",
+    "blankRuby": "{枝|えだ}",
+    "distractors": [
+      "墓",
+      "城",
+      "象"
+    ],
+    "translation": "새가 나뭇가지에 앉아 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1033",
+    "sentence": "奈良の公園には＿＿＿がたくさんいます。",
+    "sentenceRuby": "{奈良|なら}の{公園|こうえん}には＿＿＿がたくさんいます。",
+    "blank": "鹿",
+    "blankRuby": "{鹿|しか}",
+    "distractors": [
+      "墓",
+      "城",
+      "穴"
+    ],
+    "translation": "나라의 공원에는 사슴이 많이 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1034",
+    "sentence": "彼は歴史の＿＿＿が豊富です。",
+    "sentenceRuby": "{彼|かれ}は{歴史|れきし}の＿＿＿が{豊富|ほうふ}です。",
+    "blank": "知識",
+    "blankRuby": "{知識|ちしき}",
+    "distractors": [
+      "態度",
+      "墓",
+      "穴"
+    ],
+    "translation": "그는 역사 지식이 풍부합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1035",
+    "sentence": "大阪＿＿＿を見に行きました。",
+    "sentenceRuby": "{大阪|おおさか}＿＿＿を{見|み}に{行|い}きました。",
+    "blank": "城",
+    "blankRuby": "{城|しろ}",
+    "distractors": [
+      "墓",
+      "穴",
+      "枝"
+    ],
+    "translation": "오사카성을 보러 갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1036",
+    "sentence": "この学校の＿＿＿はかわいいと評判です。",
+    "sentenceRuby": "この{学校|がっこう}の＿＿＿はかわいいと{評判|ひょうばん}です。",
+    "blank": "制服",
+    "blankRuby": "{制服|せいふく}",
+    "distractors": [
+      "墓",
+      "穴",
+      "枝"
+    ],
+    "translation": "이 학교 교복은 예쁘다고 소문났습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1037",
+    "sentence": "今学期は＿＿＿が上がりました。",
+    "sentenceRuby": "{今学期|こんがっき}は＿＿＿が{上|あ}がりました。",
+    "blank": "成績",
+    "blankRuby": "{成績|せいせき}",
+    "distractors": [
+      "態度",
+      "墓",
+      "穴"
+    ],
+    "translation": "이번 학기는 성적이 올랐습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1038",
+    "sentence": "熱があるかどうか、体温を＿＿＿ください。",
+    "sentenceRuby": "{熱|ねつ}があるかどうか、{体温|たいおん}を＿＿＿ください。",
+    "blank": "測って",
+    "blankRuby": "{測|はか}って",
+    "distractors": [
+      "巻いて",
+      "余って",
+      "沈んで"
+    ],
+    "translation": "열이 있는지 체온을 재 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1039",
+    "sentence": "店員の＿＿＿が悪くて、腹が立ちました。",
+    "sentenceRuby": "{店員|てんいん}の＿＿＿が{悪|わる}くて、{腹|はら}が{立|た}ちました。",
+    "blank": "態度",
+    "blankRuby": "{態度|たいど}",
+    "distractors": [
+      "成績",
+      "知識",
+      "墓"
+    ],
+    "translation": "점원 태도가 나빠서 화가 났습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1040",
+    "sentence": "レポートは金曜日までに＿＿＿してください。",
+    "sentenceRuby": "レポートは{金曜日|きんようび}までに＿＿＿してください。",
+    "blank": "提出",
+    "blankRuby": "{提出|ていしゅつ}",
+    "distractors": [
+      "営業",
+      "就職",
+      "通訳"
+    ],
+    "translation": "리포트는 금요일까지 제출해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1041",
+    "sentence": "約束を＿＿＿のはよくないです。",
+    "sentenceRuby": "{約束|やくそく}を＿＿＿のはよくないです。",
+    "blank": "破る",
+    "blankRuby": "{破|やぶ}る",
+    "distractors": [
+      "巻く",
+      "余る",
+      "沈む"
+    ],
+    "translation": "약속을 어기는 것은 좋지 않습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1042",
+    "sentence": "母が冬のセーターを＿＿＿くれました。",
+    "sentenceRuby": "{母|はは}が{冬|ふゆ}のセーターを＿＿＿くれました。",
+    "blank": "編んで",
+    "blankRuby": "{編|あ}んで",
+    "distractors": [
+      "沈んで",
+      "余って",
+      "破って"
+    ],
+    "translation": "엄마가 겨울 스웨터를 떠 주셨습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1043",
+    "sentence": "家族で祖父の＿＿＿に花を持っていきました。",
+    "sentenceRuby": "{家族|かぞく}で{祖父|そふ}の＿＿＿に{花|はな}を{持|も}っていきました。",
+    "blank": "墓",
+    "blankRuby": "{墓|はか}",
+    "distractors": [
+      "穴",
+      "枝",
+      "城"
+    ],
+    "translation": "가족끼리 할아버지 묘에 꽃을 가져갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1044",
+    "sentence": "料理が＿＿＿ので、明日食べましょう。",
+    "sentenceRuby": "{料理|りょうり}が＿＿＿ので、{明日|あした}{食|た}べましょう。",
+    "blank": "余った",
+    "blankRuby": "{余|あま}った",
+    "distractors": [
+      "沈んだ",
+      "巻いた",
+      "破った"
+    ],
+    "translation": "요리가 남았으니까 내일 먹읍시다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1045",
+    "sentence": "寒いので、首にマフラーを＿＿＿。",
+    "sentenceRuby": "{寒|さむ}いので、{首|くび}にマフラーを＿＿＿。",
+    "blank": "巻きました",
+    "blankRuby": "{巻|ま}きました",
+    "distractors": [
+      "沈みました",
+      "余りました",
+      "破りました"
+    ],
+    "translation": "추워서 목에 머플러를 둘렀습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1046",
+    "sentence": "靴下に＿＿＿があいています。",
+    "sentenceRuby": "{靴下|くつした}に＿＿＿があいています。",
+    "blank": "穴",
+    "blankRuby": "{穴|あな}",
+    "distractors": [
+      "枝",
+      "城",
+      "墓"
+    ],
+    "translation": "양말에 구멍이 나 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1047",
+    "sentence": "大学を出て、銀行に＿＿＿しました。",
+    "sentenceRuby": "{大学|だいがく}を{出|で}て、{銀行|ぎんこう}に＿＿＿しました。",
+    "blank": "就職",
+    "blankRuby": "{就職|しゅうしょく}",
+    "distractors": [
+      "提出",
+      "検査",
+      "貯金"
+    ],
+    "translation": "대학을 나와서 은행에 취직했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1048",
+    "sentence": "朝ご飯に＿＿＿を食べます。",
+    "sentenceRuby": "{朝|あさ}ご{飯|はん}に＿＿＿を{食|た}べます。",
+    "blank": "納豆",
+    "blankRuby": "{納豆|なっとう}",
+    "distractors": [
+      "墓",
+      "穴",
+      "城"
+    ],
+    "translation": "아침밥으로 낫토를 먹습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1049",
+    "sentence": "これは二人だけの＿＿＿です。",
+    "sentenceRuby": "これは{二人|ふたり}だけの＿＿＿です。",
+    "blank": "秘密",
+    "blankRuby": "{秘密|ひみつ}",
+    "distractors": [
+      "基本",
+      "墓",
+      "穴"
+    ],
+    "translation": "이건 두 사람만의 비밀입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1050",
+    "sentence": "祖父母は田舎で静かに＿＿＿います。",
+    "sentenceRuby": "{祖父母|そふぼ}は{田舎|いなか}で{静|しず}かに＿＿＿います。",
+    "blank": "暮らして",
+    "blankRuby": "{暮|く}らして",
+    "distractors": [
+      "余って",
+      "巻いて",
+      "破って"
+    ],
+    "translation": "조부모님은 시골에서 조용히 지내고 계십니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1051",
+    "sentence": "会議で英語の＿＿＿をしました。",
+    "sentenceRuby": "{会議|かいぎ}で{英語|えいご}の＿＿＿をしました。",
+    "blank": "通訳",
+    "blankRuby": "{通訳|つうやく}",
+    "distractors": [
+      "貯金",
+      "墓",
+      "穴"
+    ],
+    "translation": "회의에서 영어 통역을 했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1052",
+    "sentence": "私と姉はとても＿＿＿がいいです。",
+    "sentenceRuby": "{私|わたし}と{姉|あね}はとても＿＿＿がいいです。",
+    "blank": "仲",
+    "blankRuby": "{仲|なか}",
+    "distractors": [
+      "側",
+      "墓",
+      "穴"
+    ],
+    "translation": "저와 언니는 사이가 아주 좋습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1053",
+    "sentence": "道の右＿＿＿を歩いてください。",
+    "sentenceRuby": "{道|みち}の{右|みぎ}＿＿＿を{歩|ある}いてください。",
+    "blank": "側",
+    "blankRuby": "{側|がわ}",
+    "distractors": [
+      "仲",
+      "墓",
+      "穴"
+    ],
+    "translation": "길 오른쪽으로 걸어 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1054",
+    "sentence": "＿＿＿を出して、先生に質問しました。",
+    "sentenceRuby": "＿＿＿を{出|だ}して、{先生|せんせい}に{質問|しつもん}しました。",
+    "blank": "勇気",
+    "blankRuby": "{勇気|ゆうき}",
+    "distractors": [
+      "秘密",
+      "墓",
+      "穴"
+    ],
+    "translation": "용기를 내서 선생님께 질문했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1055",
+    "sentence": "家の＿＿＿に花を植えました。",
+    "sentenceRuby": "{家|いえ}の＿＿＿に{花|はな}を{植|う}えました。",
+    "blank": "周り",
+    "blankRuby": "{周|まわ}り",
+    "distractors": [
+      "仲",
+      "象",
+      "鹿"
+    ],
+    "translation": "집 주위에 꽃을 심었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1056",
+    "sentence": "このパンは＿＿＿て、食べにくいです。",
+    "sentenceRuby": "このパンは＿＿＿て、{食|た}べにくいです。",
+    "blank": "固く",
+    "blankRuby": "{固|かた}く",
+    "distractors": [
+      "狭く",
+      "細く",
+      "痛く"
+    ],
+    "translation": "이 빵은 딱딱해서 먹기 어렵습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1057",
+    "sentence": "祖母は＿＿＿と遊ぶのが好きです。",
+    "sentenceRuby": "{祖母|そぼ}は＿＿＿と{遊|あそ}ぶのが{好|す}きです。",
+    "blank": "孫",
+    "blankRuby": "{孫|まご}",
+    "distractors": [
+      "象",
+      "鹿",
+      "墓"
+    ],
+    "translation": "할머니는 손주와 노는 것을 좋아하십니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1058",
+    "sentence": "実験は＿＿＿しました。",
+    "sentenceRuby": "{実験|じっけん}は＿＿＿しました。",
+    "blank": "成功",
+    "blankRuby": "{成功|せいこう}",
+    "distractors": [
+      "提出",
+      "就職",
+      "貯金"
+    ],
+    "translation": "실험은 성공했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1059",
+    "sentence": "＿＿＿の自分に手紙を書きました。",
+    "sentenceRuby": "＿＿＿の{自分|じぶん}に{手紙|てがみ}を{書|か}きました。",
+    "blank": "未来",
+    "blankRuby": "{未来|みらい}",
+    "distractors": [
+      "秘密",
+      "基本",
+      "墓"
+    ],
+    "translation": "미래의 나에게 편지를 썼습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1060",
+    "sentence": "旅行のために、毎月＿＿＿しています。",
+    "sentenceRuby": "{旅行|りょこう}のために、{毎月|まいつき}＿＿＿しています。",
+    "blank": "貯金",
+    "blankRuby": "{貯金|ちょきん}",
+    "distractors": [
+      "提出",
+      "通訳",
+      "検査"
+    ],
+    "translation": "여행을 위해 매달 저금하고 있습니다.",
+    "jlptLevel": 3
+  }
+]
