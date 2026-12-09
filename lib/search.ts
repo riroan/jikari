@@ -84,7 +84,7 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
           key: `kanji:${c.id}`,
           subject: "kanji",
           ruby: c.kanji,
-          ko: c.koreanMeaning,
+          ko: `${c.koreanMeaning} ${c.koreanSound[0] ?? ""}`.trim(), // 훈음 (빌릴 대)
           extra: [
             `音 ${c.onReadings.join("・")}`,
             `訓 ${c.kunReadings.join("・")}`,
