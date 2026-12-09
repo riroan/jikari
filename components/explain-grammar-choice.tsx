@@ -155,6 +155,7 @@ const FRAGMENTS: Record<string, string> = {
   ことがない: "~한 적이 없다 (〜たことがない)",
   のを: "~하는 것을 (好き·上手·苦手 앞에서는 「のが」)",
   ない: "부정 (~하지 않다)",
+  みたいに: "~처럼 (〜みたい의 부사형)",
 };
 
 function explainEnding(choice: string): React.ReactNode | null {
