@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 import { QuizCard } from "@/components/QuizCard";
 
 afterEach(() => {
@@ -225,5 +225,31 @@ describe("QuizCard — 고른 오답 설명", () => {
     );
     fireEvent.click(screen.getByText("にち"));
     expect(screen.queryByTestId("choice-explain")).toBeNull();
+  });
+});
+
+describe("QuizCard — 맞히면 자동으로 다음", () => {
+  it("설정을 켜면 정답 뒤 잠시 후 onResolved, 오답은 기다린다", async () => {
+    const { AUTO_NEXT_KEY, AUTO_NEXT_MS } = await import("@/components/QuizCard");
+    localStorage.setItem(AUTO_NEXT_KEY, "on");
+    vi.useFakeTimers();
+    try {
+      const ok = vi.fn();
+      const { unmount } = render(
+        <QuizCard question={<div>日</div>} input={{ mode: "choice", choices: ["にち", "ひ"], correct: "にち" }} onResolved={ok} />,
+      );
+      fireEvent.click(screen.getByText("にち"));
+      act(() => vi.advanceTimersByTime(AUTO_NEXT_MS + 10));
+      expect(ok).toHaveBeenCalledWith(true);
+      unmount();
+      const bad = vi.fn();
+      render(<QuizCard question={<div>日</div>} input={{ mode: "choice", choices: ["にち", "ひ"], correct: "にち" }} onResolved={bad} />);
+      fireEvent.click(screen.getByText("ひ"));
+      act(() => vi.advanceTimersByTime(AUTO_NEXT_MS * 3));
+      expect(bad).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      localStorage.removeItem(AUTO_NEXT_KEY);
+    }
   });
 });

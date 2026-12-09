@@ -14,6 +14,12 @@ import { hintAnswer } from "@/lib/hint";
 import { markAnswered, markShown } from "@/lib/srs";
 import { useMemos } from "@/lib/use-memos";
 import type { Example } from "@/lib/examples";
+import { useLocalPref } from "@/lib/use-local-pref";
+
+/** 설정 "맞히면 자동으로 다음" (이 기기만). 틀린 답은 확인하도록 그대로 기다린다. */
+export const AUTO_NEXT_KEY = "jikari-auto-next";
+export const AUTO_NEXT_MS = 800;
+const isOnOff = (r: string): r is "on" | "off" => r === "on" || r === "off";
 
 /**
  * Common quiz card for all 3 modes.
@@ -183,6 +189,15 @@ export function QuizCard({
       setTypedUserAnswer(null);
     };
   }, []);
+
+  // 맞힌 답은 잠깐 보여 준 뒤 자동으로 다음 (설정에서 켰을 때). 정답 면이 있으면 읽을
+  // 시간을 두 배로 준다. 힌트를 쓴 답·메모가 있는 카드는 기다린다.
+  const [autoNext] = useLocalPref(AUTO_NEXT_KEY, "off", isOnOff);
+  useEffect(() => {
+    if (autoNext !== "on" || result !== "correct" || hinted || memo) return;
+    const t = window.setTimeout(advance, back ? AUTO_NEXT_MS * 2 : AUTO_NEXT_MS);
+    return () => window.clearTimeout(t);
+  }, [autoNext, result, hinted, back, memo, advance]);
 
   // Space/Enter to advance once feedback is shown. Grace period swallows the
   // same Enter that submitted a typed answer (key-repeat would otherwise skip).
