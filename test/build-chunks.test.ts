@@ -109,8 +109,7 @@ describe("all tracked seed cards", () => {
         expect(plain(it.markup), it.id).not.toContain(plain(x));
       }
     }
-    // 카드 수의 제곱으로 늘어난다 — 전체 실행의 병렬 부하에서 기본 5초를 넘긴다
-  }, 20_000);
+  });
 
   test("never throws on any card", () => {
     for (const c of [...sentences, ...expressions]) {
