@@ -29,6 +29,7 @@ import { useKanjiMissExample } from "@/lib/use-miss-example";
 import type { KanjiCard } from "@/lib/types";
 import { splitOkurigana } from "@/lib/joyo";
 import { partsOf } from "@/lib/kanji-parts";
+import { generateSoundSeriesQuiz } from "@/lib/sound-quiz";
 import { speak } from "@/lib/tts";
 
 type StudyMode = "study" | "quiz";
@@ -215,6 +216,8 @@ function KanjiQuiz({
 }) {
   const missExample = useKanjiMissExample(card);
   const allKanji = useCardsStore((st) => st.kanji);
+  const kanjiById = useCardsStore((st) => st.kanjiById);
+  const kanjiIds = useCardsStore((st) => st.kanjiIds);
   // 전에 고른 오답을 선지에 다시 올린다 (카드가 바뀔 때만 읽음).
   const prefer = useMemo(() => preferredFor(`kanji:${card.id}`), [card.id]);
   const qType: QType =
@@ -235,6 +238,35 @@ function KanjiQuiz({
     !fromReading && box >= 2 && partsOf(card.kanji).length > 0 && hashSeed(card.id, seed + 17) % 6 === 0
       ? generateKanjiFromPartsChoices(card, seed)
       : null;
+  // 음독 문제 중 다섯에 하나꼴(2단계 이상)은 소리 계열 묶음: 「晴·青·清의 공통 음독은?」
+  const fromSound =
+    !fromReading && !fromParts && box >= 2 && qType === "on" && hashSeed(card.id, seed + 29) % 5 === 0
+      ? generateSoundSeriesQuiz(card, kanjiById, kanjiIds, seed)
+      : null;
+  if (fromSound) {
+    return (
+      <QuizCard
+        memoKey={`kanji:${card.id}`}
+        missExample={missExample}
+        question={
+          <div lang="ja" className="text-[44px] leading-tight font-medium text-[color:var(--fg)] flex flex-wrap gap-x-4" style={{ fontFamily: "var(--font-jp-serif)" }}>
+            {fromSound.kanji.map((k) => (
+              <span key={k}>{k}</span>
+            ))}
+          </div>
+        }
+        subtitle="공통 음독은?"
+        input={{ mode: "choice", choices: fromSound.choices, correct: fromSound.correct, choiceFontFamily: "var(--font-jp-sans)" }}
+        explainChoice={(choice) => explainKanjiReadingChoice(allKanji, card, "on", choice)}
+        back={<KanjiBack card={card} />}
+        onResolved={(correct, wrongPick) => {
+          settleConfusion(`kanji-s:${card.id}`, correct, wrongPick);
+          onResolved(correct, "choice");
+        }}
+        minQuestionHeight={0}
+      />
+    );
+  }
   if (fromParts) {
     return (
       <QuizCard
