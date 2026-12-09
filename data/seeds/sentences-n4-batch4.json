@@ -21,8 +21,8 @@
     "blankRuby": "{生活|せいかつ}",
     "distractors": [
       "建物",
-      "花",
-      "電話"
+      "鉛筆",
+      "封筒"
     ],
     "translation": "일본에서의 생활은 즐겁다.",
     "jlptLevel": 4
@@ -34,9 +34,9 @@
     "blank": "授業",
     "blankRuby": "{授業|じゅぎょう}",
     "distractors": [
-      "傘",
-      "魚",
-      "花"
+      "屋根",
+      "財布",
+      "靴下"
     ],
     "translation": "내일 수업은 10시부터.",
     "jlptLevel": 4
@@ -48,9 +48,9 @@
     "blank": "宿題",
     "blankRuby": "{宿題|しゅくだい}",
     "distractors": [
-      "傘",
-      "花",
-      "色"
+      "帽子",
+      "封筒",
+      "切符"
     ],
     "translation": "매일 숙제를 한다.",
     "jlptLevel": 4
@@ -62,9 +62,9 @@
     "blank": "約束",
     "blankRuby": "{約束|やくそく}",
     "distractors": [
-      "手紙",
-      "傘",
-      "時計"
+      "眼鏡",
+      "階段",
+      "玄関"
     ],
     "translation": "친구와 약속을 한다.",
     "jlptLevel": 4
@@ -76,9 +76,9 @@
     "blank": "返事",
     "blankRuby": "{返事|へんじ}",
     "distractors": [
-      "傘",
-      "花",
-      "色"
+      "財布",
+      "野菜",
+      "番号"
     ],
     "translation": "어머니의 편지에 답장한다.",
     "jlptLevel": 4
@@ -90,9 +90,9 @@
     "blank": "紹介",
     "blankRuby": "{紹介|しょうかい}",
     "distractors": [
-      "傘",
-      "花",
-      "魚"
+      "牛乳",
+      "屋根",
+      "切手"
     ],
     "translation": "새 선생님을 소개한다.",
     "jlptLevel": 4
@@ -104,9 +104,9 @@
     "blank": "説明",
     "blankRuby": "{説明|せつめい}",
     "distractors": [
-      "傘",
-      "花",
-      "魚"
+      "鉛筆",
+      "台所",
+      "靴下"
     ],
     "translation": "선생님이 의미를 설명한다.",
     "jlptLevel": 4
@@ -118,9 +118,9 @@
     "blank": "準備",
     "blankRuby": "{準備|じゅんび}",
     "distractors": [
-      "傘",
-      "花",
-      "時計"
+      "時計",
+      "眼鏡",
+      "電話"
     ],
     "translation": "여행 준비를 한다.",
     "jlptLevel": 4
@@ -132,9 +132,9 @@
     "blank": "最近",
     "blankRuby": "{最近|さいきん}",
     "distractors": [
-      "傘",
-      "花",
-      "色"
+      "屋根",
+      "野菜",
+      "封筒"
     ],
     "translation": "최근 매우 바쁘다.",
     "jlptLevel": 4
@@ -146,9 +146,9 @@
     "blank": "最後",
     "blankRuby": "{最後|さいご}",
     "distractors": [
-      "花",
-      "傘",
-      "色"
+      "財布",
+      "台所",
+      "電話"
     ],
     "translation": "마지막 문제가 가장 어렵다.",
     "jlptLevel": 4
@@ -160,9 +160,9 @@
     "blank": "将来",
     "blankRuby": "{将来|しょうらい}",
     "distractors": [
-      "傘",
-      "花",
-      "色"
+      "階段",
+      "切手",
+      "玄関"
     ],
     "translation": "장래의 꿈을 이야기한다.",
     "jlptLevel": 4
@@ -174,9 +174,9 @@
     "blank": "卒業",
     "blankRuby": "{卒業|そつぎょう}",
     "distractors": [
-      "傘",
-      "花",
-      "時計"
+      "帽子",
+      "時計",
+      "番号"
     ],
     "translation": "3월에 대학을 졸업한다.",
     "jlptLevel": 4
@@ -188,9 +188,9 @@
     "blank": "社長",
     "blankRuby": "{社長|しゃちょう}",
     "distractors": [
-      "傘",
-      "花",
-      "色"
+      "鉛筆",
+      "天気",
+      "靴下"
     ],
     "translation": "사장님을 만나러 간다.",
     "jlptLevel": 4
@@ -202,9 +202,9 @@
     "blank": "理由",
     "blankRuby": "{理由|りゆう}",
     "distractors": [
-      "傘",
-      "花",
-      "色"
+      "牛乳",
+      "階段",
+      "玄関"
     ],
     "translation": "늦은 이유를 말한다.",
     "jlptLevel": 4
@@ -216,9 +216,9 @@
     "blank": "結果",
     "blankRuby": "{結果|けっか}",
     "distractors": [
-      "傘",
-      "花",
-      "時計"
+      "帽子",
+      "台所",
+      "番号"
     ],
     "translation": "시험 결과를 듣는다.",
     "jlptLevel": 4
@@ -230,9 +230,9 @@
     "blank": "歴史",
     "blankRuby": "{歴史|れきし}",
     "distractors": [
-      "傘",
-      "花",
-      "魚"
+      "建物",
+      "野菜",
+      "牛乳"
     ],
     "translation": "일본의 역사를 공부한다.",
     "jlptLevel": 4
