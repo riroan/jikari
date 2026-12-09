@@ -275,10 +275,14 @@ export function StudyCard({
             <button
               type="button"
               onClick={() => judge(false)}
-              className="min-h-[56px] rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-body text-[color:var(--fg)] active:opacity-80 transition-opacity"
+              className="min-h-[56px] rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-[color:var(--fg)] flex flex-col items-center justify-center active:opacity-80 transition-opacity"
             >
-              <span className="hidden lg:inline mr-2 text-tiny tabular-nums text-[color:var(--fg-faint)]">1</span>
-              다시 학습
+              <span className="text-body">
+                <span className="hidden lg:inline mr-2 text-tiny tabular-nums text-[color:var(--fg-faint)]">1</span>
+                다시 학습
+              </span>
+              {/* 몰랐던 카드는 이번에 한 번 더(3장 뒤), 그리고 내일 다시 */}
+              <span className="text-tiny text-[color:var(--fg-faint)]">내일 다시</span>
             </button>
             <button
               type="button"
