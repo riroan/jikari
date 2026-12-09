@@ -5,7 +5,7 @@ import { KanjiBack } from "@/components/KanjiBack";
 import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
 import { explainGrammarChoice, explainParticleChoice } from "@/components/explain-grammar-choice";
 import { QuizCard } from "@/components/QuizCard";
-import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
+import { explainSentenceChoice } from "@/components/explain-sentence-choice";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { useCardsStore } from "@/lib/cards-store";
 import { ExpressionQuiz } from "@/components/ExpressionParts";
@@ -222,6 +222,7 @@ function SentenceSlot({
   onResolved,
 }: Omit<ChapterQuizContext, "card" | "member"> & { card: SentenceCard }) {
   const vocabByWord = useCardsStore((st) => st.vocabByWord);
+  const vocab = useCardsStore((st) => st.vocab);
   const choices = generateSentenceChoices(card, seed);
   const isParticle = card.category === "particle";
   return (
@@ -229,15 +230,7 @@ function SentenceSlot({
       explainChoice={(choice) => {
         // 조사 빈칸이면 고른 조사의 쓰임, 아니면 고른 오답 단어의 읽기·뜻 (단어 카드에 있을 때)
         if (isParticle) return explainParticleChoice(choice);
-        const v = vocabByWord.get(stripMarkup(parseMarkup(choice)));
-        return v ? (
-          <>
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
-              {v.word}
-            </span>{" "}
-            · {v.koreanMeanings[0]}
-          </>
-        ) : null;
+        return explainSentenceChoice(vocab, vocabByWord, choice);
       }}
       memoKey={`sentence:${card.id}`}
       speak={card.sentence.replace("＿＿＿", card.blank)}
