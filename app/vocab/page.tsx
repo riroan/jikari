@@ -38,6 +38,7 @@ import {
 import { conjugate } from "@/lib/conjugation";
 import { conjugateAdj } from "@/lib/adjective";
 import { useCardsStore } from "@/lib/cards-store";
+import { CompoundLine } from "@/components/CompoundLine";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { pickMode } from "@/lib/srs";
@@ -682,6 +683,7 @@ function VocabBack({ card }: { card: VocabCard }) {
       <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
         {card.koreanMeanings.join(", ")}
       </div>
+      <CompoundLine card={card} />
     </div>
   );
 }

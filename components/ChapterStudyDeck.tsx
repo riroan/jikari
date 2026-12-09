@@ -6,6 +6,7 @@ import { StudyCard } from "@/components/StudyCard";
 import { RubyText } from "@/components/Furigana";
 import { ExpressionBack } from "@/components/ExpressionParts";
 import { SpeakButton } from "@/components/SpeakButton";
+import { CompoundLine } from "@/components/CompoundLine";
 import { useCardsStore } from "@/lib/cards-store";
 import { findExamples, getExampleIndex } from "@/lib/examples";
 import { fitFontSize } from "@/lib/fit-text";
@@ -198,6 +199,7 @@ function VocabBody({ card }: { card: VocabCard }) {
         <div className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
           {card.koreanMeanings.join(", ")}
         </div>
+        <CompoundLine card={card} />
       </div>
       {examples.length > 0 && (
         <ul className="border-t border-[color:var(--line)]">
