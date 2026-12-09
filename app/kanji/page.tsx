@@ -452,8 +452,19 @@ function ReadingChips({
           return (
             <span key={r}>
               {i > 0 && <span className="text-[color:var(--fg-faint)]">, </span>}
-              {stem}
-              {okuri && <span className="text-[color:var(--fg-faint)]">{okuri}</span>}
+              {/* 누르면 그 읽기를 들려준다 */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  speak(r);
+                }}
+                aria-label={`${r} 발음 듣기`}
+                className="min-h-[32px] underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
+              >
+                {stem}
+                {okuri && <span className="text-[color:var(--fg-faint)]">{okuri}</span>}
+              </button>
             </span>
           );
         })}
