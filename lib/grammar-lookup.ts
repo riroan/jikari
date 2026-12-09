@@ -1,8 +1,12 @@
 import type { GrammarCard, GrammarPatternCard } from "./types";
 
-/** 선지·문형 비교용 정규화: [[ ]] 강조, 앞의 〜/～, 공백 제거. */
+/** 선지·문형 비교용 정규화: [[ ]] 강조, 괄호 설명, 앞의 〜/～, 공백 제거. */
 function normalize(s: string): string {
-  return s.replace(/\[\[|\]\]/g, "").replace(/^[〜～]/, "").trim();
+  return s
+    .replace(/\[\[|\]\]/g, "")
+    .replace(/\s*[(（][^)）]*[)）]/g, "") // 「〜から (이유)」·「〜そう(모양)」의 괄호 설명
+    .replace(/^[〜～]/, "")
+    .trim();
 }
 
 /**
