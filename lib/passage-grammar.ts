@@ -53,6 +53,7 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd53: ["pattern-node", "pattern-ni-suru-choice"],
   rd54: ["pattern-ue-ni", "pattern-zu-ni-sumu", "pattern-hazu-datta", "pattern-hodo-extent"],
   rd55: ["pattern-koto-ni-suru"],
+  rd56: ["pattern-naosu", "pattern-au"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
