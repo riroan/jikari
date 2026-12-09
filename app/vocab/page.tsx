@@ -19,6 +19,7 @@ import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { koreanReadingOfWord } from "@/lib/sino-korean";
+import { relatedByKanji } from "@/lib/kanji-words";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
@@ -462,6 +463,8 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
   const koreanReading =
     koreanReadingRaw && !card.koreanMeanings.some((m) => m.replace(/\s/g, "") === koreanReadingRaw) ? koreanReadingRaw : null;
   const basicForms = basicFormsOf(card);
+  const vocab = useCardsStore((s) => s.vocab);
+  const related = useMemo(() => relatedByKanji(card, vocab), [card, vocab]);
   const sentences = useCardsStore((s) => s.sentences);
   const expressions = useCardsStore((s) => s.expressions);
   const examples = useMemo(
@@ -512,6 +515,28 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
               <span key={f} className="whitespace-nowrap">
                 {f}
                 {i < basicForms.length - 1 && <span className="text-[color:var(--fg-faint)]"> ·</span>}
+              </span>
+            ))}
+          </span>
+        </div>
+      )}
+      {related.length > 0 && (
+        // 같은 한자를 쓰는 다른 단어 — 아는 단어에 걸어 기억한다. 누르면 그 단어를 검색으로 본다.
+        <div className="-mt-2 flex items-baseline gap-2.5 text-caption">
+          <span className="shrink-0 text-[color:var(--fg-faint)]">같은 한자</span>
+          <span className="flex flex-wrap gap-x-3 gap-y-1">
+            {related.map((w) => (
+              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+                <Link
+                  href={`/search?q=${encodeURIComponent(w.word)}`}
+                  onClick={(e) => e.stopPropagation()}
+                  lang="ja"
+                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  style={{ fontFamily: "var(--font-jp-serif)" }}
+                >
+                  {w.word}
+                </Link>
+                <span data-answer className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
               </span>
             ))}
           </span>
