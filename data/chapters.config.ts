@@ -242,6 +242,28 @@ export const CHAPTERS: ChapterDef[] = [
   },
   // ─── B. 조사 (Particle) ───────────────────────────────────────────────
   {
+    id: "a16-situations3",
+    name: "상황별 회화 3 (병원·호텔·회사·전화·가게)",
+    intro:
+      "병원 접수와 약 먹는 법, 호텔 체크아웃·짐 맡기기, 회사에서 외근 인사와 전화 응대, 가게에서 포장·교환·따로 계산까지. 여행과 생활에서 바로 꺼내 쓰는 한마디 묶음이에요.",
+    sortOrder: 108,
+    match: {
+      expressionIds: Array.from({ length: 35 }, (_, i) => `e${208 + i}`),
+    },
+  },
+
+  {
+    id: "a17-daily-greetings",
+    name: "생활 인사·한마디",
+    intro:
+      "いってきます·お邪魔します 같은 집과 이웃의 인사, 배고프다·목마르다 같은 혼잣말, 역·가게에서 묻는 짧은 질문, 친구와 헤어질 때의 한마디. 하루에 몇 번씩 입에 오르는 말들이에요.",
+    sortOrder: 109,
+    match: {
+      expressionIds: Array.from({ length: 41 }, (_, i) => `e${167 + i}`),
+    },
+  },
+
+  {
     id: "b1-wa-ga",
     name: "は vs が (주제 vs 주어)",
     intro:
@@ -492,6 +514,14 @@ export const CHAPTERS: ChapterDef[] = [
         "e080",
         "e081",
         "e082",
+        "e228",
+        "e229",
+        "e230",
+        "e231",
+        "e232",
+        "e233",
+        "e234",
+        "e235",
         "sv010",
       ],
     },
