@@ -9,6 +9,7 @@ import type {
 } from "./types";
 import { useCardsStore } from "./cards-store";
 import { seededShuffle } from "./prng";
+import { partsOf } from "./kanji-parts";
 import { normalizeKorean } from "./normalize";
 
 export type QuizDirection = "recall" | "recognition";
@@ -305,12 +306,15 @@ export function generateKanjiFromReadingChoices(
   );
   const byKanji = new Map(pool.map((k) => [k.kanji, k]));
   const mora = moraCount(reading);
+  const myParts = new Set(partsOf(card.kanji));
   const distractors = sampleScored([...byKanji.keys()], 3, seed, (ch) => {
     const k = byKanji.get(ch)!;
     const rs = [...k.onReadings, ...k.kunReadings];
     let score = k.jlptLevel === card.jlptLevel ? 2 : 0;
     if (rs.some((r) => moraCount(r) === mora)) score += 1;
     if (rs.some((r) => kanaDistance(r, reading) <= 1)) score += 2;
+    // 생김새가 비슷한(부품을 공유하는) 한자 — 語·話·読처럼 눈으로 헷갈리는 쌍
+    if (partsOf(ch).some((p) => myParts.has(p))) score += 3;
     return score;
   });
   return { correct, choices: shuffle([correct, ...distractors], seed + 1) };

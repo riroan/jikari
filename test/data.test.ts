@@ -1028,3 +1028,20 @@ describe("읽기 → 한자 선지", () => {
     }
   });
 });
+
+describe("읽기 → 한자: 생김새 비슷한 오답 우선", () => {
+  test("語(ご)를 물을 때 부품을 공유하는 話·読가 자주 오답으로 나온다", async () => {
+    const { generateKanjiFromReadingChoices } = await import("@/lib/data");
+    const k = (id: string, on: string[], lvl = 5) =>
+      ({ id, kanji: id, onReadings: on, kunReadings: [], jlptLevel: lvl, koreanMeaning: "", koreanSound: [], koreanHanja: id }) as unknown as KanjiCard;
+    const go = k("語", ["ご"]);
+    const filler = ["山", "川", "火", "水", "木", "金", "土", "人", "大", "小", "上", "下", "中", "右", "左", "円"].map((c, i) => k(c, [`x${i}`]));
+    useCardsStore.setState({ kanji: [go, k("話", ["わ"]), k("読", ["どく"]), ...filler] });
+    let hits = 0;
+    for (let seed = 0; seed < 40; seed++) {
+      const { choices } = generateKanjiFromReadingChoices(go, "ご", seed);
+      if (choices.includes("話") || choices.includes("読")) hits++;
+    }
+    expect(hits).toBeGreaterThan(30);
+  });
+});
