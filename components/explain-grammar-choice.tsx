@@ -38,13 +38,13 @@ export function explainGrammarChoice(
     ) : null;
   }
   const other = lookupPattern(patternIndexFor(all), choice);
-  if (other) {
-    return other.id !== card.id ? (
+  if (other && other.id !== card.id) {
+    return (
       <>
         <span lang="ja" style={jp} className="text-[color:var(--fg)]">{other.pattern}</span>
         {" "}· <JpNote text={other.meaningKo} />
       </>
-    ) : null;
+    );
   }
   // 문형이 아닌 조사 선지 (〜までに 자리에 まで, 〜から 자리에 ので)
   const particle = explainParticleChoice(choice);
@@ -73,7 +73,12 @@ function explainWordChoice(vocab: readonly VocabCard[], choice: string): React.R
   const v =
     vocab.find((c) => c.word === choice) ??
     (choice.length >= 3
-      ? vocab.find((c) => c.reading === choice && !c.verbGroup && !c.adjGroup)
+      ? vocab.find(
+          (c) =>
+            c.reading === choice &&
+            (c.verbGroup ?? "not_verb") === "not_verb" &&
+            (c.adjGroup ?? "not_adj") === "not_adj",
+        )
       : undefined);
   if (!v) return null;
   return (

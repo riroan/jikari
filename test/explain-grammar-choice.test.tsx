@@ -33,10 +33,20 @@ describe("explainGrammarChoice", () => {
   it("falls back to the word card for a plain word choice", () => {
     const v = (word: string, reading: string, ko: string, extra = {}) =>
       ({ id: word, word, reading, meanings: [], koreanMeanings: [ko], jlptLevel: 5, ...extra }) as VocabCard;
-    const vocab = [v("少し", "すこし", "조금"), v("安い", "やすい", "싸다", { adjGroup: "i" })];
+    // 실제 데이터처럼 명사도 verbGroup·adjGroup이 채워져 있다
+    const noun = { verbGroup: "not_verb", adjGroup: "not_adj" };
+    const vocab = [
+      v("少し", "すこし", "조금", noun),
+      v("安い", "やすい", "싸다", { verbGroup: "not_verb", adjGroup: "i_adj" }),
+      v("もう", "もう", "벌써", noun),
+    ];
     const { container } = render(<>{explainGrammarChoice(all, all[0], "すこし", vocab)}</>);
     expect(container.textContent).toBe("少しすこし · 조금");
     expect(explainGrammarChoice(all, all[0], "やすい", vocab)).toBeNull();
+    // 카드 자기 문형과 같은 말이어도 단어 카드가 있으면 뜻을 보인다
+    const mou = [pattern("m", "もう", "이미")];
+    const own = render(<>{explainGrammarChoice(mou, mou[0], "もう", vocab)}</>);
+    expect(own.container.textContent).toBe("もう · 벌써");
   });
   it("explains a particle choice", () => {
     const { container } = render(<>{explainParticleChoice("を")}</>);

@@ -66,11 +66,15 @@ export function plainEndings(choice: string): string[] {
     const back: Record<string, string[]> = { って: ["う", "つ", "る"], んで: ["む", "ぶ", "ぬ"], いて: ["く"], いで: ["ぐ"], して: ["す", "する"] };
     for (const e of back[end]) add(head + e);
   }
-  // 보통체 과거 (おいた → おく, しまった → しまう, 忘れすぎた → 忘れすぎる)
-  const ta = choice.match(/^(.*)(った|んだ|いた|いだ|した|た)$/);
+  // 2단 て형 (すぎて → すぎる, みて → みる)
+  if (choice.endsWith("て")) add(`${choice.slice(0, -1)}る`);
+  // 보통체 과거 (おいた → おく, しまった → しまう, 忘れすぎた → 忘れすぎる).
+  // 2단 과거(〜た → 〜る)는 따로 — 한 regex로 하면 おいた가 おい+た로만 잘린다
+  if (choice.endsWith("た")) add(`${choice.slice(0, -1)}る`);
+  const ta = choice.match(/^(.*?)(った|んだ|いた|いだ|した)$/);
   if (ta) {
     const [, head, end] = ta;
-    const back: Record<string, string[]> = { った: ["う", "つ", "る"], んだ: ["む", "ぶ", "ぬ"], いた: ["く"], いだ: ["ぐ"], した: ["す", "する"], た: ["る"] };
+    const back: Record<string, string[]> = { った: ["う", "つ", "る"], んだ: ["む", "ぶ", "ぬ"], いた: ["く"], いだ: ["ぐ"], した: ["す", "する"] };
     for (const e of back[end]) add(head + e);
   }
   // 의지형 (しまおう → しまう, おこう → おく, 見よう → 見る)

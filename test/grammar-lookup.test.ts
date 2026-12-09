@@ -103,6 +103,9 @@ describe("grammar pattern lookup", () => {
     expect(lookupPattern(idx, "住みたい")?.id).toBe("tai");
     expect(lookupPattern(idx, "飲みたくないです")?.id).toBe("tai");
     expect(lookupPattern(idx, "子供みたい")?.id).toBe("mitai");
+    // おいた는 おい+た가 아니라 お+いた (〜ておく), 2단 て형 みて → みる
+    expect(lookupPattern(idx, "忘れておいた")?.id).toBe("oku");
+    expect(lookupPattern(idx, "飲んでみて")?.id).toBe("miru");
   });
 });
 
