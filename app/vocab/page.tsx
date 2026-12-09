@@ -22,12 +22,16 @@ import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
+  generateDictionaryFormQuiz,
+  hashSeed,
   generateVocabReadingChoices,
   generateVocabChoices,
   getVocab,
   pickVocabDirection,
   type VocabDirection,
 } from "@/lib/data";
+import { conjugate } from "@/lib/conjugation";
+import { conjugateAdj } from "@/lib/adjective";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
@@ -173,6 +177,7 @@ function VocabPageInner() {
           seed={seed + index + epoch * 977}
           answerMode={pickMode(getBox("vocab", card.id), threshold)}
           direction={pickVocabDirection(card, getBox("vocab", card.id), epoch)}
+          box={getBox("vocab", card.id)}
           expected={expectedScore(ratingTier, jlptDifficulty(card))}
           onResolved={(wasCorrect, answerMode) => {
             if (!run.retrying) {
@@ -267,6 +272,7 @@ function VocabQuiz({
   answerMode,
   direction,
   expected,
+  box = 1,
   onResolved,
 }: {
   card: VocabCard;
@@ -275,6 +281,8 @@ function VocabQuiz({
   direction: VocabDirection;
   /** 이 카드를 맞힐 기대 확률 — 선지의 닮은 정도를 조절한다. */
   expected: number;
+  /** 지금 상자 — 익숙한 동사(3+)에만 활용형 → 원형 문제를 섞는다. */
+  box?: number;
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
 }) {
   const missExample = useVocabMissExample(card);
@@ -322,6 +330,42 @@ function VocabQuiz({
             lang: "ko" as const,
             acceptableAnswers: card.koreanMeanings,
           };
+
+  // 익숙한 동사·형용사는 가끔 「行った → 行く」로 — 활용된 꼴을 원형으로 되돌리는 연습
+  const dict =
+    answerMode === "choice" && box >= 3 && hashSeed(card.id, seed + 31) % 5 === 0
+      ? generateDictionaryFormQuiz(card, seed)
+      : null;
+  if (dict) {
+    return (
+      <QuizCard
+        memoKey={`vocab:${card.id}`}
+        explainChoice={(choice) => explainVocabChoice(allVocab, card, "recall", choice)}
+        speak={dict.shownReading}
+        question={
+          <div>
+            <div
+              lang="ja"
+              className="text-[44px] leading-tight font-semibold"
+              style={{ fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em", color: "var(--fg)" }}
+            >
+              {dict.shown}
+            </div>
+            <div lang="ja" className="mt-1 text-meta text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+              {dict.shownReading}
+            </div>
+          </div>
+        }
+        subtitle={`원형은? · ${dict.formLabel}`}
+        input={{ mode: "choice", choices: dict.choices, correct: dict.correct, choiceFontFamily: "var(--font-jp-sans)" }}
+        onResolved={(correct, wrongPick) => {
+          settleConfusion(`vocab:${card.id}`, correct, wrongPick);
+          onResolved(correct, "choice");
+        }}
+        minQuestionHeight={0}
+      />
+    );
+  }
 
   return (
     <QuizCard
@@ -417,6 +461,7 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
     .filter((g): g is { ch: string; gloss: string } => g !== null);
   const koreanReading =
     koreanReadingRaw && !card.koreanMeanings.some((m) => m.replace(/\s/g, "") === koreanReadingRaw) ? koreanReadingRaw : null;
+  const basicForms = basicFormsOf(card);
   const sentences = useCardsStore((s) => s.sentences);
   const expressions = useCardsStore((s) => s.expressions);
   const examples = useMemo(
@@ -456,6 +501,20 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
               <span>{g.gloss}</span>
             </span>
           ))}
+        </div>
+      )}
+      {basicForms.length > 0 && (
+        // 동사·형용사의 기본 활용 — 단어를 외울 때 꼴이 바뀌는 모습도 함께 본다
+        <div className="-mt-2 flex items-baseline gap-2.5 text-caption">
+          <span className="shrink-0 text-[color:var(--fg-faint)]">활용</span>
+          <span lang="ja" className="flex flex-wrap gap-x-1 text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {basicForms.map((f, i) => (
+              <span key={f} className="whitespace-nowrap">
+                {f}
+                {i < basicForms.length - 1 && <span className="text-[color:var(--fg-faint)]"> ·</span>}
+              </span>
+            ))}
+          </span>
         </div>
       )}
       {examples.length > 0 && (
@@ -511,4 +570,21 @@ function VocabBack({ card }: { card: VocabCard }) {
       </div>
     </div>
   );
+}
+
+/** 공부 카드에 붙일 기본 활용 (한자 표기로 — 가린 읽기가 새지 않게). 활용 안 되면 []. */
+function basicFormsOf(card: VocabCard): string[] {
+  const out: string[] = [];
+  try {
+    if (card.verbGroup && card.verbGroup !== "not_verb") {
+      const g = card.verbGroup;
+      for (const f of ["masu", "te", "ta", "nai"] as const) out.push(conjugate(card.word, g, f));
+    } else if (card.adjGroup && card.adjGroup !== "not_adj") {
+      const g = card.adjGroup;
+      for (const f of ["negative", "past", "te"] as const) out.push(conjugateAdj(card.word, g, f));
+    }
+  } catch {
+    return [];
+  }
+  return out;
 }

@@ -305,11 +305,13 @@ export function QuizCard({
           </Link>
         </p>
       )}
-      {disabled && result === "wrong" && selectedChoice !== null && explainChoice && (() => {
-        const note = explainChoice(selectedChoice);
+      {disabled && result === "wrong" && explainChoice && (() => {
+        // 타이핑 오답도 다른 단어·읽기와 맞으면 그게 무엇인지 짚어 준다.
+        const pick = selectedChoice ?? typedUserAnswer?.trim() ?? "";
+        const note = pick ? explainChoice(pick) : null;
         return note ? (
           <p data-testid="choice-explain" className="anim-fade-in -mt-3 text-caption text-[color:var(--fg-soft)]">
-            고른 것: {note}
+            {selectedChoice !== null ? "고른 것" : "입력한 것"}: {note}
           </p>
         ) : null;
       })()}

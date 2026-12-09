@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { RubyText } from "@/components/Furigana";
+import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useCardsStore } from "@/lib/cards-store";
 import { useLocalPref } from "@/lib/use-local-pref";
@@ -154,35 +155,43 @@ function SearchPageInner() {
 
 function Row({ e, open, onToggle }: { e: SearchEntry; open: boolean; onToggle: () => void }) {
   return (
-    <li className="border-b border-[color:var(--line)] flex items-start">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="flex-1 min-w-0 text-left py-3 pr-2"
-      >
-        <RubyText
-          text={e.ruby}
-          className="block text-[20px] leading-[1.9] text-[color:var(--fg)] break-words"
-        />
-        <span className="block text-meta text-[color:var(--fg-soft)] break-words">{e.ko}</span>
-        <span
-          className="block mt-1 text-[11px] tracking-wider text-[color:var(--fg-faint)]"
-          style={{ fontFamily: "var(--font-jp-serif)" }}
+    <li className="border-b border-[color:var(--line)]">
+      <div className="flex items-start">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className="flex-1 min-w-0 text-left py-3 pr-2"
         >
-          {SUBJECT_LABEL[e.subject]}
-        </span>
-        {open && e.extra.length > 0 && (
-          <span className="block mt-2 space-y-1 text-caption text-[color:var(--fg-soft)]">
-            {e.extra.map((l, i) => (
-              <span key={i} lang="ja" className="block break-words">
-                {l}
-              </span>
-            ))}
+          <RubyText
+            text={e.ruby}
+            className="block text-[20px] leading-[1.9] text-[color:var(--fg)] break-words"
+          />
+          <span className="block text-meta text-[color:var(--fg-soft)] break-words">{e.ko}</span>
+          <span
+            className="block mt-1 text-[11px] tracking-wider text-[color:var(--fg-faint)]"
+            style={{ fontFamily: "var(--font-jp-serif)" }}
+          >
+            {SUBJECT_LABEL[e.subject]}
           </span>
-        )}
-      </button>
-      <SpeakButton text={e.speak} />
+          {open && e.extra.length > 0 && (
+            <span className="block mt-2 space-y-1 text-caption text-[color:var(--fg-soft)]">
+              {e.extra.map((l, i) => (
+                <span key={i} lang="ja" className="block break-words">
+                  {l}
+                </span>
+              ))}
+            </span>
+          )}
+        </button>
+        <SpeakButton text={e.speak} />
+      </div>
+      {/* 버튼 안에 버튼을 넣을 수 없어 펼친 행 아래에 따로 둔다 */}
+      {open && e.subject === "kanji" && (
+        <div className="pb-3">
+          <KanjiStrokes kanji={e.ruby} />
+        </div>
+      )}
     </li>
   );
 }

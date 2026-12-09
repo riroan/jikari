@@ -13,7 +13,11 @@ import { forecastDue } from "@/lib/forecast";
 import { subjectMastery, sumMastery } from "@/lib/subject-mastery";
 import { RubyText } from "@/components/Furigana";
 import Link from "next/link";
-import { loadReviewLog, recentStats } from "@/lib/review-log";
+import { loadReviewLog, recentStats, weakForms } from "@/lib/review-log";
+import { MixedScript } from "@/components/MixedScript";
+import { FORM_LABELS_KO } from "@/lib/conjugation";
+import { ADJ_FORM_LABELS_KO } from "@/lib/adjective";
+import { ALL_CONJUGATION_FORMS, COMMON_ADJ_FORMS } from "@/lib/types";
 import type { KanjiCard } from "@/lib/types";
 
 /**
@@ -132,6 +136,27 @@ export default function ProgressPage() {
   // 기기 로컬 답변 기록 — 마운트 뒤에만 읽는다 (서버 렌더와 어긋나지 않게).
   // states가 바뀌면(답한 뒤) 다시 읽는다.
   const recent = useMemo(() => (now !== null && states ? recentStats(loadReviewLog(), now) : null), [now, states]);
+  // 자주 틀리는 활용형 — 그 형만 연습하는 칩(?form=)으로 바로 보낸다.
+  const formWeak = useMemo(() => {
+    if (now === null || !states) return [];
+    const log = loadReviewLog();
+    return [
+      ...weakForms(log, "conjugation", ALL_CONJUGATION_FORMS, now).map((s) => ({
+        ...s,
+        key: `conjugation:${s.form}`,
+        subject: "활용",
+        label: FORM_LABELS_KO[s.form],
+        href: `/conjugation?form=${s.form}`,
+      })),
+      ...weakForms(log, "adjective", COMMON_ADJ_FORMS, now).map((s) => ({
+        ...s,
+        key: `adjective:${s.form}`,
+        subject: "형용사",
+        label: ADJ_FORM_LABELS_KO[s.form],
+        href: `/adjective?form=${s.form}`,
+      })),
+    ];
+  }, [now, states]);
   const { mastered: masteredCount, learning: learningCount, fresh: freshCount } = counts;
 
   return (
@@ -350,6 +375,36 @@ export default function ProgressPage() {
               )}
             </div>
           ))}
+        </section>
+      )}
+
+      {formWeak.length > 0 && (
+        <section className="mb-8" aria-labelledby="progress-forms-heading">
+          <div
+            id="progress-forms-heading"
+            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
+          >
+            WEAK FORMS
+          </div>
+          <ul role="list">
+            {formWeak.map((f) => (
+              <li key={f.key} className="border-t border-[color:var(--line)]">
+                <Link
+                  href={f.href}
+                  className="flex items-baseline justify-between gap-4 min-h-[44px] py-2.5 text-body"
+                >
+                  <span className="text-[color:var(--fg)]">
+                    <span className="text-caption text-[color:var(--fg-faint)]">{f.subject} · </span>
+                    <MixedScript text={f.label} />
+                  </span>
+                  <span className="tabular-nums text-caption text-[color:var(--fg-soft)]">
+                    {f.accuracy}% · {f.n}개{" "}
+                    <span className="text-[color:var(--accent-progress-text)] font-medium tracking-wider">연습 →</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

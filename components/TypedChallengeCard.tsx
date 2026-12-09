@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
+import { MixedScript } from "./MixedScript";
 import { fitFontSize } from "@/lib/fit-text";
 import { normalizeJapanese, matchesAnyAnswer } from "@/lib/normalize";
 import { closestAnswer, diffAgainst } from "@/lib/diff";
@@ -32,6 +33,10 @@ export interface TypedChallengeCardProps {
   groupLabelJp: string;
   /** 정답 공개 때만 보이는 원형의 한국어 뜻. */
   meaningKo?: string;
+  /** 틀린 입력이 다른 활용형이면 그 이름(「て형」) — 무엇을 헷갈렸는지 짚어 준다. */
+  identifyWrong?: (input: string) => string | null;
+  /** 틀렸을 때 보여 줄 만드는 법 한 줄(「る를 떼고 + て」). */
+  rule?: string;
   onResolved: (wasCorrect: boolean) => void;
 }
 
@@ -46,6 +51,8 @@ export function TypedChallengeCard({
   groupLabelKo,
   groupLabelJp,
   meaningKo,
+  identifyWrong,
+  rule,
   onResolved,
 }: TypedChallengeCardProps) {
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
@@ -108,6 +115,8 @@ export function TypedChallengeCard({
   }, [disabled, result, handleNext]);
 
   const primaryAnswer = acceptableAnswers[0] ?? "";
+  const wrongFormLabel =
+    result === "wrong" && userAnswer && identifyWrong ? identifyWrong(userAnswer) : null;
   // Diff only makes sense on kana forms (input is normalized to hiragana).
   const kanaAnswers = acceptableAnswers.filter((x) => /^[ぁ-ゟ゠-ヿー]+$/.test(x));
   const diffTarget =
@@ -175,6 +184,7 @@ export function TypedChallengeCard({
         onSubmit={handleSubmit}
         hintAnswer={kanaAnswers[0] ?? primaryAnswer}
         onHintUsed={() => setHinted(true)}
+        ruleHint={rule}
       />
 
         {result === "wrong" && (
@@ -194,6 +204,11 @@ export function TypedChallengeCard({
                 >
                   {userAnswer}
                 </span>
+                {wrongFormLabel && (
+                  <span style={{ fontFamily: "var(--font-kr-sans)" }}>
+                    {" "}— {wrongFormLabel}이에요
+                  </span>
+                )}
               </div>
             )}
             <div
@@ -230,6 +245,12 @@ export function TypedChallengeCard({
                 {groupLabelJp} · {formLabelJp} ─
               </span>
             </div>
+            {rule && (
+              <div className="text-caption text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
+                <span className="text-[color:var(--fg-faint)]">만드는 법 · </span>
+                <MixedScript text={rule} />
+              </div>
+            )}
             <div className="self-end mt-2 flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
             <button
@@ -290,3 +311,4 @@ export function TypedChallengeCard({
     </div>
   );
 }
+

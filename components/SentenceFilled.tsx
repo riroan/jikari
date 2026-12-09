@@ -1,4 +1,9 @@
+"use client";
+
 import { RubyText } from "@/components/Furigana";
+import { MixedScript } from "@/components/MixedScript";
+import { useCardsStore } from "@/lib/cards-store";
+import { dictionaryFormOf } from "@/lib/inflect";
 import type { SentenceCard } from "@/lib/types";
 
 const BLANK = "＿＿＿";
@@ -12,6 +17,9 @@ export function SentenceFilled({ card }: { card: SentenceCard }) {
   const sentenceSrc = card.sentenceRuby ?? card.sentence;
   const answerSrc = card.blankRuby ?? card.blank;
   const [before, after] = sentenceSrc.split(BLANK);
+  const vocab = useCardsStore((st) => st.vocab);
+  // 빈칸이 활용된 꼴이면 원형과 뜻 — 食べた를 보고 食べる로 되돌려 사전처럼 잇는다
+  const base = dictionaryFormOf(card.blank, vocab);
 
   return (
     <div className="flex flex-col gap-4">
@@ -32,6 +40,23 @@ export function SentenceFilled({ card }: { card: SentenceCard }) {
       <div data-answer className="text-small text-[color:var(--fg-soft)] leading-relaxed">
         {card.translation}
       </div>
+      {base && (
+        <div className="-mt-2 flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--fg-soft)]">
+          <span className="text-[color:var(--fg-faint)]">원형</span>
+          <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+            {base.card.word}
+          </span>
+          {base.card.reading !== base.card.word && (
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg-faint)]">
+              {base.card.reading}
+            </span>
+          )}
+          <span data-answer>· {base.card.koreanMeanings[0]}</span>
+          <span className="text-[color:var(--fg-faint)]">
+            · <MixedScript text={base.label} />
+          </span>
+        </div>
+      )}
     </div>
   );
 }

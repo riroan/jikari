@@ -7,6 +7,9 @@ import type {
   SentenceCard,
   VocabCard,
 } from "./types";
+import type { AdjectiveForm, AdjGroup, ConjugationForm, VerbGroup } from "./types";
+import { conjugate, conjugateAll, FORM_LABELS_KO } from "./conjugation";
+import { ADJ_FORM_LABELS_KO, conjugateAdj, conjugateAdjAll } from "./adjective";
 import { useCardsStore } from "./cards-store";
 import { seededShuffle } from "./prng";
 import { partsOf } from "./kanji-parts";
@@ -689,3 +692,75 @@ function sampleScored<T>(
 }
 
 const shuffle = seededShuffle;
+
+/** 활용형 → 원형 문제에 쓰는 형 (기본형 위주, 수동·가능까지 / 형용사는 공통형). */
+const DICT_QUIZ_FORMS: readonly ConjugationForm[] = ["ta", "te", "nai", "masu", "potential", "passive", "volitional", "conditional"];
+const DICT_QUIZ_ADJ_FORMS: readonly AdjectiveForm[] = ["negative", "past", "past_negative", "te", "conditional"];
+
+type Inflectable = { kind: "verb"; group: Exclude<VerbGroup, "not_verb"> } | { kind: "adj"; group: Exclude<AdjGroup, "not_adj"> };
+
+function inflectable(v: VocabCard): Inflectable | null {
+  if (v.verbGroup && v.verbGroup !== "not_verb") return { kind: "verb", group: v.verbGroup };
+  if (v.adjGroup && v.adjGroup !== "not_adj") return { kind: "adj", group: v.adjGroup };
+  return null;
+}
+
+/** 이 단어의 `form` 꼴들(한자·가나). 그 형이 없으면 []. */
+function formsOf(v: VocabCard, form: string): string[] {
+  const inf = inflectable(v);
+  try {
+    if (inf?.kind === "verb") return conjugateAll(v.word, v.reading, inf.group, form as ConjugationForm);
+    if (inf?.kind === "adj") return conjugateAdjAll(v.word, v.reading, inf.group, form as AdjectiveForm);
+  } catch {
+    /* 이 형은 없음 */
+  }
+  return [];
+}
+
+/**
+ * 활용형 → 원형: 「行った」「高くなかった」를 보여 주고 원형을 고른다. 실제 문장·듣기에서
+ * 만나는 건 활용된 꼴이라, 원형으로 되돌리는 연습이 따로 필요하다. 오답은 같은 품사에서
+ * 같은 그룹·같은 어미를 우선(고르기 어렵게), 같은 꼴이 나오는 단어(行く/行う → 行った)는
+ * 뺀다. 동사·형용사가 아니거나 오답이 모자라면 null.
+ */
+export function generateDictionaryFormQuiz(
+  card: VocabCard,
+  seed: number,
+): { form: ConjugationForm | AdjectiveForm; formLabel: string; shown: string; shownReading: string; correct: string; choices: string[] } | null {
+  const inf = inflectable(card);
+  if (!inf) return null;
+  const pool: readonly string[] = inf.kind === "verb" ? DICT_QUIZ_FORMS : DICT_QUIZ_ADJ_FORMS;
+  const form = pool[hashSeed(card.id, seed) % pool.length] as ConjugationForm | AdjectiveForm;
+  let shown: string;
+  let shownReading: string;
+  try {
+    if (inf.kind === "verb") {
+      shown = conjugate(card.word, inf.group, form as ConjugationForm);
+      shownReading = conjugate(card.reading, inf.group, form as ConjugationForm);
+    } else {
+      shown = conjugateAdj(card.word, inf.group, form as AdjectiveForm);
+      shownReading = conjugateAdj(card.reading, inf.group, form as AdjectiveForm);
+    }
+  } catch {
+    return null;
+  }
+  const label = (v: VocabCard) => v.ruby ?? v.word;
+  const seen = new Set([card.word]);
+  const candidates = cards().vocab.filter((v) => {
+    if (v.id === card.id || seen.has(v.word) || inflectable(v)?.kind !== inf.kind) return false;
+    const fs = formsOf(v, form);
+    if (fs.includes(shown) || fs.includes(shownReading)) return false;
+    seen.add(v.word);
+    return true;
+  });
+  const ending = card.reading.slice(-1);
+  const alike = seededShuffle(
+    candidates.filter((v) => inflectable(v)?.group === inf.group && v.reading.slice(-1) === ending),
+    seed + 5,
+  );
+  const rest = seededShuffle(candidates.filter((v) => !alike.includes(v)), seed + 6);
+  const picked = [...alike.slice(0, 2), ...rest].slice(0, 3);
+  if (picked.length < 3) return null;
+  const formLabel = inf.kind === "verb" ? FORM_LABELS_KO[form as ConjugationForm] : ADJ_FORM_LABELS_KO[form as AdjectiveForm];
+  return { form, formLabel, shown, shownReading, ...generateChoices(label(card), picked.map(label), seed + 7) };
+}

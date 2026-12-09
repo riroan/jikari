@@ -506,7 +506,7 @@ export default function SettingsPage() {
 
       {/* 데이터 출처 — CC BY-SA 3.0 표시 의무 (data/kanji-parts.NOTICE.md) */}
       <p className="mt-10 text-tiny leading-relaxed text-[color:var(--fg-faint)]">
-        상용한자표: 문화청 (2010) · 한자 구성: KanjiVG © Ulrich Apel, CC BY-SA 3.0
+        상용한자표: 문화청 (2010) · 한자 구성·획순: KanjiVG © Ulrich Apel, CC BY-SA 3.0
       </p>
 
       {pending && (

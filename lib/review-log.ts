@@ -100,3 +100,40 @@ export function missCountOf(log: readonly ReviewLogEntry[], cardKey: string): nu
   for (const e of log) if (e.k === cardKey && !e.ok) n++;
   return n;
 }
+
+export interface FormStat<F extends string> {
+  form: F;
+  n: number;
+  accuracy: number;
+}
+
+/**
+ * 활용·형용사에서 자주 틀리는 형: 기록 키 `mode:카드id:형`의 마지막 부분으로 모은다.
+ * (동사의 기본 4형은 SRS가 `basic` 한 칸으로 묶어 형을 알 수 없어 빠진다.)
+ * 최근 `days`일, `min`번 이상 답한 형 중 정답률이 `below`% 미만인 것을 낮은 순으로.
+ */
+export function weakForms<F extends string>(
+  log: readonly ReviewLogEntry[],
+  mode: string,
+  forms: readonly F[],
+  now: number,
+  { days = 30, min = 5, below = 80, limit = 3 } = {},
+): FormStat<F>[] {
+  const from = now - days * 86_400_000;
+  const tally = new Map<F, { n: number; ok: number }>();
+  for (const e of log) {
+    if (e.t < from || e.t > now || !e.k.startsWith(`${mode}:`)) continue;
+    const form = forms.find((f) => f === e.k.slice(e.k.lastIndexOf(":") + 1));
+    if (!form) continue;
+    const t = tally.get(form) ?? { n: 0, ok: 0 };
+    t.n++;
+    if (e.ok) t.ok++;
+    tally.set(form, t);
+  }
+  return [...tally]
+    .filter(([, t]) => t.n >= min)
+    .map(([form, t]) => ({ form, n: t.n, accuracy: pct(t.ok, t.n) }))
+    .filter((s) => s.accuracy < below)
+    .sort((a, b) => a.accuracy - b.accuracy || b.n - a.n)
+    .slice(0, limit);
+}

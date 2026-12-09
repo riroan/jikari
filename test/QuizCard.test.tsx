@@ -226,6 +226,19 @@ describe("QuizCard — 고른 오답 설명", () => {
     fireEvent.click(screen.getByText("にち"));
     expect(screen.queryByTestId("choice-explain")).toBeNull();
   });
+  it("타이핑 오답도 다른 단어와 맞으면 「입력한 것」으로 보여 준다", () => {
+    render(
+      <QuizCard
+        question={<div>日</div>}
+        input={{ mode: "typed", acceptableAnswers: ["にち"], lang: "ja" }}
+        explainChoice={(c) => (c === "ひ" ? "日 ひ · 해" : null)}
+        onResolved={vi.fn()}
+      />,
+    );
+    fireEvent.change(screen.getByLabelText("読み入력"), { target: { value: "ひ" } });
+    fireEvent.click(screen.getByRole("button", { name: "제출" }));
+    expect(screen.getByTestId("choice-explain").textContent).toBe("입력한 것: 日 ひ · 해");
+  });
 });
 
 describe("QuizCard — 맞히면 자동으로 다음", () => {

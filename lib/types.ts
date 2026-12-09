@@ -121,7 +121,7 @@ export type AdjectiveForm =
   | "polite_negative"
   | "sa_noun";
 
-const COMMON_ADJ_FORMS: readonly AdjectiveForm[] = [
+export const COMMON_ADJ_FORMS: readonly AdjectiveForm[] = [
   "negative",
   "past",
   "past_negative",

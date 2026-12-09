@@ -4,6 +4,7 @@ import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -379,6 +380,7 @@ function KanjiStudyBody({ card }: { card: KanjiCard }) {
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
       </div>
       <KanjiPartsRow kanji={card.kanji} />
+      <KanjiStrokes kanji={card.kanji} />
       {words.length > 0 && <WordPager words={words} />}
     </div>
   );
@@ -624,8 +626,9 @@ function KanjiBack({ card }: { card: KanjiCard }) {
           </span>
         </div>
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
-        <div className="mt-2">
+        <div className="mt-2 flex flex-col gap-2">
           <KanjiPartsRow kanji={card.kanji} />
+          <KanjiStrokes kanji={card.kanji} />
         </div>
       </div>
     </div>

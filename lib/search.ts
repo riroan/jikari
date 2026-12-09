@@ -1,4 +1,5 @@
 import { partsOf } from "./kanji-parts";
+import { inflectionsOf } from "./inflect";
 import { toHiragana } from "wanakana";
 import { parseMarkup, stripMarkup, type Segment } from "./jp-markup";
 import type {
@@ -31,6 +32,11 @@ export interface SearchEntry {
   extra: string[];
   /** Normalized match keys (kana → hiragana, lowercased). */
   keys: string[];
+  /**
+   * 활용형(行った・食べて) — 정확히 같을 때만 맞힌다. 부분 일치까지 넣으면 「ない」 한 번에
+   * 모든 동사가 걸린다.
+   */
+  forms?: string[];
 }
 
 export const SUBJECT_LABEL: Record<SearchSubject, string> = {
@@ -105,6 +111,8 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
         [c.word, c.reading, ...c.koreanMeanings, ...c.meanings],
       ),
     );
+    const forms = inflectionsOf(c).map((i) => i.surface);
+    if (forms.length) out[out.length - 1].forms = [...new Set(forms.flatMap((f) => [norm(f), raw(f)]))];
   }
   for (const c of src.sentences) {
     const blank = /＿+/;
@@ -191,7 +199,7 @@ export function search(
   const qs = [...new Set([q, raw(query)])];
   const scored: { e: SearchEntry; s: number; i: number }[] = [];
   index.forEach((e, i) => {
-    const s = score(e.keys, qs);
+    const s = e.forms?.some((f) => qs.includes(f)) ? 3 : score(e.keys, qs);
     if (s) scored.push({ e, s, i });
   });
   scored.sort((a, b) => b.s - a.s || a.i - b.i);

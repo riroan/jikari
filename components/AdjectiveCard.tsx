@@ -10,7 +10,9 @@ import {
   AdjectiveConjugationError,
   conjugateAdjAll,
 } from "@/lib/adjective";
-import type { AdjectiveForm, AdjGroup, VocabCard } from "@/lib/types";
+import { ADJ_FORMS_FOR, type AdjectiveForm, type AdjGroup, type VocabCard } from "@/lib/types";
+import { adjRule } from "@/lib/conjugation-rule";
+import { identifyForm, isDictionaryForm } from "@/lib/identify-form";
 
 export interface AdjectiveCardProps {
   adj: VocabCard & { adjGroup: Exclude<AdjGroup, "not_adj"> };
@@ -50,6 +52,12 @@ export function AdjectiveCard({ adj, form, onResolved }: AdjectiveCardProps) {
       groupLabelKo={ADJ_GROUP_LABELS_KO[adj.adjGroup]}
       groupLabelJp={ADJ_GROUP_LABELS_JP[adj.adjGroup]}
       meaningKo={adj.koreanMeanings[0]}
+      identifyWrong={(input) => {
+        if (isDictionaryForm(input, adj.word, adj.reading)) return "원형";
+        const f = identifyForm(input, ADJ_FORMS_FOR[adj.adjGroup], (x) => conjugateAdjAll(adj.word, adj.reading, adj.adjGroup, x), form);
+        return f ? ADJ_FORM_LABELS_KO[f] : null;
+      }}
+      rule={adjRule(adj.word, adj.adjGroup, form)}
       onResolved={onResolved}
     />
   );

@@ -5,6 +5,9 @@ import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ConjugationCard } from "@/components/ConjugationCard";
+import { FormChips } from "@/components/FormChips";
+import { MixedScript } from "@/components/MixedScript";
+import { verbRule } from "@/lib/conjugation-rule";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
 import { RubyText } from "@/components/Furigana";
@@ -28,7 +31,7 @@ import {
   GROUP_LABELS_KO,
   srsCardId,
 } from "@/lib/conjugation";
-import type { VerbGroup, VocabCard } from "@/lib/types";
+import type { ConjugationForm, VerbGroup, VocabCard } from "@/lib/types";
 import { ALL_CONJUGATION_FORMS } from "@/lib/types";
 
 type StudyMode = "study" | "quiz";
@@ -150,7 +153,11 @@ function ConjugationPageInner() {
     ratingTier,
     formSeed,
   );
-  const form = ALL_CONJUGATION_FORMS.find((f) => f === retryForm) ?? picked;
+  const formParam = searchParams.get("form");
+  const form =
+    ALL_CONJUGATION_FORMS.find((f) => f === retryForm) ??
+    ALL_CONJUGATION_FORMS.find((f) => f === formParam) ??
+    picked;
 
   return (
     <Shell>
@@ -179,7 +186,12 @@ function ConjugationPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="conjugation" dueKey="conjugation" title="活用">
+    <ModePageShell
+      statKey="conjugation"
+      dueKey="conjugation"
+      title="活用"
+      afterHeader={<FormChips basePath="/conjugation" forms={ALL_CONJUGATION_FORMS} labels={FORM_LABELS_KO} />}
+    >
       {children}
     </ModePageShell>
   );
@@ -228,6 +240,8 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
     return { form, answer };
   });
 
+  const rule = (form: ConjugationForm) => verbRule(verb.word, verb.reading, verb.verbGroup, form);
+
   return (
     <div className="flex flex-col gap-5">
       {/* Hero */}
@@ -272,7 +286,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
         {rows.map(({ form, answer }) => (
           <div
             key={form}
-            className="flex items-baseline justify-between gap-4 bg-[color:var(--bg)] px-4 py-2.5"
+            className="flex flex-wrap items-baseline justify-between gap-x-4 bg-[color:var(--bg)] px-4 py-2.5"
           >
             <span
               className="text-label text-[color:var(--fg-faint)] tracking-tab font-medium min-w-[56px]"
@@ -281,7 +295,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
               {FORM_LABELS_KO[form]}
             </span>
             <span
-              className="text-em text-[color:var(--fg)] text-right"
+              className="ml-auto text-em text-[color:var(--fg)] text-right whitespace-nowrap"
               style={{ fontFamily: "var(--font-jp-sans)" }}
             >
               <span data-answer>{answer}</span>
@@ -291,6 +305,14 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
                 </span>
               )}
             </span>
+            {rule(form) && (
+              <div
+                className="basis-full mt-0.5 text-label text-[color:var(--fg-faint)]"
+                style={{ fontFamily: "var(--font-kr-sans)" }}
+              >
+                <MixedScript text={rule(form)} />
+              </div>
+            )}
           </div>
         ))}
       </div>
