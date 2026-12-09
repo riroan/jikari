@@ -7,7 +7,7 @@ import { useSearchParams } from "next/navigation";
 import { ConjugationCard } from "@/components/ConjugationCard";
 import { FormChips } from "@/components/FormChips";
 import { MixedScript } from "@/components/MixedScript";
-import { verbRule } from "@/lib/conjugation-rule";
+import { looksIchidan, verbRule } from "@/lib/conjugation-rule";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
 import { KeepReadings, RubyText } from "@/components/Furigana";
@@ -240,7 +240,9 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
     return { form, answer };
   });
 
-  const rule = (form: ConjugationForm) => verbRule(verb.word, verb.reading, verb.verbGroup, form);
+  // 예외 1그룹(帰る)은 표 줄마다 말고 그룹 이름 옆에 한 번
+  const rule = (form: ConjugationForm) => verbRule(verb.word, verb.reading, verb.verbGroup, form, false);
+  const exceptionGodan = verb.verbGroup === "godan" && looksIchidan(verb.reading);
 
   return (
     <div className="flex flex-col gap-5">
@@ -272,6 +274,11 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
           <span style={{ fontFamily: "var(--font-jp-sans)" }}>
             {GROUP_LABELS_JP[verb.verbGroup]}
           </span>
+          {exceptionGodan && (
+            <span className="block" style={{ fontFamily: "var(--font-kr-sans)" }}>
+              예외 — 2그룹처럼 생긴 1그룹
+            </span>
+          )}
         </div>
         <div
           className="mt-3 text-small text-[color:var(--fg-soft)] leading-relaxed"

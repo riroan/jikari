@@ -42,15 +42,24 @@ function godanOnbin(word: string, reading: string, form: "te" | "ta"): string {
   return "";
 }
 
+const I_E_ROW = "いきぎしじちぢにひびぴみりえけげせぜてでねへべぺめれ";
+/** る 앞이 い단·え단 — 2그룹 동사의 생김새 */
+export const looksIchidan = (reading: string) => reading.endsWith("る") && I_E_ROW.includes(reading.at(-2) ?? "");
+
 export function verbRule(
   word: string,
   reading: string,
   group: Exclude<VerbGroup, "not_verb">,
   form: ConjugationForm,
+  /** 예외 1그룹 표시를 붙일지 — 공부 표처럼 한 번만 따로 보여 줄 땐 false */
+  exceptionNote = true,
 ): string {
   if (group === "ichidan") return ICHIDAN[form];
-  if (group === "godan")
-    return form === "te" || form === "ta" ? godanOnbin(word, reading, form) : GODAN[form];
+  if (group === "godan") {
+    const rule = form === "te" || form === "ta" ? godanOnbin(word, reading, form) : GODAN[form];
+    // 帰る·入る·走る — い·え단 + る라 2그룹처럼 생겼지만 1그룹 (かえます로 틀리기 쉬운 동사)
+    return exceptionNote && looksIchidan(reading) ? `예외 1그룹 (2그룹처럼 생김) · ${rule}` : rule;
+  }
   try {
     return `불규칙 — する → ${conjugate("する", "irregular", form)} · 来る → ${conjugate("くる", "irregular", form)}`;
   } catch {
