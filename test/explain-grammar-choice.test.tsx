@@ -32,7 +32,8 @@ describe("explainGrammarChoice", () => {
     ];
     const { container } = render(<>{explainGrammarChoice(set, set[2], "ばかりです")}</>);
     expect(container.textContent).toBe("〜たばかり · 막 ~함 / 〜てばかりいる · ~만 함");
-    expect(explainGrammarChoice(set, set[0], "ことです")).toBeNull();
+    // 세 문형에 걸치는 ことです는 목록 대신 조각 풀이 (충고의 ことだ)
+    expect(render(<>{explainGrammarChoice(set, set[0], "ことです")}</>).container.textContent).toBe("〜ことです · ~해야 합니다 (충고)");
   });
   it("falls back to the word card for a plain word choice", () => {
     const v = (word: string, reading: string, ko: string, extra = {}) =>
@@ -67,5 +68,14 @@ describe("explainGrammarChoice", () => {
   it("explains a particle choice", () => {
     const { container } = render(<>{explainParticleChoice("を")}</>);
     expect(container.textContent).toMatch(/^を /);
+  });
+});
+
+describe("explainGrammarChoice — polite endings", () => {
+  it("labels a polite ending no pattern covers", () => {
+    const own = pattern("own", "〜てしまう", "");
+    const { container } = render(<>{explainGrammarChoice([own], own, "{来|き}ませんでした")}</>);
+    expect(container.textContent).toContain("〜ませんでした");
+    expect(container.textContent).toContain("정중 과거 부정");
   });
 });

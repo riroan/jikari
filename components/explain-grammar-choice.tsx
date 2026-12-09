@@ -58,7 +58,7 @@ export function explainGrammarChoice(
   if (particle) return particle;
   // 핵심만 남은 선지 (ばかりです → 〜たばかり / 〜てばかりいる)
   const near = patternsContaining(patternIndexFor(all), choice).filter((p) => p.id !== card.id);
-  if (!near.length) return explainWordChoice(vocab, choice);
+  if (!near.length) return explainWordChoice(vocab, choice) ?? explainEnding(choice);
   return (
     <>
       {near.map((p, i) => (
@@ -116,6 +116,48 @@ function explainWordChoice(vocab: readonly VocabCard[], choice: string): React.R
         <span lang="ja" style={jp} className="ml-1 text-[color:var(--fg-faint)]">{v.reading}</span>
       )}{" "}
       · {v.koreanMeanings[0]}
+    </>
+  );
+}
+
+/** 문형 사전에 없는 정중 활용 어미 (しかりました · 来ませんでした) — 긴 것부터 끝 맞춤. */
+const ENDINGS: readonly [string, string][] = [
+  ["ませんでしたか", "정중 과거 부정 의문 (~하지 않았습니까?)"],
+  ["ませんでした", "정중 과거 부정 (~하지 않았습니다)"],
+  ["ましたか", "정중 과거 의문 (~했습니까?)"],
+  ["ましょう", "정중 권유 (~합시다)"],
+  ["ました", "정중 과거 (~했습니다)"],
+  ["ません", "정중 부정 (~하지 않습니다)"],
+  ["でしょうか", "정중한 추측 의문 (~일까요?)"],
+  ["でしたか", "です의 과거 의문 (~였습니까?)"],
+  ["でした", "です의 과거 (~였습니다)"],
+  ["ですか", "정중 의문 (~입니까?)"],
+];
+
+/** 문형 카드가 없는 조각 선지 — 통째로 맞을 때만. */
+const FRAGMENTS: Record<string, string> = {
+  ことだ: "~해야 한다 (충고)",
+  ことです: "~해야 합니다 (충고)",
+  ばかりか: "~뿐만 아니라",
+  ほどだ: "~할 정도다",
+  なので: "~이라서 (명사·な형용사 + 이유)",
+  たので: "~해서 (과거 + 이유)",
+  ことがない: "~한 적이 없다 (〜たことがない)",
+};
+
+function explainEnding(choice: string): React.ReactNode | null {
+  if (FRAGMENTS[choice]) {
+    return (
+      <>
+        <span lang="ja" style={jp} className="text-[color:var(--fg)]">〜{choice}</span> · {FRAGMENTS[choice]}
+      </>
+    );
+  }
+  const hit = ENDINGS.find(([e]) => choice.endsWith(e));
+  if (!hit) return null;
+  return (
+    <>
+      <span lang="ja" style={jp} className="text-[color:var(--fg)]">〜{hit[0]}</span> · {hit[1]}
     </>
   );
 }

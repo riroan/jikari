@@ -57,6 +57,11 @@ export function plainEndings(choice: string): string[] {
   // 보통체 단정 (つもりだ → つもり, 辞めたばかりだ → 辞めたばかり)
   if (choice.endsWith("だ")) add(choice.slice(0, -1));
   if (choice.endsWith("でした")) add(`${choice.slice(0, -3)}だった`);
+  // 보통체 단정 과거 (ようだった → ようだ)
+  if (choice.endsWith("だった")) {
+    add(`${choice.slice(0, -3)}だ`);
+    add(choice.slice(0, -3));
+  }
   if (choice.endsWith("くありません")) add(`${choice.slice(0, -6)}い`);
   if (choice.endsWith("くないです")) add(`${choice.slice(0, -5)}い`);
   // て형으로 이어진 끝 (しまって → しまう, 読んで → 読む)

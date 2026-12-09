@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPatternIndex, lookupPattern } from "@/lib/grammar-lookup";
+import { buildPatternIndex, lookupPattern, plainEndings } from "@/lib/grammar-lookup";
 import type { GrammarCard } from "@/lib/types";
 
 const card = (id: string, pattern: string, meaningKo: string): GrammarCard => ({
@@ -111,3 +111,9 @@ describe("grammar pattern lookup", () => {
   });
 });
 
+
+describe("plainEndings — だった", () => {
+  it("maps ようだった back to ようだ", () => {
+    expect(plainEndings("ようだった")).toContain("ようだ");
+  });
+});
