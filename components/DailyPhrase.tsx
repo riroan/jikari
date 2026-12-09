@@ -8,7 +8,7 @@ import { useStore } from "@/lib/store";
 import { pickDailyPhrase, pickDailySource } from "@/lib/daily-phrase";
 import { PHRASE_PACKS, packPhrases } from "@/lib/phrase-packs";
 
-const REGISTER_KO = { casual: "반말", polite: "정중", humble: "겸양" } as const;
+const REGISTER_KO = { casual: "반말", polite: "정중", humble: "경어" } as const;
 const PACK_IDS = Object.keys(PHRASE_PACKS);
 
 /**

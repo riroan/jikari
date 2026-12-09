@@ -11,7 +11,7 @@ import type { ExpressionCard, Register } from "@/lib/types";
 const REGISTER_MEANING: Record<Register, string> = {
   casual: "반말",
   polite: "정중",
-  humble: "겸양",
+  humble: "경어",
 };
 
 const REGISTER_COLOR: Record<Register, string> = {
