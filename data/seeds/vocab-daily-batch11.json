@@ -1,0 +1,379 @@
+[
+  {
+    "id": "誰",
+    "word": "誰",
+    "reading": "だれ",
+    "meanings": [
+      "who"
+    ],
+    "koreanMeanings": [
+      "누구"
+    ],
+    "ruby": "{誰|だれ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "刀",
+    "word": "刀",
+    "reading": "かたな",
+    "meanings": [
+      "sword"
+    ],
+    "koreanMeanings": [
+      "칼"
+    ],
+    "ruby": "{刀|かたな}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "弓",
+    "word": "弓",
+    "reading": "ゆみ",
+    "meanings": [
+      "bow"
+    ],
+    "koreanMeanings": [
+      "활"
+    ],
+    "ruby": "{弓|ゆみ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "汽車",
+    "word": "汽車",
+    "reading": "きしゃ",
+    "meanings": [
+      "steam train"
+    ],
+    "koreanMeanings": [
+      "기차"
+    ],
+    "ruby": "{汽車|きしゃ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "矢印",
+    "word": "矢印",
+    "reading": "やじるし",
+    "meanings": [
+      "arrow sign"
+    ],
+    "koreanMeanings": [
+      "화살표"
+    ],
+    "ruby": "{矢印|やじるし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "里帰り",
+    "word": "里帰り",
+    "reading": "さとがえり",
+    "meanings": [
+      "homecoming"
+    ],
+    "koreanMeanings": [
+      "귀성",
+      "고향 나들이"
+    ],
+    "ruby": "{里帰|さとがえ}り",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "区役所",
+    "word": "区役所",
+    "reading": "くやくしょ",
+    "meanings": [
+      "ward office"
+    ],
+    "koreanMeanings": [
+      "구청"
+    ],
+    "ruby": "{区役所|くやくしょ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "委員",
+    "word": "委員",
+    "reading": "いいん",
+    "meanings": [
+      "committee member"
+    ],
+    "koreanMeanings": [
+      "위원"
+    ],
+    "ruby": "{委員|いいん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "王宮",
+    "word": "王宮",
+    "reading": "おうきゅう",
+    "meanings": [
+      "royal palace"
+    ],
+    "koreanMeanings": [
+      "왕궁"
+    ],
+    "ruby": "{王宮|おうきゅう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "九州",
+    "word": "九州",
+    "reading": "きゅうしゅう",
+    "meanings": [
+      "Kyushu"
+    ],
+    "koreanMeanings": [
+      "규슈"
+    ],
+    "ruby": "{九州|きゅうしゅう}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "昭和",
+    "word": "昭和",
+    "reading": "しょうわ",
+    "meanings": [
+      "Showa era"
+    ],
+    "koreanMeanings": [
+      "쇼와 시대"
+    ],
+    "ruby": "{昭和|しょうわ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "柱",
+    "word": "柱",
+    "reading": "はしら",
+    "meanings": [
+      "pillar"
+    ],
+    "koreanMeanings": [
+      "기둥"
+    ],
+    "ruby": "{柱|はしら}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "炭",
+    "word": "炭",
+    "reading": "すみ",
+    "meanings": [
+      "charcoal"
+    ],
+    "koreanMeanings": [
+      "숯"
+    ],
+    "ruby": "{炭|すみ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "幸福",
+    "word": "幸福",
+    "reading": "こうふく",
+    "meanings": [
+      "happiness"
+    ],
+    "koreanMeanings": [
+      "행복"
+    ],
+    "ruby": "{幸福|こうふく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "童話",
+    "word": "童話",
+    "reading": "どうわ",
+    "meanings": [
+      "fairy tale"
+    ],
+    "koreanMeanings": [
+      "동화"
+    ],
+    "ruby": "{童話|どうわ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "笛",
+    "word": "笛",
+    "reading": "ふえ",
+    "meanings": [
+      "flute"
+    ],
+    "koreanMeanings": [
+      "피리"
+    ],
+    "ruby": "{笛|ふえ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "第一",
+    "word": "第一",
+    "reading": "だいいち",
+    "meanings": [
+      "first"
+    ],
+    "koreanMeanings": [
+      "첫째",
+      "제일"
+    ],
+    "ruby": "{第一|だいいち}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "一等",
+    "word": "一等",
+    "reading": "いっとう",
+    "meanings": [
+      "first prize"
+    ],
+    "koreanMeanings": [
+      "1등"
+    ],
+    "ruby": "{一等|いっとう}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "高級",
+    "word": "高級",
+    "reading": "こうきゅう",
+    "meanings": [
+      "high-class"
+    ],
+    "koreanMeanings": [
+      "고급"
+    ],
+    "ruby": "{高級|こうきゅう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "詩",
+    "word": "詩",
+    "reading": "し",
+    "meanings": [
+      "poem"
+    ],
+    "koreanMeanings": [
+      "시"
+    ],
+    "ruby": "{詩|し}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "茨城",
+    "word": "茨城",
+    "reading": "いばらき",
+    "meanings": [
+      "Ibaraki"
+    ],
+    "koreanMeanings": [
+      "이바라키"
+    ],
+    "ruby": "{茨城|いばらき}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "静岡",
+    "word": "静岡",
+    "reading": "しずおか",
+    "meanings": [
+      "Shizuoka"
+    ],
+    "koreanMeanings": [
+      "시즈오카"
+    ],
+    "ruby": "{静岡|しずおか}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "埼玉",
+    "word": "埼玉",
+    "reading": "さいたま",
+    "meanings": [
+      "Saitama"
+    ],
+    "koreanMeanings": [
+      "사이타마"
+    ],
+    "ruby": "{埼玉|さいたま}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "栃木",
+    "word": "栃木",
+    "reading": "とちぎ",
+    "meanings": [
+      "Tochigi"
+    ],
+    "koreanMeanings": [
+      "도치기"
+    ],
+    "ruby": "{栃木|とちぎ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "岐阜",
+    "word": "岐阜",
+    "reading": "ぎふ",
+    "meanings": [
+      "Gifu"
+    ],
+    "koreanMeanings": [
+      "기후"
+    ],
+    "ruby": "{岐阜|ぎふ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
