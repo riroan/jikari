@@ -1,0 +1,137 @@
+[
+ {
+  "id": "e243",
+  "situation_ko": "기다리게 한 상대에게",
+  "expression_jp": "お待たせしました。",
+  "ruby": "お{待|ま}たせしました。",
+  "register": "polite",
+  "translation_ko": "오래 기다리셨습니다",
+  "note_ko": "「待たせる」(기다리게 하다)의 정중한 꼴. 가게 점원도, 약속에 늦은 사람도 쓴다. 친구에게는 「お待たせ」"
+ },
+ {
+  "id": "e244",
+  "situation_ko": "안부를 물어 왔을 때",
+  "expression_jp": "おかげさまで、元気です。",
+  "ruby": "おかげさまで、{元気|げんき}です。",
+  "register": "polite",
+  "translation_ko": "덕분에 잘 지내요",
+  "note_ko": "실제로 도움을 받지 않았어도 쓰는 인사말. 「お元気ですか」에 대한 정해진 대답"
+ },
+ {
+  "id": "e245",
+  "situation_ko": "칭찬이나 감사를 겸손하게 받을 때",
+  "expression_jp": "とんでもないです。",
+  "ruby": "とんでもないです。",
+  "register": "polite",
+  "translation_ko": "별말씀을요",
+  "note_ko": "'천만에요·당치도 않아요'. 감사나 칭찬을 겸손하게 받아넘긴다"
+ },
+ {
+  "id": "e246",
+  "situation_ko": "남의 집에서 차를 내오려 할 때",
+  "expression_jp": "どうぞお構いなく。",
+  "ruby": "どうぞお{構|かま}いなく。",
+  "register": "polite",
+  "translation_ko": "신경 쓰지 마세요",
+  "note_ko": "차나 과자를 내오려는 집주인에게 '괜찮아요'라고 사양하는 정중한 말"
+ },
+ {
+  "id": "e247",
+  "situation_ko": "가게에서 공교롭게 자리가 없을 때",
+  "expression_jp": "あいにく、今日は満席です。",
+  "ruby": "あいにく、{今日|きょう}は{満席|まんせき}です。",
+  "register": "polite",
+  "translation_ko": "공교롭게도 오늘은 자리가 다 찼습니다",
+  "note_ko": "「あいにく」는 '공교롭게도·아쉽게도'. 안 되는 소식 앞에 붙여 말을 부드럽게 한다"
+ },
+ {
+  "id": "e248",
+  "situation_ko": "접수처에서 정중하게 부탁할 때",
+  "expression_jp": "恐れ入りますが、お名前をお願いします。",
+  "ruby": "{恐|おそ}れ{入|い}りますが、お{名前|なまえ}をお{願|ねが}いします。",
+  "register": "humble",
+  "translation_ko": "죄송하지만 성함을 부탁드립니다",
+  "note_ko": "「すみませんが」보다 한 단계 정중한 쿠션 말. 점원·접수처에서 자주 듣는다"
+ },
+ {
+  "id": "e249",
+  "situation_ko": "서류 작성을 부탁할 때",
+  "expression_jp": "お手数ですが、こちらにご記入ください。",
+  "ruby": "お{手数|てすう}ですが、こちらにご{記入|きにゅう}ください。",
+  "register": "humble",
+  "translation_ko": "번거로우시겠지만 여기에 기입해 주세요",
+  "note_ko": "상대에게 수고를 끼치는 부탁 앞에 붙이는 말. 서류와 메일에 아주 많다"
+ },
+ {
+  "id": "e250",
+  "situation_ko": "폐를 끼친 것을 사과할 때",
+  "expression_jp": "ご迷惑をおかけしました。",
+  "ruby": "ご{迷惑|めいわく}をおかけしました。",
+  "register": "humble",
+  "translation_ko": "폐를 끼쳐 죄송합니다",
+  "note_ko": "늦거나 실수해서 남에게 불편을 줬을 때. 「すみませんでした」보다 격식 있는 사과"
+ },
+ {
+  "id": "e251",
+  "situation_ko": "전화를 받을 때",
+  "expression_jp": "もしもし、山田です。",
+  "ruby": "もしもし、{山田|やまだ}です。",
+  "register": "polite",
+  "translation_ko": "여보세요, 야마다입니다",
+  "note_ko": "전화 첫마디. 회사 전화는 「もしもし」 대신 「はい、〇〇です」로 받는 일이 많다"
+ },
+ {
+  "id": "e252",
+  "situation_ko": "친구와 헤어질 때",
+  "expression_jp": "じゃあ、またね。",
+  "ruby": "じゃあ、またね。",
+  "register": "casual",
+  "translation_ko": "그럼 또 봐",
+  "note_ko": "친한 사이의 작별 인사. 정중하게는 「では、また」"
+ },
+ {
+  "id": "e253",
+  "situation_ko": "메시지로 알겠다고 답할 때",
+  "expression_jp": "了解！",
+  "ruby": "{了解|りょうかい}！",
+  "register": "casual",
+  "translation_ko": "알았어!",
+  "note_ko": "친구 사이 메시지의 '오케이'. 윗사람에게는 「承知しました」나 「かしこまりました」"
+ },
+ {
+  "id": "e254",
+  "situation_ko": "음식을 남기는 것을 볼 때",
+  "expression_jp": "もったいない！",
+  "ruby": "もったいない！",
+  "register": "casual",
+  "translation_ko": "아까워!",
+  "note_ko": "쓸 수 있는 것을 버리거나 남길 때. 기회나 재능이 아깝다고 할 때도 쓴다"
+ },
+ {
+  "id": "e255",
+  "situation_ko": "어쩔 수 없는 일을 받아들일 때",
+  "expression_jp": "しょうがないね。",
+  "ruby": "しょうがないね。",
+  "register": "casual",
+  "translation_ko": "어쩔 수 없지",
+  "note_ko": "체념하며 받아들이는 말. 조금 딱딱하게는 「仕方ない」"
+ },
+ {
+  "id": "e256",
+  "situation_ko": "한동안 못 볼 사람과 헤어질 때",
+  "expression_jp": "お元気で。",
+  "ruby": "お{元気|げんき}で。",
+  "register": "polite",
+  "translation_ko": "잘 지내세요",
+  "note_ko": "이사·귀국처럼 오래 못 만날 때의 작별 인사. 매일 보는 사람에게는 쓰지 않는다"
+ },
+ {
+  "id": "e257",
+  "situation_ko": "술자리에서 잔을 들 때",
+  "expression_jp": "乾杯！",
+  "ruby": "{乾杯|かんぱい}！",
+  "register": "casual",
+  "translation_ko": "건배!",
+  "note_ko": "회식 첫 잔에서. 「お疲れさまでした」와 함께 말하는 일이 많다"
+ }
+]
