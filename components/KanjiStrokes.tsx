@@ -56,26 +56,25 @@ export function KanjiStrokes({ kanji }: { kanji: string }) {
           className="self-center rounded-sm border border-[color:var(--line)] bg-[color:var(--bg)]"
         >
           <svg key={play} viewBox="0 0 109 109" width={168} height={168} aria-hidden="true" className="block">
-            <g stroke="var(--line)" strokeWidth={0.5} strokeDasharray="2 2">
+            <g style={{ stroke: "var(--line)" }} strokeWidth={0.5} strokeDasharray="2 2">
               <line x1={54.5} y1={0} x2={54.5} y2={109} />
               <line x1={0} y1={54.5} x2={109} y2={54.5} />
             </g>
             <g fill="none" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round">
               {strokes.map((d, i) => (
-                <path key={`g${i}`} d={d} stroke="var(--line)" />
+                <path key={`g${i}`} d={d} style={{ stroke: "var(--line)" }} />
               ))}
               {strokes.map((d, i) => (
                 <path
                   key={`s${i}`}
                   d={d}
                   pathLength={1}
-                  stroke="var(--fg)"
                   className="kvg-stroke"
-                  style={{ animationDelay: `${i * 450}ms` }}
+                  style={{ stroke: "var(--fg)", animationDelay: `${i * 450}ms` }}
                 />
               ))}
             </g>
-            <g fill="var(--fg-faint)" fontSize={7} style={{ fontFamily: "var(--font-kr-sans)" }}>
+            <g fontSize={6} style={{ fill: "var(--fg-faint)", fontFamily: "var(--font-kr-sans)" }}>
               {strokes.map((d, i) => {
                 const s = strokeStart(d);
                 return s ? (
