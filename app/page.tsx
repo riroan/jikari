@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useClientNow } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
+import { useCardsStore } from "@/lib/cards-store";
 import { Heatmap } from "@/components/Heatmap";
 import { HomeHeader } from "@/components/HomeHeader";
 import { daysSinceLastStudy, daysStudiedInLast, toLocalDateKey } from "@/lib/heatmap";
@@ -89,6 +90,27 @@ export default function Home() {
     return { subject, count: top.count, mixed };
   }, [dueByKey]);
 
+  // 복습이 없을 때 이어갈 곳: 안 본 카드가 가장 많은 과목 (한자·단어·문장·표현).
+  const kanjiIds = useCardsStore((st) => st.kanjiIds);
+  const vocabIds = useCardsStore((st) => st.vocabIds);
+  const sentenceIds = useCardsStore((st) => st.sentenceIds);
+  const expressionIds = useCardsStore((st) => st.expressionIds);
+  const nextNew = useMemo(() => {
+    if (!hydrated || Object.keys(learningStates).length === 0) return null;
+    const pools = [
+      { ko: "단어", mode: "vocab", href: "/vocab?mode=study&new=1", ids: vocabIds },
+      { ko: "한자", mode: "kanji", href: "/kanji?mode=study&new=1", ids: kanjiIds },
+      { ko: "문장", mode: "sentence", href: "/sentence?mode=study&new=1", ids: sentenceIds },
+      { ko: "표현", mode: "expression", href: "/expressions?mode=study&new=1", ids: expressionIds },
+    ];
+    let best: { ko: string; href: string; count: number } | null = null;
+    for (const p of pools) {
+      const count = p.ids.filter((id) => !learningStates[`${p.mode}:${id}`]?.lastReviewed).length;
+      if (count > 0 && (!best || count > best.count)) best = { ko: p.ko, href: p.href, count };
+    }
+    return best;
+  }, [hydrated, learningStates, vocabIds, kanjiIds, sentenceIds, expressionIds]);
+
   return (
     <main className="flex-1 flex justify-center pl-[var(--safe-left)] pr-[var(--safe-right)]">
       {/*
@@ -167,6 +189,22 @@ export default function Home() {
             className="flex items-center justify-between gap-3 bg-[color:var(--accent-progress)] text-[color:var(--on-progress)] rounded-sm px-4 py-4 mb-3 min-h-[56px] active:opacity-80 transition-opacity"
           >
             <span className="text-body font-semibold">처음이라면 단어 공부부터</span>
+            <span className="text-caption tracking-wide">→</span>
+          </Link>
+        )}
+
+        {hydrated && !nextReview && nextNew && (
+          // 복습이 없을 때: 아직 안 본 카드가 가장 많은 과목의 새 카드 덱으로 (?new=1)
+          <Link
+            href={nextNew.href}
+            className="flex items-center justify-between gap-3 border border-[color:var(--accent-progress)] text-[color:var(--accent-progress-text)] rounded-sm px-4 py-4 mb-3 min-h-[56px] active:opacity-80 transition-opacity"
+          >
+            <span className="flex items-baseline gap-3">
+              <span className="text-body font-semibold">새 카드 공부</span>
+              <span className="text-caption tracking-tab tabular-nums">
+                {nextNew.ko} {nextNew.count}장 남음
+              </span>
+            </span>
             <span className="text-caption tracking-wide">→</span>
           </Link>
         )}
