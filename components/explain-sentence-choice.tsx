@@ -1,4 +1,5 @@
 import { MixedScript } from "@/components/MixedScript";
+import { counterReading } from "@/lib/counter-reading";
 import { dictionaryFormOf } from "@/lib/inflect";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import type { VocabCard } from "@/lib/types";
@@ -18,7 +19,20 @@ export function explainSentenceChoice(
   const plain = vocabByWord.get(word) ?? vocab.find((v) => v.reading === word && v.word !== word);
   const conj = plain ? null : dictionaryFormOf(word, vocab);
   const base = plain ?? conj?.card;
-  if (!base) return null;
+  if (!base) {
+    // 단어 카드에 없는 「수 + 조수사」는 읽기만 (三冊 さんさつ)
+    const counted = counterReading(word);
+    return counted ? (
+      <>
+        <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+          {word}
+        </span>
+        <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="ml-1 text-[color:var(--fg-faint)]">
+          {counted}
+        </span>
+      </>
+    ) : null;
+  }
   return (
     <>
       <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">

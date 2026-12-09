@@ -21,6 +21,10 @@ describe("explainSentenceChoice", () => {
     const { container } = render(<>{explainSentenceChoice(vocab, byWord, "きっぷ")}</>);
     expect(container.textContent).toBe("切符きっぷ · 표");
   });
+  it("reads a counter word that has no card", () => {
+    const { container } = render(<>{explainSentenceChoice(vocab, byWord, "{三冊|さんさつ}")}</>);
+    expect(container.textContent).toBe("三冊さんさつ");
+  });
   it("returns null for words without a card", () => {
     expect(explainSentenceChoice(vocab, byWord, "泳いで")).toBeNull();
   });
