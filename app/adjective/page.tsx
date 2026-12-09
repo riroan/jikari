@@ -5,6 +5,8 @@ import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AdjectiveCard } from "@/components/AdjectiveCard";
+import { MixedScript } from "@/components/MixedScript";
+import { adjRule } from "@/lib/conjugation-rule";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
 import { RubyText } from "@/components/Furigana";
@@ -264,7 +266,7 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
         {rows.map(({ form, answer }) => (
           <div
             key={form}
-            className="flex items-baseline justify-between gap-4 bg-[color:var(--bg)] px-4 py-2.5"
+            className="flex flex-wrap items-baseline justify-between gap-x-4 bg-[color:var(--bg)] px-4 py-2.5"
           >
             <span
               className="text-label text-[color:var(--fg-faint)] tracking-tab font-medium min-w-[72px]"
@@ -273,7 +275,7 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
               {ADJ_FORM_LABELS_KO[form]}
             </span>
             <span
-              className="text-em text-[color:var(--fg)] text-right"
+              className="ml-auto text-em text-[color:var(--fg)] text-right whitespace-nowrap"
               style={{ fontFamily: "var(--font-jp-sans)" }}
             >
               <span data-answer>{answer}</span>
@@ -283,6 +285,14 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
                 </span>
               )}
             </span>
+            {adjRule(adj.word, adj.adjGroup, form) && (
+              <div
+                className="basis-full mt-0.5 text-label text-[color:var(--fg-faint)]"
+                style={{ fontFamily: "var(--font-kr-sans)" }}
+              >
+                <MixedScript text={adjRule(adj.word, adj.adjGroup, form)} />
+              </div>
+            )}
           </div>
         ))}
       </div>
