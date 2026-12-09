@@ -56,7 +56,7 @@ export function FormChips<F extends string>({
   return (
     <nav
       aria-label="연습할 활용형"
-      className="-mt-2 mb-5 -mx-6 px-6 flex gap-1.5 overflow-x-auto [scrollbar-width:none]"
+      className="-mt-2 mb-5 -mx-6 px-6 flex gap-1.5 overflow-x-auto [scrollbar-width:none] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible"
     >
       {chip(null, "골고루")}
       {forms.map((f) => chip(f, labels[f]))}
