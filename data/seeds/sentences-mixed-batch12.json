@@ -119,8 +119,8 @@
     "blankRuby": "{王宮|おうきゅう}",
     "distractors": [
       "矢印",
-      "童話",
-      "委員"
+      "冷房",
+      "農業"
     ],
     "translation": "임금님은 큰 왕궁에 살고 있습니다.",
     "jlptLevel": 3
@@ -146,8 +146,8 @@
     "blank": "昭和",
     "blankRuby": "{昭和|しょうわ}",
     "distractors": [
-      "童話",
-      "委員",
+      "他",
+      "男の子",
       "矢印"
     ],
     "translation": "할아버지는 쇼와 시대에 태어났습니다.",
@@ -162,7 +162,7 @@
     "distractors": [
       "笛",
       "詩",
-      "炭"
+      "県"
     ],
     "translation": "이 집은 굵은 기둥으로 받쳐져 있습니다.",
     "jlptLevel": 3
@@ -174,8 +174,8 @@
     "blank": "炭",
     "blankRuby": "{炭|すみ}",
     "distractors": [
-      "笛",
-      "詩",
+      "電気",
+      "旅館",
       "弓"
     ],
     "translation": "숯으로 고기를 구우면 맛있습니다.",
@@ -202,7 +202,7 @@
     "blank": "童話",
     "blankRuby": "{童話|どうわ}",
     "distractors": [
-      "委員",
+      "製品",
       "矢印",
       "区役所"
     ],
@@ -217,7 +217,7 @@
     "blankRuby": "{笛|ふえ}",
     "distractors": [
       "弓",
-      "炭",
+      "月",
       "刀"
     ],
     "translation": "음악 시간에 피리 연습을 했습니다.",
@@ -230,9 +230,9 @@
     "blank": "第一",
     "blankRuby": "{第一|だいいち}",
     "distractors": [
-      "委員",
+      "竹",
       "昭和",
-      "童話"
+      "彼"
     ],
     "translation": "무엇보다 건강이 제일입니다.",
     "jlptLevel": 4
@@ -246,7 +246,7 @@
     "distractors": [
       "第一",
       "昭和",
-      "委員"
+      "綿"
     ],
     "translation": "추첨에서 1등이 당첨됐습니다.",
     "jlptLevel": 4
@@ -272,9 +272,9 @@
     "blank": "詩",
     "blankRuby": "{詩|し}",
     "distractors": [
-      "笛",
-      "炭",
-      "弓"
+      "両親",
+      "省略",
+      "親"
     ],
     "translation": "그는 매일 밤 노트에 시를 쓰고 있습니다.",
     "jlptLevel": 3
@@ -286,9 +286,9 @@
     "blank": "茨城",
     "blankRuby": "{茨城|いばらき}",
     "distractors": [
-      "童話",
-      "委員",
-      "矢印"
+      "用事",
+      "文字",
+      "大陸"
     ],
     "translation": "형은 이바라키현 미토에 살고 있습니다.",
     "jlptLevel": 4
@@ -300,9 +300,9 @@
     "blank": "静岡",
     "blankRuby": "{静岡|しずおか}",
     "distractors": [
-      "委員",
+      "評判",
       "王宮",
-      "童話"
+      "部屋"
     ],
     "translation": "시즈오카현은 차로 유명합니다.",
     "jlptLevel": 4
@@ -315,8 +315,8 @@
     "blankRuby": "{埼玉|さいたま}",
     "distractors": [
       "昭和",
-      "委員",
-      "矢印"
+      "親",
+      "お水"
     ],
     "translation": "사이타마현은 도쿄 북쪽에 있습니다.",
     "jlptLevel": 4
@@ -328,9 +328,9 @@
     "blank": "栃木",
     "blankRuby": "{栃木|とちぎ}",
     "distractors": [
-      "童話",
-      "昭和",
-      "委員"
+      "中国",
+      "晩ご飯",
+      "毎月"
     ],
     "translation": "닛코는 도치기현에 있습니다.",
     "jlptLevel": 4
@@ -342,9 +342,9 @@
     "blank": "岐阜",
     "blankRuby": "{岐阜|ぎふ}",
     "distractors": [
-      "童話",
-      "矢印",
-      "委員"
+      "新聞",
+      "坂",
+      "質問"
     ],
     "translation": "여름방학에 기후현의 산에 갔습니다.",
     "jlptLevel": 4

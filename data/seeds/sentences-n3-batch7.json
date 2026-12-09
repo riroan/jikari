@@ -441,8 +441,8 @@
     "blankRuby": "{権利|けんり}",
     "distractors": [
       "直径",
-      "視力",
-      "樹木"
+      "同じ",
+      "昼ご飯"
     ],
     "translation": "누구에게나 교육을 받을 권리가 있습니다.",
     "jlptLevel": 3
@@ -469,7 +469,7 @@
     "blankRuby": "{資源|しげん}",
     "distractors": [
       "直径",
-      "視力",
+      "仏",
       "恩"
     ],
     "translation": "일본은 자원이 적은 나라입니다.",
@@ -510,9 +510,9 @@
     "blank": "対策",
     "blankRuby": "{対策|たいさく}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "岸",
+      "参加",
+      "貿易"
     ],
     "translation": "지진 대책을 확실히 해 둡시다.",
     "jlptLevel": 3
@@ -524,8 +524,8 @@
     "blank": "視力",
     "blankRuby": "{視力|しりょく}",
     "distractors": [
-      "直径",
-      "樹木",
+      "県",
+      "最初",
       "穀物"
     ],
     "translation": "스마트폰을 너무 봐서 시력이 떨어졌습니다.",
@@ -552,9 +552,9 @@
     "blank": "宗教",
     "blankRuby": "{宗教|しゅうきょう}",
     "distractors": [
-      "直径",
-      "視力",
-      "穀物"
+      "人",
+      "宣伝",
+      "出発"
     ],
     "translation": "절이나 교회는 종교 건물입니다.",
     "jlptLevel": 3
@@ -636,8 +636,8 @@
     "blank": "高層",
     "blankRuby": "{高層|こうそう}",
     "distractors": [
-      "直径",
-      "視力",
+      "お願い",
+      "洋服",
       "恩"
     ],
     "translation": "역 앞에 고층 빌딩이 세워졌습니다.",
@@ -650,9 +650,9 @@
     "blank": "著者",
     "blankRuby": "{著者|ちょしゃ}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "冷房",
+      "先週",
+      "翌日"
     ],
     "translation": "이 책의 저자를 만난 적이 있습니다.",
     "jlptLevel": 3
@@ -664,9 +664,9 @@
     "blank": "県庁",
     "blankRuby": "{県庁|けんちょう}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "午後",
+      "手前",
+      "予想"
     ],
     "translation": "도청에서 일하는 친구가 있습니다.",
     "jlptLevel": 3
@@ -707,7 +707,7 @@
     "blankRuby": "{肺|はい}",
     "distractors": [
       "巣",
-      "恩",
+      "夜",
       "絹"
     ],
     "translation": "담배는 폐에 나쁩니다.",
@@ -762,9 +762,9 @@
     "blank": "一兆",
     "blankRuby": "{一兆|いっちょう}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "権利",
+      "説明",
+      "象"
     ],
     "translation": "나라 빚은 1조 엔 이상입니다.",
     "jlptLevel": 3
@@ -776,9 +776,9 @@
     "blank": "兵隊",
     "blankRuby": "{兵隊|へいたい}",
     "distractors": [
-      "直径",
-      "視力",
-      "穀物"
+      "谷",
+      "駅員",
+      "昔"
     ],
     "translation": "군인들이 나라를 지키고 있습니다.",
     "jlptLevel": 3
@@ -818,8 +818,8 @@
     "blank": "巣",
     "blankRuby": "{巣|す}",
     "distractors": [
-      "肺",
-      "恩",
+      "受付",
+      "掃除",
       "絹"
     ],
     "translation": "나무 위에 새 둥지가 있습니다.",
@@ -832,9 +832,9 @@
     "blank": "政府",
     "blankRuby": "{政府|せいふ}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "妹",
+      "基本",
+      "天井"
     ],
     "translation": "정부는 새 정책을 발표했습니다.",
     "jlptLevel": 3
@@ -846,9 +846,9 @@
     "blank": "直径",
     "blankRuby": "{直径|ちょっけい}",
     "distractors": [
-      "視力",
-      "樹木",
-      "穀物"
+      "受付",
+      "韓国",
+      "鹿"
     ],
     "translation": "이 원의 지름은 10센티미터입니다.",
     "jlptLevel": 3
@@ -860,9 +860,9 @@
     "blank": "新潟",
     "blankRuby": "{新潟|にいがた}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "予想",
+      "他",
+      "返事"
     ],
     "translation": "니가타현은 쌀이 맛있습니다.",
     "jlptLevel": 4
@@ -874,9 +874,9 @@
     "blank": "長崎",
     "blankRuby": "{長崎|ながさき}",
     "distractors": [
-      "直径",
-      "視力",
-      "穀物"
+      "教会",
+      "緊張",
+      "お風呂"
     ],
     "translation": "나가사키는 규슈에 있습니다.",
     "jlptLevel": 4
@@ -888,9 +888,9 @@
     "blank": "奈良",
     "blankRuby": "{奈良|なら}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "バス停",
+      "期待",
+      "声"
     ],
     "translation": "나라에는 오래된 절이 많이 있습니다.",
     "jlptLevel": 4
@@ -902,9 +902,9 @@
     "blank": "滋賀",
     "blankRuby": "{滋賀|しが}",
     "distractors": [
-      "直径",
-      "視力",
-      "穀物"
+      "快適",
+      "秋",
+      "母"
     ],
     "translation": "시가현에는 큰 호수가 있습니다.",
     "jlptLevel": 4
@@ -916,9 +916,9 @@
     "blank": "佐賀",
     "blankRuby": "{佐賀|さが}",
     "distractors": [
-      "直径",
-      "視力",
-      "樹木"
+      "高校生",
+      "誕生日",
+      "大雨"
     ],
     "translation": "규슈의 사가현으로 여행했습니다.",
     "jlptLevel": 4
@@ -930,9 +930,9 @@
     "blank": "愛媛",
     "blankRuby": "{愛媛|えひめ}",
     "distractors": [
-      "直径",
-      "視力",
-      "穀物"
+      "小学生",
+      "結果",
+      "先輩"
     ],
     "translation": "에히메현은 귤로 유명합니다.",
     "jlptLevel": 4

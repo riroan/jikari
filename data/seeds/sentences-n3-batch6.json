@@ -384,7 +384,7 @@
     "blank": "航空",
     "blankRuby": "{航空|こうくう}",
     "distractors": [
-      "血圧",
+      "目的",
       "北極",
       "永遠"
     ],
@@ -412,9 +412,9 @@
     "blank": "指輪",
     "blankRuby": "{指輪|ゆびわ}",
     "distractors": [
-      "血圧",
+      "王様",
       "国境",
-      "朝刊"
+      "図書館"
     ],
     "translation": "결혼식에서 반지를 교환했습니다.",
     "jlptLevel": 3
@@ -426,8 +426,8 @@
     "blank": "大陸",
     "blankRuby": "{大陸|たいりく}",
     "distractors": [
-      "血圧",
-      "朝刊",
+      "利益",
+      "社会",
       "氏名"
     ],
     "translation": "아프리카는 큰 대륙입니다.",
@@ -442,7 +442,7 @@
     "distractors": [
       "国境",
       "世紀",
-      "朝刊"
+      "法律"
     ],
     "translation": "할머니는 매일 아침 혈압을 잽니다.",
     "jlptLevel": 3
@@ -455,8 +455,8 @@
     "blankRuby": "{井戸|いど}",
     "distractors": [
       "世紀",
-      "国境",
-      "朝刊"
+      "社長",
+      "友達"
     ],
     "translation": "옛날 이 마을 사람들은 우물물을 썼습니다.",
     "jlptLevel": 3
@@ -468,8 +468,8 @@
     "blank": "永遠",
     "blankRuby": "{永遠|えいえん}",
     "distractors": [
-      "血圧",
-      "国境",
+      "お願い",
+      "適当",
       "磁石"
     ],
     "translation": "이 사진은 제 영원한 보물입니다.",
@@ -496,8 +496,8 @@
     "blank": "朝刊",
     "blankRuby": "{朝刊|ちょうかん}",
     "distractors": [
-      "血圧",
-      "国境",
+      "貿易",
+      "家族",
       "磁石"
     ],
     "translation": "아버지는 매일 아침 조간을 읽습니다.",
@@ -510,8 +510,8 @@
     "blank": "国境",
     "blankRuby": "{国境|こっきょう}",
     "distractors": [
-      "血圧",
-      "朝刊",
+      "玄関",
+      "女",
       "氏名"
     ],
     "translation": "차로 국경을 넘어 이웃 나라에 갔습니다.",
@@ -539,8 +539,8 @@
     "blankRuby": "{犯罪|はんざい}",
     "distractors": [
       "栄養",
-      "朝刊",
-      "血圧"
+      "店",
+      "本"
     ],
     "translation": "경찰은 범죄를 막기 위해 일하고 있습니다.",
     "jlptLevel": 3
@@ -580,9 +580,9 @@
     "blank": "建築",
     "blankRuby": "{建築|けんちく}",
     "distractors": [
-      "血圧",
+      "中学生",
       "栄養",
-      "国境"
+      "山"
     ],
     "translation": "교토에서 일본의 전통 건축을 둘러봤습니다.",
     "jlptLevel": 3
@@ -594,9 +594,9 @@
     "blank": "伝統",
     "blankRuby": "{伝統|でんとう}",
     "distractors": [
-      "血圧",
+      "店員",
       "犯罪",
-      "朝刊"
+      "私"
     ],
     "translation": "일본의 전통을 소중히 하고 싶습니다.",
     "jlptLevel": 3
@@ -652,7 +652,7 @@
     "distractors": [
       "磁石",
       "井戸",
-      "国境"
+      "今晩"
     ],
     "translation": "일본에 와서 처음으로 초밥을 먹었습니다.",
     "jlptLevel": 4
@@ -680,7 +680,7 @@
     "distractors": [
       "磁石",
       "井戸",
-      "朝刊"
+      "日本"
     ],
     "translation": "달린 뒤 심장이 두근거립니다.",
     "jlptLevel": 3
@@ -692,9 +692,9 @@
     "blank": "磁石",
     "blankRuby": "{磁石|じしゃく}",
     "distractors": [
-      "朝刊",
+      "形",
       "井戸",
-      "国境"
+      "販売"
     ],
     "translation": "자석은 쇠를 끌어당깁니다.",
     "jlptLevel": 3
@@ -734,7 +734,7 @@
     "blank": "服装",
     "blankRuby": "{服装|ふくそう}",
     "distractors": [
-      "血圧",
+      "同じ",
       "世紀",
       "犯罪"
     ],
@@ -790,9 +790,9 @@
     "blank": "模様",
     "blankRuby": "{模様|もよう}",
     "distractors": [
-      "血圧",
+      "村",
       "世紀",
-      "国境"
+      "非常口"
     ],
     "translation": "이 셔츠는 꽃무늬가 귀엽습니다.",
     "jlptLevel": 3
@@ -804,9 +804,9 @@
     "blank": "臨時",
     "blankRuby": "{臨時|りんじ}",
     "distractors": [
-      "血圧",
-      "国境",
-      "朝刊"
+      "尊敬",
+      "外",
+      "種類"
     ],
     "translation": "눈 때문에 오늘은 임시 휴업입니다.",
     "jlptLevel": 3
@@ -832,9 +832,9 @@
     "blank": "命令",
     "blankRuby": "{命令|めいれい}",
     "distractors": [
-      "血圧",
+      "女の子",
       "栄養",
-      "国境"
+      "奥"
     ],
     "translation": "사장의 명령에는 거역할 수 없습니다.",
     "jlptLevel": 3

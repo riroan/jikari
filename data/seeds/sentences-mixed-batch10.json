@@ -202,7 +202,7 @@
     "blank": "基本",
     "blankRuby": "{基本|きほん}",
     "distractors": [
-      "墓",
+      "来週",
       "穴",
       "枝"
     ],
@@ -230,8 +230,8 @@
     "blank": "香り",
     "blankRuby": "{香|かお}り",
     "distractors": [
-      "墓",
-      "穴",
+      "特急",
+      "適当",
       "枝"
     ],
     "translation": "이 차는 좋은 향기가 납니다.",
@@ -258,7 +258,7 @@
     "blank": "枝",
     "blankRuby": "{枝|えだ}",
     "distractors": [
-      "墓",
+      "頭",
       "城",
       "象"
     ],
@@ -272,9 +272,9 @@
     "blank": "鹿",
     "blankRuby": "{鹿|しか}",
     "distractors": [
-      "墓",
+      "法律",
       "城",
-      "穴"
+      "朝"
     ],
     "translation": "나라의 공원에는 사슴이 많이 있습니다.",
     "jlptLevel": 3
@@ -287,8 +287,8 @@
     "blankRuby": "{知識|ちしき}",
     "distractors": [
       "態度",
-      "墓",
-      "穴"
+      "質問",
+      "許可"
     ],
     "translation": "그는 역사 지식이 풍부합니다.",
     "jlptLevel": 3
@@ -300,9 +300,9 @@
     "blank": "城",
     "blankRuby": "{城|しろ}",
     "distractors": [
-      "墓",
-      "穴",
-      "枝"
+      "勉強",
+      "刀",
+      "汗"
     ],
     "translation": "오사카성을 보러 갔습니다.",
     "jlptLevel": 3
@@ -314,9 +314,9 @@
     "blank": "制服",
     "blankRuby": "{制服|せいふく}",
     "distractors": [
-      "墓",
-      "穴",
-      "枝"
+      "誤解",
+      "終点",
+      "彼女"
     ],
     "translation": "이 학교 교복은 예쁘다고 소문났습니다.",
     "jlptLevel": 3
@@ -329,8 +329,8 @@
     "blankRuby": "{成績|せいせき}",
     "distractors": [
       "態度",
-      "墓",
-      "穴"
+      "責任",
+      "栃木"
     ],
     "translation": "이번 학기는 성적이 올랐습니다.",
     "jlptLevel": 3
@@ -358,7 +358,7 @@
     "distractors": [
       "成績",
       "知識",
-      "墓"
+      "専門"
     ],
     "translation": "점원 태도가 나빠서 화가 났습니다.",
     "jlptLevel": 3
@@ -412,8 +412,8 @@
     "blank": "墓",
     "blankRuby": "{墓|はか}",
     "distractors": [
-      "穴",
-      "枝",
+      "雨",
+      "汗",
       "城"
     ],
     "translation": "가족끼리 할아버지 묘에 꽃을 가져갔습니다.",
@@ -454,9 +454,9 @@
     "blank": "穴",
     "blankRuby": "{穴|あな}",
     "distractors": [
-      "枝",
+      "情報",
       "城",
-      "墓"
+      "共通"
     ],
     "translation": "양말에 구멍이 나 있습니다.",
     "jlptLevel": 3
@@ -482,8 +482,8 @@
     "blank": "納豆",
     "blankRuby": "{納豆|なっとう}",
     "distractors": [
-      "墓",
-      "穴",
+      "今週",
+      "未来",
       "城"
     ],
     "translation": "아침밥으로 낫토를 먹습니다.",
@@ -497,8 +497,8 @@
     "blankRuby": "{秘密|ひみつ}",
     "distractors": [
       "基本",
-      "墓",
-      "穴"
+      "体",
+      "手"
     ],
     "translation": "이건 두 사람만의 비밀입니다.",
     "jlptLevel": 3
@@ -525,8 +525,8 @@
     "blankRuby": "{通訳|つうやく}",
     "distractors": [
       "貯金",
-      "墓",
-      "穴"
+      "自分",
+      "桜"
     ],
     "translation": "회의에서 영어 통역을 했습니다.",
     "jlptLevel": 3
@@ -539,8 +539,8 @@
     "blankRuby": "{仲|なか}",
     "distractors": [
       "側",
-      "墓",
-      "穴"
+      "国民",
+      "犯罪"
     ],
     "translation": "저와 언니는 사이가 아주 좋습니다.",
     "jlptLevel": 3
@@ -553,8 +553,8 @@
     "blankRuby": "{側|がわ}",
     "distractors": [
       "仲",
-      "墓",
-      "穴"
+      "見物",
+      "解決"
     ],
     "translation": "길 오른쪽으로 걸어 주세요.",
     "jlptLevel": 3
@@ -567,8 +567,8 @@
     "blankRuby": "{勇気|ゆうき}",
     "distractors": [
       "秘密",
-      "墓",
-      "穴"
+      "生徒",
+      "今回"
     ],
     "translation": "용기를 내서 선생님께 질문했습니다.",
     "jlptLevel": 3
@@ -610,7 +610,7 @@
     "distractors": [
       "象",
       "鹿",
-      "墓"
+      "先週"
     ],
     "translation": "할머니는 손주와 노는 것을 좋아하십니다.",
     "jlptLevel": 3
@@ -622,9 +622,9 @@
     "blank": "成功",
     "blankRuby": "{成功|せいこう}",
     "distractors": [
-      "提出",
+      "雲",
       "就職",
-      "貯金"
+      "試着"
     ],
     "translation": "실험은 성공했습니다.",
     "jlptLevel": 3
@@ -638,7 +638,7 @@
     "distractors": [
       "秘密",
       "基本",
-      "墓"
+      "恋人"
     ],
     "translation": "미래의 나에게 편지를 썼습니다.",
     "jlptLevel": 3
@@ -650,7 +650,7 @@
     "blank": "貯金",
     "blankRuby": "{貯金|ちょきん}",
     "distractors": [
-      "提出",
+      "左",
       "通訳",
       "検査"
     ],

@@ -175,7 +175,7 @@
     "blankRuby": "{現在|げんざい}",
     "distractors": [
       "故郷",
-      "損",
+      "主人",
       "熊"
     ],
     "translation": "현재 시각은 오후 3시입니다.",
@@ -203,8 +203,8 @@
     "blankRuby": "{直接|ちょくせつ}",
     "distractors": [
       "大勢",
-      "程度",
-      "現在"
+      "有名",
+      "材料"
     ],
     "translation": "선생님께 직접 물어보세요.",
     "jlptLevel": 3
@@ -216,8 +216,8 @@
     "blank": "損",
     "blankRuby": "{損|そん}",
     "distractors": [
-      "胃",
-      "熊",
+      "天気",
+      "最初",
       "梨"
     ],
     "translation": "싸다고 생각해서 샀더니 손해를 봤습니다.",
@@ -232,7 +232,7 @@
     "distractors": [
       "現在",
       "直接",
-      "損"
+      "入学"
     ],
     "translation": "30분 정도면 끝날 것 같습니다.",
     "jlptLevel": 3
@@ -244,8 +244,8 @@
     "blank": "沖縄",
     "blankRuby": "{沖縄|おきなわ}",
     "distractors": [
-      "熊",
-      "胃",
+      "出版",
+      "県庁",
       "億"
     ],
     "translation": "겨울방학에 따뜻한 오키나와로 여행했습니다.",
@@ -272,9 +272,9 @@
     "blank": "梨",
     "blankRuby": "{梨|なし}",
     "distractors": [
-      "胃",
-      "熊",
-      "億"
+      "賞",
+      "反省",
+      "司会"
     ],
     "translation": "가을이 되면 단 배가 맛있습니다.",
     "jlptLevel": 3
@@ -286,9 +286,9 @@
     "blank": "故郷",
     "blankRuby": "{故郷|こきょう}",
     "distractors": [
-      "胃",
-      "熊",
-      "億"
+      "意見",
+      "気温",
+      "平日"
     ],
     "translation": "연말에는 고향에 돌아갑니다.",
     "jlptLevel": 3
@@ -302,7 +302,7 @@
     "distractors": [
       "名詞",
       "辞典",
-      "程度"
+      "梅"
     ],
     "translation": "'먹다'는 동사입니다.",
     "jlptLevel": 3
@@ -316,7 +316,7 @@
     "distractors": [
       "動詞",
       "辞典",
-      "程度"
+      "神社"
     ],
     "translation": "'책'이나 '책상'은 명사입니다.",
     "jlptLevel": 3
@@ -344,7 +344,7 @@
     "distractors": [
       "講義",
       "保存",
-      "程度"
+      "運転手"
     ],
     "translation": "매일 아침 라디오 체조를 하고 있습니다.",
     "jlptLevel": 3
@@ -370,9 +370,9 @@
     "blank": "俳優",
     "blankRuby": "{俳優|はいゆう}",
     "distractors": [
-      "熊",
-      "梨",
-      "胃"
+      "招待",
+      "肉",
+      "再来週"
     ],
     "translation": "언니는 장래에 배우가 되고 싶다고 합니다.",
     "jlptLevel": 3
@@ -384,9 +384,9 @@
     "blank": "宝物",
     "blankRuby": "{宝物|たからもの}",
     "distractors": [
-      "胃",
-      "損",
-      "億"
+      "季節",
+      "制服",
+      "君"
     ],
     "translation": "이 사진은 제 보물입니다.",
     "jlptLevel": 3
@@ -412,9 +412,9 @@
     "blank": "気候",
     "blankRuby": "{気候|きこう}",
     "distractors": [
-      "程度",
-      "平均",
-      "損"
+      "出版",
+      "洋服",
+      "書類"
     ],
     "translation": "이 마을은 일 년 내내 기후가 온화합니다.",
     "jlptLevel": 3
@@ -426,9 +426,9 @@
     "blank": "億",
     "blankRuby": "{億|おく}",
     "distractors": [
-      "熊",
-      "胃",
-      "梨"
+      "文化",
+      "近所",
+      "犯罪"
     ],
     "translation": "이 집은 1억 엔이나 한다고 합니다.",
     "jlptLevel": 3
@@ -440,9 +440,9 @@
     "blank": "辞典",
     "blankRuby": "{辞典|じてん}",
     "distractors": [
-      "熊",
-      "胃",
-      "梨"
+      "川沿い",
+      "準備",
+      "廊下"
     ],
     "translation": "모르는 말은 사전에서 찾습니다.",
     "jlptLevel": 3
@@ -469,8 +469,8 @@
     "blankRuby": "{目標|もくひょう}",
     "distractors": [
       "文句",
-      "損",
-      "胃"
+      "地震",
+      "政党"
     ],
     "translation": "올해 목표는 매일 운동하는 것입니다.",
     "jlptLevel": 3
@@ -482,9 +482,9 @@
     "blank": "胃",
     "blankRuby": "{胃|い}",
     "distractors": [
-      "熊",
-      "梨",
-      "億"
+      "横",
+      "傷",
+      "松"
     ],
     "translation": "너무 먹어서 위가 아픕니다.",
     "jlptLevel": 3

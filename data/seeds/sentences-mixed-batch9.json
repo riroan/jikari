@@ -133,8 +133,8 @@
     "blankRuby": "{門|もん}",
     "distractors": [
       "秒",
-      "血",
-      "糸"
+      "欠席",
+      "保険"
     ],
     "translation": "학교 정문 앞에서 친구를 기다렸습니다.",
     "jlptLevel": 4
@@ -218,7 +218,7 @@
     "distractors": [
       "門",
       "湖",
-      "秒"
+      "電車"
     ],
     "translation": "역까지 긴 언덕길을 올라가야 합니다.",
     "jlptLevel": 4
@@ -314,8 +314,8 @@
     "blank": "湖",
     "blankRuby": "{湖|みずうみ}",
     "distractors": [
-      "秒",
-      "血",
+      "絶対",
+      "職業",
       "君"
     ],
     "translation": "호숫가에서 캠핑을 했습니다.",
@@ -330,7 +330,7 @@
     "distractors": [
       "倍",
       "坂",
-      "血"
+      "店員"
     ],
     "translation": "100미터를 15초에 달렸습니다.",
     "jlptLevel": 4
@@ -342,9 +342,9 @@
     "blank": "緑",
     "blankRuby": "{緑|みどり}",
     "distractors": [
-      "血",
+      "航空",
       "毛",
-      "糸"
+      "太陽"
     ],
     "translation": "봄이 되면 산의 나무가 초록이 됩니다.",
     "jlptLevel": 4
@@ -357,8 +357,8 @@
     "blankRuby": "{血|ち}",
     "distractors": [
       "毛",
-      "糸",
-      "秒"
+      "本屋",
+      "運河"
     ],
     "translation": "손가락을 베어서 피가 났습니다.",
     "jlptLevel": 4
@@ -440,7 +440,7 @@
     "blank": "倍",
     "blankRuby": "{倍|ばい}",
     "distractors": [
-      "秒",
+      "彼",
       "岸",
       "皮"
     ],
@@ -778,7 +778,7 @@
     "distractors": [
       "原因",
       "天才",
-      "列"
+      "天気"
     ],
     "translation": "백화점에서 새 옷을 샀습니다.",
     "jlptLevel": 4
@@ -792,7 +792,7 @@
     "distractors": [
       "羽",
       "谷",
-      "列"
+      "近所"
     ],
     "translation": "나무판자로 작은 상자를 만들었습니다.",
     "jlptLevel": 3
