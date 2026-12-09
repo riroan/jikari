@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { RubyText } from "@/components/Furigana";
+import { findExamples, getExampleIndex } from "@/lib/examples";
 import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useCardsStore } from "@/lib/cards-store";
@@ -192,6 +193,32 @@ function Row({ e, open, onToggle }: { e: SearchEntry; open: boolean; onToggle: (
           <KanjiStrokes kanji={e.ruby} />
         </div>
       )}
+      {open && e.subject === "vocab" && <VocabExamples id={e.key.slice("vocab:".length)} />}
     </li>
+  );
+}
+
+/** 펼친 단어 행: 이 단어가 쓰인 예문 둘 (문장·표현 카드에서). */
+function VocabExamples({ id }: { id: string }) {
+  const card = useCardsStore((s) => s.vocabById.get(id));
+  const sentences = useCardsStore((s) => s.sentences);
+  const expressions = useCardsStore((s) => s.expressions);
+  if (!card) return null;
+  const examples = findExamples(card, getExampleIndex(sentences, expressions));
+  if (examples.length === 0) return null;
+  return (
+    <ul className="pb-3 flex flex-col gap-2">
+      {examples.map((ex, i) => (
+        <li key={`${ex.plain}:${i}`} className="flex items-center gap-2">
+          <div className="flex-1 min-w-0 flex flex-col">
+            <span style={{ fontFamily: "var(--font-jp-sans)" }}>
+              <RubyText text={ex.ruby} className="text-body leading-loose text-[color:var(--fg)]" />
+            </span>
+            <span className="text-caption text-[color:var(--fg-soft)]">{ex.ko}</span>
+          </div>
+          <SpeakButton text={ex.plain} />
+        </li>
+      ))}
+    </ul>
   );
 }
