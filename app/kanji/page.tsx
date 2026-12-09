@@ -626,8 +626,9 @@ function KanjiBack({ card }: { card: KanjiCard }) {
           </span>
         </div>
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
-        <div className="mt-2">
+        <div className="mt-2 flex flex-col gap-2">
           <KanjiPartsRow kanji={card.kanji} />
+          <KanjiStrokes kanji={card.kanji} />
         </div>
       </div>
     </div>
