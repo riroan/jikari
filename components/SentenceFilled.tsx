@@ -3,7 +3,7 @@
 import { RubyText } from "@/components/Furigana";
 import { MixedScript } from "@/components/MixedScript";
 import { useCardsStore } from "@/lib/cards-store";
-import { dictionaryFormOf } from "@/lib/inflect";
+import { baseWordOf } from "@/lib/base-word";
 import type { SentenceCard } from "@/lib/types";
 
 const BLANK = "＿＿＿";
@@ -18,12 +18,15 @@ export function SentenceFilled({ card }: { card: SentenceCard }) {
   const answerSrc = card.blankRuby ?? card.blank;
   const [before, after] = sentenceSrc.split(BLANK);
   const vocab = useCardsStore((st) => st.vocab);
-  // 빈칸이 활용된 꼴이면 원형과 뜻 — 食べた를 보고 食べる로 되돌려 사전처럼 잇는다
-  const conj = dictionaryFormOf(card.blank, vocab);
-  // 활용 없이 그대로 쓰인 단어도 읽기·뜻을 잇는다 (暇 → ひま · 여가). 조사 빈칸은 제외.
+  // 빈칸이 활용된 꼴이면 원형과 뜻 — 食べた를 보고 食べる로 되돌려 사전처럼 잇는다.
+  // 어간(取り → 取る)·명사 + 조사(健康のため → 健康)도, 그대로 쓰인 단어도 (暇 → ひま · 여가). 조사 빈칸은 제외.
   const vocabByWord = useCardsStore((st) => st.vocabByWord);
-  const plain = card.category === "particle" ? undefined : vocabByWord.get(card.blank);
-  const base = conj ?? (plain ? { card: plain, label: "" } : null);
+  const found = card.category === "particle" ? null : baseWordOf(card.blank, vocab, vocabByWord);
+  const base = found && {
+    card: found.card,
+    label: found.label ?? "",
+    isWord: found.card.word === card.blank || found.tail !== undefined,
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -46,7 +49,7 @@ export function SentenceFilled({ card }: { card: SentenceCard }) {
       </div>
       {base && (
         <div className="-mt-2 flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--fg-soft)]">
-          <span className="text-[color:var(--fg-faint)]">{base.label ? "원형" : "단어"}</span>
+          <span className="text-[color:var(--fg-faint)]">{base.isWord ? "단어" : "원형"}</span>
           <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
             {base.card.word}
           </span>

@@ -28,12 +28,10 @@ export function baseWordOf(
     const hit = dictionaryFormOf(s, vocab);
     if (hit) return { card: hit.card, label: null };
   }
-  // 명사 + 가나 꼬리 (辞書のため, 複雑だ)
-  for (let i = word.length - 1; i > 0; i--) {
-    if (!/^[぀-ゟ]+$/.test(word.slice(i))) break;
-    const head = byWord.get(word.slice(0, i));
-    if (head) return { card: head, label: null, tail: word.slice(i) };
-  }
+  // 명사 + 조사·だ (辞書のため, 複雑だ). 아무 가나나 받으면 空いて가 空(そら)+いて로 읽힌다
+  const m = word.match(/^(.+?)(の(?:ため)?|だ(?:った)?|です|でした|な|に|で|が|を|は|も|と)$/);
+  const head = m && byWord.get(m[1]);
+  if (m && head && head.verbGroup === "not_verb") return { card: head, label: null, tail: m[2] };
   // 가나로 쓴 말 (ながい → 長い)
   const byReading = vocab.find((v) => v.reading === word && v.word !== word);
   return byReading ? { card: byReading, label: null } : null;

@@ -24,5 +24,7 @@ describe("baseWordOf", () => {
   });
   it("returns null for unknown words", () => {
     expect(base("ランニング")).toBeNull();
+    // 명사 뒤 아무 가나는 아니다: 空いて ≠ 空(そら) + いて
+    expect(baseWordOf("空いて", [v("空", "そら")], new Map([["空", v("空", "そら")]]))).toBeNull();
   });
 });
