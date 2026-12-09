@@ -13,6 +13,7 @@ import { forecastDue } from "@/lib/forecast";
 import { subjectMastery, sumMastery } from "@/lib/subject-mastery";
 import { RubyText } from "@/components/Furigana";
 import Link from "next/link";
+import { loadReviewLog, recentStats } from "@/lib/review-log";
 import type { KanjiCard } from "@/lib/types";
 
 /**
@@ -128,6 +129,9 @@ export default function ProgressPage() {
   // 바로 아래 BY SUBJECT의 한자 행과 숫자가 똑같았다. Pre-hydration엔 subjects가
   // 비어 0/0/0 — NEW 칩이 깜빡이지 않는다.
   const counts = useMemo(() => sumMastery(subjects), [subjects]);
+  // 기기 로컬 답변 기록 — 마운트 뒤에만 읽는다 (서버 렌더와 어긋나지 않게).
+  // states가 바뀌면(답한 뒤) 다시 읽는다.
+  const recent = useMemo(() => (now !== null && states ? recentStats(loadReviewLog(), now) : null), [now, states]);
   const { mastered: masteredCount, learning: learningCount, fresh: freshCount } = counts;
 
   return (
@@ -226,6 +230,37 @@ export default function ProgressPage() {
                     </Link>
                   )}
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {recent && (
+        // 최근 7일 답변 기록(기기 로컬 로그) — 선택형과 타이핑을 나눠 본다.
+        <section className="mb-8" aria-labelledby="progress-recent-heading">
+          <div
+            id="progress-recent-heading"
+            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
+          >
+            LAST 7 DAYS
+          </div>
+          <ul role="list">
+            {(
+              [
+                ["답변", `${recent.answers}개 · 하루 ${recent.perDay}개`],
+                ["정답률", `${recent.accuracy}%`],
+                ["선택형", recent.choice.n ? `${recent.choice.accuracy}% · ${recent.choice.n}개` : "—"],
+                ["타이핑", recent.typed.n ? `${recent.typed.accuracy}% · ${recent.typed.n}개` : "—"],
+              ] as const
+            ).map(([label, value]) => (
+              <li
+                key={label}
+                className="flex items-baseline justify-between py-2.5 border-t border-[color:var(--line)] text-body"
+                style={{ minHeight: 44 }}
+              >
+                <span className="text-[color:var(--fg)]">{label}</span>
+                <span className="tabular-nums text-[color:var(--fg-soft)]">{value}</span>
               </li>
             ))}
           </ul>

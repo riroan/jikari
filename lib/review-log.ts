@@ -60,3 +60,33 @@ export function appendReviewLog(entry: ReviewLogEntry): void {
   log.push(entry);
   saveReviewLog(log);
 }
+
+export interface RecentStats {
+  answers: number;
+  /** 0–100 */
+  accuracy: number;
+  choice: { n: number; accuracy: number };
+  typed: { n: number; accuracy: number };
+  /** 하루 평균 답변 수 (기록이 있는 범위 안에서) */
+  perDay: number;
+}
+
+const pct = (ok: number, n: number) => (n ? Math.round((ok / n) * 100) : 0);
+
+/** 최근 `days`일 기록 요약. 기록이 `min`개 미만이면 null (보여 줄 만큼 쌓이지 않음). */
+export function recentStats(log: readonly ReviewLogEntry[], now: number, days = 7, min = 20): RecentStats | null {
+  const from = now - days * 86_400_000;
+  const xs = log.filter((e) => e.t >= from && e.t <= now);
+  if (xs.length < min) return null;
+  const ch = xs.filter((e) => e.m === "c");
+  const ty = xs.filter((e) => e.m === "t");
+  const okN = (a: readonly ReviewLogEntry[]) => a.filter((e) => e.ok).length;
+  const spanDays = Math.max(1, Math.min(days, Math.ceil((now - Math.min(...xs.map((e) => e.t))) / 86_400_000)));
+  return {
+    answers: xs.length,
+    accuracy: pct(okN(xs), xs.length),
+    choice: { n: ch.length, accuracy: pct(okN(ch), ch.length) },
+    typed: { n: ty.length, accuracy: pct(okN(ty), ty.length) },
+    perDay: Math.round(xs.length / spanDays),
+  };
+}

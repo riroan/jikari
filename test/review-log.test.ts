@@ -24,3 +24,20 @@ describe("review log", () => {
     expect(normalizeReviewLog([{ k: "x" }, null, { k: "y", t: 1, ok: true, m: "c", b: 9 }])).toEqual([]);
   });
 });
+
+describe("recentStats", () => {
+  it("최근 7일만, 선택/타이핑 나눠 정답률", async () => {
+    const { recentStats } = await import("@/lib/review-log");
+    const now = 10 * 86_400_000;
+    const log = [
+      ...Array.from({ length: 20 }, (_, i) => ({ k: "a", t: now - 3600_000 * (i + 1), ok: i % 4 !== 0, m: "c" as const, b: 1 })),
+      ...Array.from({ length: 10 }, (_, i) => ({ k: "b", t: now - 3600_000 * (i + 1), ok: i % 2 === 0, m: "t" as const, b: 3 })),
+      { k: "old", t: now - 30 * 86_400_000, ok: false, m: "c" as const, b: 1 },
+    ];
+    const s = recentStats(log, now)!;
+    expect(s.answers).toBe(30);
+    expect(s.choice).toEqual({ n: 20, accuracy: 75 });
+    expect(s.typed).toEqual({ n: 10, accuracy: 50 });
+    expect(recentStats(log.slice(0, 5), now)).toBeNull();
+  });
+});
