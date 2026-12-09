@@ -93,7 +93,11 @@ export function StudyCard({
 
   const todayCount = heatmap[toLocalDateKey(now)] ?? 0;
   const progress = grade
-    ? { label: `${Math.min(todayCount, goal)}/${goal}`, ratio: Math.min(todayCount / goal, 1) }
+    ? {
+        // 오늘 목표에 닿으면 숫자 대신 "목표 달성"
+        label: todayCount >= goal ? `목표 달성 ${todayCount}` : `${todayCount}/${goal}`,
+        ratio: Math.min(todayCount / goal, 1),
+      }
     : { label: `${position} / ${total}`, ratio: total > 0 ? position / total : 0 };
   const knownDays = grade ? previewKnownDays(state, grade.mode, grade.cardId, now) : 0;
   const status = again ? "↻ 다시" : !state || state.lastReviewed === 0 ? "New" : state.box >= 5 ? "익힘" : "학습 중";
