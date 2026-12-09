@@ -59,8 +59,12 @@ export function ExpressionQuiz({
           (e) => e.id !== card.id && (direction === "recall" ? (e.ruby ?? e.expression_jp) === choice : e.translation_ko === choice),
         );
         if (!other) return null;
+        // 상황→표현 방향은 그 표현을 쓰는 상황까지 — 뜻만으론 왜 여기 안 맞는지 모른다
         return direction === "recall" ? (
-          <>{other.translation_ko}</>
+          <>
+            {other.translation_ko}
+            <span className="text-[color:var(--fg-faint)]"> · {other.situation_ko}</span>
+          </>
         ) : (
           <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">
             {other.expression_jp}
