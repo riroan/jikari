@@ -26,7 +26,7 @@ import { wordsWithKanji } from "@/lib/kanji-words";
 import { useKanjiMissExample } from "@/lib/use-miss-example";
 import type { KanjiCard, VocabCard } from "@/lib/types";
 import { splitOkurigana } from "@/lib/joyo";
-import { partsOf, sharingParts } from "@/lib/kanji-parts";
+import { RADICAL_NAME_KO, partsOf, sharingParts } from "@/lib/kanji-parts";
 import { speak } from "@/lib/tts";
 
 type StudyMode = "study" | "quiz";
@@ -390,6 +390,7 @@ function KanjiStudyBody({ card }: { card: KanjiCard }) {
  */
 function KanjiPartsRow({ kanji }: { kanji: string }) {
   const kanjiIds = useCardsStore((s) => s.kanjiIds);
+  const kanjiById = useCardsStore((s) => s.kanjiById);
   const parts = partsOf(kanji);
   const kin = sharingParts(kanji, kanjiIds);
   if (parts.length === 0) return null;
@@ -400,8 +401,21 @@ function KanjiPartsRow({ kanji }: { kanji: string }) {
         <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-tiny text-[color:var(--fg-faint)]">
           구성
         </span>
-        <span lang="ja" className="text-body text-[color:var(--fg)]" style={serif}>
-          {parts.join(" + ")}
+        <span className="flex flex-wrap items-baseline gap-x-1 text-body text-[color:var(--fg)]">
+          {parts.map((p, i) => {
+            // 부품의 뜻: 한자 카드가 있으면 그 훈음, 없으면 부수 이름
+            const card = kanjiById.get(p);
+            const gloss = card ? `${card.koreanMeaning} ${card.koreanSound[0] ?? ""}`.trim() : RADICAL_NAME_KO[p];
+            return (
+              <span key={`${p}${i}`} className="inline-flex items-baseline gap-1">
+                {i > 0 && <span className="text-[color:var(--fg-faint)]">+</span>}
+                <span lang="ja" style={serif}>
+                  {p}
+                </span>
+                {gloss && <span className="text-tiny text-[color:var(--fg-faint)]">{gloss}</span>}
+              </span>
+            );
+          })}
         </span>
       </div>
       {kin.length > 0 && (
