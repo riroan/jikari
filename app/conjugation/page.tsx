@@ -5,6 +5,7 @@ import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ConjugationCard } from "@/components/ConjugationCard";
+import { FormChips } from "@/components/FormChips";
 import { MixedScript } from "@/components/MixedScript";
 import { verbRule } from "@/lib/conjugation-rule";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -152,7 +153,11 @@ function ConjugationPageInner() {
     ratingTier,
     formSeed,
   );
-  const form = ALL_CONJUGATION_FORMS.find((f) => f === retryForm) ?? picked;
+  const formParam = searchParams.get("form");
+  const form =
+    ALL_CONJUGATION_FORMS.find((f) => f === retryForm) ??
+    ALL_CONJUGATION_FORMS.find((f) => f === formParam) ??
+    picked;
 
   return (
     <Shell>
@@ -181,7 +186,12 @@ function ConjugationPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="conjugation" dueKey="conjugation" title="活用">
+    <ModePageShell
+      statKey="conjugation"
+      dueKey="conjugation"
+      title="活用"
+      afterHeader={<FormChips basePath="/conjugation" forms={ALL_CONJUGATION_FORMS} labels={FORM_LABELS_KO} />}
+    >
       {children}
     </ModePageShell>
   );

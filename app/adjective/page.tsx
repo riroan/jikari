@@ -5,6 +5,7 @@ import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { AdjectiveCard } from "@/components/AdjectiveCard";
+import { FormChips } from "@/components/FormChips";
 import { MixedScript } from "@/components/MixedScript";
 import { adjRule } from "@/lib/conjugation-rule";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -25,7 +26,7 @@ import {
   conjugateAdj,
 } from "@/lib/adjective";
 import type { AdjGroup, VocabCard } from "@/lib/types";
-import { ADJ_FORMS_FOR } from "@/lib/types";
+import { ADJ_FORMS_FOR, COMMON_ADJ_FORMS } from "@/lib/types";
 import {
   adjectiveFormDifficulty,
   INITIAL_RATING,
@@ -147,7 +148,11 @@ function AdjectivePageInner() {
     ratingTier,
     formSeed,
   );
-  const form = applicableForms.find((f) => f === retryForm) ?? picked;
+  const formParam = searchParams.get("form");
+  const form =
+    applicableForms.find((f) => f === retryForm) ??
+    applicableForms.find((f) => f === formParam) ??
+    picked;
 
   return (
     <Shell>
@@ -176,7 +181,12 @@ function AdjectivePageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="adjective" dueKey="adjective" title="形容詞">
+    <ModePageShell
+      statKey="adjective"
+      dueKey="adjective"
+      title="形容詞"
+      afterHeader={<FormChips basePath="/adjective" forms={COMMON_ADJ_FORMS} labels={ADJ_FORM_LABELS_KO} />}
+    >
       {children}
     </ModePageShell>
   );
