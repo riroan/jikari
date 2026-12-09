@@ -13,9 +13,9 @@ const allowedKanji = new Set(Object.keys(JSON.parse(readFileSync("data/joyo.json
 const KANJI = /[一-鿿]/g;
 
 describe("CONFUSABLES", () => {
-  it("has 20-30 pairs", () => {
+  it("has 20-40 pairs", () => {
     expect(CONFUSABLES.length).toBeGreaterThanOrEqual(20);
-    expect(CONFUSABLES.length).toBeLessThanOrEqual(30);
+    expect(CONFUSABLES.length).toBeLessThanOrEqual(40);
   });
 
   it("refs exist, never self-pair, sides are non-empty", () => {

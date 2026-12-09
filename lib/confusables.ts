@@ -131,6 +131,14 @@ export const CONFUSABLES: ConfusablePair[] = [
     { ref: "pattern-sasete-itadaku", label: "〜させていただく", diff: "허락받아 하겠다는 겸손한 *선언*. 안내·인사에 많음.", jp: "本日は休ませて[[いただきます]]。", ko: "오늘은 쉬겠습니다." },
     { ref: "pattern-sasete-kudasai", label: "〜させてください", diff: "하게 해 달라는 *부탁*. 상대의 대답을 기다린다.", jp: "私にも手伝わせて[[ください]]。", ko: "저도 돕게 해 주세요." },
   ),
+  g(
+    { ref: "pattern-to-conditional", label: "〜と", diff: "앞의 일이 일어나면 *늘·자동으로* 뒤가 일어남. 뒤에 부탁·의지는 못 옴.", jp: "春になる[[と]]、花が咲く。", ko: "봄이 되면 꽃이 핀다." },
+    { ref: "pattern-tara", label: "〜たら", diff: "한 번의 가정·'~하고 나면'. 뒤에 부탁·의지도 자유롭게.", jp: "駅に着い[[たら]]、電話してください。", ko: "역에 도착하면 전화해 주세요." },
+  ),
+  g(
+    { ref: "pattern-tokoro-datta", label: "〜ところだった", diff: "하마터면 ~할 뻔했다. 실제로는 일어나지 않음.", jp: "もう少しで遅れる[[ところだった]]。", ko: "하마터면 늦을 뻔했다." },
+    { ref: "pattern-tokoro", label: "〜ところだ", diff: "막 ~하려는 참 (사전형)·~하는 중 (ている)·막 ~했다 (た형).", jp: "今から出かける[[ところだ]]。", ko: "지금 막 나가려는 참이다." },
+  ),
   // ---- particles (keyed by blanked particle) ----
   p(
     { ref: "は", label: "は", diff: "이미 화제가 된 것. '~은/는', 다른 것과 대비.", jp: "田中さん[[は]]学生です。", ko: "다나카 씨는 학생이에요." },
