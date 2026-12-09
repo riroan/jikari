@@ -516,5 +516,33 @@
     ],
     "translation": "밖에는 차가운 바람이 불고 있다.",
     "jlptLevel": 3
+  },
+  {
+    "id": "sh38",
+    "sentence": "朝から雨が＿＿＿いる。",
+    "sentenceRuby": "{朝|あさ}から{雨|あめ}が＿＿＿いる。",
+    "blank": "降って",
+    "blankRuby": "{降|ふ}って",
+    "distractors": [
+      "振って",
+      "習って",
+      "払って"
+    ],
+    "translation": "아침부터 비가 내리고 있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sh39",
+    "sentence": "子どもが窓から手を＿＿＿いる。",
+    "sentenceRuby": "{子|こ}どもが{窓|まど}から{手|て}を＿＿＿いる。",
+    "blank": "振って",
+    "blankRuby": "{振|ふ}って",
+    "distractors": [
+      "降って",
+      "吸って",
+      "貼って"
+    ],
+    "translation": "아이가 창문으로 손을 흔들고 있다.",
+    "jlptLevel": 3
   }
 ]
