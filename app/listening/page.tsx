@@ -12,6 +12,7 @@ import { DictationCard } from "@/components/DictationCard";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useCardsStore } from "@/lib/cards-store";
 import { useLocalPref } from "@/lib/use-local-pref";
+import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import {
   generateChoices,
   generateVocabChoices,
@@ -98,6 +99,7 @@ const noSpeech = (
 );
 
 function Listening({ kind }: { kind: "word" | "sentence" }) {
+  const allVocab = useCardsStore((st) => st.vocab);
   const sentence = kind === "sentence";
   const mounted = useIsClient();
   const wordIds = useCardsStore((s) => s.vocabIds);
@@ -173,6 +175,7 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
     <QuizCard
       key={card.id}
       question={<ListenPrompt text={card.reading} />}
+      explainChoice={(choice) => explainVocabChoice(allVocab, card, "recognition", choice)}
       minQuestionHeight={0}
       input={{
         mode: "choice",
