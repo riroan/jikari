@@ -51,9 +51,12 @@ const GODAN_TE_TA: Record<string, [string, string]> = {
 /** Full te/ta forms of a godan verb. Needs a kanji stem: kana-only (ある→あった, いう→いって) is too ambiguous. */
 export function godanTeTaForms(word: string): string[] {
   const stem = word.slice(0, -1);
-  if (!KANJI.test(stem)) return [];
+  // 가나만인 짧은 동사 (ある·いう)는 다른 말 속에 너무 흔하다. なくす·もらう처럼 3자 이상만
+  if (!KANJI.test(stem) && word.length < 3) return [];
   if (word.endsWith("行く")) return [stem + "って", stem + "った"]; // 行く: irregular (not 行いて)
-  return (GODAN_TE_TA[word.slice(-1)] ?? []).map((e) => stem + e);
+  const forms = (GODAN_TE_TA[word.slice(-1)] ?? []).map((e) => stem + e);
+  // 가나만이면 〜かった는 い형용사 과거와 겹친다 (しかった ⊂ うれしかった)
+  return KANJI.test(stem) ? forms : forms.filter((f) => !f.endsWith("かった"));
 }
 
 /** Strings to look for: the word, plus the dictionary-form stem for verbs/i-adjectives. */
@@ -64,6 +67,11 @@ function needles(v: Pick<VocabCard, "word" | "verbGroup" | "adjGroup">): string[
     out.push(w.endsWith("する") ? w.slice(0, -2) : w.slice(0, -1));
     // te/ta forms (index >= 2) are full strings, not stems.
     if (v.verbGroup === "godan") out.push(...godanTeTaForms(w));
+    // 가나만인 2그룹 (つける): 어간 つけ는 짧아 못 찾으니 활용꼴 그대로
+    else if (v.verbGroup === "ichidan" && KANA_ONLY.test(w) && w.length >= 3) {
+      const stem = w.slice(0, -1);
+      out.push(...["て", "た", "ます", "ない"].map((e) => stem + e));
+    }
   } else if (v.adjGroup === "i_adj" && w.endsWith("い")) {
     out.push(w.slice(0, -1));
   }

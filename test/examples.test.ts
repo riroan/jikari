@@ -73,4 +73,14 @@ describe("godan te/ta forms", () => {
     expect(m("飲む")).not.toContain("水を飲いた。");
     expect(m("ある")).toEqual([]);
   });
+  it("finds conjugated kana-only verbs of 3+ chars", () => {
+    const kx = buildExampleIndex([
+      { sentence: "財布をなくしてしまった。", translation: "", blank: "x" } as never,
+      { sentence: "電気をつけてください。", translation: "", blank: "x" } as never,
+      { sentence: "とてもうれしかった。", translation: "", blank: "x" } as never,
+    ], []);
+    expect(findExamples({ word: "しかる", verbGroup: "godan" }, kx)).toEqual([]);
+    expect(findExamples({ word: "なくす", verbGroup: "godan" }, kx).map((e) => e.plain)).toEqual(["財布をなくしてしまった。"]);
+    expect(findExamples({ word: "つける", verbGroup: "ichidan" }, kx).map((e) => e.plain)).toEqual(["電気をつけてください。"]);
+  });
 });
