@@ -47,4 +47,29 @@ describe("grammar pattern lookup", () => {
     // 한 글자 가나 앞부분은 다른 말
     expect(lookupPattern(idx, "みたい")).toBeUndefined();
   });
+
+  it("handles する stems, だ endings, godan ません and spaced alternatives", () => {
+    const idx = buildPatternIndex([
+      card("nagara", "〜ながら", "동시"),
+      card("te", "〜てはいけない", "금지"),
+      card("must", "〜なければならない", "의무"),
+      card("plan", "〜つもり", "예정"),
+      card("just", "〜たばかり", "막"),
+      card("easy", "〜やすい / 〜にくい", "쉽다·어렵다"),
+    ]);
+    expect(lookupPattern(idx, "しながら")?.id).toBe("nagara");
+    expect(lookupPattern(idx, "してはいけない")?.id).toBe("te");
+    expect(lookupPattern(idx, "見なければなりません")?.id).toBe("must");
+    expect(lookupPattern(idx, "つもりだ")?.id).toBe("plan");
+    expect(lookupPattern(idx, "辞めたばかりだ")?.id).toBe("just");
+    expect(lookupPattern(idx, "にくいです")?.id).toBe("easy");
+  });
+
+  it("tells appearance そう from hearsay そうだ by what precedes it", () => {
+    const idx = buildPatternIndex([card("look", "〜そう(모양)", "~해 보인다"), card("hear", "〜そうだ (전문)", "~라고 한다")]);
+    expect(lookupPattern(idx, "辛そうだ")?.id).toBe("look");
+    expect(lookupPattern(idx, "降りそうです")?.id).toBe("look");
+    expect(lookupPattern(idx, "降るそうだ")?.id).toBe("hear");
+    expect(lookupPattern(idx, "高いそうです")?.id).toBe("hear");
+  });
 });

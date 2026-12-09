@@ -5,8 +5,8 @@ function normalize(s: string): string {
   return s
     .replace(/\[\[|\]\]/g, "")
     .replace(/\s*[(（][^)）]*[)）]/g, "") // 「〜から (이유)」·「〜そう(모양)」의 괄호 설명
-    .replace(/^[〜～]/, "")
-    .trim();
+    .trim()
+    .replace(/^[〜～]/, ""); // 「〜やすい / 〜にくい」를 나누면 앞에 공백이 남는다
 }
 
 /**
@@ -28,6 +28,10 @@ export function buildPatternIndex(cards: readonly GrammarCard[]): Map<string, Gr
 const I_TO_U: Record<string, string> = {
   い: "う", き: "く", ぎ: "ぐ", し: "す", ち: "つ", に: "ぬ", び: "ぶ", み: "む", り: "る",
 };
+/** 5단 ます형 어간 → ない형 어간 (なり → なら, 行き → 行か). */
+const I_TO_A: Record<string, string> = {
+  い: "わ", き: "か", ぎ: "が", し: "さ", ち: "た", に: "な", び: "ば", み: "ま", り: "ら",
+};
 
 /**
  * 선지를 문형 이름과 비교할 수 있게 보통체 끝으로 되돌린 후보들.
@@ -36,7 +40,12 @@ const I_TO_U: Record<string, string> = {
 export function plainEndings(choice: string): string[] {
   const out = [choice];
   const add = (s: string) => out.includes(s) || out.push(s);
-  if (choice.endsWith("です")) add(choice.slice(0, -2));
+  if (choice.endsWith("です")) {
+    add(choice.slice(0, -2));
+    add(`${choice.slice(0, -2)}だ`); // 高いそうです → 高いそうだ
+  }
+  // 보통체 단정 (つもりだ → つもり, 辞めたばかりだ → 辞めたばかり)
+  if (choice.endsWith("だ")) add(choice.slice(0, -1));
   if (choice.endsWith("でした")) add(`${choice.slice(0, -3)}だった`);
   if (choice.endsWith("くありません")) add(`${choice.slice(0, -6)}い`);
   if (choice.endsWith("くないです")) add(`${choice.slice(0, -5)}い`);
@@ -50,7 +59,12 @@ export function plainEndings(choice: string): string[] {
   const m = choice.match(/^(.*)(ませんでした|ません|ました|ましょう|ます)$/);
   if (m) {
     const [, stem, end] = m;
-    if (end === "ません") add(`${stem}ない`);
+    if (end === "ません") {
+      add(`${stem}ない`);
+      // 5단 부정 (なりません → ならない: 〜なければならない)
+      const last = stem.slice(-1);
+      if (I_TO_A[last]) add(`${stem.slice(0, -1)}${I_TO_A[last]}ない`);
+    }
     if (end === "ません" || end === "ませんでした" || end === "ましょう") {
       // 부정·권유도 같은 문형이라 긍정 사전형으로도 찾는다 (できません → できる)
       const last = stem.slice(-1);
@@ -87,9 +101,12 @@ export function lookupPattern(
       const voiced = key.replace(/^て/, "で").replace(/^た/, "だ");
       const tail = cand.endsWith(key) ? key : voiced !== key && cand.endsWith(voiced) ? voiced : null;
       if (!tail) continue;
-      // 남는 앞부분이 한 글자 가나뿐이면 다른 말이다 (みたい ≠ 〜たい, いでいる ≠ 〜ている)
+      // 남는 앞부분이 한 글자 가나뿐이면 다른 말이다 (みたい ≠ 〜たい, いでいる ≠ 〜ている).
+      // する의 어간 し는 예외 (しながら, してはいけない)
       const head = cand.slice(0, -tail.length);
-      const hit = head === "" || head.length >= 2 || /\p{Script=Han}/u.test(head);
+      let hit = head === "" || head === "し" || head.length >= 2 || /\p{Script=Han}/u.test(head);
+      // 전문 そうだ는 보통형 뒤 (降るそうだ), 어간 뒤면 모양 そう (辛そうだ, 降りそうだ)
+      if (hit && key === "そうだ" && head && !/[うくぐすつぬぶむるいただ]$/.test(head)) hit = false;
       if (hit && (!best || key.length > best.key.length)) best = { key, card };
     }
   return best?.card;
