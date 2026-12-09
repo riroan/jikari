@@ -391,6 +391,20 @@ body::before {
 .anim-fade-in { animation: fade-in 250ms ease-out both; }
 .anim-pop-in { animation: pop-in 220ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 
+/* 한자 획순 (components/KanjiStrokes): 획마다 pathLength=1로 그려 나간다. */
+@keyframes stroke-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.kvg-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: stroke-draw 400ms ease-out forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kvg-stroke { animation-delay: 0s !important; }
+}
+
 @keyframes shake {
   0%, 100% { transform: translateX(0); }
   20%, 60% { transform: translateX(-6px); }
