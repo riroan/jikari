@@ -32,6 +32,8 @@ export interface TypedChallengeCardProps {
   groupLabelJp: string;
   /** 정답 공개 때만 보이는 원형의 한국어 뜻. */
   meaningKo?: string;
+  /** 틀린 입력이 다른 활용형이면 그 이름(「て형」) — 무엇을 헷갈렸는지 짚어 준다. */
+  identifyWrong?: (input: string) => string | null;
   onResolved: (wasCorrect: boolean) => void;
 }
 
@@ -46,6 +48,7 @@ export function TypedChallengeCard({
   groupLabelKo,
   groupLabelJp,
   meaningKo,
+  identifyWrong,
   onResolved,
 }: TypedChallengeCardProps) {
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
@@ -108,6 +111,8 @@ export function TypedChallengeCard({
   }, [disabled, result, handleNext]);
 
   const primaryAnswer = acceptableAnswers[0] ?? "";
+  const wrongFormLabel =
+    result === "wrong" && userAnswer && identifyWrong ? identifyWrong(userAnswer) : null;
   // Diff only makes sense on kana forms (input is normalized to hiragana).
   const kanaAnswers = acceptableAnswers.filter((x) => /^[ぁ-ゟ゠-ヿー]+$/.test(x));
   const diffTarget =
@@ -194,6 +199,11 @@ export function TypedChallengeCard({
                 >
                   {userAnswer}
                 </span>
+                {wrongFormLabel && (
+                  <span style={{ fontFamily: "var(--font-kr-sans)" }}>
+                    {" "}— {wrongFormLabel}이에요
+                  </span>
+                )}
               </div>
             )}
             <div

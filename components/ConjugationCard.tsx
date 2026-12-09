@@ -10,7 +10,8 @@ import {
   GROUP_LABELS_JP,
   GROUP_LABELS_KO,
 } from "@/lib/conjugation";
-import type { ConjugationForm, VerbGroup, VocabCard } from "@/lib/types";
+import { ALL_CONJUGATION_FORMS, type ConjugationForm, type VerbGroup, type VocabCard } from "@/lib/types";
+import { identifyForm, isDictionaryForm } from "@/lib/identify-form";
 
 export interface ConjugationCardProps {
   verb: VocabCard & { verbGroup: Exclude<VerbGroup, "not_verb"> };
@@ -54,6 +55,11 @@ export function ConjugationCard({
       groupLabelKo={GROUP_LABELS_KO[verb.verbGroup]}
       groupLabelJp={GROUP_LABELS_JP[verb.verbGroup]}
       meaningKo={verb.koreanMeanings[0]}
+      identifyWrong={(input) => {
+        if (isDictionaryForm(input, verb.word, verb.reading)) return "사전형(원형)";
+        const f = identifyForm(input, ALL_CONJUGATION_FORMS, (x) => conjugateAll(verb.word, verb.reading, verb.verbGroup, x), form);
+        return f ? FORM_LABELS_KO[f] : null;
+      }}
       onResolved={onResolved}
     />
   );
