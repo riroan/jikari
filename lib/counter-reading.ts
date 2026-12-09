@@ -35,6 +35,7 @@ export function kanjiNumber(s: string): number | null {
 
 function counted(n: number, counter: string): string | null {
   if (counter === "円") return readYen(n);
+  if (counter === "時") return n <= 12 ? readTime(n, 0) : null;
   if (counter === "人" && n > 2) return readNumber(n).replace(/よん$/, "よ") + "にん";
   if (counter === "歳" && n === 20) return "はたち";
   const t = TABLE[counter];
