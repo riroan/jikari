@@ -163,6 +163,14 @@ export const CONFUSABLES: ConfusablePair[] = [
     { ref: "pattern-nai-hou-ga-ii", label: "〜ないほうがいい", diff: "ない형 + ほうがいい. 하지 않는 게 좋다.", jp: "無理をし[[ないほうがいい]]よ。", ko: "무리하지 않는 게 좋아." },
     { ref: "pattern-hou-ga-ii", label: "〜たほうがいい", diff: "た형 + ほうがいい. 하는 게 좋다. 사전형이 아니라 た형이 기본.", jp: "早く寝[[たほうがいい]]よ。", ko: "일찍 자는 게 좋아." },
   ),
+  g(
+    { ref: "pattern-noni-purpose", label: "〜のに (용도)", diff: "사전형 + のに + 便利だ·使う·要る. '~하는 데'. 뒤에 쓰임·필요가 온다.", jp: "旅行に行く[[のに]]便利だ。", ko: "여행 가는 데 편리하다." },
+    { ref: "pattern-noni", label: "〜のに (역접)", diff: "'~인데도'. 기대와 다른 결과에 대한 불만·놀라움이 뒤에 온다.", jp: "約束した[[のに]]来なかった。", ko: "약속했는데 안 왔다." },
+  ),
+  g(
+    { ref: "pattern-hodo-extent", label: "〜ほど", diff: "정도를 강조. 조금 더 문어적이고 세게 들린다.", jp: "涙が出る[[ほど]]笑った。", ko: "눈물이 날 만큼 웃었다." },
+    { ref: "pattern-kurai-extent", label: "〜くらい", diff: "뜻은 거의 같고 회화에서 더 흔하다. 「これくらい」처럼 가벼운 정도에도.", jp: "泣きたい[[くらい]]疲れた。", ko: "울고 싶을 만큼 지쳤다." },
+  ),
   // ---- particles (keyed by blanked particle) ----
   p(
     { ref: "は", label: "は", diff: "이미 화제가 된 것. '~은/는', 다른 것과 대비.", jp: "田中さん[[は]]学生です。", ko: "다나카 씨는 학생이에요." },
