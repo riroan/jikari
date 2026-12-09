@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
+import Link from "next/link";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -17,6 +18,7 @@ import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
+import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
   generateVocabReadingChoices,
   generateVocabChoices,
@@ -53,8 +55,18 @@ function VocabPageInner() {
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const getBox = useStore((s) => s.getBox);
   const threshold = useStore((s) => s.settings.typingThresholdBox);
-  const vocabIds = useCardsStore((s) => s.vocabIds);
+  const allVocabIds = useCardsStore((s) => s.vocabIds);
   const vocabById = useCardsStore((s) => s.vocabById);
+  // 품사 필터 (?pos=verb 등). 카드의 verbGroup/adjGroup으로만 나눈다.
+  const posParam = searchParams.get("pos");
+  const pos: VocabPos = isVocabPos(posParam) ? posParam : "all";
+  const vocabIds = useMemo(
+    () => (pos === "all" ? allVocabIds : allVocabIds.filter((id) => {
+      const c = vocabById.get(id);
+      return !!c && matchesPos(c, pos);
+    })),
+    [allVocabIds, vocabById, pos],
+  );
   const rating = useStore((s) => s.ratings.vocab ?? INITIAL_RATING);
   const ratingTier = quantizeRating(rating);
 
@@ -181,9 +193,49 @@ function VocabPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="vocab" dueKey="vocab" title="単語">
+    <ModePageShell statKey="vocab" dueKey="vocab" title="単語" afterHeader={<PosChips />}>
       {children}
     </ModePageShell>
+  );
+}
+
+/** 품사 칩: 같은 모드(공부/퀴즈)와 약점 덱 설정은 유지한 채 ?pos=만 바꾼다. */
+function PosChips() {
+  const searchParams = useSearchParams();
+  const vocab = useCardsStore((s) => s.vocab);
+  const posParam = searchParams.get("pos");
+  const active: VocabPos = isVocabPos(posParam) ? posParam : "all";
+  const counts = useMemo(() => {
+    const out = {} as Record<VocabPos, number>;
+    for (const p of VOCAB_POS) out[p] = vocab.filter((c) => matchesPos(c, p)).length;
+    return out;
+  }, [vocab]);
+  const hrefFor = (p: VocabPos) => {
+    const q = new URLSearchParams(searchParams.toString());
+    if (p === "all") q.delete("pos");
+    else q.set("pos", p);
+    const qs = q.toString();
+    return qs ? `/vocab?${qs}` : "/vocab";
+  };
+  return (
+    <nav aria-label="품사" className="-mt-2 mb-5 flex flex-wrap gap-1.5">
+      {VOCAB_POS.map((p) => (
+        <Link
+          key={p}
+          href={hrefFor(p)}
+          replace
+          aria-current={active === p ? "true" : undefined}
+          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+            active === p
+              ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+              : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
+          }`}
+        >
+          {VOCAB_POS_LABEL[p]}
+          <span className="tabular-nums text-tiny opacity-70">{counts[p]}</span>
+        </Link>
+      ))}
+    </nav>
   );
 }
 
