@@ -1,0 +1,307 @@
+[
+  {
+    "id": "僕",
+    "word": "僕",
+    "reading": "ぼく",
+    "meanings": [
+      "I, me (male)"
+    ],
+    "koreanMeanings": [
+      "남자가 쓰는 나"
+    ],
+    "ruby": "{僕|ぼく}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "俺",
+    "word": "俺",
+    "reading": "おれ",
+    "meanings": [
+      "I, me (rough male)"
+    ],
+    "koreanMeanings": [
+      "거친 남자 말투의 나"
+    ],
+    "ruby": "{俺|おれ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "皆さん",
+    "word": "皆さん",
+    "reading": "みなさん",
+    "meanings": [
+      "everyone (polite)"
+    ],
+    "koreanMeanings": [
+      "여러분"
+    ],
+    "ruby": "{皆|みな}さん",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "鍋",
+    "word": "鍋",
+    "reading": "なべ",
+    "meanings": [
+      "pot, hot pot"
+    ],
+    "koreanMeanings": [
+      "냄비",
+      "전골"
+    ],
+    "ruby": "{鍋|なべ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "缶",
+    "word": "缶",
+    "reading": "かん",
+    "meanings": [
+      "can"
+    ],
+    "koreanMeanings": [
+      "캔",
+      "깡통"
+    ],
+    "ruby": "{缶|かん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "瓶",
+    "word": "瓶",
+    "reading": "びん",
+    "meanings": [
+      "bottle"
+    ],
+    "koreanMeanings": [
+      "병"
+    ],
+    "ruby": "{瓶|びん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "汗",
+    "word": "汗",
+    "reading": "あせ",
+    "meanings": [
+      "sweat"
+    ],
+    "koreanMeanings": [
+      "땀"
+    ],
+    "ruby": "{汗|あせ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "腰",
+    "word": "腰",
+    "reading": "こし",
+    "meanings": [
+      "lower back, waist"
+    ],
+    "koreanMeanings": [
+      "허리"
+    ],
+    "ruby": "{腰|こし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "爪",
+    "word": "爪",
+    "reading": "つめ",
+    "meanings": [
+      "nail"
+    ],
+    "koreanMeanings": [
+      "손톱",
+      "발톱"
+    ],
+    "ruby": "{爪|つめ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "膝",
+    "word": "膝",
+    "reading": "ひざ",
+    "meanings": [
+      "knee"
+    ],
+    "koreanMeanings": [
+      "무릎"
+    ],
+    "ruby": "{膝|ひざ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "湿気",
+    "word": "湿気",
+    "reading": "しっけ",
+    "meanings": [
+      "humidity"
+    ],
+    "koreanMeanings": [
+      "습기"
+    ],
+    "ruby": "{湿気|しっけ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "悩む",
+    "word": "悩む",
+    "reading": "なやむ",
+    "meanings": [
+      "worry, be troubled"
+    ],
+    "koreanMeanings": [
+      "고민하다"
+    ],
+    "ruby": "{悩|なや}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "麺",
+    "word": "麺",
+    "reading": "めん",
+    "meanings": [
+      "noodles"
+    ],
+    "koreanMeanings": [
+      "국수"
+    ],
+    "ruby": "{麺|めん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "畳",
+    "word": "畳",
+    "reading": "たたみ",
+    "meanings": [
+      "tatami mat"
+    ],
+    "koreanMeanings": [
+      "다다미"
+    ],
+    "ruby": "{畳|たたみ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "扉",
+    "word": "扉",
+    "reading": "とびら",
+    "meanings": [
+      "door"
+    ],
+    "koreanMeanings": [
+      "문짝"
+    ],
+    "ruby": "{扉|とびら}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "床",
+    "word": "床",
+    "reading": "ゆか",
+    "meanings": [
+      "floor"
+    ],
+    "koreanMeanings": [
+      "마루",
+      "바닥"
+    ],
+    "ruby": "{床|ゆか}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "壁",
+    "word": "壁",
+    "reading": "かべ",
+    "meanings": [
+      "wall"
+    ],
+    "koreanMeanings": [
+      "벽"
+    ],
+    "ruby": "{壁|かべ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "棚",
+    "word": "棚",
+    "reading": "たな",
+    "meanings": [
+      "shelf"
+    ],
+    "koreanMeanings": [
+      "선반"
+    ],
+    "ruby": "{棚|たな}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "贈る",
+    "word": "贈る",
+    "reading": "おくる",
+    "meanings": [
+      "give as a gift"
+    ],
+    "koreanMeanings": [
+      "선물하다"
+    ],
+    "ruby": "{贈|おく}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "嫁",
+    "word": "嫁",
+    "reading": "よめ",
+    "meanings": [
+      "bride, daughter-in-law"
+    ],
+    "koreanMeanings": [
+      "며느리",
+      "신부"
+    ],
+    "ruby": "{嫁|よめ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
