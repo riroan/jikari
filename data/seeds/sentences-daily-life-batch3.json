@@ -71,8 +71,8 @@
  },
  {
   "id": "sf06",
-  "sentence": "タオルを＿＿＿、水を出す。",
-  "sentenceRuby": "タオルを＿＿＿、{水|みず}を{出|だ}す。",
+  "sentence": "タオルを＿＿＿、干す。",
+  "sentenceRuby": "タオルを＿＿＿、{干|ほ}す。",
   "blank": "絞って",
   "blankRuby": "{絞|しぼ}って",
   "distractors": [
@@ -80,7 +80,7 @@
    "光って",
    "困って"
   ],
-  "translation": "수건을 짜서 물을 뺀다.",
+  "translation": "수건을 짜서 넌다.",
   "jlptLevel": 3
  },
  {
@@ -120,9 +120,9 @@
   "distractors": [
    "猫",
    "犬",
-   "門"
+   "声"
   ],
-  "translation": "마당의 감이 빨갛게 익었다.",
+  "translation": "마당의 감이 빨개졌다.",
   "jlptLevel": 3
  },
  {
@@ -133,7 +133,7 @@
   "blankRuby": "{餅|もち}",
   "distractors": [
    "靴",
-   "雪",
+   "鍵",
    "駅"
   ],
   "translation": "설날에 떡을 먹는다.",
@@ -146,7 +146,7 @@
   "blank": "焦げて",
   "blankRuby": "{焦|こ}げて",
   "distractors": [
-   "曲がって",
+   "働いて",
    "歌って",
    "待って"
   ],
@@ -183,8 +183,8 @@
  },
  {
   "id": "sf14",
-  "sentence": "動物園で＿＿＿を見た。",
-  "sentenceRuby": "{動物園|どうぶつえん}で＿＿＿を{見|み}た。",
+  "sentence": "動物園で＿＿＿がバナナを食べていた。",
+  "sentenceRuby": "{動物園|どうぶつえん}で＿＿＿がバナナを{食|た}べていた。",
   "blank": "猿",
   "blankRuby": "{猿|さる}",
   "distractors": [
@@ -192,7 +192,7 @@
    "皿",
    "帽子"
   ],
-  "translation": "동물원에서 원숭이를 봤다.",
+  "translation": "동물원에서 원숭이가 바나나를 먹고 있었다.",
   "jlptLevel": 3
  },
  {
