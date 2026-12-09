@@ -15,7 +15,7 @@ import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
-import { generateKanjiChoices, generateKanjiFromReadingChoices, getKanji, hashSeed } from "@/lib/data";
+import { generateKanjiChoices, generateKanjiFromPartsChoices, generateKanjiFromReadingChoices, getKanji, hashSeed } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
@@ -228,6 +228,42 @@ function KanjiQuiz({
   // 익숙한 카드(3단계 이상)는 넷 중 하나꼴로 반대 방향: 읽기를 보고 한자 고르기 (항상 4지선다).
   const box = useStore((s) => s.getBox("kanji", card.id));
   const fromReading = box >= 3 && readings.length > 0 && hashSeed(card.id, seed) % 4 === 0;
+  // 2단계 이상이면 여섯 문제 중 하나꼴로 "부품 → 한자" (읽기 → 한자와 겹치지 않게).
+  const fromParts =
+    !fromReading && box >= 2 && partsOf(card.kanji).length > 0 && hashSeed(card.id, seed + 17) % 6 === 0
+      ? generateKanjiFromPartsChoices(card, seed)
+      : null;
+  if (fromParts) {
+    return (
+      <QuizCard
+        memoKey={`kanji:${card.id}`}
+        missExample={missExample}
+        question={
+          <div lang="ja" className="text-[44px] leading-tight font-medium text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+            {partsOf(card.kanji).join(" + ")}
+          </div>
+        }
+        subtitle="이 부품으로 된 한자는?"
+        input={{ mode: "choice", choices: fromParts.choices, correct: fromParts.correct, choiceFontFamily: "var(--font-jp-serif)" }}
+        explainChoice={(choice) => {
+          const ps = partsOf(choice);
+          return ps.length ? (
+            <>
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+                {choice} = {ps.join(" + ")}
+              </span>
+            </>
+          ) : null;
+        }}
+        back={<KanjiBack card={card} />}
+        onResolved={(correct, wrongPick) => {
+          settleConfusion(`kanji-p:${card.id}`, correct, wrongPick);
+          onResolved(correct, "choice");
+        }}
+        minQuestionHeight={0}
+      />
+    );
+  }
   if (fromReading) {
     const { choices, correct } = generateKanjiFromReadingChoices(card, readings[0], seed);
     return (

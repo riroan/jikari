@@ -325,6 +325,32 @@ export function generateKanjiFromReadingChoices(
 }
 
 /**
+ * 부품 → 한자 4지선다: 「言 + 吾」를 보고 語를 고른다. 오답은 부품을 공유하는 한자
+ * (생김새로 헷갈리는 무리)를 우선하고, 모자라면 같은 JLPT 레벨에서 채운다.
+ * 부품이 없는 한자는 null (호출 쪽이 다른 형식을 쓴다).
+ */
+export function generateKanjiFromPartsChoices(
+  card: KanjiCard,
+  seed: number = Math.random(),
+): { correct: string; choices: string[] } | null {
+  const mine = partsOf(card.kanji);
+  if (mine.length === 0) return null;
+  const pool = cards().kanji.filter((k) => k.id !== card.id && k.kanji !== card.kanji);
+  const mineSet = new Set(mine);
+  const kin = pool.filter((k) => partsOf(k.kanji).some((p) => mineSet.has(p))).map((k) => k.kanji);
+  const picked = seededShuffle(kin, seed).slice(0, 3);
+  if (picked.length < 3) {
+    const rest = pool.filter((k) => !picked.includes(k.kanji)).map((k) => k.kanji);
+    picked.push(
+      ...sampleScored(rest, 3 - picked.length, seed + 5, (ch) =>
+        pool.find((k) => k.kanji === ch)?.jlptLevel === card.jlptLevel ? 1 : 0,
+      ),
+    );
+  }
+  return { correct: card.kanji, choices: shuffle([card.kanji, ...picked], seed + 1) };
+}
+
+/**
  * 선지가 전부 정답의 이웃(편집거리 1)이면 정답이 별 모양의 한가운데에 놓인다:
  * がく [かく, がい, はく] — "나머지와 가장 닮은 것"만 골라도 판독 없이 맞힌다
  * (시드 기준 기대 정답률 57%, 우연 25%). 몇 번 다시 뽑아서 정답이 유일한
