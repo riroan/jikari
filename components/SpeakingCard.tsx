@@ -39,17 +39,23 @@ type Phase = "idle" | "listening" | "heard" | "revealed";
 const ghost =
   "inline-flex items-center justify-center px-4 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors";
 
-/** 말하기 한 문제: 뜻을 보고 일본어로 말하기 → 인식 결과 비교 → 정답 공개. SRS 무관. */
+/** 말하기 한 문제: 뜻을 보고 일본어로 말하기 → 인식 결과 비교 → 정답 공개. 기록은 호출하는 쪽 몫. */
 export function SpeakingCard({
   card,
   reading,
+  timeLimit,
   onResolved,
 }: {
   card: ExpressionCard;
   reading: string;
+  /** 순발력 연습: 이 초 안에 마이크를 누르거나 직접 확인하지 않으면 오답으로 공개. */
+  timeLimit?: number;
   onResolved: (ok: boolean) => void;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
+  const [left, setLeft] = useState(timeLimit ?? 0);
+  const [tried, setTried] = useState(false);
+  const ticking = !!timeLimit && !tried && phase === "idle";
   const [judge, setJudge] = useState<SpeechJudgement | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
@@ -68,12 +74,25 @@ export function SpeakingCard({
     recRef.current = null;
   };
   useEffect(() => kill, []);
+  // 제한 시간은 "말하기 시작"까지만 잰다 — 마이크를 누른 뒤에는 멈춘다.
+  useEffect(() => {
+    if (!ticking) return;
+    const t = setTimeout(() => {
+      setLeft(left - 1);
+      if (left <= 1) {
+        setOk(false);
+        setPhase("revealed");
+      }
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [ticking, left]);
   useEffect(() => {
     if (phase === "revealed") nextRef.current?.focus();
   }, [phase]);
 
   const start = () => {
     if (!ctor) return;
+    setTried(true);
     // iOS 오디오 세션: 재생 중이면 마이크가 막히거나 소리가 겹친다.
     stopSpeaking();
     kill();
@@ -135,7 +154,9 @@ export function SpeakingCard({
           : "다시 말해 볼까요?"
         : phase === "revealed" && judge?.tier === "exact"
           ? "정확해요"
-          : (notice ?? "");
+          : phase === "revealed" && !!timeLimit && left === 0
+            ? "시간 초과"
+            : (notice ?? "");
 
   return (
     <div className="flex flex-col gap-6">
@@ -151,6 +172,19 @@ export function SpeakingCard({
 
       {phase !== "revealed" && (
         <div className="flex flex-col gap-4">
+          {ticking && (
+            <div className="flex flex-col gap-1">
+              <div className="h-px bg-[color:var(--line)]">
+                <div
+                  className="h-px bg-[color:var(--accent-korean)] transition-[width] duration-1000 ease-linear"
+                  style={{ width: `${(left / (timeLimit ?? 1)) * 100}%` }}
+                />
+              </div>
+              <p className="text-tiny tabular-nums tracking-wide text-[color:var(--fg-faint)]">
+                {left}초 안에 말하기 시작
+              </p>
+            </div>
+          )}
           {ctor ? (
             <div className="flex items-center gap-4">
               <button
