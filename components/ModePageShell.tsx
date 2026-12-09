@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { recordVisit } from "@/lib/last-visit";
 import { QuizStats } from "./QuizStats";
 import { useDueByKey } from "@/lib/use-due-by-key";
 import { useActiveRun, useRelearning } from "@/lib/active-run";
@@ -64,6 +67,9 @@ export function ModePageShell({
   children,
 }: ModePageShellProps) {
   const dueByKey = useDueByKey();
+  const pathname = usePathname();
+  // 홈의 「이어서」: 과목 화면이면 마지막 방문으로 기록 (이 기기만)
+  useEffect(() => recordVisit(pathname, window.location.search), [pathname]);
   const activeRun = useActiveRun();
   const relearning = useRelearning();
   const dueCount = dueKey ? dueByKey[dueKey] ?? 0 : 0;
