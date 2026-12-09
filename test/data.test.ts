@@ -643,6 +643,15 @@ describe("vocab seeds", () => {
     }
   });
 
+  // ruby가 없으면 선지·빈칸에 후리가나가 안 붙는다 (lib/data.ts rubyFor)
+  test("한자가 든 단어는 ruby가 있고, 벗기면 단어와 같다", () => {
+    const bad = cards
+      .filter((c) => /\p{Script=Han}/u.test(c.word))
+      .filter((c) => !c.ruby || c.ruby.replace(/\{([^|}]*)\|[^}]*\}/g, "$1") !== c.word)
+      .map((c) => c.id);
+    expect(bad).toEqual([]);
+  });
+
   // 그룹이 없으면 시드로 만든 DB에서 활용·형용사 퀴즈에 안 나온다 (백필을 따로 돌려야 했다).
   test("모든 단어에 verbGroup과 adjGroup이 있다", () => {
     const missing = cards.filter((c) => !c.verbGroup || !c.adjGroup).map((c) => c.id);

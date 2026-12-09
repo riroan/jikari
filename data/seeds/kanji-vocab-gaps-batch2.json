@@ -409,5 +409,24 @@
       "연"
     ],
     "koreanMeaning": "납"
+  },
+  {
+    "id": "猫",
+    "kanji": "猫",
+    "onReadings": [
+      "びょう"
+    ],
+    "kunReadings": [
+      "ねこ"
+    ],
+    "meanings": [
+      "cat"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "猫",
+    "koreanSound": [
+      "묘"
+    ],
+    "koreanMeaning": "고양이"
   }
 ]
