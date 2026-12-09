@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -12,6 +12,8 @@ import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { PASSAGES, passageById, type Passage } from "@/lib/passages";
 import { useIsClient } from "@/lib/use-is-client";
 import { useStore } from "@/lib/store";
+import { useCardsStore } from "@/lib/cards-store";
+import { wordsInText } from "@/lib/passage-words";
 
 /*
  * 짧은 글 읽기(読解): 여러 문장을 이어 읽고 내용 확인 문제를 푼다. 글은 정적 데이터(lib/passages)라
@@ -199,8 +201,44 @@ function PassageRun({ passage }: { passage: Passage }) {
               다음 글 →
             </Link>
           </div>
+          <PassageWords passage={passage} />
         </section>
       )}
     </ModePageShell>
+  );
+}
+
+/** 이 글에 나온 단어 카드 — 읽은 글에서 단어장으로 (누르면 검색으로 그 단어를 본다). */
+function PassageWords({ passage }: { passage: Passage }) {
+  const vocab = useCardsStore((s) => s.vocab);
+  const words = useMemo(
+    () => wordsInText(passage.lines.map(([jp]) => plain(jp)).join(""), vocab),
+    [passage, vocab],
+  );
+  if (!words.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3" data-testid="passage-words">
+      <span className="text-label text-[color:var(--fg-faint)]">이 글의 단어</span>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1.5">
+        {words.map((w) => (
+          <li key={w.id} className="inline-flex items-baseline gap-1 text-caption">
+            <Link
+              href={`/search?q=${encodeURIComponent(w.word)}`}
+              lang="ja"
+              className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+              style={{ fontFamily: "var(--font-jp-serif)" }}
+            >
+              {w.word}
+            </Link>
+            {w.reading !== w.word && (
+              <span lang="ja" className="text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                {w.reading}
+              </span>
+            )}
+            <span className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
