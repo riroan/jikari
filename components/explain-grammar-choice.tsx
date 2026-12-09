@@ -51,6 +51,15 @@ export function explainGrammarChoice(
       </>
     );
   }
+  // 짝 문형 카드의 다른 쪽 (〜やすい / 〜にくい 카드에서 にくい 대신 やすい) — 카드 풀이가 둘을 대조한다
+  if (other && card.pattern.includes(" / ")) {
+    return (
+      <>
+        <span lang="ja" style={jp} className="text-[color:var(--fg)]">{card.pattern}</span>
+        {" "}· <JpNote text={card.meaningKo} />
+      </>
+    );
+  }
   const swapped = correct ? swappedParticle(raw, correct) : null;
   if (swapped) return explainParticleChoice(swapped);
   // 문형이 아닌 조사 선지 (〜までに 자리에 まで, 〜から 자리에 ので)

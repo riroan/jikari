@@ -79,3 +79,11 @@ describe("explainGrammarChoice — polite endings", () => {
     expect(container.textContent).toContain("정중 과거 부정");
   });
 });
+
+describe("explainGrammarChoice — paired card", () => {
+  it("explains the other half of a paired pattern card with the card's contrast", () => {
+    const own = pattern("yn", "〜やすい / 〜にくい", "やすい(쉽다)·にくい(어렵다)");
+    const { container } = render(<>{explainGrammarChoice([own], own, "やすい")}</>);
+    expect(container.textContent).toContain("〜やすい / 〜にくい");
+  });
+});
