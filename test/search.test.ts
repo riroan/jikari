@@ -83,3 +83,34 @@ describe("부품으로 한자 찾기", () => {
     expect(keys).not.toContain("kanji:山");
   });
 });
+
+describe("활용형으로 찾기", () => {
+  const v = (id: string, word: string, reading: string, extra: object) =>
+    ({ id, word, reading, meanings: [], koreanMeanings: [id], jlptLevel: 5, ...extra }) as never;
+  const idx = buildIndex({
+    kanji: [],
+    vocab: [
+      v("iku", "行く", "いく", { verbGroup: "godan" }),
+      v("taberu", "食べる", "たべる", { verbGroup: "ichidan" }),
+      v("takai", "高い", "たかい", { adjGroup: "i_adj" }),
+    ],
+    sentences: [],
+    expressions: [],
+    grammar: [],
+  });
+  const keys = (q: string) => search(idx, q).hits.map((h) => h.key);
+
+  it("finds the dictionary word from a conjugated form, kanji or kana", () => {
+    expect(keys("行った")).toEqual(["vocab:iku"]);
+    expect(keys("たべて")).toEqual(["vocab:taberu"]);
+    expect(keys("タカカッタ")).toEqual(["vocab:takai"]);
+    expect(keys("食べなかった")).toEqual(["vocab:taberu"]);
+    expect(keys("行きました")).toEqual(["vocab:iku"]);
+    expect(keys("食べている")).toEqual(["vocab:taberu"]);
+  });
+
+  it("forms match only exactly — a bare ending doesn't pull in every verb", () => {
+    expect(keys("ない")).toEqual([]);
+    expect(keys("行っ")).toEqual([]);
+  });
+});

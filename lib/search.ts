@@ -1,4 +1,7 @@
 import { partsOf } from "./kanji-parts";
+import { conjugateAll } from "./conjugation";
+import { conjugateAdjAll } from "./adjective";
+import { ADJ_FORMS_FOR, ALL_CONJUGATION_FORMS } from "./types";
 import { toHiragana } from "wanakana";
 import { parseMarkup, stripMarkup, type Segment } from "./jp-markup";
 import type {
@@ -31,6 +34,11 @@ export interface SearchEntry {
   extra: string[];
   /** Normalized match keys (kana → hiragana, lowercased). */
   keys: string[];
+  /**
+   * 활용형(行った・食べて) — 정확히 같을 때만 맞힌다. 부분 일치까지 넣으면 「ない」 한 번에
+   * 모든 동사가 걸린다.
+   */
+  forms?: string[];
 }
 
 export const SUBJECT_LABEL: Record<SearchSubject, string> = {
@@ -65,6 +73,36 @@ function entry(
     speak: e.speak ?? plain(e.ruby),
     keys: [...new Set(keys.filter(Boolean).flatMap((k) => [norm(k), raw(k)]))],
   };
+}
+
+/** 동사·형용사의 모든 활용형 (한자·가나 표기 둘 다). 활용이 안 되는 형은 건너뛴다. */
+function inflectedForms(c: VocabCard): string[] {
+  const out: string[] = [];
+  const g = c.verbGroup;
+  const a = c.adjGroup;
+  if (g && g !== "not_verb") {
+    for (const f of ALL_CONJUGATION_FORMS)
+      try {
+        const xs = conjugateAll(c.word, c.reading, g, f);
+        out.push(...xs);
+        // 퀴즈엔 없지만 회화에서 자주 보는 꼴도 원형으로 찾아지게
+        for (const x of xs) {
+          if (f === "nai") out.push(x.replace(/ない$/, "なかった"));
+          if (f === "masu") out.push(...["ました", "ません", "ませんでした"].map((e) => x.replace(/ます$/, e)));
+          if (f === "te") out.push(...["いる", "います", "いた", "ください"].map((e) => x + e));
+        }
+      } catch {
+        /* 이 형은 없음 */
+      }
+  } else if (a && a !== "not_adj") {
+    for (const f of ADJ_FORMS_FOR[a])
+      try {
+        out.push(...conjugateAdjAll(c.word, c.reading, a, f));
+      } catch {
+        /* 이 형은 없음 */
+      }
+  }
+  return out;
 }
 
 export function buildIndex(src: SearchSource): SearchEntry[] {
@@ -105,6 +143,8 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
         [c.word, c.reading, ...c.koreanMeanings, ...c.meanings],
       ),
     );
+    const forms = inflectedForms(c);
+    if (forms.length) out[out.length - 1].forms = [...new Set(forms.flatMap((f) => [norm(f), raw(f)]))];
   }
   for (const c of src.sentences) {
     const blank = /＿+/;
@@ -191,7 +231,7 @@ export function search(
   const qs = [...new Set([q, raw(query)])];
   const scored: { e: SearchEntry; s: number; i: number }[] = [];
   index.forEach((e, i) => {
-    const s = score(e.keys, qs);
+    const s = e.forms?.some((f) => qs.includes(f)) ? 3 : score(e.keys, qs);
     if (s) scored.push({ e, s, i });
   });
   scored.sort((a, b) => b.s - a.s || a.i - b.i);
