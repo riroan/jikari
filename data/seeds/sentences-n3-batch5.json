@@ -888,7 +888,7 @@
     "blank": "戦争",
     "blankRuby": "{戦争|せんそう}",
     "distractors": [
-      "息",
+      "列",
       "鼻",
       "量"
     ],
@@ -1086,7 +1086,7 @@
     "distractors": [
       "同じ",
       "責任",
-      "息"
+      "胃"
     ],
     "translation": "작문 대회에서 상을 받았습니다.",
     "jlptLevel": 3
