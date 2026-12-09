@@ -446,5 +446,43 @@
       "원"
     ],
     "koreanMeaning": "도울"
+  },
+  {
+    "id": "魔",
+    "kanji": "魔",
+    "onReadings": [
+      "ま"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "demon",
+      "witch"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "魔",
+    "koreanSound": [
+      "마"
+    ],
+    "koreanMeaning": "마귀"
+  },
+  {
+    "id": "渇",
+    "kanji": "渇",
+    "onReadings": [
+      "かつ"
+    ],
+    "kunReadings": [
+      "かわく"
+    ],
+    "meanings": [
+      "thirst",
+      "dry up"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "渇",
+    "koreanSound": [
+      "갈"
+    ],
+    "koreanMeaning": "목마르다"
   }
 ]

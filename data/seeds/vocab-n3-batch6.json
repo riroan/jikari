@@ -298,5 +298,35 @@
     "jlptLevel": 3,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
+  },
+  {
+    "id": "邪魔",
+    "word": "邪魔",
+    "reading": "じゃま",
+    "meanings": [
+      "hindrance"
+    ],
+    "koreanMeanings": [
+      "방해"
+    ],
+    "ruby": "{邪魔|じゃま}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "渇く",
+    "word": "渇く",
+    "reading": "かわく",
+    "meanings": [
+      "be thirsty"
+    ],
+    "koreanMeanings": [
+      "목마르다"
+    ],
+    "ruby": "{渇|かわ}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
   }
 ]

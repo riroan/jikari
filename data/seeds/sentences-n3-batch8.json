@@ -278,5 +278,33 @@
     ],
     "translation": "의사가 맥박을 쟀습니다.",
     "jlptLevel": 3
+  },
+  {
+    "id": "s1278",
+    "sentence": "車が道の真ん中にあって、＿＿＿です。",
+    "sentenceRuby": "{車|くるま}が{道|みち}の{真|ま}ん{中|なか}にあって、＿＿＿です。",
+    "blank": "邪魔",
+    "blankRuby": "{邪魔|じゃま}",
+    "distractors": [
+      "貴重",
+      "誠実",
+      "朗らか"
+    ],
+    "translation": "차가 길 한가운데에 있어서 방해가 됩니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1279",
+    "sentence": "走ったので、のどが＿＿＿。",
+    "sentenceRuby": "{走|はし}ったので、のどが＿＿＿。",
+    "blank": "渇きました",
+    "blankRuby": "{渇|かわ}きました",
+    "distractors": [
+      "描きました",
+      "耕しました",
+      "述べました"
+    ],
+    "translation": "달려서 목이 말랐습니다.",
+    "jlptLevel": 3
   }
 ]
