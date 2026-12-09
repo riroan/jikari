@@ -1,6 +1,6 @@
 /**
  * Korean-facing reference for Japanese particles used in /particle study mode.
- * Kept separate from the sentence data so the same 15-entry map serves every
+ * Kept separate from the sentence data so the same map serves every
  * particle card without per-card duplication.
  */
 
@@ -88,5 +88,25 @@ export const PARTICLE_INFO: Record<string, ParticleInfo> = {
     label: "고지·강조",
     gloss: "~요, ~거든",
     note: "상대가 모르는 정보를 알려주거나 주장을 강조할 때.",
+  },
+  より: {
+    label: "비교",
+    gloss: "~보다",
+    note: "비교의 기준. 「AはBより〜」(A는 B보다 ~). 「より」 단독으로 '더'의 뜻도.",
+  },
+  ので: {
+    label: "이유",
+    gloss: "~(이)라서, ~니까",
+    note: "객관적인 이유·원인. から보다 부드러워 부탁·변명에 잘 어울림. 명사·な형용사는 「なので」.",
+  },
+  だけ: {
+    label: "한정",
+    gloss: "~만, ~뿐",
+    note: "그것만으로 한정. 긍정·부정 어느 쪽과도 쓸 수 있음.",
+  },
+  しか: {
+    label: "한정 (부정과 함께)",
+    gloss: "~밖에",
+    note: "반드시 부정과 짝: 「一つしかない」(하나밖에 없다). 「だけ」보다 '모자람'의 느낌.",
   },
 };

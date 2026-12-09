@@ -72,4 +72,21 @@ describe("grammar pattern lookup", () => {
     expect(lookupPattern(idx, "降るそうだ")?.id).toBe("hear");
     expect(lookupPattern(idx, "高いそうです")?.id).toBe("hear");
   });
+
+  it("finds a pattern from its bare core, without over-reaching", () => {
+    const idx = buildPatternIndex([
+      card("hazu", "〜はずだ", "당연"),
+      card("tame", "〜ために", "목적"),
+      card("naka", "なかなか〜ない", "좀처럼"),
+      card("madeni", "〜までに", "기한"),
+      card("soreni", "それに", "게다가"),
+    ]);
+    expect(lookupPattern(idx, "はず")?.id).toBe("hazu");
+    expect(lookupPattern(idx, "ため")?.id).toBe("tame");
+    expect(lookupPattern(idx, "なかなか")?.id).toBe("naka");
+    // まで는 조사, それ는 지시어 — 〜までに·それに가 아니다
+    expect(lookupPattern(idx, "まで")).toBeUndefined();
+    expect(lookupPattern(idx, "それ")).toBeUndefined();
+  });
 });
+

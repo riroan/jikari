@@ -36,10 +36,14 @@ export function explainGrammarChoice(
     ) : null;
   }
   const other = lookupPattern(patternIndexFor(all), choice);
-  return other && other.id !== card.id ? (
-    <>
-      <span lang="ja" style={jp} className="text-[color:var(--fg)]">{other.pattern}</span>
-      {" "}· <JpNote text={other.meaningKo} />
-    </>
-  ) : null;
+  if (other) {
+    return other.id !== card.id ? (
+      <>
+        <span lang="ja" style={jp} className="text-[color:var(--fg)]">{other.pattern}</span>
+        {" "}· <JpNote text={other.meaningKo} />
+      </>
+    ) : null;
+  }
+  // 문형이 아닌 조사 선지 (〜までに 자리에 まで, 〜から 자리에 ので)
+  return explainParticleChoice(choice);
 }

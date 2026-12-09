@@ -22,6 +22,16 @@ export function buildPatternIndex(cards: readonly GrammarCard[]): Map<string, Gr
       if (key && !index.has(key)) index.set(key, c);
     }
   }
+  // 핵심만 쓴 선지도 찾는다 (はず → 〜はずだ, ため → 〜ために, なかなか → なかなか〜ない).
+  // 원래 키를 다 넣은 뒤라 다른 문형의 키를 덮지 않는다.
+  for (const [key, c] of [...index]) {
+    // に는 떼지 않는다 — まで(조사)·よう·それ가 〜までに·〜ように·それに로 잘못 간다. ために만 예외
+    const cores = [key === "ために" ? "ため" : key.replace(/だ$/, ""), key.includes("〜") ? key.split("〜")[0] : ""];
+    for (const core of cores) {
+      const min = core === cores[1] ? 3 : 2;
+      if (core !== key && core.length >= min && !index.has(core)) index.set(core, c);
+    }
+  }
   return index;
 }
 

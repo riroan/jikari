@@ -17,6 +17,10 @@ describe("explainGrammarChoice", () => {
     expect(explainGrammarChoice(all, all[1], "撮ってはいけない")).toBeNull();
     expect(explainGrammarChoice(all, all[0], "食べながら")).toBeNull();
   });
+  it("falls back to the particle when the choice is not a pattern", () => {
+    const { container } = render(<>{explainGrammarChoice(all, all[0], "ので")}</>);
+    expect(container.textContent).toMatch(/^ので ~\(이\)라서/);
+  });
   it("explains a particle choice", () => {
     const { container } = render(<>{explainParticleChoice("を")}</>);
     expect(container.textContent).toMatch(/^を /);
