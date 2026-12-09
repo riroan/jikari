@@ -1,0 +1,1150 @@
+[
+  {
+    "id": "s932",
+    "sentence": "会議室へは、エレベーターで＿＿＿してください。",
+    "sentenceRuby": "{会議室|かいぎしつ}へは、エレベーターで＿＿＿してください。",
+    "blank": "移動",
+    "blankRuby": "{移動|いどう}",
+    "distractors": [
+      "延期",
+      "印刷",
+      "録音"
+    ],
+    "translation": "회의실로는 엘리베이터로 이동해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s933",
+    "sentence": "毎週末、好きなサッカーチームを＿＿＿しています。",
+    "sentenceRuby": "{毎週末|まいしゅうまつ}、{好|す}きなサッカーチームを＿＿＿しています。",
+    "blank": "応援",
+    "blankRuby": "{応援|おうえん}",
+    "distractors": [
+      "誤解",
+      "延期",
+      "印刷"
+    ],
+    "translation": "매주 주말 좋아하는 축구팀을 응원하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s934",
+    "sentence": "この店は野菜の＿＿＿が安いです。",
+    "sentenceRuby": "この{店|みせ}は{野菜|やさい}の＿＿＿が{安|やす}いです。",
+    "blank": "価格",
+    "blankRuby": "{価格|かかく}",
+    "distractors": [
+      "性格",
+      "規則",
+      "疑問"
+    ],
+    "translation": "이 가게는 채소 가격이 쌉니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s935",
+    "sentence": "明日までに全部終わらせるのは＿＿＿ですか。",
+    "sentenceRuby": "{明日|あした}までに{全部|ぜんぶ}{終|お}わらせるのは＿＿＿ですか。",
+    "blank": "可能",
+    "blankRuby": "{可能|かのう}",
+    "distractors": [
+      "独身",
+      "夫婦",
+      "犯人"
+    ],
+    "translation": "내일까지 전부 끝내는 것이 가능합니까?",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s936",
+    "sentence": "みんなで話し合って、問題を＿＿＿しました。",
+    "sentenceRuby": "みんなで{話|はな}し{合|あ}って、{問題|もんだい}を＿＿＿しました。",
+    "blank": "解決",
+    "blankRuby": "{解決|かいけつ}",
+    "distractors": [
+      "輸入",
+      "録音",
+      "延期"
+    ],
+    "translation": "다 같이 의논해서 문제를 해결했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s937",
+    "sentence": "学校の＿＿＿で、スマホは使えません。",
+    "sentenceRuby": "{学校|がっこう}の＿＿＿で、スマホは{使|つか}えません。",
+    "blank": "規則",
+    "blankRuby": "{規則|きそく}",
+    "distractors": [
+      "価格",
+      "姿",
+      "舌"
+    ],
+    "translation": "학교 규칙으로 스마트폰은 쓸 수 없습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s938",
+    "sentence": "新しい＿＿＿を使って、車を作っています。",
+    "sentenceRuby": "{新|あたら}しい＿＿＿を{使|つか}って、{車|くるま}を{作|つく}っています。",
+    "blank": "技術",
+    "blankRuby": "{技術|ぎじゅつ}",
+    "distractors": [
+      "疑問",
+      "涙",
+      "骨"
+    ],
+    "translation": "새로운 기술을 써서 자동차를 만들고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s939",
+    "sentence": "ここでタバコを吸うのは＿＿＿です。",
+    "sentenceRuby": "ここでタバコを{吸|す}うのは＿＿＿です。",
+    "blank": "禁止",
+    "blankRuby": "{禁止|きんし}",
+    "distractors": [
+      "目的",
+      "希望",
+      "専門"
+    ],
+    "translation": "여기서 담배를 피우는 것은 금지입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s940",
+    "sentence": "先生の＿＿＿をもらって、早く帰りました。",
+    "sentenceRuby": "{先生|せんせい}の＿＿＿をもらって、{早|はや}く{帰|かえ}りました。",
+    "blank": "許可",
+    "blankRuby": "{許可|きょか}",
+    "distractors": [
+      "疑問",
+      "誤解",
+      "筋肉"
+    ],
+    "translation": "선생님 허락을 받고 일찍 돌아갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s941",
+    "sentence": "日本の歴史に＿＿＿があります。",
+    "sentenceRuby": "{日本|にほん}の{歴史|れきし}に＿＿＿があります。",
+    "blank": "興味",
+    "blankRuby": "{興味|きょうみ}",
+    "distractors": [
+      "効果",
+      "責任",
+      "費用"
+    ],
+    "translation": "일본 역사에 흥미가 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s942",
+    "sentence": "この薬はすぐに＿＿＿が出ます。",
+    "sentenceRuby": "この{薬|くすり}はすぐに＿＿＿が{出|で}ます。",
+    "blank": "効果",
+    "blankRuby": "{効果|こうか}",
+    "distractors": [
+      "興味",
+      "姿",
+      "順番"
+    ],
+    "translation": "이 약은 바로 효과가 나타납니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s943",
+    "sentence": "来週は忙しいので、＿＿＿会いましょう。",
+    "sentenceRuby": "{来週|らいしゅう}は{忙|いそが}しいので、＿＿＿{会|あ}いましょう。",
+    "blank": "再来週",
+    "blankRuby": "{再来週|さらいしゅう}",
+    "distractors": [
+      "独身",
+      "老人",
+      "課長"
+    ],
+    "translation": "다음 주는 바쁘니까 다다음 주에 만납시다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s944",
+    "sentence": "春になると、公園の＿＿＿がきれいに咲きます。",
+    "sentenceRuby": "{春|はる}になると、{公園|こうえん}の＿＿＿がきれいに{咲|さ}きます。",
+    "blank": "桜",
+    "blankRuby": "{桜|さくら}",
+    "distractors": [
+      "紫",
+      "鼻",
+      "舌"
+    ],
+    "translation": "봄이 되면 공원의 벚꽃이 예쁘게 핍니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s945",
+    "sentence": "手伝ってくれた友だちに＿＿＿しています。",
+    "sentenceRuby": "{手伝|てつだ}ってくれた{友|とも}だちに＿＿＿しています。",
+    "blank": "感謝",
+    "blankRuby": "{感謝|かんしゃ}",
+    "distractors": [
+      "録音",
+      "印刷",
+      "移動"
+    ],
+    "translation": "도와준 친구에게 감사하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s946",
+    "sentence": "友だちの結婚式に＿＿＿されました。",
+    "sentenceRuby": "{友|とも}だちの{結婚式|けっこんしき}に＿＿＿されました。",
+    "blank": "招待",
+    "blankRuby": "{招待|しょうたい}",
+    "distractors": [
+      "延期",
+      "印刷",
+      "録音"
+    ],
+    "translation": "친구 결혼식에 초대받았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s947",
+    "sentence": "インターネットで旅行の＿＿＿を集めました。",
+    "sentenceRuby": "インターネットで{旅行|りょこう}の＿＿＿を{集|あつ}めました。",
+    "blank": "情報",
+    "blankRuby": "{情報|じょうほう}",
+    "distractors": [
+      "責任",
+      "性格",
+      "骨"
+    ],
+    "translation": "인터넷으로 여행 정보를 모았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s948",
+    "sentence": "この仕事の＿＿＿は、英語が話せることです。",
+    "sentenceRuby": "この{仕事|しごと}の＿＿＿は、{英語|えいご}が{話|はな}せることです。",
+    "blank": "条件",
+    "blankRuby": "{条件|じょうけん}",
+    "distractors": [
+      "姿",
+      "舌",
+      "涙"
+    ],
+    "translation": "이 일의 조건은 영어를 할 수 있는 것입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s949",
+    "sentence": "書類にお名前とご＿＿＿を書いてください。",
+    "sentenceRuby": "{書類|しょるい}にお{名前|なまえ}とご＿＿＿を{書|か}いてください。",
+    "blank": "職業",
+    "blankRuby": "{職業|しょくぎょう}",
+    "distractors": [
+      "姿",
+      "筋肉",
+      "舌"
+    ],
+    "translation": "서류에 이름과 직업을 써 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s950",
+    "sentence": "兄は明るい＿＿＿で、友だちが多いです。",
+    "sentenceRuby": "{兄|あに}は{明|あか}るい＿＿＿で、{友|とも}だちが{多|おお}いです。",
+    "blank": "性格",
+    "blankRuby": "{性格|せいかく}",
+    "distractors": [
+      "価格",
+      "規則",
+      "法律"
+    ],
+    "translation": "형은 밝은 성격이라 친구가 많습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s951",
+    "sentence": "大学で経済と＿＿＿を勉強しています。",
+    "sentenceRuby": "{大学|だいがく}で{経済|けいざい}と＿＿＿を{勉強|べんきょう}しています。",
+    "blank": "政治",
+    "blankRuby": "{政治|せいじ}",
+    "distractors": [
+      "涙",
+      "鼻",
+      "胸"
+    ],
+    "translation": "대학에서 경제와 정치를 공부하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s952",
+    "sentence": "これは私の＿＿＿ですから、私が謝ります。",
+    "sentenceRuby": "これは{私|わたし}の＿＿＿ですから、{私|わたし}が{謝|あやま}ります。",
+    "blank": "責任",
+    "blankRuby": "{責任|せきにん}",
+    "distractors": [
+      "希望",
+      "興味",
+      "目的"
+    ],
+    "translation": "이건 제 책임이니까 제가 사과하겠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s953",
+    "sentence": "明日は＿＿＿に遅れないでください。",
+    "sentenceRuby": "{明日|あした}は＿＿＿に{遅|おく}れないでください。",
+    "blank": "絶対",
+    "blankRuby": "{絶対|ぜったい}",
+    "distractors": [
+      "例えば",
+      "適当",
+      "独身"
+    ],
+    "translation": "내일은 절대로 늦지 마세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s954",
+    "sentence": "十年後の自分を＿＿＿してみてください。",
+    "sentenceRuby": "{十年後|じゅうねんご}の{自分|じぶん}を＿＿＿してみてください。",
+    "blank": "想像",
+    "blankRuby": "{想像|そうぞう}",
+    "distractors": [
+      "録音",
+      "印刷",
+      "輸入"
+    ],
+    "translation": "10년 후의 자신을 상상해 보세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s955",
+    "sentence": "この会社の＿＿＿は、どれも人気があります。",
+    "sentenceRuby": "この{会社|かいしゃ}の＿＿＿は、どれも{人気|にんき}があります。",
+    "blank": "製品",
+    "blankRuby": "{製品|せいひん}",
+    "distractors": [
+      "犯人",
+      "骨",
+      "舌"
+    ],
+    "translation": "이 회사 제품은 모두 인기가 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s956",
+    "sentence": "パーティーに着ていく＿＿＿な服がありません。",
+    "sentenceRuby": "パーティーに{着|き}ていく＿＿＿な{服|ふく}がありません。",
+    "blank": "適当",
+    "blankRuby": "{適当|てきとう}",
+    "distractors": [
+      "独身",
+      "絶対",
+      "犯人"
+    ],
+    "translation": "파티에 입고 갈 적당한 옷이 없습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s957",
+    "sentence": "兄は三十歳ですが、まだ＿＿＿です。",
+    "sentenceRuby": "{兄|あに}は{三十歳|さんじゅっさい}ですが、まだ＿＿＿です。",
+    "blank": "独身",
+    "blankRuby": "{独身|どくしん}",
+    "distractors": [
+      "犯人",
+      "夫婦",
+      "宇宙"
+    ],
+    "translation": "형은 서른 살이지만 아직 독신입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s958",
+    "sentence": "彼は問題を解決する＿＿＿が高いです。",
+    "sentenceRuby": "{彼|かれ}は{問題|もんだい}を{解決|かいけつ}する＿＿＿が{高|たか}いです。",
+    "blank": "能力",
+    "blankRuby": "{能力|のうりょく}",
+    "distractors": [
+      "疑問",
+      "姿",
+      "舌"
+    ],
+    "translation": "그는 문제를 해결하는 능력이 뛰어납니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s959",
+    "sentence": "どちらがいいか、自分で＿＿＿してください。",
+    "sentenceRuby": "どちらがいいか、{自分|じぶん}で＿＿＿してください。",
+    "blank": "判断",
+    "blankRuby": "{判断|はんだん}",
+    "distractors": [
+      "録音",
+      "輸入",
+      "延期"
+    ],
+    "translation": "어느 쪽이 좋을지 스스로 판단하세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s960",
+    "sentence": "警察がやっと＿＿＿を見つけました。",
+    "sentenceRuby": "{警察|けいさつ}がやっと＿＿＿を{見|み}つけました。",
+    "blank": "犯人",
+    "blankRuby": "{犯人|はんにん}",
+    "distractors": [
+      "宇宙",
+      "涙",
+      "舌"
+    ],
+    "translation": "경찰이 마침내 범인을 찾아냈습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s961",
+    "sentence": "あのレストランは＿＿＿がいいです。",
+    "sentenceRuby": "あのレストランは＿＿＿がいいです。",
+    "blank": "評判",
+    "blankRuby": "{評判|ひょうばん}",
+    "distractors": [
+      "骨",
+      "舌",
+      "胸"
+    ],
+    "translation": "저 레스토랑은 평판이 좋습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s962",
+    "sentence": "隣の＿＿＿は、毎朝一緒に散歩しています。",
+    "sentenceRuby": "{隣|となり}の＿＿＿は、{毎朝|まいあさ}{一緒|いっしょ}に{散歩|さんぽ}しています。",
+    "blank": "夫婦",
+    "blankRuby": "{夫婦|ふうふ}",
+    "distractors": [
+      "宇宙",
+      "骨",
+      "量"
+    ],
+    "translation": "이웃 부부는 매일 아침 함께 산책합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s963",
+    "sentence": "日本は外国から多くの食べ物を＿＿＿しています。",
+    "sentenceRuby": "{日本|にほん}は{外国|がいこく}から{多|おお}くの{食|た}べ{物|もの}を＿＿＿しています。",
+    "blank": "輸入",
+    "blankRuby": "{輸入|ゆにゅう}",
+    "distractors": [
+      "印刷",
+      "録音",
+      "延期"
+    ],
+    "translation": "일본은 외국에서 많은 먹을거리를 수입하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s964",
+    "sentence": "ここで写真を＿＿＿もいいですか。",
+    "sentenceRuby": "ここで{写真|しゃしん}を＿＿＿もいいですか。",
+    "blank": "撮って",
+    "blankRuby": "{撮|と}って",
+    "distractors": [
+      "酔って",
+      "凍って",
+      "祝って"
+    ],
+    "translation": "여기서 사진을 찍어도 됩니까?",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s965",
+    "sentence": "お酒を飲みすぎて、＿＿＿しまいました。",
+    "sentenceRuby": "お{酒|さけ}を{飲|の}みすぎて、＿＿＿しまいました。",
+    "blank": "酔って",
+    "blankRuby": "{酔|よ}って",
+    "distractors": [
+      "撮って",
+      "凍って",
+      "祝って"
+    ],
+    "translation": "술을 너무 마셔서 취해 버렸습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s966",
+    "sentence": "映画の最後で、＿＿＿が止まりませんでした。",
+    "sentenceRuby": "{映画|えいが}の{最後|さいご}で、＿＿＿が{止|と}まりませんでした。",
+    "blank": "涙",
+    "blankRuby": "{涙|なみだ}",
+    "distractors": [
+      "骨",
+      "舌",
+      "姿"
+    ],
+    "translation": "영화 마지막에 눈물이 멈추지 않았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s967",
+    "sentence": "赤と青を混ぜると、＿＿＿になります。",
+    "sentenceRuby": "{赤|あか}と{青|あお}を{混|ま}ぜると、＿＿＿になります。",
+    "blank": "紫",
+    "blankRuby": "{紫|むらさき}",
+    "distractors": [
+      "灰色",
+      "梅",
+      "桜"
+    ],
+    "translation": "빨강과 파랑을 섞으면 보라색이 됩니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s968",
+    "sentence": "会社の＿＿＿に、仕事のやり方を教えてもらいました。",
+    "sentenceRuby": "{会社|かいしゃ}の＿＿＿に、{仕事|しごと}のやり{方|かた}を{教|おし}えてもらいました。",
+    "blank": "先輩",
+    "blankRuby": "{先輩|せんぱい}",
+    "distractors": [
+      "犯人",
+      "宇宙",
+      "鼻"
+    ],
+    "translation": "회사 선배에게 일하는 방법을 배웠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s969",
+    "sentence": "仕事の後、＿＿＿と飲みに行きました。",
+    "sentenceRuby": "{仕事|しごと}の{後|あと}、＿＿＿と{飲|の}みに{行|い}きました。",
+    "blank": "同僚",
+    "blankRuby": "{同僚|どうりょう}",
+    "distractors": [
+      "犯人",
+      "宇宙",
+      "骨"
+    ],
+    "translation": "퇴근 후에 동료와 술 마시러 갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s970",
+    "sentence": "寒くて、池の水が＿＿＿います。",
+    "sentenceRuby": "{寒|さむ}くて、{池|いけ}の{水|みず}が＿＿＿います。",
+    "blank": "凍って",
+    "blankRuby": "{凍|こお}って",
+    "distractors": [
+      "酔って",
+      "撮って",
+      "祝って"
+    ],
+    "translation": "추워서 연못 물이 얼어 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s971",
+    "sentence": "いつか＿＿＿へ行ってみたいです。",
+    "sentenceRuby": "いつか＿＿＿へ{行|い}ってみたいです。",
+    "blank": "宇宙",
+    "blankRuby": "{宇宙|うちゅう}",
+    "distractors": [
+      "骨",
+      "舌",
+      "胸"
+    ],
+    "translation": "언젠가 우주에 가 보고 싶습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s972",
+    "sentence": "雨のため、運動会は来週に＿＿＿になりました。",
+    "sentenceRuby": "{雨|あめ}のため、{運動会|うんどうかい}は{来週|らいしゅう}に＿＿＿になりました。",
+    "blank": "延期",
+    "blankRuby": "{延期|えんき}",
+    "distractors": [
+      "録音",
+      "印刷",
+      "輸入"
+    ],
+    "translation": "비 때문에 운동회는 다음 주로 연기되었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s973",
+    "sentence": "今日は空が＿＿＿で、雨が降りそうです。",
+    "sentenceRuby": "{今日|きょう}は{空|そら}が＿＿＿で、{雨|あめ}が{降|ふ}りそうです。",
+    "blank": "灰色",
+    "blankRuby": "{灰色|はいいろ}",
+    "distractors": [
+      "紫",
+      "桜",
+      "梅"
+    ],
+    "translation": "오늘은 하늘이 회색이라 비가 올 것 같습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s974",
+    "sentence": "姉は病院で＿＿＿として働いています。",
+    "sentenceRuby": "{姉|あね}は{病院|びょういん}で＿＿＿として{働|はたら}いています。",
+    "blank": "看護師",
+    "blankRuby": "{看護師|かんごし}",
+    "distractors": [
+      "犯人",
+      "老人",
+      "宇宙"
+    ],
+    "translation": "언니는 병원에서 간호사로 일하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s975",
+    "sentence": "何か＿＿＿があれば、聞いてください。",
+    "sentenceRuby": "{何|なに}か＿＿＿があれば、{聞|き}いてください。",
+    "blank": "疑問",
+    "blankRuby": "{疑問|ぎもん}",
+    "distractors": [
+      "骨",
+      "姿",
+      "量"
+    ],
+    "translation": "뭔가 의문이 있으면 물어 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s976",
+    "sentence": "緊張して、＿＿＿がどきどきしています。",
+    "sentenceRuby": "{緊張|きんちょう}して、＿＿＿がどきどきしています。",
+    "blank": "胸",
+    "blankRuby": "{胸|むね}",
+    "distractors": [
+      "骨",
+      "舌",
+      "鼻"
+    ],
+    "translation": "긴장해서 가슴이 두근거립니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s977",
+    "sentence": "毎日運動して、＿＿＿をつけています。",
+    "sentenceRuby": "{毎日|まいにち}{運動|うんどう}して、＿＿＿をつけています。",
+    "blank": "筋肉",
+    "blankRuby": "{筋肉|きんにく}",
+    "distractors": [
+      "骨",
+      "舌",
+      "涙"
+    ],
+    "translation": "매일 운동해서 근육을 키우고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s978",
+    "sentence": "私は父をとても＿＿＿しています。",
+    "sentenceRuby": "{私|わたし}は{父|ちち}をとても＿＿＿しています。",
+    "blank": "尊敬",
+    "blankRuby": "{尊敬|そんけい}",
+    "distractors": [
+      "録音",
+      "輸入",
+      "印刷"
+    ],
+    "translation": "저는 아버지를 매우 존경합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s979",
+    "sentence": "私の言い方が悪くて、友だちに＿＿＿されました。",
+    "sentenceRuby": "{私|わたし}の{言|い}い{方|かた}が{悪|わる}くて、{友|とも}だちに＿＿＿されました。",
+    "blank": "誤解",
+    "blankRuby": "{誤解|ごかい}",
+    "distractors": [
+      "録音",
+      "輸入",
+      "印刷"
+    ],
+    "translation": "제 말투가 나빠서 친구에게 오해를 샀습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s980",
+    "sentence": "転んで、足の＿＿＿が折れました。",
+    "sentenceRuby": "{転|ころ}んで、{足|あし}の＿＿＿が{折|お}れました。",
+    "blank": "骨",
+    "blankRuby": "{骨|ほね}",
+    "distractors": [
+      "舌",
+      "胸",
+      "鼻"
+    ],
+    "translation": "넘어져서 다리뼈가 부러졌습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s981",
+    "sentence": "駅で、遠くに母の＿＿＿が見えました。",
+    "sentenceRuby": "{駅|えき}で、{遠|とお}くに{母|はは}の＿＿＿が{見|み}えました。",
+    "blank": "姿",
+    "blankRuby": "{姿|すがた}",
+    "distractors": [
+      "骨",
+      "舌",
+      "量"
+    ],
+    "translation": "역에서 멀리 엄마의 모습이 보였습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s982",
+    "sentence": "転んで、ひざに＿＿＿ができました。",
+    "sentenceRuby": "{転|ころ}んで、ひざに＿＿＿ができました。",
+    "blank": "傷",
+    "blankRuby": "{傷|きず}",
+    "distractors": [
+      "骨",
+      "舌",
+      "胸"
+    ],
+    "translation": "넘어져서 무릎에 상처가 생겼습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s983",
+    "sentence": "＿＿＿と糸でボタンを付けました。",
+    "sentenceRuby": "＿＿＿と{糸|いと}でボタンを{付|つ}けました。",
+    "blank": "針",
+    "blankRuby": "{針|はり}",
+    "distractors": [
+      "舌",
+      "鼻",
+      "胸"
+    ],
+    "translation": "바늘과 실로 단추를 달았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s984",
+    "sentence": "熱いスープを飲んで、＿＿＿をやけどしました。",
+    "sentenceRuby": "{熱|あつ}いスープを{飲|の}んで、＿＿＿をやけどしました。",
+    "blank": "舌",
+    "blankRuby": "{舌|した}",
+    "distractors": [
+      "骨",
+      "針",
+      "量"
+    ],
+    "translation": "뜨거운 수프를 마시다가 혀를 데었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s985",
+    "sentence": "大学での＿＿＿は経済です。",
+    "sentenceRuby": "{大学|だいがく}での＿＿＿は{経済|けいざい}です。",
+    "blank": "専門",
+    "blankRuby": "{専門|せんもん}",
+    "distractors": [
+      "骨",
+      "量",
+      "姿"
+    ],
+    "translation": "대학 전공은 경제입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s986",
+    "sentence": "この仕事の＿＿＿は田中さんです。",
+    "sentenceRuby": "この{仕事|しごと}の＿＿＿は{田中|たなか}さんです。",
+    "blank": "担当",
+    "blankRuby": "{担当|たんとう}",
+    "distractors": [
+      "量",
+      "骨",
+      "姿"
+    ],
+    "translation": "이 업무 담당은 다나카 씨입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s987",
+    "sentence": "来週、大学時代の先生を＿＿＿つもりです。",
+    "sentenceRuby": "{来週|らいしゅう}、{大学|だいがく}{時代|じだい}の{先生|せんせい}を＿＿＿つもりです。",
+    "blank": "訪ねる",
+    "blankRuby": "{訪|たず}ねる",
+    "distractors": [
+      "酔う",
+      "凍る",
+      "撮る"
+    ],
+    "translation": "다음 주에 대학 시절 선생님을 찾아뵐 생각입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s988",
+    "sentence": "試験の＿＿＿は、一日中寝ていました。",
+    "sentenceRuby": "{試験|しけん}の＿＿＿は、{一日中|いちにちじゅう}{寝|ね}ていました。",
+    "blank": "翌日",
+    "blankRuby": "{翌日|よくじつ}",
+    "distractors": [
+      "再来週",
+      "鼻",
+      "骨"
+    ],
+    "translation": "시험 다음 날은 하루 종일 잤습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s989",
+    "sentence": "紙の＿＿＿に名前を書いてください。",
+    "sentenceRuby": "{紙|かみ}の＿＿＿に{名前|なまえ}を{書|か}いてください。",
+    "blank": "裏",
+    "blankRuby": "{裏|うら}",
+    "distractors": [
+      "舌",
+      "鼻",
+      "骨"
+    ],
+    "translation": "종이 뒷면에 이름을 써 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s990",
+    "sentence": "果物が好きです。＿＿＿、りんごやみかんです。",
+    "sentenceRuby": "{果物|くだもの}が{好|す}きです。＿＿＿、りんごやみかんです。",
+    "blank": "例えば",
+    "blankRuby": "{例|たと}えば",
+    "distractors": [
+      "絶対",
+      "適当",
+      "独身"
+    ],
+    "translation": "과일을 좋아합니다. 예를 들면 사과나 귤이요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s991",
+    "sentence": "この書類を十枚＿＿＿してください。",
+    "sentenceRuby": "この{書類|しょるい}を{十枚|じゅうまい}＿＿＿してください。",
+    "blank": "印刷",
+    "blankRuby": "{印刷|いんさつ}",
+    "distractors": [
+      "録音",
+      "輸入",
+      "延期"
+    ],
+    "translation": "이 서류를 10장 인쇄해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s992",
+    "sentence": "みんなの＿＿＿のおかげで、うまくいきました。",
+    "sentenceRuby": "みんなの＿＿＿のおかげで、うまくいきました。",
+    "blank": "協力",
+    "blankRuby": "{協力|きょうりょく}",
+    "distractors": [
+      "誤解",
+      "疑問",
+      "犯人"
+    ],
+    "translation": "모두의 협력 덕분에 잘 됐습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s993",
+    "sentence": "毎日＿＿＿して、試験に合格しました。",
+    "sentenceRuby": "{毎日|まいにち}＿＿＿して、{試験|しけん}に{合格|ごうかく}しました。",
+    "blank": "努力",
+    "blankRuby": "{努力|どりょく}",
+    "distractors": [
+      "録音",
+      "輸入",
+      "延期"
+    ],
+    "translation": "매일 노력해서 시험에 합격했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s994",
+    "sentence": "将来の＿＿＿は、医者になることです。",
+    "sentenceRuby": "{将来|しょうらい}の＿＿＿は、{医者|いしゃ}になることです。",
+    "blank": "希望",
+    "blankRuby": "{希望|きぼう}",
+    "distractors": [
+      "骨",
+      "量",
+      "舌"
+    ],
+    "translation": "장래 희망은 의사가 되는 것입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s995",
+    "sentence": "祖父から＿＿＿の話を聞きました。",
+    "sentenceRuby": "{祖父|そふ}から＿＿＿の{話|はなし}を{聞|き}きました。",
+    "blank": "戦争",
+    "blankRuby": "{戦争|せんそう}",
+    "distractors": [
+      "骨",
+      "鼻",
+      "量"
+    ],
+    "translation": "할아버지에게서 전쟁 이야기를 들었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s996",
+    "sentence": "カレーの＿＿＿を買いに行きます。",
+    "sentenceRuby": "カレーの＿＿＿を{買|か}いに{行|い}きます。",
+    "blank": "材料",
+    "blankRuby": "{材料|ざいりょう}",
+    "distractors": [
+      "費用",
+      "責任",
+      "疑問"
+    ],
+    "translation": "카레 재료를 사러 갑니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s997",
+    "sentence": "二月になると、＿＿＿の花が咲き始めます。",
+    "sentenceRuby": "{二月|にがつ}になると、＿＿＿の{花|はな}が{咲|さ}き{始|はじ}めます。",
+    "blank": "梅",
+    "blankRuby": "{梅|うめ}",
+    "distractors": [
+      "紫",
+      "灰色",
+      "骨"
+    ],
+    "translation": "2월이 되면 매화가 피기 시작합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s998",
+    "sentence": "熱があるので、今日は学校を＿＿＿します。",
+    "sentenceRuby": "{熱|ねつ}があるので、{今日|きょう}は{学校|がっこう}を＿＿＿します。",
+    "blank": "欠席",
+    "blankRuby": "{欠席|けっせき}",
+    "distractors": [
+      "録音",
+      "輸入",
+      "印刷"
+    ],
+    "translation": "열이 있어서 오늘은 학교를 결석합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s999",
+    "sentence": "日本では、二十歳までお酒を飲むことが＿＿＿で禁止されています。",
+    "sentenceRuby": "{日本|にほん}では、{二十歳|はたち}までお{酒|さけ}を{飲|の}むことが＿＿＿で{禁止|きんし}されています。",
+    "blank": "法律",
+    "blankRuby": "{法律|ほうりつ}",
+    "distractors": [
+      "骨",
+      "舌",
+      "姿"
+    ],
+    "translation": "일본에서는 스무 살까지 술 마시는 것이 법률로 금지되어 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1000",
+    "sentence": "今回の旅行の＿＿＿は、温泉に入ることです。",
+    "sentenceRuby": "{今回|こんかい}の{旅行|りょこう}の＿＿＿は、{温泉|おんせん}に{入|はい}ることです。",
+    "blank": "目的",
+    "blankRuby": "{目的|もくてき}",
+    "distractors": [
+      "骨",
+      "舌",
+      "量"
+    ],
+    "translation": "이번 여행의 목적은 온천에 들어가는 것입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1001",
+    "sentence": "家族で祖母の誕生日を＿＿＿。",
+    "sentenceRuby": "{家族|かぞく}で{祖母|そぼ}の{誕生日|たんじょうび}を＿＿＿。",
+    "blank": "祝いました",
+    "blankRuby": "{祝|いわ}いました",
+    "distractors": [
+      "酔いました",
+      "凍りました",
+      "撮りました"
+    ],
+    "translation": "가족끼리 할머니 생신을 축하했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1002",
+    "sentence": "この店には、いろいろな＿＿＿のパンがあります。",
+    "sentenceRuby": "この{店|みせ}には、いろいろな＿＿＿のパンがあります。",
+    "blank": "種類",
+    "blankRuby": "{種類|しゅるい}",
+    "distractors": [
+      "骨",
+      "舌",
+      "量"
+    ],
+    "translation": "이 가게에는 여러 종류의 빵이 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1003",
+    "sentence": "兄弟で、どちらが早く食べるか＿＿＿しました。",
+    "sentenceRuby": "{兄弟|きょうだい}で、どちらが{早|はや}く{食|た}べるか＿＿＿しました。",
+    "blank": "競争",
+    "blankRuby": "{競争|きょうそう}",
+    "distractors": [
+      "録音",
+      "輸入",
+      "印刷"
+    ],
+    "translation": "형제끼리 누가 빨리 먹는지 경쟁했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1004",
+    "sentence": "この町には＿＿＿が多く住んでいます。",
+    "sentenceRuby": "この{町|まち}には＿＿＿が{多|おお}く{住|す}んでいます。",
+    "blank": "老人",
+    "blankRuby": "{老人|ろうじん}",
+    "distractors": [
+      "犯人",
+      "宇宙",
+      "骨"
+    ],
+    "translation": "이 마을에는 노인이 많이 살고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1005",
+    "sentence": "パリは＿＿＿の街として有名です。",
+    "sentenceRuby": "パリは＿＿＿の{街|まち}として{有名|ゆうめい}です。",
+    "blank": "芸術",
+    "blankRuby": "{芸術|げいじゅつ}",
+    "distractors": [
+      "骨",
+      "舌",
+      "量"
+    ],
+    "translation": "파리는 예술의 도시로 유명합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1006",
+    "sentence": "夜の＿＿＿はとてもにぎやかです。",
+    "sentenceRuby": "{夜|よる}の＿＿＿はとてもにぎやかです。",
+    "blank": "街",
+    "blankRuby": "{街|まち}",
+    "distractors": [
+      "骨",
+      "舌",
+      "胸"
+    ],
+    "translation": "밤거리는 매우 북적입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1007",
+    "sentence": "＿＿＿に会議の書類を渡しました。",
+    "sentenceRuby": "＿＿＿に{会議|かいぎ}の{書類|しょるい}を{渡|わた}しました。",
+    "blank": "課長",
+    "blankRuby": "{課長|かちょう}",
+    "distractors": [
+      "犯人",
+      "宇宙",
+      "骨"
+    ],
+    "translation": "과장님께 회의 서류를 건넸습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1008",
+    "sentence": "旅行の＿＿＿は、一人五万円ぐらいです。",
+    "sentenceRuby": "{旅行|りょこう}の＿＿＿は、{一人|ひとり}{五万円|ごまんえん}ぐらいです。",
+    "blank": "費用",
+    "blankRuby": "{費用|ひよう}",
+    "distractors": [
+      "骨",
+      "舌",
+      "姿"
+    ],
+    "translation": "여행 비용은 한 사람당 5만 엔 정도입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1009",
+    "sentence": "作文コンクールで＿＿＿をもらいました。",
+    "sentenceRuby": "{作文|さくぶん}コンクールで＿＿＿をもらいました。",
+    "blank": "賞",
+    "blankRuby": "{賞|しょう}",
+    "distractors": [
+      "骨",
+      "舌",
+      "鼻"
+    ],
+    "translation": "작문 대회에서 상을 받았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1010",
+    "sentence": "この店はご飯の＿＿＿が多いです。",
+    "sentenceRuby": "この{店|みせ}はご{飯|はん}の＿＿＿が{多|おお}いです。",
+    "blank": "量",
+    "blankRuby": "{量|りょう}",
+    "distractors": [
+      "骨",
+      "舌",
+      "姿"
+    ],
+    "translation": "이 가게는 밥 양이 많습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1011",
+    "sentence": "先生の話を＿＿＿してもいいですか。",
+    "sentenceRuby": "{先生|せんせい}の{話|はなし}を＿＿＿してもいいですか。",
+    "blank": "録音",
+    "blankRuby": "{録音|ろくおん}",
+    "distractors": [
+      "輸入",
+      "延期",
+      "移動"
+    ],
+    "translation": "선생님 말씀을 녹음해도 됩니까?",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1012",
+    "sentence": "＿＿＿に並んで待ってください。",
+    "sentenceRuby": "＿＿＿に{並|なら}んで{待|ま}ってください。",
+    "blank": "順番",
+    "blankRuby": "{順番|じゅんばん}",
+    "distractors": [
+      "骨",
+      "舌",
+      "胸"
+    ],
+    "translation": "순서대로 줄 서서 기다려 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1013",
+    "sentence": "寒くて、＿＿＿が赤くなりました。",
+    "sentenceRuby": "{寒|さむ}くて、＿＿＿が{赤|あか}くなりました。",
+    "blank": "鼻",
+    "blankRuby": "{鼻|はな}",
+    "distractors": [
+      "骨",
+      "舌",
+      "針"
+    ],
+    "translation": "추워서 코가 빨개졌습니다.",
+    "jlptLevel": 3
+  }
+]

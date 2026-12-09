@@ -643,6 +643,12 @@ describe("vocab seeds", () => {
     }
   });
 
+  // 뜻 여러 개는 배열로 나눈다 — "마당, 정원" 한 덩어리면 타이핑에서 "정원"이 오답이 된다
+  test("한국어 뜻 하나에 쉼표가 없다", () => {
+    const bad = cards.filter((c) => c.koreanMeanings.some((m) => /[,、]/.test(m))).map((c) => c.id);
+    expect(bad).toEqual([]);
+  });
+
   // ruby가 없으면 선지·빈칸에 후리가나가 안 붙는다 (lib/data.ts rubyFor)
   test("한자가 든 단어는 ruby가 있고, 벗기면 단어와 같다", () => {
     const bad = cards

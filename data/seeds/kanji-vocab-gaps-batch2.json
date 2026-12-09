@@ -428,5 +428,23 @@
       "묘"
     ],
     "koreanMeaning": "고양이"
+  },
+  {
+    "id": "援",
+    "kanji": "援",
+    "onReadings": [
+      "えん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "help",
+      "support"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "援",
+    "koreanSound": [
+      "원"
+    ],
+    "koreanMeaning": "도울"
   }
 ]
