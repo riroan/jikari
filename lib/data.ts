@@ -477,9 +477,11 @@ export function generateVocabChoices(
   // 영어 뜻(stop)이 겹쳐도 남기고, 하나는 꼭 넣는다
   const partners = verbPairsOf(card, all);
   const partnerIds = new Set(partners.map((v) => v.id));
+  // 읽기가 같은 말(鼻·花 はな)도 뺀다 — 듣기에선 소리만 들으니 "코"와 "꽃"이 둘 다 정답이다
   const others = all.filter(
     (v) =>
       v.id !== card.id &&
+      v.reading !== card.reading &&
       !v.koreanMeanings.some((m) => meanings.has(m)) &&
       (partnerIds.has(v.id) || !englishKeys(v).some((k) => english.has(k))),
   );

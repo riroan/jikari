@@ -490,6 +490,16 @@ describe("generateVocabChoices distractor quality", () => {
     }
   });
 
+  test("읽기가 같은 말은 선지로 나오지 않는다 (듣기에서 橋·箸 둘 다 정답)", () => {
+    seedDeck();
+    const bridge = { ...v("橋", "다리"), reading: "はし" };
+    const chopsticks = { ...v("箸", "젓가락"), reading: "はし" };
+    useCardsStore.setState({ vocab: [bridge, chopsticks, ...useCardsStore.getState().vocab] });
+    for (let seed = 0; seed < 40; seed++) {
+      expect(generateVocabChoices(bridge, "recognition", seed).choices).not.toContain("젓가락");
+    }
+  });
+
   test("가나만인 정답이면 한자 오답도 가나로 보인다 (모양으로 고르지 않게)", () => {
     const k = (word: string, reading: string, ko: string): VocabCard => ({ ...v(word, ko, "godan"), reading, ruby: undefined });
     useCardsStore.setState({ vocab: [k("なくす", "なくす", "잃다"), k("貸す", "かす", "빌려주다"), k("出す", "だす", "내다"), k("話す", "はなす", "말하다")] });
