@@ -22,7 +22,7 @@
     "distractors": [
       "仕事",
       "車",
-      "手紙"
+      "階段"
     ],
     "translation": "야채를 매일 먹는다.",
     "jlptLevel": 5
@@ -244,7 +244,7 @@
     "blank": "本",
     "blankRuby": "{本|ほん}",
     "distractors": [
-      "車",
+      "雲",
       "駅",
       "病院"
     ],
@@ -272,7 +272,7 @@
     "blank": "雨",
     "blankRuby": "{雨|あめ}",
     "distractors": [
-      "車",
+      "鍵",
       "台所",
       "手紙"
     ],
@@ -316,7 +316,7 @@
     "distractors": [
       "車",
       "公園",
-      "手紙"
+      "帽子"
     ],
     "translation": "가게에서 야채를 산다.",
     "jlptLevel": 5

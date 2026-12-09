@@ -22,7 +22,7 @@
     "distractors": [
       "肉",
       "教室",
-      "手紙"
+      "机"
     ],
     "translation": "매일 아침 노래를 부른다.",
     "jlptLevel": 4
@@ -77,7 +77,7 @@
     "blankRuby": "{料理|りょうり}",
     "distractors": [
       "空",
-      "手紙",
+      "天気",
       "公園"
     ],
     "translation": "어머니가 요리를 만든다.",
@@ -105,7 +105,7 @@
     "blankRuby": "{旅行|りょこう}",
     "distractors": [
       "野菜",
-      "手紙",
+      "牛乳",
       "漢字"
     ],
     "translation": "다음 주에 여행을 간다.",
@@ -134,7 +134,7 @@
     "distractors": [
       "最後",
       "最近",
-      "手紙"
+      "帽子"
     ],
     "translation": "선생님께 질문을 한다.",
     "jlptLevel": 4

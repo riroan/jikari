@@ -20,7 +20,7 @@
     "blank": "冬",
     "blankRuby": "{冬|ふゆ}",
     "distractors": [
-      "手紙",
+      "鍵",
       "理由",
       "番号"
     ],
@@ -35,7 +35,7 @@
     "blankRuby": "{夏|なつ}",
     "distractors": [
       "留学",
-      "電話",
+      "卵",
       "番号"
     ],
     "translation": "여름은 매우 덥다.",
@@ -50,7 +50,7 @@
     "distractors": [
       "番号",
       "宿題",
-      "電話"
+      "財布"
     ],
     "translation": "봄에 꽃이 핀다.",
     "jlptLevel": 4
@@ -63,7 +63,7 @@
     "blankRuby": "{色|いろ}",
     "distractors": [
       "車",
-      "手紙",
+      "屋根",
       "電車"
     ],
     "translation": "꽃의 색은 빨갛다.",
@@ -91,7 +91,7 @@
     "blankRuby": "{飛行機|ひこうき}",
     "distractors": [
       "空",
-      "手紙",
+      "帽子",
       "公園"
     ],
     "translation": "비행기로 도쿄에 간다.",
@@ -119,7 +119,7 @@
     "blankRuby": "{建物|たてもの}",
     "distractors": [
       "約束",
-      "電話",
+      "意見",
       "答え"
     ],
     "translation": "큰 건물이 보인다.",
@@ -132,7 +132,7 @@
     "blank": "写真",
     "blankRuby": "{写真|しゃしん}",
     "distractors": [
-      "時計",
+      "天気",
       "魚",
       "電話"
     ],
@@ -148,7 +148,7 @@
     "distractors": [
       "時計",
       "約束",
-      "手紙"
+      "階段"
     ],
     "translation": "12시에 점심을 먹는다.",
     "jlptLevel": 4
@@ -162,7 +162,7 @@
     "distractors": [
       "車",
       "手紙",
-      "電話"
+      "鉛筆"
     ],
     "translation": "가족과 저녁을 먹는다.",
     "jlptLevel": 4
@@ -190,7 +190,7 @@
     "distractors": [
       "電話",
       "絵",
-      "色"
+      "牛乳"
     ],
     "translation": "일본어를 공부하는 시간을 좋아한다.",
     "jlptLevel": 4
@@ -203,7 +203,7 @@
     "blankRuby": "{空|そら}",
     "distractors": [
       "手紙",
-      "色",
+      "机",
       "自分"
     ],
     "translation": "하늘에서 눈이 내린다.",
@@ -232,7 +232,7 @@
     "distractors": [
       "色",
       "自転車",
-      "手紙"
+      "野菜"
     ],
     "translation": "선생님의 전화번호를 묻는다.",
     "jlptLevel": 4
@@ -258,7 +258,7 @@
     "blank": "旅館",
     "blankRuby": "{旅館|りょかん}",
     "distractors": [
-      "時計",
+      "野菜",
       "色",
       "手紙"
     ],
