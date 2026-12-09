@@ -153,6 +153,8 @@ const FRAGMENTS: Record<string, string> = {
   なので: "~이라서 (명사·な형용사 + 이유)",
   たので: "~해서 (과거 + 이유)",
   ことがない: "~한 적이 없다 (〜たことがない)",
+  のを: "~하는 것을 (好き·上手·苦手 앞에서는 「のが」)",
+  ない: "부정 (~하지 않다)",
 };
 
 function explainEnding(choice: string): React.ReactNode | null {

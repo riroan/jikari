@@ -114,4 +114,9 @@ export const PARTICLE_INFO: Record<string, ParticleInfo> = {
     gloss: "~밖에",
     note: "반드시 부정과 짝: 「一つしかない」(하나밖에 없다). 「だけ」보다 '모자람'의 느낌.",
   },
+  ずつ: {
+    label: "배분",
+    gloss: "~씩",
+    note: "같은 양으로 나누거나 되풀이함 (一人ずつ, 少しずつ). 수량·정도를 나타내는 말 뒤에 붙음.",
+  },
 };
