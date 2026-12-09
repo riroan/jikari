@@ -5,6 +5,8 @@ export interface Example {
   ruby: string; // with furigana markup (or plain)
   ko: string;
   plain: string; // markup-stripped, used for matching + TTS
+  /** 문장 카드의 빈칸 정답 — 이 단어의 예문임이 확실하다 (そこ·米처럼 본문 검색으로는 못 찾는 말) */
+  blank?: string;
 }
 
 const KANJI = /[一-鿿々]/;
@@ -22,7 +24,7 @@ export function buildExampleIndex(
   const out: Example[] = [];
   for (const s of sentences) {
     const ruby = (s.sentenceRuby ?? s.sentence).replace(BLANK, s.blankRuby ?? s.blank);
-    out.push({ ruby, ko: s.translation, plain: plain(ruby) });
+    out.push({ ruby, ko: s.translation, plain: plain(ruby), blank: s.blank });
   }
   for (const e of expressions) {
     const ruby = e.ruby ?? e.expression_jp;
@@ -93,7 +95,7 @@ export function findExamples(
   const ns = needles(vocab);
   const res: Example[] = [];
   for (const ex of index) {
-    if (ns.some((n, i) => found(ex.plain, n, i === 1, i > 1))) {
+    if (ex.blank === vocab.word || ns.some((n, i) => found(ex.plain, n, i === 1, i > 1))) {
       res.push(ex);
       if (res.length >= max) break;
     }

@@ -12,6 +12,8 @@ const idx = buildExampleIndex(
     s("ご飯を食べました。", "x"),
     s("本を読む。", "x"),
     s("はいる。", "x"),
+    s("＿＿＿にありますよ。", "そこ"),
+    s("毎日＿＿＿を炊きます。", "米"),
   ],
   [{ id: "e", expression_jp: "お疲れ様でした", ruby: "{お疲|つか}れ{様|さま}でした", translation_ko: "수고", situation_ko: "", register: "polite" } as ExpressionCard],
 );
@@ -33,6 +35,10 @@ describe("findExamples", () => {
   });
   it("short kana words are skipped", () => {
     expect(w("いる", { verbGroup: "ichidan" })).toEqual([]);
+  });
+  it("a sentence whose blank is the word is its example, even short kana or inside kanji", () => {
+    expect(w("そこ")).toEqual(["そこにありますよ。"]);
+    expect(w("米")).toEqual(["毎日米を炊きます。"]);
   });
   it("no match -> empty; searches expressions; caps at 2", () => {
     expect(w("猫")).toEqual([]);
