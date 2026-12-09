@@ -21,6 +21,7 @@ import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { relatedByKanji } from "@/lib/kanji-words";
+import { verbPairsOf } from "@/lib/verb-pairs";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
@@ -465,7 +466,11 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
     koreanReadingRaw && !card.koreanMeanings.some((m) => m.replace(/\s/g, "") === koreanReadingRaw) ? koreanReadingRaw : null;
   const basicForms = basicFormsOf(card);
   const vocab = useCardsStore((s) => s.vocab);
-  const related = useMemo(() => relatedByKanji(card, vocab), [card, vocab]);
+  const pairs = useMemo(() => verbPairsOf(card, vocab), [card, vocab]);
+  const related = useMemo(
+    () => relatedByKanji(card, vocab).filter((w) => !pairs.includes(w)),
+    [card, vocab, pairs],
+  );
   const sentences = useCardsStore((s) => s.sentences);
   const expressions = useCardsStore((s) => s.expressions);
   const examples = useMemo(
@@ -516,6 +521,28 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
               <span key={f} className="whitespace-nowrap">
                 {f}
                 {i < basicForms.length - 1 && <span className="text-[color:var(--fg-faint)]"> ·</span>}
+              </span>
+            ))}
+          </span>
+        </div>
+      )}
+      {pairs.length > 0 && (
+        // 자동사·타동사 짝 (閉まる ↔ 閉める) — 한국어로는 한 단어라 헷갈리기 쉬워 나란히 본다
+        <div className="-mt-2 flex items-baseline gap-2.5 text-caption">
+          <span className="shrink-0 text-[color:var(--fg-faint)]">짝 동사</span>
+          <span className="flex flex-wrap gap-x-3 gap-y-1">
+            {pairs.map((w) => (
+              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+                <Link
+                  href={`/search?q=${encodeURIComponent(w.word)}`}
+                  onClick={(e) => e.stopPropagation()}
+                  lang="ja"
+                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  style={{ fontFamily: "var(--font-jp-serif)" }}
+                >
+                  {w.word}
+                </Link>
+                <span data-answer className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
               </span>
             ))}
           </span>
