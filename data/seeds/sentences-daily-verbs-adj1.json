@@ -1,0 +1,296 @@
+[
+ {
+  "id": "sy01",
+  "sentence": "洗濯物を＿＿＿、引き出しにしまった。",
+  "sentenceRuby": "{洗濯物|せんたくもの}を＿＿＿、{引|ひ}き{出|だ}しにしまった。",
+  "blank": "畳んで",
+  "blankRuby": "{畳|たた}んで",
+  "distractors": [
+   "譲って",
+   "吐いて",
+   "震えて"
+  ],
+  "translation": "빨래를 개서 서랍에 넣었다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy02",
+  "sentence": "ねぎを細かく＿＿＿。",
+  "sentenceRuby": "ねぎを{細|こま}かく＿＿＿。",
+  "blank": "刻んだ",
+  "blankRuby": "{刻|きざ}んだ",
+  "distractors": [
+   "譲った",
+   "転んだ",
+   "腫れた"
+  ],
+  "translation": "파를 잘게 썰었다",
+  "jlptLevel": 2
+ },
+ {
+  "id": "sy03",
+  "sentence": "コップに水を＿＿＿。",
+  "sentenceRuby": "コップに{水|みず}を＿＿＿。",
+  "blank": "注いだ",
+  "blankRuby": "{注|そそ}いだ",
+  "distractors": [
+   "刻んだ",
+   "畳んだ",
+   "転んだ"
+  ],
+  "translation": "컵에 물을 부었다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy04",
+  "sentence": "子どもがおもちゃで部屋を＿＿＿。",
+  "sentenceRuby": "{子|こ}どもがおもちゃで{部屋|へや}を＿＿＿。",
+  "blank": "散らかした",
+  "blankRuby": "{散|ち}らかした",
+  "distractors": [
+   "畳んだ",
+   "腫れた",
+   "乗り換えた"
+  ],
+  "translation": "아이가 장난감으로 방을 어질렀다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy05",
+  "sentence": "靴のひもを＿＿＿。",
+  "sentenceRuby": "{靴|くつ}のひもを＿＿＿。",
+  "blank": "結んだ",
+  "blankRuby": "{結|むす}んだ",
+  "distractors": [
+   "注いだ",
+   "腫れた",
+   "混んだ"
+  ],
+  "translation": "신발 끈을 맸다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy06",
+  "sentence": "日曜日のデパートはとても＿＿＿いた。",
+  "sentenceRuby": "{日曜日|にちようび}のデパートはとても＿＿＿いた。",
+  "blank": "混んで",
+  "blankRuby": "{混|こ}んで",
+  "distractors": [
+   "腫れて",
+   "吐いて",
+   "畳んで"
+  ],
+  "translation": "일요일 백화점은 아주 붐볐다",
+  "jlptLevel": 4
+ },
+ {
+  "id": "sy07",
+  "sentence": "電車でお年寄りに席を＿＿＿。",
+  "sentenceRuby": "{電車|でんしゃ}でお{年寄|としよ}りに{席|せき}を＿＿＿。",
+  "blank": "譲った",
+  "blankRuby": "{譲|ゆず}った",
+  "distractors": [
+   "刻んだ",
+   "結んだ",
+   "散らかした"
+  ],
+  "translation": "전철에서 어르신께 자리를 양보했다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy08",
+  "sentence": "雪の道で＿＿＿、足をけがした。",
+  "sentenceRuby": "{雪|ゆき}の{道|みち}で＿＿＿、{足|あし}をけがした。",
+  "blank": "転んで",
+  "blankRuby": "{転|ころ}んで",
+  "distractors": [
+   "譲って",
+   "畳んで",
+   "注いで"
+  ],
+  "translation": "눈길에서 넘어져 다리를 다쳤다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy09",
+  "sentence": "寒くて体が＿＿＿いる。",
+  "sentenceRuby": "{寒|さむ}くて{体|からだ}が＿＿＿いる。",
+  "blank": "震えて",
+  "blankRuby": "{震|ふる}えて",
+  "distractors": [
+   "混んで",
+   "結んで",
+   "譲って"
+  ],
+  "translation": "추워서 몸이 떨리고 있다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy10",
+  "sentence": "飲みすぎて気分が悪くなり、＿＿＿しまった。",
+  "sentenceRuby": "{飲|の}みすぎて{気分|きぶん}が{悪|わる}くなり、＿＿＿しまった。",
+  "blank": "吐いて",
+  "blankRuby": "{吐|は}いて",
+  "distractors": [
+   "畳んで",
+   "結んで",
+   "刻んで"
+  ],
+  "translation": "과음해서 속이 안 좋아져 토하고 말았다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy11",
+  "sentence": "虫に刺されて、腕が＿＿＿いる。",
+  "sentenceRuby": "{虫|むし}に{刺|さ}されて、{腕|うで}が＿＿＿いる。",
+  "blank": "腫れて",
+  "blankRuby": "{腫|は}れて",
+  "distractors": [
+   "刻んで",
+   "注いで",
+   "結んで"
+  ],
+  "translation": "벌레에 물려서 팔이 부어 있다",
+  "jlptLevel": 2
+ },
+ {
+  "id": "sy12",
+  "sentence": "朝晩は少し＿＿＿ので、上着を持っていこう。",
+  "sentenceRuby": "{朝晩|あさばん}は{少|すこ}し＿＿＿ので、{上着|うわぎ}を{持|も}っていこう。",
+  "blank": "肌寒い",
+  "blankRuby": "{肌寒|はださむ}い",
+  "distractors": [
+   "図々しい",
+   "賢い",
+   "頼もしい"
+  ],
+  "translation": "아침저녁은 조금 쌀쌀하니 겉옷을 가져가자",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy13",
+  "sentence": "雨の日は出かけるのが＿＿＿。",
+  "sentenceRuby": "{雨|あめ}の{日|ひ}は{出|で}かけるのが＿＿＿。",
+  "blank": "面倒くさい",
+  "blankRuby": "{面倒|めんどう}くさい",
+  "distractors": [
+   "頼もしい",
+   "緩い",
+   "賢い"
+  ],
+  "translation": "비 오는 날은 나가는 게 귀찮다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy14",
+  "sentence": "この電話は＿＿＿。詐欺かもしれない。",
+  "sentenceRuby": "この{電話|でんわ}は＿＿＿。{詐欺|さぎ}かもしれない。",
+  "blank": "怪しい",
+  "blankRuby": "{怪|あや}しい",
+  "distractors": [
+   "しょっぱい",
+   "肌寒い",
+   "緩い"
+  ],
+  "translation": "이 전화는 수상하다. 사기일지도 모른다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy15",
+  "sentence": "あの子はまだ五歳なのに、とても＿＿＿。",
+  "sentenceRuby": "あの{子|こ}はまだ{五歳|ごさい}なのに、とても＿＿＿。",
+  "blank": "賢い",
+  "blankRuby": "{賢|かしこ}い",
+  "distractors": [
+   "苦い",
+   "肌寒い",
+   "しょっぱい"
+  ],
+  "translation": "저 아이는 아직 다섯 살인데 아주 똑똑하다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy16",
+  "sentence": "このズボンは少し＿＿＿。もっと小さいサイズはありますか。",
+  "sentenceRuby": "このズボンは{少|すこ}し＿＿＿。もっと{小|ちい}さいサイズはありますか。",
+  "blank": "緩い",
+  "blankRuby": "{緩|ゆる}い",
+  "distractors": [
+   "賢い",
+   "苦い",
+   "図々しい"
+  ],
+  "translation": "이 바지는 조금 헐렁해요. 더 작은 사이즈 있어요?",
+  "jlptLevel": 2
+ },
+ {
+  "id": "sy17",
+  "sentence": "靴が小さくて＿＿＿。",
+  "sentenceRuby": "{靴|くつ}が{小|ちい}さくて＿＿＿。",
+  "blank": "きつい",
+  "blankRuby": "きつい",
+  "distractors": [
+   "肌寒い",
+   "図々しい",
+   "甘い"
+  ],
+  "translation": "신발이 작아서 꽉 낀다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy18",
+  "sentence": "風邪のせいか、体が＿＿＿。",
+  "sentenceRuby": "{風邪|かぜ}のせいか、{体|からだ}が＿＿＿。",
+  "blank": "だるい",
+  "blankRuby": "だるい",
+  "distractors": [
+   "甘い",
+   "細かい",
+   "苦い"
+  ],
+  "translation": "감기 때문인지 몸이 나른하다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy19",
+  "sentence": "このスープは塩を入れすぎて＿＿＿。",
+  "sentenceRuby": "このスープは{塩|しお}を{入|い}れすぎて＿＿＿。",
+  "blank": "しょっぱい",
+  "blankRuby": "しょっぱい",
+  "distractors": [
+   "頼もしい",
+   "眠い",
+   "古い"
+  ],
+  "translation": "이 수프는 소금을 너무 넣어서 짜다",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sy20",
+  "sentence": "困ったときに助けてくれる先輩は＿＿＿。",
+  "sentenceRuby": "{困|こま}ったときに{助|たす}けてくれる{先輩|せんぱい}は＿＿＿。",
+  "blank": "頼もしい",
+  "blankRuby": "{頼|たの}もしい",
+  "distractors": [
+   "しょっぱい",
+   "古い",
+   "丸い"
+  ],
+  "translation": "곤란할 때 도와주는 선배는 믿음직하다",
+  "jlptLevel": 2
+ },
+ {
+  "id": "sy21",
+  "sentence": "列に並ばずに前に入るなんて＿＿＿。",
+  "sentenceRuby": "{列|れつ}に{並|なら}ばずに{前|まえ}に{入|はい}るなんて＿＿＿。",
+  "blank": "図々しい",
+  "blankRuby": "{図々|ずうずう}しい",
+  "distractors": [
+   "眠い",
+   "丸い",
+   "細かい"
+  ],
+  "translation": "줄을 서지 않고 앞에 끼어들다니 뻔뻔하다",
+  "jlptLevel": 2
+ }
+]
