@@ -214,17 +214,17 @@ function TabBar({ active }: { active: GrammarTab }) {
     <div role="tablist" className="flex gap-5 mb-8 border-b border-[color:var(--line)]">
       <TabLink
         href={`/grammar?tab=pattern${modeParam}`}
-        label={<>문형 <span style={{ fontFamily: "var(--font-jp-sans)" }}>文型</span></>}
+        label={<>문형 <span className="ml-1 text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>文型</span></>}
         active={active === "pattern"}
       />
       <TabLink
         href={`/grammar?tab=particle${modeParam}`}
-        label={<>조사 <span style={{ fontFamily: "var(--font-jp-sans)" }}>助詞</span></>}
+        label={<>조사 <span className="ml-1 text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>助詞</span></>}
         active={active === "particle"}
       />
       <TabLink
         href={`/grammar?tab=casual${modeParam}`}
-        label={<>회화체 <span style={{ fontFamily: "var(--font-jp-sans)" }}>話し言葉</span></>}
+        label={<>회화체 <span className="ml-1 text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>話し言葉</span></>}
         active={active === "casual"}
       />
     </div>
