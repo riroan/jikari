@@ -139,6 +139,14 @@ export const CONFUSABLES: ConfusablePair[] = [
     { ref: "pattern-tokoro-datta", label: "〜ところだった", diff: "하마터면 ~할 뻔했다. 실제로는 일어나지 않음.", jp: "もう少しで遅れる[[ところだった]]。", ko: "하마터면 늦을 뻔했다." },
     { ref: "pattern-tokoro", label: "〜ところだ", diff: "막 ~하려는 참 (사전형)·~하는 중 (ている)·막 ~했다 (た형).", jp: "今から出かける[[ところだ]]。", ko: "지금 막 나가려는 참이다." },
   ),
+  g(
+    { ref: "pattern-dasu", label: "〜出す", diff: "예고 없이 갑자기 시작됨. 비·울음·웃음처럼 저절로 터지는 일에 잘 쓴다.", jp: "急に雨が降り[[出した]]。", ko: "갑자기 비가 내리기 시작했다." },
+    { ref: "pattern-hajimeru", label: "〜はじめる", diff: "시작 시점을 담담하게 말함. 계획한 일·습관에도 자연스럽다.", jp: "四月から日本語を習い[[はじめた]]。", ko: "4월부터 일본어를 배우기 시작했다." },
+  ),
+  g(
+    { ref: "pattern-gimi", label: "〜気味", diff: "실제로 그런 기운이 조금 있음. 지금의 상태.", jp: "今日は風邪[[気味]]だ。", ko: "오늘은 감기 기운이 있다." },
+    { ref: "pattern-gachi", label: "〜がち", diff: "자주 그렇게 되기 쉬운 경향. 주로 좋지 않은 버릇.", jp: "冬は風邪を引き[[がち]]だ。", ko: "겨울엔 감기에 걸리기 쉽다." },
+  ),
   // ---- particles (keyed by blanked particle) ----
   p(
     { ref: "は", label: "は", diff: "이미 화제가 된 것. '~은/는', 다른 것과 대비.", jp: "田中さん[[は]]学生です。", ko: "다나카 씨는 학생이에요." },
