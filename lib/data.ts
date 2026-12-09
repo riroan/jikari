@@ -492,6 +492,9 @@ export function generateVocabChoices(
       const label = v.ruby ?? v.word;
       if (label !== correct && !byLabel.has(label)) byLabel.set(label, v);
     }
+    // 가나로 보여 준 오답(아래)을 골랐던 기록도 그 단어로 되돌려 다시 올린다
+    const byReading = new Map([...byLabel].map(([label, v]) => [v.reading, label]));
+    prefer = prefer.map((p) => (byLabel.has(p) ? p : (byReading.get(p) ?? p)));
     const distractors = samePosDistractors(
       byLabel,
       vocabPos(card),
@@ -504,7 +507,14 @@ export function generateVocabChoices(
       windowForExpected(expected),
       prefer,
     );
-    return { correct, choices: shuffle([correct, ...distractors], seed + 1) };
+    // 가나만인 정답(なくす) 옆에 한자 오답(貸す·出す)만 서면 모양으로 고른다 — 오답도 가나로 (문장 빈칸과 같은 규칙)
+    const shown = hasKanji(card.word)
+      ? distractors
+      : distractors.map((label) => {
+          const v = byLabel.get(label);
+          return v && hasKanji(v.word) ? v.reading : label;
+        });
+    return { correct, choices: shuffle([correct, ...shown], seed + 1) };
   }
 
   prefer = [...prefer, ...partners.map((v) => v.koreanMeanings[0])];

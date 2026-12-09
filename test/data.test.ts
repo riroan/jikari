@@ -490,6 +490,18 @@ describe("generateVocabChoices distractor quality", () => {
     }
   });
 
+  test("가나만인 정답이면 한자 오답도 가나로 보인다 (모양으로 고르지 않게)", () => {
+    const k = (word: string, reading: string, ko: string): VocabCard => ({ ...v(word, ko, "godan"), reading, ruby: undefined });
+    useCardsStore.setState({ vocab: [k("なくす", "なくす", "잃다"), k("貸す", "かす", "빌려주다"), k("出す", "だす", "내다"), k("話す", "はなす", "말하다")] });
+    const { choices } = generateVocabChoices(k("なくす", "なくす", "잃다"), "recall", 1);
+    expect(choices.every((c) => !/[一-鿿]/.test(c))).toBe(true);
+    expect(choices).toContain("かす");
+    // 가나로 고른 기록(かす)도 다음 선지에 다시 오른다
+    useCardsStore.setState({ vocab: [...useCardsStore.getState().vocab, ...["干す", "押す", "移す", "直す"].map((w, i) => k(w, `x${i}す`, `뜻${i}`))] });
+    for (let seed = 0; seed < 10; seed++)
+      expect(generateVocabChoices(k("なくす", "なくす", "잃다"), "recall", seed, undefined, ["かす"]).choices).toContain("かす");
+  });
+
   test("얇은 덱에서도 선지가 굶지 않는다", () => {
     useCardsStore.setState({ vocab: [v("犬", "개"), v("猫", "고양이"), v("鳥", "새")] });
     const { correct, choices } = generateVocabChoices(v("犬", "개"), "recognition", 3);
