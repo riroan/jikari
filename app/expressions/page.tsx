@@ -12,6 +12,7 @@ import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
+import { useStudyAgain } from "@/lib/use-study-again";
 import {
   chooseDirection,
   getExpression,
@@ -72,6 +73,7 @@ function ExpressionsPageInner() {
   );
 
   const run = useQuizRun(deck.length);
+  const studyAgain = useStudyAgain();
 
   const advance = () => {
     setIndex((i) => {
@@ -106,7 +108,8 @@ function ExpressionsPageInner() {
         />
       </Shell>
     );
-  const cardId = run.retryId ?? deck[index % deck.length] ?? expressionIds[0];
+  // 공부 모드: "다시 학습"한 카드가 차례가 되면 끼워 넣는다.
+  const cardId = (mode === "study" ? studyAgain.dueId : null) ?? run.retryId ?? deck[index % deck.length] ?? expressionIds[0];
   const card: ExpressionCard | undefined = getExpression(cardId);
 
   if (!mounted) {
@@ -128,6 +131,8 @@ function ExpressionsPageInner() {
           body={<ExpressionBack card={card} />}
           speak={card.ruby ?? card.expression_jp}
           grade={{ mode: "expression", cardId: card.id, difficulty: registerDifficulty(card) }}
+          again={studyAgain.dueId === card.id}
+          onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           shadow
           position={index + 1}
           total={deck.length}
