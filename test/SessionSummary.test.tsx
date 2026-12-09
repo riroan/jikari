@@ -111,3 +111,8 @@ describe("SessionSummary", () => {
     });
   });
 });
+
+it("판 안 재학습 결과를 한 줄로 보여 준다", () => {
+  ui({ ...base, relearned: 3, relearnedCorrect: 2 });
+  expect(screen.getByText("다시 물은 3문제 중 2개 기억")).toBeDefined();
+});

@@ -131,3 +131,15 @@ describe("StudyCard — 판정 버튼", () => {
     expect(screen.queryByText("알고있음")).toBeNull();
   });
 });
+
+describe("StudyCard — 판정 단축키", () => {
+  it("2 키는 알고있음, 1 키는 다시 학습", async () => {
+    const { useStore } = await import("@/lib/store");
+    useStore.getState().reset();
+    const onNext = vi.fn();
+    render(<StudyCard body={<div>x</div>} position={1} total={2} onPrev={vi.fn()} onNext={onNext} grade={{ mode: "kanji", cardId: "金" }} />);
+    fireEvent.keyDown(window, { key: "2" });
+    expect(useStore.getState().learningStates["kanji:金"]?.box).toBe(2);
+    expect(onNext).toHaveBeenCalledTimes(1);
+  });
+});

@@ -109,6 +109,12 @@ export function SessionSummary({
         <p className="mt-2 text-caption tracking-tab tabular-nums text-[color:var(--fg-faint)]">
           {total}문제 중 {correct}개 정답 · 최고 연속 {bestStreak}
         </p>
+        {(summary.relearned ?? 0) > 0 && (
+          // 틀린 문제를 판 안에서 다시 물은 결과 — 바로 다시 떠올렸는지가 학습 신호다.
+          <p className="mt-1 text-caption tabular-nums text-[color:var(--fg-faint)]">
+            다시 물은 {summary.relearned}문제 중 {summary.relearnedCorrect}개 기억
+          </p>
+        )}
         {breakdown && (
           <p className="mt-1 text-caption tabular-nums text-[color:var(--fg-faint)]">
             {breakdown}

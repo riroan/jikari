@@ -38,6 +38,9 @@ export interface RunSummary {
   bestStreak: number;
   /** id별 마지막 답이 오답인 것만, 처음 틀린 순서대로 */
   missed: RunAnswer[];
+  /** 판 안 재학습으로 다시 물은 수와 그중 맞힌 수. */
+  relearned?: number;
+  relearnedCorrect?: number;
   /** 판 시작 시점 XP (useQuizRun이 채움) — 요약이 지금 XP와 비교한다. */
   xpStart?: number;
 }
@@ -101,6 +104,7 @@ export function recordAnswer(
 export function summarize(all: readonly RunAnswer[]): RunSummary {
   // 판 안 재학습 답은 통계에서 뺀다 (처음 답 기준 정답률, 틀린 목록은 "틀린 것만 다시"용).
   const answers = all.filter((a) => !a.relearn);
+  const re = all.filter((a) => a.relearn);
   const last = new Map<string, RunAnswer>();
   let correct = 0;
   let streak = 0;
@@ -119,6 +123,8 @@ export function summarize(all: readonly RunAnswer[]): RunSummary {
     accuracy: answers.length ? Math.round((correct / answers.length) * 100) : 0,
     bestStreak,
     missed: [...last.values()].filter((a) => !a.correct),
+    relearned: re.length,
+    relearnedCorrect: re.filter((a) => a.correct).length,
   };
 }
 
