@@ -143,3 +143,17 @@ describe("StudyCard — 판정 단축키", () => {
     expect(onNext).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("StudyCard — 자주 틀리는 카드", () => {
+  it("기록에서 4번 이상 틀린 카드에 '자주 틀림'을 단다", async () => {
+    const { REVIEW_LOG_KEY } = await import("@/lib/review-log");
+    const now = Date.now();
+    localStorage.setItem(
+      REVIEW_LOG_KEY,
+      JSON.stringify(Array.from({ length: 4 }, (_, i) => ({ k: "kanji:語", t: now - i, ok: false, m: "c", b: 1 }))),
+    );
+    render(<StudyCard body={<div>語</div>} position={1} total={1} onPrev={vi.fn()} onNext={vi.fn()} grade={{ mode: "kanji", cardId: "語" }} />);
+    expect(await screen.findByText(/자주 틀림 4/)).toBeDefined();
+    localStorage.removeItem(REVIEW_LOG_KEY);
+  });
+});

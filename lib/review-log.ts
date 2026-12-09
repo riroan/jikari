@@ -90,3 +90,13 @@ export function recentStats(log: readonly ReviewLogEntry[], now: number, days = 
     perDay: Math.round(xs.length / spanDays),
   };
 }
+
+/** 자주 틀리는 카드(Anki의 leech) 기준: 기록에서 틀린 횟수. */
+export const LEECH_MISSES = 4;
+
+/** 이 카드를 기록에서 몇 번 틀렸는지. */
+export function missCountOf(log: readonly ReviewLogEntry[], cardKey: string): number {
+  let n = 0;
+  for (const e of log) if (e.k === cardKey && !e.ok) n++;
+  return n;
+}

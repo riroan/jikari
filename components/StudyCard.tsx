@@ -21,6 +21,8 @@ import { cardKey, previewKnownDays } from "@/lib/srs";
 import { toLocalDateKey } from "@/lib/heatmap";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { speak as speakText } from "@/lib/tts";
+import { LEECH_MISSES, loadReviewLog, missCountOf } from "@/lib/review-log";
+import Link from "next/link";
 import type { CardMode } from "@/lib/types";
 
 export interface StudyGrade {
@@ -104,6 +106,17 @@ export function StudyCard({
       }
     : { label: `${position} / ${total}`, ratio: total > 0 ? position / total : 0 };
   const knownDays = grade ? previewKnownDays(state, grade.mode, grade.cardId, now) : 0;
+  // 자주 틀리는 카드(기록상 LEECH_MISSES번 이상) — 반복보다 연상 메모가 필요하다는 신호.
+  // 카드가 바뀔 때만 기기 기록을 읽는다.
+  const gradeKey = grade ? cardKey(grade.mode, grade.cardId) : null;
+  const [leech, setLeech] = useState<{ key: string; n: number } | null>(null);
+  useEffect(() => {
+    if (!gradeKey) return;
+    const n = missCountOf(loadReviewLog(), gradeKey);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage는 마운트 뒤에만 읽을 수 있다
+    setLeech({ key: gradeKey, n });
+  }, [gradeKey, state]);
+  const leechCount = leech && leech.key === gradeKey ? leech.n : 0;
   const status = again ? "↻ 다시" : !state || state.lastReviewed === 0 ? "New" : state.box >= 5 ? "익힘" : "학습 중";
 
   const judge = (known: boolean) => {
@@ -170,6 +183,16 @@ export function StudyCard({
           >
             {status}
           </span>
+          {leechCount >= LEECH_MISSES && (
+            <Link
+              href="/mistakes"
+              onClick={(e) => e.stopPropagation()}
+              className="ml-2 mr-auto inline-flex items-center min-h-[32px] px-2 text-tiny tracking-wide text-[color:var(--accent-korean)] underline underline-offset-4"
+              title="오답 노트에서 연상 메모를 남겨 보세요"
+            >
+              자주 틀림 {leechCount} · 메모
+            </Link>
+          )}
           <div className="flex items-center">
             {hideable && (
               <button
