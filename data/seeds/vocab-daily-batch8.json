@@ -898,5 +898,200 @@
     "jlptLevel": 3,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
+  },
+  {
+    "id": "計算",
+    "word": "計算",
+    "reading": "けいさん",
+    "meanings": [
+      "calculation"
+    ],
+    "koreanMeanings": [
+      "계산"
+    ],
+    "ruby": "{計算|けいさん}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "県",
+    "word": "県",
+    "reading": "けん",
+    "meanings": [
+      "prefecture"
+    ],
+    "koreanMeanings": [
+      "현"
+    ],
+    "ruby": "{県|けん}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "大阪",
+    "word": "大阪",
+    "reading": "おおさか",
+    "meanings": [
+      "Osaka"
+    ],
+    "koreanMeanings": [
+      "오사카"
+    ],
+    "ruby": "{大阪|おおさか}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "田舎",
+    "word": "田舎",
+    "reading": "いなか",
+    "meanings": [
+      "countryside"
+    ],
+    "koreanMeanings": [
+      "시골"
+    ],
+    "ruby": "{田舎|いなか}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "市役所",
+    "word": "市役所",
+    "reading": "しやくしょ",
+    "meanings": [
+      "city hall"
+    ],
+    "koreanMeanings": [
+      "시청"
+    ],
+    "ruby": "{市役所|しやくしょ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "洋服",
+    "word": "洋服",
+    "reading": "ようふく",
+    "meanings": [
+      "clothes (Western)"
+    ],
+    "koreanMeanings": [
+      "옷"
+    ],
+    "ruby": "{洋服|ようふく}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "原因",
+    "word": "原因",
+    "reading": "げんいん",
+    "meanings": [
+      "cause"
+    ],
+    "koreanMeanings": [
+      "원인"
+    ],
+    "ruby": "{原因|げんいん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "天才",
+    "word": "天才",
+    "reading": "てんさい",
+    "meanings": [
+      "genius"
+    ],
+    "koreanMeanings": [
+      "천재"
+    ],
+    "ruby": "{天才|てんさい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "羽",
+    "word": "羽",
+    "reading": "はね",
+    "meanings": [
+      "wing; feather"
+    ],
+    "koreanMeanings": [
+      "날개, 깃털"
+    ],
+    "ruby": "{羽|はね}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "谷",
+    "word": "谷",
+    "reading": "たに",
+    "meanings": [
+      "valley"
+    ],
+    "koreanMeanings": [
+      "골짜기"
+    ],
+    "ruby": "{谷|たに}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "戸",
+    "word": "戸",
+    "reading": "と",
+    "meanings": [
+      "door"
+    ],
+    "koreanMeanings": [
+      "문"
+    ],
+    "ruby": "{戸|と}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "板",
+    "word": "板",
+    "reading": "いた",
+    "meanings": [
+      "board"
+    ],
+    "koreanMeanings": [
+      "판자"
+    ],
+    "ruby": "{板|いた}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "列",
+    "word": "列",
+    "reading": "れつ",
+    "meanings": [
+      "line; row"
+    ],
+    "koreanMeanings": [
+      "줄, 열"
+    ],
+    "ruby": "{列|れつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
   }
 ]

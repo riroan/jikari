@@ -628,5 +628,187 @@
     ],
     "translation": "해가 서쪽으로 져서 하늘이 붉어졌습니다.",
     "jlptLevel": 3
+  },
+  {
+    "id": "s919",
+    "sentence": "この＿＿＿は難しくて、時間がかかりました。",
+    "sentenceRuby": "この＿＿＿は{難|むずか}しくて、{時間|じかん}がかかりました。",
+    "blank": "計算",
+    "blankRuby": "{計算|けいさん}",
+    "distractors": [
+      "原因",
+      "天才",
+      "列"
+    ],
+    "translation": "이 계산은 어려워서 시간이 걸렸습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s920",
+    "sentence": "千葉＿＿＿に住んでいます。",
+    "sentenceRuby": "{千葉|ちば}＿＿＿に{住|す}んでいます。",
+    "blank": "県",
+    "blankRuby": "{県|けん}",
+    "distractors": [
+      "谷",
+      "列",
+      "板"
+    ],
+    "translation": "지바현에 살고 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s921",
+    "sentence": "＿＿＿はたこ焼きが有名です。",
+    "sentenceRuby": "＿＿＿はたこ{焼|や}きが{有名|ゆうめい}です。",
+    "blank": "大阪",
+    "blankRuby": "{大阪|おおさか}",
+    "distractors": [
+      "市役所",
+      "原因",
+      "天才"
+    ],
+    "translation": "오사카는 다코야키가 유명합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s922",
+    "sentence": "夏休みは＿＿＿の祖母の家で過ごしました。",
+    "sentenceRuby": "{夏休|なつやす}みは＿＿＿の{祖母|そぼ}の{家|いえ}で{過|す}ごしました。",
+    "blank": "田舎",
+    "blankRuby": "{田舎|いなか}",
+    "distractors": [
+      "市役所",
+      "原因",
+      "天才"
+    ],
+    "translation": "여름방학은 시골 할머니 댁에서 보냈습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s923",
+    "sentence": "事故の＿＿＿を調べています。",
+    "sentenceRuby": "{事故|じこ}の＿＿＿を{調|しら}べています。",
+    "blank": "原因",
+    "blankRuby": "{原因|げんいん}",
+    "distractors": [
+      "天才",
+      "列",
+      "洋服"
+    ],
+    "translation": "사고 원인을 조사하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s924",
+    "sentence": "弟は数学の＿＿＿だと言われています。",
+    "sentenceRuby": "{弟|おとうと}は{数学|すうがく}の＿＿＿だと{言|い}われています。",
+    "blank": "天才",
+    "blankRuby": "{天才|てんさい}",
+    "distractors": [
+      "原因",
+      "列",
+      "板"
+    ],
+    "translation": "남동생은 수학 천재라는 말을 듣습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s925",
+    "sentence": "鳥が大きな＿＿＿を広げて飛んでいきました。",
+    "sentenceRuby": "{鳥|とり}が{大|おお}きな＿＿＿を{広|ひろ}げて{飛|と}んでいきました。",
+    "blank": "羽",
+    "blankRuby": "{羽|はね}",
+    "distractors": [
+      "谷",
+      "板",
+      "戸"
+    ],
+    "translation": "새가 큰 날개를 펴고 날아갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s926",
+    "sentence": "山と山の間の深い＿＿＿に川が流れています。",
+    "sentenceRuby": "{山|やま}と{山|やま}の{間|あいだ}の{深|ふか}い＿＿＿に{川|かわ}が{流|なが}れています。",
+    "blank": "谷",
+    "blankRuby": "{谷|たに}",
+    "distractors": [
+      "羽",
+      "戸",
+      "列"
+    ],
+    "translation": "산과 산 사이 깊은 골짜기에 강이 흐르고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s927",
+    "sentence": "寒いので、＿＿＿を閉めてください。",
+    "sentenceRuby": "{寒|さむ}いので、＿＿＿を{閉|し}めてください。",
+    "blank": "戸",
+    "blankRuby": "{戸|と}",
+    "distractors": [
+      "羽",
+      "谷",
+      "列"
+    ],
+    "translation": "추우니까 문을 닫아 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s928",
+    "sentence": "引っ越したら、＿＿＿で住所の手続きをします。",
+    "sentenceRuby": "{引|ひ}っ{越|こ}したら、＿＿＿で{住所|じゅうしょ}の{手続|てつづ}きをします。",
+    "blank": "市役所",
+    "blankRuby": "{市役所|しやくしょ}",
+    "distractors": [
+      "原因",
+      "洋服",
+      "天才"
+    ],
+    "translation": "이사하면 시청에서 주소 절차를 밟습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s929",
+    "sentence": "デパートで新しい＿＿＿を買いました。",
+    "sentenceRuby": "デパートで{新|あたら}しい＿＿＿を{買|か}いました。",
+    "blank": "洋服",
+    "blankRuby": "{洋服|ようふく}",
+    "distractors": [
+      "原因",
+      "天才",
+      "列"
+    ],
+    "translation": "백화점에서 새 옷을 샀습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s930",
+    "sentence": "木の＿＿＿で小さな箱を作りました。",
+    "sentenceRuby": "{木|き}の＿＿＿で{小|ちい}さな{箱|はこ}を{作|つく}りました。",
+    "blank": "板",
+    "blankRuby": "{板|いた}",
+    "distractors": [
+      "羽",
+      "谷",
+      "列"
+    ],
+    "translation": "나무판자로 작은 상자를 만들었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s931",
+    "sentence": "人気の店の前に長い＿＿＿ができています。",
+    "sentenceRuby": "{人気|にんき}の{店|みせ}の{前|まえ}に{長|なが}い＿＿＿ができています。",
+    "blank": "列",
+    "blankRuby": "{列|れつ}",
+    "distractors": [
+      "板",
+      "谷",
+      "羽"
+    ],
+    "translation": "인기 있는 가게 앞에 긴 줄이 생겨 있습니다.",
+    "jlptLevel": 3
   }
 ]
