@@ -1,0 +1,308 @@
+[
+  {
+    "id": "詰める",
+    "word": "詰める",
+    "reading": "つめる",
+    "meanings": [
+      "pack, stuff"
+    ],
+    "koreanMeanings": [
+      "채우다",
+      "채워 넣다"
+    ],
+    "ruby": "{詰|つ}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "抜く",
+    "word": "抜く",
+    "reading": "ぬく",
+    "meanings": [
+      "pull out"
+    ],
+    "koreanMeanings": [
+      "뽑다",
+      "빼다"
+    ],
+    "ruby": "{抜|ぬ}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "挟む",
+    "word": "挟む",
+    "reading": "はさむ",
+    "meanings": [
+      "put between"
+    ],
+    "koreanMeanings": [
+      "끼우다"
+    ],
+    "ruby": "{挟|はさ}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "揺れる",
+    "word": "揺れる",
+    "reading": "ゆれる",
+    "meanings": [
+      "shake, sway"
+    ],
+    "koreanMeanings": [
+      "흔들리다"
+    ],
+    "ruby": "{揺|ゆ}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "振る",
+    "word": "振る",
+    "reading": "ふる",
+    "meanings": [
+      "wave, shake"
+    ],
+    "koreanMeanings": [
+      "흔들다"
+    ],
+    "ruby": "{振|ふ}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "絞る",
+    "word": "絞る",
+    "reading": "しぼる",
+    "meanings": [
+      "wring, squeeze"
+    ],
+    "koreanMeanings": [
+      "쥐어짜다"
+    ],
+    "ruby": "{絞|しぼ}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "蓋",
+    "word": "蓋",
+    "reading": "ふた",
+    "meanings": [
+      "lid"
+    ],
+    "koreanMeanings": [
+      "뚜껑"
+    ],
+    "ruby": "{蓋|ふた}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "蛇",
+    "word": "蛇",
+    "reading": "へび",
+    "meanings": [
+      "snake"
+    ],
+    "koreanMeanings": [
+      "뱀"
+    ],
+    "ruby": "{蛇|へび}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "蚊",
+    "word": "蚊",
+    "reading": "か",
+    "meanings": [
+      "mosquito"
+    ],
+    "koreanMeanings": [
+      "모기"
+    ],
+    "ruby": "{蚊|か}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "蜂",
+    "word": "蜂",
+    "reading": "はち",
+    "meanings": [
+      "bee"
+    ],
+    "koreanMeanings": [
+      "벌"
+    ],
+    "ruby": "{蜂|はち}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "亀",
+    "word": "亀",
+    "reading": "かめ",
+    "meanings": [
+      "turtle"
+    ],
+    "koreanMeanings": [
+      "거북"
+    ],
+    "ruby": "{亀|かめ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "猿",
+    "word": "猿",
+    "reading": "さる",
+    "meanings": [
+      "monkey"
+    ],
+    "koreanMeanings": [
+      "원숭이"
+    ],
+    "ruby": "{猿|さる}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "柿",
+    "word": "柿",
+    "reading": "かき",
+    "meanings": [
+      "persimmon"
+    ],
+    "koreanMeanings": [
+      "감"
+    ],
+    "ruby": "{柿|かき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "桃",
+    "word": "桃",
+    "reading": "もも",
+    "meanings": [
+      "peach"
+    ],
+    "koreanMeanings": [
+      "복숭아"
+    ],
+    "ruby": "{桃|もも}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "芋",
+    "word": "芋",
+    "reading": "いも",
+    "meanings": [
+      "potato, yam"
+    ],
+    "koreanMeanings": [
+      "고구마",
+      "감자류"
+    ],
+    "ruby": "{芋|いも}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "餅",
+    "word": "餅",
+    "reading": "もち",
+    "meanings": [
+      "rice cake"
+    ],
+    "koreanMeanings": [
+      "떡"
+    ],
+    "ruby": "{餅|もち}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "粒",
+    "word": "粒",
+    "reading": "つぶ",
+    "meanings": [
+      "grain, drop"
+    ],
+    "koreanMeanings": [
+      "알갱이",
+      "낟알"
+    ],
+    "ruby": "{粒|つぶ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "焦げる",
+    "word": "焦げる",
+    "reading": "こげる",
+    "meanings": [
+      "burn, scorch"
+    ],
+    "koreanMeanings": [
+      "눋다",
+      "까맣게 타다"
+    ],
+    "ruby": "{焦|こ}げる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "漬ける",
+    "word": "漬ける",
+    "reading": "つける",
+    "meanings": [
+      "soak, pickle"
+    ],
+    "koreanMeanings": [
+      "담그다",
+      "절이다"
+    ],
+    "ruby": "{漬|つ}ける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "溶ける",
+    "word": "溶ける",
+    "reading": "とける",
+    "meanings": [
+      "melt, dissolve"
+    ],
+    "koreanMeanings": [
+      "녹다"
+    ],
+    "ruby": "{溶|と}ける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  }
+]

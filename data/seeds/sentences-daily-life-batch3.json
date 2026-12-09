@@ -1,0 +1,212 @@
+[
+ {
+  "id": "sf01",
+  "sentence": "スーツケースに服を＿＿＿。",
+  "sentenceRuby": "スーツケースに{服|ふく}を＿＿＿。",
+  "blank": "詰める",
+  "blankRuby": "{詰|つ}める",
+  "distractors": [
+   "咲く",
+   "晴れる",
+   "勝つ"
+  ],
+  "translation": "여행 가방에 옷을 채워 넣는다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf02",
+  "sentence": "歯を一本＿＿＿。",
+  "sentenceRuby": "{歯|は}を{一本|いっぽん}＿＿＿。",
+  "blank": "抜いた",
+  "blankRuby": "{抜|ぬ}いた",
+  "distractors": [
+   "降った",
+   "泳いだ",
+   "笑った"
+  ],
+  "translation": "이를 하나 뽑았다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf03",
+  "sentence": "パンにハムを＿＿＿。",
+  "sentenceRuby": "パンにハムを＿＿＿。",
+  "blank": "挟む",
+  "blankRuby": "{挟|はさ}む",
+  "distractors": [
+   "走る",
+   "死ぬ",
+   "住む"
+  ],
+  "translation": "빵에 햄을 끼운다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf04",
+  "sentence": "地震で家が大きく＿＿＿。",
+  "sentenceRuby": "{地震|じしん}で{家|いえ}が{大|おお}きく＿＿＿。",
+  "blank": "揺れた",
+  "blankRuby": "{揺|ゆ}れた",
+  "distractors": [
+   "生まれた",
+   "疲れた",
+   "忘れた"
+  ],
+  "translation": "지진으로 집이 크게 흔들렸다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf05",
+  "sentence": "駅で友達に手を＿＿＿。",
+  "sentenceRuby": "{駅|えき}で{友達|ともだち}に{手|て}を＿＿＿。",
+  "blank": "振った",
+  "blankRuby": "{振|ふ}った",
+  "distractors": [
+   "降りた",
+   "登った",
+   "座った"
+  ],
+  "translation": "역에서 친구에게 손을 흔들었다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf06",
+  "sentence": "タオルを＿＿＿、水を出す。",
+  "sentenceRuby": "タオルを＿＿＿、{水|みず}を{出|だ}す。",
+  "blank": "絞って",
+  "blankRuby": "{絞|しぼ}って",
+  "distractors": [
+   "知って",
+   "光って",
+   "困って"
+  ],
+  "translation": "수건을 짜서 물을 뺀다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf07",
+  "sentence": "瓶の＿＿＿が開かない。",
+  "sentenceRuby": "{瓶|びん}の＿＿＿が{開|あ}かない。",
+  "blank": "蓋",
+  "blankRuby": "{蓋|ふた}",
+  "distractors": [
+   "空",
+   "星",
+   "肉"
+  ],
+  "translation": "병뚜껑이 안 열린다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf08",
+  "sentence": "夏の夜は＿＿＿が多くて眠れない。",
+  "sentenceRuby": "{夏|なつ}の{夜|よる}は＿＿＿が{多|おお}くて{眠|ねむ}れない。",
+  "blank": "蚊",
+  "blankRuby": "{蚊|か}",
+  "distractors": [
+   "机",
+   "橋",
+   "紙"
+  ],
+  "translation": "여름밤에는 모기가 많아서 잠을 못 잔다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf09",
+  "sentence": "庭の＿＿＿が赤くなった。",
+  "sentenceRuby": "{庭|にわ}の＿＿＿が{赤|あか}くなった。",
+  "blank": "柿",
+  "blankRuby": "{柿|かき}",
+  "distractors": [
+   "猫",
+   "犬",
+   "門"
+  ],
+  "translation": "마당의 감이 빨갛게 익었다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf10",
+  "sentence": "お正月に＿＿＿を食べる。",
+  "sentenceRuby": "お{正月|しょうがつ}に＿＿＿を{食|た}べる。",
+  "blank": "餅",
+  "blankRuby": "{餅|もち}",
+  "distractors": [
+   "靴",
+   "雪",
+   "駅"
+  ],
+  "translation": "설날에 떡을 먹는다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf11",
+  "sentence": "鍋が＿＿＿しまった。",
+  "sentenceRuby": "{鍋|なべ}が＿＿＿しまった。",
+  "blank": "焦げて",
+  "blankRuby": "{焦|こ}げて",
+  "distractors": [
+   "曲がって",
+   "歌って",
+   "待って"
+  ],
+  "translation": "냄비가 눌어붙어 버렸다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf12",
+  "sentence": "野菜を塩に＿＿＿。",
+  "sentenceRuby": "{野菜|やさい}を{塩|しお}に＿＿＿。",
+  "blank": "漬ける",
+  "blankRuby": "{漬|つ}ける",
+  "distractors": [
+   "飛ぶ",
+   "眠る",
+   "歩く"
+  ],
+  "translation": "채소를 소금에 절인다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf13",
+  "sentence": "暑くてアイスが＿＿＿しまった。",
+  "sentenceRuby": "{暑|あつ}くてアイスが＿＿＿しまった。",
+  "blank": "溶けて",
+  "blankRuby": "{溶|と}けて",
+  "distractors": [
+   "並んで",
+   "呼んで",
+   "遊んで"
+  ],
+  "translation": "더워서 아이스크림이 녹아 버렸다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf14",
+  "sentence": "動物園で＿＿＿を見た。",
+  "sentenceRuby": "{動物園|どうぶつえん}で＿＿＿を{見|み}た。",
+  "blank": "猿",
+  "blankRuby": "{猿|さる}",
+  "distractors": [
+   "傘",
+   "皿",
+   "帽子"
+  ],
+  "translation": "동물원에서 원숭이를 봤다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sf15",
+  "sentence": "＿＿＿に刺されて、とても痛かった。",
+  "sentenceRuby": "＿＿＿に{刺|さ}されて、とても{痛|いた}かった。",
+  "blank": "蜂",
+  "blankRuby": "{蜂|はち}",
+  "distractors": [
+   "窓",
+   "服",
+   "箱"
+  ],
+  "translation": "벌에 쏘여서 무척 아팠다.",
+  "jlptLevel": 3
+ }
+]
