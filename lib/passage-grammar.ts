@@ -39,6 +39,9 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd37: ["pattern-te-iru"],
   rd38: ["pattern-naide-kudasai", "pattern-kara-made", "pattern-te-kudasai"],
   rd39: ["pattern-conj-sorekara", "pattern-conj-jaa"],
+  rd40: ["pattern-sase-rareru", "pattern-tokoro-datta", "pattern-tara-dou", "pattern-naito"],
+  rd41: ["pattern-te-itadakemasenka", "pattern-temo-kamawanai", "pattern-sasete-itadaku"],
+  rd42: ["pattern-to-conditional", "pattern-zutsu", "pattern-temo-kamawanai", "pattern-koto-ga-dekiru"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
