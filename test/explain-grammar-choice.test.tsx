@@ -80,10 +80,16 @@ describe("explainGrammarChoice — polite endings", () => {
   });
 });
 
-describe("explainGrammarChoice — paired card", () => {
+describe("explainGrammarChoice — same card", () => {
+  it("explains another form of the quiz's own pattern with the card's note", () => {
+    const own = pattern("tg", "〜たがる", "제3자의 바람. 「〜たい」는 나");
+    const { container } = render(<>{explainGrammarChoice([own], own, "たがって", [], "たい")}</>);
+    expect(container.textContent).toContain("〜たがる · 제3자의 바람");
+  });
+
   it("explains the other half of a paired pattern card with the card's contrast", () => {
     const own = pattern("yn", "〜やすい / 〜にくい", "やすい(쉽다)·にくい(어렵다)");
-    const { container } = render(<>{explainGrammarChoice([own], own, "やすい")}</>);
+    const { container } = render(<>{explainGrammarChoice([own], own, "やすい", [], "にくい")}</>);
     expect(container.textContent).toContain("〜やすい / 〜にくい");
   });
 });

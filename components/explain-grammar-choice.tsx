@@ -51,8 +51,9 @@ export function explainGrammarChoice(
       </>
     );
   }
-  // 짝 문형 카드의 다른 쪽 (〜やすい / 〜にくい 카드에서 にくい 대신 やすい) — 카드 풀이가 둘을 대조한다
-  if (other && card.pattern.includes(" / ")) {
+  // 같은 카드의 다른 꼴 (〜やすい / 〜にくい 카드의 やすい, 〜たがる 카드에서 たい 자리의 たがる,
+  // 〜てる 카드에서 でる 자리의 てる) — 카드 풀이가 그 구별을 설명한다. 정답을 알 때만
+  if (other && correct && plainText(correct) !== choice) {
     return (
       <>
         <span lang="ja" style={jp} className="text-[color:var(--fg)]">{card.pattern}</span>
