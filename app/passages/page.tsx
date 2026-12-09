@@ -52,6 +52,9 @@ function saveScore(id: string, correct: number) {
 }
 
 const LEVEL = { 5: "N5", 4: "N4", 3: "N3" } as const;
+const LEVELS = [5, 4, 3] as const;
+/** 목록·"다음 글" 순서: 쉬운 레벨부터 */
+const ORDERED = LEVELS.flatMap((l) => PASSAGES.filter((p) => p.level === l));
 
 /** 읽기: 글을 보고 푼다. 듣기: 글을 가리고 소리만 듣고 푼 뒤 글을 연다. */
 type Mode = "read" | "listen";
@@ -99,31 +102,31 @@ function PassageList() {
         메모·메일·공지처럼 생활에서 읽는 짧은 글. 끝까지 읽고 필요한 정보를 찾는 연습이에요. 듣고 풀기는 글을 가린 채 소리로만 풀어요.
       </p>
       <ModeChips />
-      <nav
-        aria-label="짧은 글 목록"
-        className="flex flex-col gap-px overflow-hidden rounded-sm border border-[color:var(--line)] bg-[color:var(--line)]"
-      >
-        {PASSAGES.map((p) => {
-          const done = scores[p.id];
-          return (
-            <Link
-              key={p.id}
-              href={`/passages?id=${p.id}`}
-              className="flex min-h-[44px] items-center justify-between gap-3 bg-[color:var(--bg)] px-4 py-3 transition-colors hover:bg-[color:var(--bg-deep)] active:bg-[color:var(--bg-deep)]"
-            >
-              <span className="flex min-w-0 items-baseline gap-3">
-                <span className="truncate text-body font-medium text-[color:var(--fg)]">{p.title}</span>
-                <span className="shrink-0 text-label text-[color:var(--fg-faint)]">
-                  {p.kind} · {LEVEL[p.level]}
-                </span>
-              </span>
-              <span className="shrink-0 text-caption tabular-nums text-[color:var(--fg-soft)]">
-                {done === undefined ? "→" : `${done}/${p.questions.length}`}
-              </span>
-            </Link>
-          );
-        })}
-      </nav>
+      {LEVELS.map((level) => (
+        <section key={level} aria-label={LEVEL[level]} className="mb-6">
+          <h2 className="mb-2 text-label tracking-label text-[color:var(--fg-faint)]">{LEVEL[level]}</h2>
+          <nav className="flex flex-col gap-px overflow-hidden rounded-sm border border-[color:var(--line)] bg-[color:var(--line)]">
+            {ORDERED.filter((p) => p.level === level).map((p) => {
+              const done = scores[p.id];
+              return (
+                <Link
+                  key={p.id}
+                  href={`/passages?id=${p.id}`}
+                  className="flex min-h-[44px] items-center justify-between gap-3 bg-[color:var(--bg)] px-4 py-3 transition-colors hover:bg-[color:var(--bg-deep)] active:bg-[color:var(--bg-deep)]"
+                >
+                  <span className="flex min-w-0 items-baseline gap-3">
+                    <span className="truncate text-body font-medium text-[color:var(--fg)]">{p.title}</span>
+                    <span className="shrink-0 text-label text-[color:var(--fg-faint)]">{p.kind}</span>
+                  </span>
+                  <span className="shrink-0 text-caption tabular-nums text-[color:var(--fg-soft)]">
+                    {done === undefined ? "→" : `${done}/${p.questions.length}`}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+        </section>
+      ))}
     </ModePageShell>
   );
 }
@@ -140,7 +143,7 @@ function PassageRun({ passage }: { passage: Passage }) {
   const spoken = passage.lines.map(([jp]) => plain(jp)).join("");
   // 듣고 풀기: 글은 다 풀고 나서 연다
   const hidden = mode === "listen" && !finished;
-  const next = PASSAGES[(PASSAGES.indexOf(passage) + 1) % PASSAGES.length];
+  const next = ORDERED[(ORDERED.indexOf(passage) + 1) % ORDERED.length];
 
   return (
     <ModePageShell title="読解" backHref="/passages" backLabel="← 목록">
