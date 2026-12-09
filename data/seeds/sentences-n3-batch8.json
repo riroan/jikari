@@ -1,0 +1,282 @@
+[
+  {
+    "id": "s1258",
+    "sentence": "ひらがなとカタカナは＿＿＿です。",
+    "sentenceRuby": "ひらがなとカタカナは＿＿＿です。",
+    "blank": "仮名",
+    "blankRuby": "{仮名|かな}",
+    "distractors": [
+      "字幕",
+      "硬貨",
+      "肥料"
+    ],
+    "translation": "히라가나와 가타카나는 가나 문자입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1259",
+    "sentence": "雨なので、予定を＿＿＿しました。",
+    "sentenceRuby": "{雨|あめ}なので、{予定|よてい}を＿＿＿しました。",
+    "blank": "変更",
+    "blankRuby": "{変更|へんこう}",
+    "distractors": [
+      "訓練",
+      "投票",
+      "創立"
+    ],
+    "translation": "비가 와서 일정을 변경했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1260",
+    "sentence": "＿＿＿の道を散歩しました。",
+    "sentenceRuby": "＿＿＿の{道|みち}を{散歩|さんぽ}しました。",
+    "blank": "川沿い",
+    "blankRuby": "{川沿|かわぞ}い",
+    "distractors": [
+      "半熟",
+      "灯油",
+      "肥料"
+    ],
+    "translation": "강가 길을 산책했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1261",
+    "sentence": "朝ごはんに＿＿＿の卵を食べました。",
+    "sentenceRuby": "{朝|あさ}ごはんに＿＿＿の{卵|たまご}を{食|た}べました。",
+    "blank": "半熟",
+    "blankRuby": "{半熟|はんじゅく}",
+    "distractors": [
+      "灯油",
+      "肥料",
+      "硬貨"
+    ],
+    "translation": "아침으로 반숙 달걀을 먹었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1262",
+    "sentence": "日本語の＿＿＿で映画を見ました。",
+    "sentenceRuby": "{日本語|にほんご}の＿＿＿で{映画|えいが}を{見|み}ました。",
+    "blank": "字幕",
+    "blankRuby": "{字幕|じまく}",
+    "distractors": [
+      "灯油",
+      "肥料",
+      "硬貨"
+    ],
+    "translation": "일본어 자막으로 영화를 봤습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1263",
+    "sentence": "冬は＿＿＿のストーブを使います。",
+    "sentenceRuby": "{冬|ふゆ}は＿＿＿のストーブを{使|つか}います。",
+    "blank": "灯油",
+    "blankRuby": "{灯油|とうゆ}",
+    "distractors": [
+      "字幕",
+      "硬貨",
+      "半熟"
+    ],
+    "translation": "겨울에는 등유 난로를 씁니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1264",
+    "sentence": "選挙で＿＿＿に行きました。",
+    "sentenceRuby": "{選挙|せんきょ}で＿＿＿に{行|い}きました。",
+    "blank": "投票",
+    "blankRuby": "{投票|とうひょう}",
+    "distractors": [
+      "変更",
+      "創立",
+      "半熟"
+    ],
+    "translation": "선거에서 투표하러 갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1265",
+    "sentence": "ヨーグルトは＿＿＿にいいそうです。",
+    "sentenceRuby": "ヨーグルトは＿＿＿にいいそうです。",
+    "blank": "腸",
+    "blankRuby": "{腸|ちょう}",
+    "distractors": [
+      "班",
+      "脈",
+      "巣"
+    ],
+    "translation": "요구르트는 장에 좋다고 합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1266",
+    "sentence": "夏物の＿＿＿を箱にしまいました。",
+    "sentenceRuby": "{夏物|なつもの}の＿＿＿を{箱|はこ}にしまいました。",
+    "blank": "衣類",
+    "blankRuby": "{衣類|いるい}",
+    "distractors": [
+      "灯油",
+      "硬貨",
+      "肥料"
+    ],
+    "translation": "여름 옷가지를 상자에 넣었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1267",
+    "sentence": "消防士は毎日きびしい＿＿＿をしています。",
+    "sentenceRuby": "{消防士|しょうぼうし}は{毎日|まいにち}きびしい＿＿＿をしています。",
+    "blank": "訓練",
+    "blankRuby": "{訓練|くんれん}",
+    "distractors": [
+      "投票",
+      "変更",
+      "創立"
+    ],
+    "translation": "소방관은 매일 혹독한 훈련을 합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1268",
+    "sentence": "自動販売機に＿＿＿を入れました。",
+    "sentenceRuby": "{自動販売機|じどうはんばいき}に＿＿＿を{入|い}れました。",
+    "blank": "硬貨",
+    "blankRuby": "{硬貨|こうか}",
+    "distractors": [
+      "灯油",
+      "肥料",
+      "字幕"
+    ],
+    "translation": "자판기에 동전을 넣었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1269",
+    "sentence": "両親を旅行に連れていって＿＿＿しました。",
+    "sentenceRuby": "{両親|りょうしん}を{旅行|りょこう}に{連|つ}れていって＿＿＿しました。",
+    "blank": "親孝行",
+    "blankRuby": "{親孝行|おやこうこう}",
+    "distractors": [
+      "投票",
+      "変更",
+      "訓練"
+    ],
+    "translation": "부모님을 여행에 모시고 가서 효도했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1270",
+    "sentence": "東京駅の近くに＿＿＿があります。",
+    "sentenceRuby": "{東京駅|とうきょうえき}の{近|ちか}くに＿＿＿があります。",
+    "blank": "皇居",
+    "blankRuby": "{皇居|こうきょ}",
+    "distractors": [
+      "肥料",
+      "硬貨",
+      "字幕"
+    ],
+    "translation": "도쿄역 근처에 황궁이 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1271",
+    "sentence": "この学校は＿＿＿百年です。",
+    "sentenceRuby": "この{学校|がっこう}は＿＿＿{百年|ひゃくねん}です。",
+    "blank": "創立",
+    "blankRuby": "{創立|そうりつ}",
+    "distractors": [
+      "投票",
+      "変更",
+      "訓練"
+    ],
+    "translation": "이 학교는 창립 100년입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1272",
+    "sentence": "三人ずつ＿＿＿に分かれてください。",
+    "sentenceRuby": "{三人|さんにん}ずつ＿＿＿に{分|わ}かれてください。",
+    "blank": "班",
+    "blankRuby": "{班|はん}",
+    "distractors": [
+      "腸",
+      "脈",
+      "巣"
+    ],
+    "translation": "세 명씩 조로 나뉘어 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1273",
+    "sentence": "畑に＿＿＿をまきました。",
+    "sentenceRuby": "{畑|はたけ}に＿＿＿をまきました。",
+    "blank": "肥料",
+    "blankRuby": "{肥料|ひりょう}",
+    "distractors": [
+      "字幕",
+      "硬貨",
+      "皇居"
+    ],
+    "translation": "밭에 비료를 뿌렸습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1274",
+    "sentence": "その国には＿＿＿がありません。",
+    "sentenceRuby": "その{国|くに}には＿＿＿がありません。",
+    "blank": "軍隊",
+    "blankRuby": "{軍隊|ぐんたい}",
+    "distractors": [
+      "字幕",
+      "半熟",
+      "肥料"
+    ],
+    "translation": "그 나라에는 군대가 없습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1275",
+    "sentence": "船が＿＿＿を通っていきます。",
+    "sentenceRuby": "{船|ふね}が＿＿＿を{通|とお}っていきます。",
+    "blank": "運河",
+    "blankRuby": "{運河|うんが}",
+    "distractors": [
+      "肥料",
+      "字幕",
+      "硬貨"
+    ],
+    "translation": "배가 운하를 지나갑니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1276",
+    "sentence": "総理大臣は＿＿＿の中心です。",
+    "sentenceRuby": "{総理大臣|そうりだいじん}は＿＿＿の{中心|ちゅうしん}です。",
+    "blank": "内閣",
+    "blankRuby": "{内閣|ないかく}",
+    "distractors": [
+      "肥料",
+      "字幕",
+      "硬貨"
+    ],
+    "translation": "총리대신은 내각의 중심입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1277",
+    "sentence": "医者が＿＿＿をはかりました。",
+    "sentenceRuby": "{医者|いしゃ}が＿＿＿をはかりました。",
+    "blank": "脈",
+    "blankRuby": "{脈|みゃく}",
+    "distractors": [
+      "腸",
+      "班",
+      "巣"
+    ],
+    "translation": "의사가 맥박을 쟀습니다.",
+    "jlptLevel": 3
+  }
+]

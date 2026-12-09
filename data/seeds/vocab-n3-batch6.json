@@ -1,0 +1,302 @@
+[
+  {
+    "id": "仮名",
+    "word": "仮名",
+    "reading": "かな",
+    "meanings": [
+      "kana"
+    ],
+    "koreanMeanings": [
+      "가나 문자"
+    ],
+    "ruby": "{仮名|かな}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "変更",
+    "word": "変更",
+    "reading": "へんこう",
+    "meanings": [
+      "change"
+    ],
+    "koreanMeanings": [
+      "변경"
+    ],
+    "ruby": "{変更|へんこう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "川沿い",
+    "word": "川沿い",
+    "reading": "かわぞい",
+    "meanings": [
+      "along the river"
+    ],
+    "koreanMeanings": [
+      "강가"
+    ],
+    "ruby": "{川沿|かわぞ}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "半熟",
+    "word": "半熟",
+    "reading": "はんじゅく",
+    "meanings": [
+      "soft-boiled"
+    ],
+    "koreanMeanings": [
+      "반숙"
+    ],
+    "ruby": "{半熟|はんじゅく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "字幕",
+    "word": "字幕",
+    "reading": "じまく",
+    "meanings": [
+      "subtitles"
+    ],
+    "koreanMeanings": [
+      "자막"
+    ],
+    "ruby": "{字幕|じまく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "灯油",
+    "word": "灯油",
+    "reading": "とうゆ",
+    "meanings": [
+      "kerosene"
+    ],
+    "koreanMeanings": [
+      "등유"
+    ],
+    "ruby": "{灯油|とうゆ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "投票",
+    "word": "投票",
+    "reading": "とうひょう",
+    "meanings": [
+      "vote"
+    ],
+    "koreanMeanings": [
+      "투표"
+    ],
+    "ruby": "{投票|とうひょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "腸",
+    "word": "腸",
+    "reading": "ちょう",
+    "meanings": [
+      "intestines"
+    ],
+    "koreanMeanings": [
+      "장"
+    ],
+    "ruby": "{腸|ちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "衣類",
+    "word": "衣類",
+    "reading": "いるい",
+    "meanings": [
+      "clothing"
+    ],
+    "koreanMeanings": [
+      "의류"
+    ],
+    "ruby": "{衣類|いるい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "訓練",
+    "word": "訓練",
+    "reading": "くんれん",
+    "meanings": [
+      "training"
+    ],
+    "koreanMeanings": [
+      "훈련"
+    ],
+    "ruby": "{訓練|くんれん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "硬貨",
+    "word": "硬貨",
+    "reading": "こうか",
+    "meanings": [
+      "coin"
+    ],
+    "koreanMeanings": [
+      "동전"
+    ],
+    "ruby": "{硬貨|こうか}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "親孝行",
+    "word": "親孝行",
+    "reading": "おやこうこう",
+    "meanings": [
+      "filial piety"
+    ],
+    "koreanMeanings": [
+      "효도"
+    ],
+    "ruby": "{親孝行|おやこうこう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "皇居",
+    "word": "皇居",
+    "reading": "こうきょ",
+    "meanings": [
+      "Imperial Palace"
+    ],
+    "koreanMeanings": [
+      "황궁"
+    ],
+    "ruby": "{皇居|こうきょ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "創立",
+    "word": "創立",
+    "reading": "そうりつ",
+    "meanings": [
+      "founding"
+    ],
+    "koreanMeanings": [
+      "창립"
+    ],
+    "ruby": "{創立|そうりつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "班",
+    "word": "班",
+    "reading": "はん",
+    "meanings": [
+      "group"
+    ],
+    "koreanMeanings": [
+      "조"
+    ],
+    "ruby": "{班|はん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "肥料",
+    "word": "肥料",
+    "reading": "ひりょう",
+    "meanings": [
+      "fertilizer"
+    ],
+    "koreanMeanings": [
+      "비료"
+    ],
+    "ruby": "{肥料|ひりょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "軍隊",
+    "word": "軍隊",
+    "reading": "ぐんたい",
+    "meanings": [
+      "army"
+    ],
+    "koreanMeanings": [
+      "군대"
+    ],
+    "ruby": "{軍隊|ぐんたい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "運河",
+    "word": "運河",
+    "reading": "うんが",
+    "meanings": [
+      "canal"
+    ],
+    "koreanMeanings": [
+      "운하"
+    ],
+    "ruby": "{運河|うんが}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "内閣",
+    "word": "内閣",
+    "reading": "ないかく",
+    "meanings": [
+      "cabinet"
+    ],
+    "koreanMeanings": [
+      "내각"
+    ],
+    "ruby": "{内閣|ないかく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "脈",
+    "word": "脈",
+    "reading": "みゃく",
+    "meanings": [
+      "pulse"
+    ],
+    "koreanMeanings": [
+      "맥박"
+    ],
+    "ruby": "{脈|みゃく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
