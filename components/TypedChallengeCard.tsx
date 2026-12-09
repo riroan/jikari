@@ -184,6 +184,7 @@ export function TypedChallengeCard({
         onSubmit={handleSubmit}
         hintAnswer={kanaAnswers[0] ?? primaryAnswer}
         onHintUsed={() => setHinted(true)}
+        ruleHint={rule}
       />
 
         {result === "wrong" && (

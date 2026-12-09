@@ -107,4 +107,20 @@ describe("TypingInput", () => {
     expect(input.getAttribute("autocapitalize")).toBe("off");
     expect(input.getAttribute("autocomplete")).toBe("off");
   });
+
+  it("with a rule hint, the first tap shows the rule and later taps open letters", () => {
+    const used = vi.fn();
+    render(
+      <TypingInput ariaLabel="읽기 입력" lang="ja" onSubmit={vi.fn()} hintAnswer="たべた" onHintUsed={used} ruleHint="る를 떼고 + た" />,
+    );
+    const hint = screen.getByRole("button", { name: "힌트" });
+    fireEvent.click(hint);
+    expect(used).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/만드는 법/).parentElement?.textContent).toContain("る를 떼고 + た");
+    expect(screen.queryByText("た＿＿")).toBeNull();
+    fireEvent.click(hint);
+    expect(screen.getByText("た＿＿")).toBeDefined();
+    fireEvent.click(hint);
+    expect((hint as HTMLButtonElement).disabled).toBe(true);
+  });
 });
