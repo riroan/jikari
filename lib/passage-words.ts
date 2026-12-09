@@ -11,7 +11,22 @@ const KANJI = /[一-鿿々]/;
 // 一·二 같은 수사 하나짜리는 어디에나 걸려서 뺀다 (一日·三日 같은 날짜 단어는 남는다)
 const BARE_NUMBER = /^[一二三四五六七八九十百千万]+$/;
 
-export function wordsInText(text: string, vocab: readonly VocabCard[], limit = 12): VocabCard[] {
+/** {今日中|きょうじゅう} 마크업을 벗기고, 여러 글자 루비 묶음의 위치를 남긴다 (그 안의 中은 なか가 아니다). */
+function unpackRuby(markup: string): { text: string; units: [number, number][] } {
+  const units: [number, number][] = [];
+  let text = "";
+  for (const m of markup.matchAll(/\{([^|}]*)\|[^}]*\}|[^{]+|\{/g)) {
+    if (m[1] !== undefined) {
+      if (m[1].length > 1) units.push([text.length, m[1].length]);
+      text += m[1];
+    } else text += m[0];
+  }
+  return { text, units };
+}
+
+/** text는 후리가나 마크업이 있어도 된다 — 있으면 한 루비 묶음 안쪽만 걸린 짧은 단어는 뺀다. */
+export function wordsInText(markup: string, vocab: readonly VocabCard[], limit = 12): VocabCard[] {
+  const { text, units } = unpackRuby(markup);
   const hits: { card: VocabCard; at: number; len: number }[] = [];
   const seen = new Set<string>();
   for (const c of vocab) {
@@ -28,6 +43,7 @@ export function wordsInText(text: string, vocab: readonly VocabCard[], limit = 1
     }
   }
   return hits
+    .filter((h) => !units.some(([at, len]) => len > h.len && at <= h.at && h.at + h.len <= at + len))
     .filter((h) => !hits.some((o) => o !== h && o.len > h.len && o.at <= h.at && h.at + h.len <= o.at + o.len))
     .sort((a, b) => a.at - b.at)
     .slice(0, limit)

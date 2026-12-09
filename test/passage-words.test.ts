@@ -22,4 +22,9 @@ describe("wordsInText", () => {
     expect(wordsInText("日本語", vocab).map((c) => c.word)).toEqual(["日本語"]);
     expect(wordsInText("日本と日本語", vocab).map((c) => c.word)).toEqual(["日本", "日本語"]);
   });
+  it("reads furigana markup and skips a word hidden inside one ruby group (今日中 ≠ 中)", () => {
+    const vocab2 = [...vocab, v("中", "なか")];
+    expect(wordsInText("{今日中|きょうじゅう}に{帰|かえ}ります", vocab2).map((c) => c.word)).toEqual(["帰る"]);
+    expect(wordsInText("{箱|はこ}の{中|なか}", vocab2).map((c) => c.word)).toEqual(["中"]);
+  });
 });

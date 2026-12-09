@@ -314,7 +314,7 @@ function PassageGrammar({ passage }: { passage: Passage }) {
 function PassageWords({ passage }: { passage: Passage }) {
   const vocab = useCardsStore((s) => s.vocab);
   const words = useMemo(
-    () => wordsInText(passage.lines.map(([jp]) => plain(jp)).join(""), vocab),
+    () => wordsInText(passage.lines.map(([jp]) => jp).join(""), vocab),
     [passage, vocab],
   );
   if (!words.length) return null;
