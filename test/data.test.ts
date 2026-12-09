@@ -1026,6 +1026,20 @@ describe("영어 뜻이 겹치는 유의어는 선지에서 제외", () => {
       expect(generateVocabChoices(target, "recall", seed).choices).not.toContain("でかい");
     }
   });
+
+  test("자·타동사 짝은 영어 뜻(stop)이 겹쳐도 오답으로 꼭 나온다", () => {
+    const mk = (id: string, word: string, reading: string, ko: string, verbGroup: VocabCard["verbGroup"]): VocabCard => ({
+      id, word, reading, meanings: ["stop"], koreanMeanings: [ko], jlptLevel: 5, verbGroup, adjGroup: "not_adj",
+    });
+    const vi = mk("tomaru", "止まる", "とまる", "멈추다", "godan");
+    const vt = mk("tomeru", "止める", "とめる", "세우다", "ichidan");
+    const rest = Array.from({ length: 12 }, (_, i) => ({ ...mk(`r${i}`, `語${i}`, `ご${i}`, `뜻${i}`, "godan"), meanings: [`thing${i}`] }));
+    useCardsStore.setState({ vocab: [vi, vt, ...rest] });
+    for (let seed = 0; seed < 20; seed++) {
+      expect(generateVocabChoices(vi, "recall", seed).choices).toContain("止める");
+      expect(generateVocabChoices(vi, "recognition", seed).choices).toContain("세우다");
+    }
+  });
 });
 
 describe("읽기 → 한자 선지", () => {

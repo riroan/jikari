@@ -15,7 +15,7 @@ import { seededShuffle } from "./prng";
 import { partsOf } from "./kanji-parts";
 import { normalizeKorean } from "./normalize";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
-import { pairedSurface } from "./verb-pairs";
+import { pairedSurface, verbPairsOf } from "./verb-pairs";
 import { inflectedRuby } from "./inflected-ruby";
 import { baseWordOf } from "./base-word";
 import { counterReading } from "./counter-reading";
@@ -472,14 +472,19 @@ export function generateVocabChoices(
   // 한국어 표기가 달라도 영어 뜻이 겹치면 유의어다 ("알다"/"이해하다" 대신
   // understand/know처럼). 한국어 필터가 못 잡는 쌍을 영어 뜻으로 한 번 더 거른다.
   const english = new Set(englishKeys(card));
+  // 자·타동사 짝(止まる ↔ 止める)은 한국어 뜻이 달라(멈추다/세우다) 오답이 되지만 가장 헷갈린다 —
+  // 영어 뜻(stop)이 겹쳐도 남기고, 하나는 꼭 넣는다
+  const partners = verbPairsOf(card, all);
+  const partnerIds = new Set(partners.map((v) => v.id));
   const others = all.filter(
     (v) =>
       v.id !== card.id &&
       !v.koreanMeanings.some((m) => meanings.has(m)) &&
-      !englishKeys(v).some((k) => english.has(k)),
+      (partnerIds.has(v.id) || !englishKeys(v).some((k) => english.has(k))),
   );
 
   if (direction === "recall") {
+    prefer = [...prefer, ...partners.map((v) => v.ruby ?? v.word)];
     const correct = card.ruby ?? card.word;
     // 표시 문자열 → 카드. 점수는 카드(품사)로 매기고 선지는 문자열로 낸다.
     const byLabel = new Map<string, VocabCard>();
@@ -502,6 +507,7 @@ export function generateVocabChoices(
     return { correct, choices: shuffle([correct, ...distractors], seed + 1) };
   }
 
+  prefer = [...prefer, ...partners.map((v) => v.koreanMeanings[0])];
   // 뜻 선지도 같은 품사에서 뽑는다. 무작위로 뽑으면 "저것 / 닫다 / 끝나다 /
   // 책"처럼 뜻을 몰라도 품사만 보고 3개가 지워진다.
   const correct = card.koreanMeanings[0];
