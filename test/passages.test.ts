@@ -21,6 +21,14 @@ describe("passages", () => {
       }
   });
 
+  it("doesn't give the answer away by length (정답만 유독 긴 선지)", () => {
+    const tells: string[] = [];
+    for (const p of PASSAGES)
+      for (const q of p.questions)
+        if (q.a.length > Math.max(...q.wrong.map((w) => w.length)) * 1.3 + 1) tells.push(`${p.id}: ${q.a}`);
+    expect(tells).toEqual([]);
+  });
+
   it("puts furigana on every kanji and stays inside the kanji cards (常用漢字)", () => {
     const bare: string[] = [];
     const missing = new Set<string>();
