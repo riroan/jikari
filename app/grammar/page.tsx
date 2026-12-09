@@ -7,7 +7,8 @@ import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
-import { RubyText } from "@/components/Furigana";
+import { RubyText, stripRuby } from "@/components/Furigana";
+import { SpeakButton } from "@/components/SpeakButton";
 import { useStore } from "@/lib/store";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -329,19 +330,22 @@ function PatternStudyBody({
 
       <div className="flex flex-col gap-4 border-t border-[color:var(--line)] pt-5">
         {card.examples.map((ex, idx) => (
-          <div key={idx} className="flex flex-col gap-1">
-            <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
-              例 {idx + 1}
+          <div key={idx} className="flex items-center gap-2">
+            <div className="flex-1 min-w-0 flex flex-col gap-1">
+              <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
+                例 {idx + 1}
+              </div>
+              <div
+                className="text-[16px] leading-[1.8] text-[color:var(--fg)]"
+                style={{ fontFamily: "var(--font-jp-serif)" }}
+              >
+                <RubyText text={ex.jp} />
+              </div>
+              <div data-answer className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+                {ex.ko}
+              </div>
             </div>
-            <div
-              className="text-[16px] leading-[1.8] text-[color:var(--fg)]"
-              style={{ fontFamily: "var(--font-jp-serif)" }}
-            >
-              <RubyText text={ex.jp} />
-            </div>
-            <div data-answer className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
-              {ex.ko}
-            </div>
+            <SpeakButton text={stripRuby(ex.jp)} />
           </div>
         ))}
       </div>
@@ -396,14 +400,17 @@ function ParticleGroup({
         {particle}
       </div>
       {items.map((ex, idx) => (
-        <div key={idx} className="flex flex-col gap-0.5">
-          <div
-            className="text-meta leading-[1.7] text-[color:var(--fg)]"
-            style={{ fontFamily: "var(--font-jp-serif)" }}
-          >
-            <RubyText text={ex.jp} />
+        <div key={idx} className="flex items-center gap-2">
+          <div className="flex-1 min-w-0 flex flex-col gap-0.5">
+            <div
+              className="text-meta leading-[1.7] text-[color:var(--fg)]"
+              style={{ fontFamily: "var(--font-jp-serif)" }}
+            >
+              <RubyText text={ex.jp} />
+            </div>
+            <div data-answer className="text-label text-[color:var(--fg-faint)]">{ex.ko}</div>
           </div>
-          <div data-answer className="text-label text-[color:var(--fg-faint)]">{ex.ko}</div>
+          <SpeakButton text={stripRuby(ex.jp)} />
         </div>
       ))}
     </div>
