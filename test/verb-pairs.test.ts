@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { verbPairsOf } from "@/lib/verb-pairs";
+import { pairedSurface, verbPairsOf } from "@/lib/verb-pairs";
+import { dictionaryFormOf, inflectionsOf } from "@/lib/inflect";
 import type { VocabCard } from "@/lib/types";
 
 const v = (id: string, word: string, reading: string, verbGroup = "godan"): VocabCard =>
@@ -28,5 +29,23 @@ describe("verbPairsOf", () => {
     expect(pairs("deru")).toEqual([]);
     expect(pairs("ukeru")).toEqual([]);
     expect(pairs("mise")).toEqual([]);
+  });
+});
+
+describe("pairedSurface", () => {
+  const vocab = [
+    { ...v("tomaru", "止まる", "とまる"), ruby: "{止|と}まる" },
+    { ...v("tomeru", "止める", "とめる", "ichidan"), ruby: "{止|と}める" },
+  ] as VocabCard[];
+  const byWord = new Map(vocab.map((c) => [c.word, c]));
+  it("returns the partner in the same form, with ruby", () => {
+    expect(pairedSurface("止まった", vocab, byWord, dictionaryFormOf, inflectionsOf)).toEqual({
+      surface: "止めた",
+      ruby: "{止|と}めた",
+    });
+    expect(pairedSurface("止める", vocab, byWord, dictionaryFormOf, inflectionsOf)?.surface).toBe("止まる");
+  });
+  it("returns null for words with no partner", () => {
+    expect(pairedSurface("食べた", vocab, byWord, dictionaryFormOf, inflectionsOf)).toBeNull();
   });
 });

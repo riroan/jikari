@@ -1,3 +1,4 @@
+import { inflectedRuby } from "./inflected-ruby";
 import type { VocabCard } from "./types";
 
 /*
@@ -48,3 +49,32 @@ export function verbPairsOf(card: VocabCard, vocab: readonly VocabCard[]): Vocab
     (w) => w.id !== card.id && isPair(s.okuri, split(w)!.okuri),
   );
 }
+
+/**
+ * 문장 빈칸(활용된 꼴일 수도 있음)이 짝 동사의 한쪽이면, 다른 쪽을 같은 꼴로 만든 것.
+ * 止まった → 止めた, 開けて → 開いて, 変わる → 変える. 문장 퀴즈 오답에 넣어 자·타동사를 문맥으로 가르게 한다.
+ */
+export function pairedSurface(
+  blank: string,
+  vocab: readonly VocabCard[],
+  byWord: ReadonlyMap<string, VocabCard>,
+  dictionaryFormOf: (s: string, v: readonly VocabCard[]) => { card: VocabCard; label: string } | null,
+  inflectionsOf: (c: VocabCard) => { surface: string; label: string }[],
+): { surface: string; ruby: string } | null {
+  const plain = byWord.get(blank);
+  const conj = plain ? null : dictionaryFormOf(blank, vocab);
+  const base = plain ?? conj?.card;
+  if (!base) return null;
+  const pair = verbPairsOf(base, vocab)[0];
+  if (!pair) return null;
+  let surface = pair.word;
+  if (conj) {
+    const kanji = /[一-鿿]/.test(blank);
+    const same = inflectionsOf(pair).filter((i) => i.label === conj.label);
+    const hit = same.find((i) => /[一-鿿]/.test(i.surface) === kanji) ?? same[0];
+    if (!hit) return null;
+    surface = hit.surface;
+  }
+  return { surface, ruby: inflectedRuby(pair, surface) ?? surface };
+}
+

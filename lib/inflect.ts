@@ -77,6 +77,11 @@ export function dictionaryFormOf(
       }
     // 두 단어에서 같은 꼴이 나오면(行った: 行く/行う) 틀린 원형을 보여 주느니 안 보여 준다
     for (const a of ambiguous) map.delete(a);
+    // 그 자체가 사전형 단어인 꼴은 활용형으로 보지 않는다 (開ける ≠ 開く의 가능형, 見せる ≠ 見る의 사역형 축약)
+    for (const c of vocab) {
+      map.delete(c.word);
+      map.delete(c.reading);
+    }
     cache.set(vocab, map);
   }
   const hit = map.get(surface);

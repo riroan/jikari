@@ -14,6 +14,9 @@ import { useCardsStore } from "./cards-store";
 import { seededShuffle } from "./prng";
 import { partsOf } from "./kanji-parts";
 import { normalizeKorean } from "./normalize";
+import { dictionaryFormOf, inflectionsOf } from "./inflect";
+import { pairedSurface } from "./verb-pairs";
+import { inflectedRuby } from "./inflected-ruby";
 
 export type QuizDirection = "recall" | "recognition";
 /** 단어 퀴즈 전용: 한자만 보고 가나 읽기를 고르는 형식이 하나 더 있다. */
@@ -56,6 +59,14 @@ function wordToRuby(word: string): string {
   const direct = byWord.get(word);
   if (direct?.ruby) return direct.ruby;
   if (direct) return word;
+
+  // 활용형 (止めます, 開いて, 動かない) 과 어간만 남은 꼴 (切り＋ます, 泳が＋ない) — 원형 카드의 한자 루비를 쓴다
+  const { vocab } = cards();
+  for (const s of [word, word + "ます", word + "ない"]) {
+    const base = dictionaryFormOf(s, vocab)?.card;
+    const ruby = base && inflectedRuby(base, word);
+    if (ruby) return ruby;
+  }
 
   const conjugations: Array<[RegExp, string]> = [
     [/んだ$/, "む"],
@@ -526,6 +537,14 @@ export function generateSentenceChoices(
 ): { correct: string; choices: string[] } {
   const correct = card.blankRuby ?? wordToRuby(card.blank);
   const distractorsRuby = card.distractors.map(wordToRuby);
+  // 빈칸이 자·타동사 짝의 한쪽이면 다른 쪽(같은 꼴)을 오답 하나로 — 止まった vs 止めた를 문맥으로 가른다.
+  if (card.category !== "particle") {
+    const { vocab, vocabByWord } = cards();
+    const pair = pairedSurface(card.blank, vocab, vocabByWord, dictionaryFormOf, inflectionsOf);
+    if (pair && pair.surface !== card.blank && !card.distractors.includes(pair.surface)) {
+      distractorsRuby[0] = pair.ruby;
+    }
+  }
   return generateChoices(correct, distractorsRuby, seed);
 }
 
