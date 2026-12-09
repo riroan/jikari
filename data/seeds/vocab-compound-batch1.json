@@ -127,7 +127,8 @@
    "recall"
   ],
   "koreanMeanings": [
-   "떠올리다"
+   "떠올리다",
+   "생각해 내다"
   ],
   "ruby": "{思|おも}い{出|だ}す",
   "jlptLevel": 4,
@@ -174,7 +175,7 @@
   "koreanMeanings": [
    "잘 어울리다"
   ],
-  "ruby": "{似合|にあ}う",
+  "ruby": "{似|に}{合|あ}う",
   "jlptLevel": 3,
   "verbGroup": "godan",
   "adjGroup": "not_adj"
@@ -202,9 +203,10 @@
    "reassess"
   ],
   "koreanMeanings": [
-   "다시 보다"
+   "다시 보다",
+   "재검토하다"
   ],
-  "ruby": "{見直|みなお}す",
+  "ruby": "{見|み}{直|なお}す",
   "jlptLevel": 3,
   "verbGroup": "godan",
   "adjGroup": "not_adj"
