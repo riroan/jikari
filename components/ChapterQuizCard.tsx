@@ -230,7 +230,7 @@ function SentenceSlot({
       explainChoice={(choice) => {
         // 조사 빈칸이면 고른 조사의 쓰임, 아니면 고른 오답 단어의 읽기·뜻 (단어 카드에 있을 때)
         if (isParticle) return explainParticleChoice(choice);
-        return explainSentenceChoice(vocab, vocabByWord, choice);
+        return explainSentenceChoice(vocab, vocabByWord, choice, card.blank);
       }}
       memoKey={`sentence:${card.id}`}
       speak={card.sentence.replace("＿＿＿", card.blank)}

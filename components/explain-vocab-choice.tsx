@@ -28,7 +28,7 @@ export function explainVocabChoice(
   // 고른 것이 이 동사의 자·타동사 짝이면 그렇다고 (止まる를 물었는데 止める) — 뜻 차이가 요점
   const partner = (v: VocabCard) =>
     verbPairsOf(card, vocab).some((p) => p.id === v.id) ? (
-      <span className="text-[color:var(--fg-faint)]"> · 짝 동사</span>
+      <span className="whitespace-nowrap text-[color:var(--fg-faint)]"> · 짝 동사</span>
     ) : null;
   if (direction === "recognition") {
     const v = vocab.find((x) => x.id !== card.id && x.koreanMeanings.includes(choice));

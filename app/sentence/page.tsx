@@ -216,7 +216,7 @@ function SentenceQuiz({
   const vocabByWord = useCardsStore((st) => st.vocabByWord);
   const vocab = useCardsStore((st) => st.vocab);
   // 고른 오답 단어가 무슨 뜻인지 (단어 카드에 있으면, 활용형은 원형으로): "止める とめる · 세우다 · 과거형"
-  const explainChoice = (choice: string) => explainSentenceChoice(vocab, vocabByWord, choice);
+  const explainChoice = (choice: string) => explainSentenceChoice(vocab, vocabByWord, choice, card.blank);
   const sentenceText = (
     <div
       className="text-h2 leading-[1.8] font-medium mb-3"

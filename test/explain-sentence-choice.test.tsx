@@ -25,6 +25,15 @@ describe("explainSentenceChoice", () => {
     const { container } = render(<>{explainSentenceChoice(vocab, byWord, "{三冊|さんさつ}")}</>);
     expect(container.textContent).toBe("三冊さんさつ");
   });
+  it("marks the blank's transitive/intransitive partner", () => {
+    const verbs = [
+      { ...v("止まる", "とまる", "멈추다", "godan"), ruby: "{止|と}まる" },
+      { ...v("止める", "とめる", "세우다", "ichidan"), ruby: "{止|と}める" },
+    ] as VocabCard[];
+    const m = new Map(verbs.map((c) => [c.word, c]));
+    const { container } = render(<>{explainSentenceChoice(verbs, m, "{止|と}めた", "止まった")}</>);
+    expect(container.textContent).toMatch(/· 짝 동사$/);
+  });
   it("returns null for words without a card", () => {
     expect(explainSentenceChoice(vocab, byWord, "泳いで")).toBeNull();
   });

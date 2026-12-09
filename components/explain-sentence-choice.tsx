@@ -1,6 +1,7 @@
 import { MixedScript } from "@/components/MixedScript";
 import { counterReading } from "@/lib/counter-reading";
 import { baseWordOf } from "@/lib/base-word";
+import { verbPairsOf } from "@/lib/verb-pairs";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import type { VocabCard } from "@/lib/types";
 
@@ -13,6 +14,8 @@ export function explainSentenceChoice(
   vocab: readonly VocabCard[],
   vocabByWord: ReadonlyMap<string, VocabCard>,
   choice: string,
+  /** 빈칸의 정답 — 고른 것이 그 동사의 자·타동사 짝이면 「짝 동사」로 표시 */
+  blank?: string,
 ): React.ReactNode | null {
   const word = stripMarkup(parseMarkup(choice));
   // 활용형은 원형과 꼴, 어간·가나 표기·명사 꼬리도 원래 단어로 (切り → 切る, ながい → 長い, 地震のため → 地震)
@@ -33,6 +36,8 @@ export function explainSentenceChoice(
       </>
     ) : null;
   }
+  const answer = blank ? baseWordOf(blank, vocab, vocabByWord)?.card : undefined;
+  const isPartner = answer ? verbPairsOf(answer, vocab).some((p) => p.id === base.id) : false;
   return (
     <>
       <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
@@ -45,11 +50,12 @@ export function explainSentenceChoice(
       )}{" "}
       · {base.koreanMeanings[0]}
       {conj && (
-        <span className="text-[color:var(--fg-faint)]">
+        <span className="whitespace-nowrap text-[color:var(--fg-faint)]">
           {" "}
           · <MixedScript text={conj.label} />
         </span>
       )}
+      {isPartner && <span className="whitespace-nowrap text-[color:var(--fg-faint)]"> · 짝 동사</span>}
     </>
   );
 }
