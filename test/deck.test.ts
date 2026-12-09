@@ -192,3 +192,15 @@ describe("pickByDifficulty", () => {
     expect(pickByDifficulty(["masu"] as const, () => 1000, 2000, 5)).toBe("masu");
   });
 });
+
+describe("1단계 카드 하한", () => {
+  it("실력이 N2여도 N5 1단계 카드는 절반 가까이 덱에 들어간다", async () => {
+    const { weightedShuffleIds, BOX1_FLOOR } = await import("@/lib/deck");
+    const ids = Array.from({ length: 2000 }, (_, i) => `n5-${i}`);
+    const kept = weightedShuffleIds(ids, () => 1, 7, { difficultyOf: () => 1000, rating: 1750 });
+    expect(kept.length / ids.length).toBeGreaterThan(BOX1_FLOOR - 0.05);
+    // 2단계 이상은 하한이 없다 — 레벨 밖이면 드물게
+    const kept2 = weightedShuffleIds(ids, () => 2, 7, { difficultyOf: () => 1000, rating: 1750 });
+    expect(kept2.length / ids.length).toBeLessThan(0.1);
+  });
+});
