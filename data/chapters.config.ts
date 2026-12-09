@@ -490,6 +490,7 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-ta-totan", "pattern-suru-shika-nai", "pattern-sae", "pattern-koto-ni-shite-iru",
         "pattern-wake-da", "pattern-ni-taishite", "pattern-te-tamaranai", "pattern-hodo-nai",
         "pattern-sase-rareru", "pattern-tokoro-datta", "pattern-temo-kamawanai",
+        "pattern-tate", "pattern-houdai", "pattern-gachi", "pattern-gimi", "pattern-ppanashi", "pattern-darake", "pattern-oki-ni", "pattern-ni-shite-wa",
       ],
     },
   },
