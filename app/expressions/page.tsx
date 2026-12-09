@@ -131,6 +131,7 @@ function ExpressionsPageInner() {
           body={<ExpressionBack card={card} />}
           speak={card.ruby ?? card.expression_jp}
           grade={{ mode: "expression", cardId: card.id, difficulty: registerDifficulty(card) }}
+          hideable
           again={studyAgain.dueId === card.id}
           onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           shadow

@@ -147,6 +147,7 @@ function SentencePageInner() {
           body={<SentenceFilled card={card} />}
           speak={card.sentence.replace("＿＿＿", card.blank)}
           grade={{ mode: "sentence", cardId: card.id, difficulty: jlptDifficulty(card) }}
+          hideable
           again={studyAgain.dueId === card.id}
           onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           shadow

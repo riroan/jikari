@@ -139,6 +139,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
       </div>
 
       <div
+        data-answer
         className="text-body font-medium text-[color:var(--fg)] leading-snug"
       >
         {card.translation_ko}

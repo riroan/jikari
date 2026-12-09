@@ -29,7 +29,7 @@ export function SentenceFilled({ card }: { card: SentenceCard }) {
         </span>
         {after !== undefined && (hasRuby ? <RubyText text={after} /> : after)}
       </div>
-      <div className="text-small text-[color:var(--fg-soft)] leading-relaxed">
+      <div data-answer className="text-small text-[color:var(--fg-soft)] leading-relaxed">
         {card.translation}
       </div>
     </div>
