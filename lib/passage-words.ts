@@ -24,6 +24,17 @@ function unpackRuby(markup: string): { text: string; units: [number, number][] }
   return { text, units };
 }
 
+// 단어마다 활용 꼴 계산은 비싸서 카드 객체별로 한 번만 한다 (글 여러 편을 훑을 때)
+const surfaceCache = new WeakMap<VocabCard, string[]>();
+function surfacesOf(c: VocabCard): string[] {
+  let s = surfaceCache.get(c);
+  if (!s) {
+    s = [c.word, ...inflectionsOf(c).map((i) => i.surface).filter((x) => KANJI.test(x))];
+    surfaceCache.set(c, s);
+  }
+  return s;
+}
+
 /** text는 후리가나 마크업이 있어도 된다 — 있으면 한 루비 묶음 안쪽만 걸린 짧은 단어는 뺀다. */
 export function wordsInText(markup: string, vocab: readonly VocabCard[], limit = 12): VocabCard[] {
   const { text, units } = unpackRuby(markup);
@@ -31,7 +42,7 @@ export function wordsInText(markup: string, vocab: readonly VocabCard[], limit =
   const seen = new Set<string>();
   for (const c of vocab) {
     if (!KANJI.test(c.word) || BARE_NUMBER.test(c.word) || seen.has(c.word)) continue;
-    const surfaces = [c.word, ...inflectionsOf(c).map((i) => i.surface).filter((s) => KANJI.test(s))];
+    const surfaces = surfacesOf(c);
     let best: { at: number; len: number } | null = null;
     for (const s of surfaces) {
       const at = text.indexOf(s);
@@ -48,4 +59,26 @@ export function wordsInText(markup: string, vocab: readonly VocabCard[], limit =
     .sort((a, b) => a.at - b.at)
     .slice(0, limit)
     .map((h) => h.card);
+}
+
+/**
+ * 거꾸로: 단어 → 그 단어가 나오는 글 id들 (글 순서). 단어 카드의 "글에서 보기"에 쓴다.
+ * 단어장 배열이 같으면 한 번만 만든다.
+ */
+const indexCache = new WeakMap<readonly VocabCard[], Map<string, string[]>>();
+export function passagesByWord(
+  passages: readonly { id: string; lines: readonly (readonly string[])[] }[],
+  vocab: readonly VocabCard[],
+): Map<string, string[]> {
+  const cached = indexCache.get(vocab);
+  if (cached) return cached;
+  const index = new Map<string, string[]>();
+  for (const p of passages)
+    for (const c of wordsInText(p.lines.map(([jp]) => jp).join(""), vocab, Infinity)) {
+      const ids = index.get(c.word) ?? [];
+      ids.push(p.id);
+      index.set(c.word, ids);
+    }
+  indexCache.set(vocab, index);
+  return index;
 }

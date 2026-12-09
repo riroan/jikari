@@ -28,3 +28,23 @@ describe("wordsInText", () => {
     expect(wordsInText("{箱|はこ}の{中|なか}", vocab2).map((c) => c.word)).toEqual(["中"]);
   });
 });
+
+describe("passagesByWord", () => {
+  it("단어 → 그 단어가 나오는 글 (활용된 꼴 포함)", async () => {
+    const { PASSAGES } = await import("@/lib/passages");
+    const { passagesByWord } = await import("@/lib/passage-words");
+    const { readdirSync, readFileSync } = await import("node:fs");
+    const path = await import("node:path");
+    const dir = path.join(__dirname, "..", "data", "seeds");
+    const vocab = readdirSync(dir)
+      .filter((f) => f.startsWith("vocab-") && f.endsWith(".json"))
+      .flatMap((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")));
+    const t0 = performance.now();
+    const index = passagesByWord(PASSAGES, vocab);
+    const ms = performance.now() - t0;
+    expect(index.get("話し合う")).toContain("rd43"); // 話し合った
+    expect(index.get("早退")).toContain("rd51");
+    expect(passagesByWord(PASSAGES, vocab)).toBe(index); // 같은 단어장이면 다시 만들지 않는다
+    expect(ms).toBeLessThan(2000);
+  });
+});
