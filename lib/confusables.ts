@@ -147,6 +147,10 @@ export const CONFUSABLES: ConfusablePair[] = [
     { ref: "pattern-gimi", label: "〜気味", diff: "실제로 그런 기운이 조금 있음. 지금의 상태.", jp: "今日は風邪[[気味]]だ。", ko: "오늘은 감기 기운이 있다." },
     { ref: "pattern-gachi", label: "〜がち", diff: "자주 그렇게 되기 쉬운 경향. 주로 좋지 않은 버릇.", jp: "冬は風邪を引き[[がち]]だ。", ko: "겨울엔 감기에 걸리기 쉽다." },
   ),
+  g(
+    { ref: "pattern-koto-ga-aru-sometimes", label: "〜ることがある", diff: "사전형 + ことがある. 가끔 그럴 때가 있다 (빈도).", jp: "朝ごはんを食べない[[ことがある]]。", ko: "아침을 안 먹을 때가 있다." },
+    { ref: "pattern-koto-ga-aru", label: "〜たことがある", diff: "た형 + ことがある. 해 본 적이 있다 (경험).", jp: "富士山に登った[[ことがある]]。", ko: "후지산에 올라간 적이 있다." },
+  ),
   // ---- particles (keyed by blanked particle) ----
   p(
     { ref: "は", label: "は", diff: "이미 화제가 된 것. '~은/는', 다른 것과 대비.", jp: "田中さん[[は]]学生です。", ko: "다나카 씨는 학생이에요." },
