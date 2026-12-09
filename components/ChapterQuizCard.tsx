@@ -1,5 +1,6 @@
 "use client";
 
+import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
 import { explainGrammarChoice, explainParticleChoice } from "@/components/explain-grammar-choice";
 import { QuizCard } from "@/components/QuizCard";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
@@ -127,21 +128,7 @@ function KanjiSlot({
     <QuizCard
       memoKey={`kanji:${card.id}`}
       missExample={missExample}
-      explainChoice={(choice) => {
-        // 고른 읽기는 어느 한자의 읽기인지 (최대 3자)
-        const owners = allKanji
-          .filter((k) => k.id !== card.id && (qType === "on" ? k.onReadings : k.kunReadings).includes(choice))
-          .slice(0, 3)
-          .map((k) => k.kanji);
-        return owners.length ? (
-          <>
-            {choice} →{" "}
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
-              {owners.join("・")}
-            </span>
-          </>
-        ) : null;
-      }}
+      explainChoice={(choice) => explainKanjiReadingChoice(allKanji, card, qType, choice)}
       question={
         <div
           className="text-hero leading-none font-semibold"

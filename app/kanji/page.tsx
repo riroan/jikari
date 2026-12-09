@@ -23,7 +23,7 @@ import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@
 import { pickMode } from "@/lib/srs";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
 import { normalizeJapanese } from "@/lib/normalize";
-import { explainKanjiReading } from "@/lib/kanji-reading-explain";
+import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
 import { wordsWithKanji } from "@/lib/kanji-words";
 import { useKanjiMissExample } from "@/lib/use-miss-example";
 import type { KanjiCard, VocabCard } from "@/lib/types";
@@ -349,26 +349,8 @@ function KanjiQuiz({
       }
       subtitle={qType === "on" ? "音読み" : "訓読み"}
       input={input}
-      explainChoice={(choice) => {
-        // 이 한자의 다른 종류 읽기면 짚어 주고 (음독 자리에 훈독), 아니면 그렇게 읽는 다른 한자 (최대 3자).
-        const note = explainKanjiReading(allKanji, card, qType, choice);
-        if (!note) return null;
-        return (
-          <>
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>{choice}</span>
-            {note.kind === "other-type" ? (
-              <> — 이 한자의 {note.label}이에요</>
-            ) : (
-              <>
-                {" "}→{" "}
-                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
-                  {note.kanji.join("・")}
-                </span>
-              </>
-            )}
-          </>
-        );
-      }}
+      // 이 한자의 다른 종류 읽기면 짚어 주고 (음독 자리에 훈독), 아니면 그렇게 읽는 다른 한자 (최대 3자).
+      explainChoice={(choice) => explainKanjiReadingChoice(allKanji, card, qType, choice)}
       back={<KanjiBack card={card} />}
       onResolved={(correct, wrongPick) => {
         settleConfusion(`kanji:${card.id}`, correct, wrongPick);
