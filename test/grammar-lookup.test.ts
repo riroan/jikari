@@ -117,3 +117,17 @@ describe("plainEndings — だった", () => {
     expect(plainEndings("ようだった")).toContain("ようだ");
   });
 });
+
+describe("relatedPatterns", () => {
+  const p = (id: string, pattern: string, meaningKo: string) =>
+    ({ id, type: "pattern", pattern, meaningKo, koreanStructure: "", examples: [], quizzes: [], jlptLevel: 4 }) as GrammarCard;
+  it("links patterns the explanation quotes with 〜, not example words", async () => {
+    const { relatedPatterns } = await import("@/lib/grammar-lookup");
+    const all = [
+      p("ty", "〜てよかった", "후회의 「〜ばよかった」와 반대. 「読んでいる」처럼"),
+      p("by", "〜ばよかった", ""),
+      p("ir", "〜ている", ""),
+    ];
+    expect(relatedPatterns(all, all[0] as never).map((c) => c.id)).toEqual(["by"]);
+  });
+});

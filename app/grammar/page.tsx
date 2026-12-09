@@ -21,6 +21,7 @@ import {
 } from "@/lib/data";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { useCardsStore } from "@/lib/cards-store";
+import { relatedPatterns } from "@/lib/grammar-lookup";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { fitFontSize } from "@/lib/fit-text";
@@ -351,7 +352,35 @@ function PatternStudyBody({
         ))}
       </div>
 
+      <RelatedPatterns card={card} onJump={onJump} />
       <ConfusableNote kind="grammar" refId={card.id} onJump={onJump} />
+    </div>
+  );
+}
+
+/** 풀이가 짚는 다른 문형 (「〜ばよかった」) — 눌러서 그 카드로 간다. */
+function RelatedPatterns({ card, onJump }: { card: GrammarPatternCard; onJump?: (id: string) => void }) {
+  const all = useCardsStore((s) => s.grammar);
+  const related = relatedPatterns(all, card);
+  if (!related.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3">
+      <div className="text-caption text-[color:var(--fg-faint)] tracking-label">같이 보기</div>
+      {related.map((p) => (
+        <button
+          key={p.id}
+          type="button"
+          disabled={!onJump}
+          onClick={() => onJump?.(p.id)}
+          className="flex min-h-[44px] items-baseline gap-3 text-left"
+          aria-label={`${p.pattern} 카드로 이동`}
+        >
+          <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {p.pattern}
+          </span>
+          <span className="min-w-0 text-caption text-[color:var(--fg-soft)]">{p.koreanStructure}</span>
+        </button>
+      ))}
     </div>
   );
 }

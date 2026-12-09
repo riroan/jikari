@@ -173,3 +173,23 @@ export function patternsContaining(
   }
   return found.size <= 2 ? [...found.values()] : [];
 }
+
+/**
+ * 풀이(meaningKo)가 「」로 짚어 주는 다른 문형 카드 (〜てよかった 풀이의 「〜ばよかった」).
+ * 공부 카드의 "같이 보기" — 데이터에 이미 적힌 대조를 카드로 잇는다. 최대 3장, 자기 자신 제외.
+ */
+export function relatedPatterns(all: readonly GrammarCard[], card: GrammarPatternCard): GrammarPatternCard[] {
+  const index = patternIndexFor(all);
+  const out: GrammarPatternCard[] = [];
+  for (const [, q] of card.meaningKo.matchAll(/「([^」]+)」/g)) {
+    const key = q.replace(/^〜/, "");
+    // 〜가 붙은 인용만 문형이다 (「読んでいる」 같은 예시 낱말은 건너뛴다)
+    if (!q.startsWith("〜") && !index.has(normalize(key))) continue;
+    // 활용된 인용(「〜てみたい」의 たい)까지 잡으면 쓰임 예시가 대조처럼 보인다 — 원형 그대로만
+    const hit = plainEndings(normalize(key)).map((k) => index.get(k)).find(Boolean);
+    // 접속사·부사 카드(では·でも)는 「では」→「じゃ」 같은 글자 설명에 걸리기 쉽다 — 〜 문형만
+    if (hit && hit.pattern.startsWith("〜") && hit.id !== card.id && !out.includes(hit)) out.push(hit);
+    if (out.length === 3) break;
+  }
+  return out;
+}
