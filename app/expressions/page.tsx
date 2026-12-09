@@ -3,6 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ModePageShell } from "@/components/ModePageShell";
 import { ExpressionBack, ExpressionQuiz } from "@/components/ExpressionParts";
 import { StudyCard } from "@/components/StudyCard";
@@ -43,8 +44,15 @@ function ExpressionsPageInner() {
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const getBox = useStore((s) => s.getBox);
-  const expressionIds = useCardsStore((s) => s.expressionIds);
+  const allExpressionIds = useCardsStore((s) => s.expressionIds);
   const expressionById = useCardsStore((s) => s.expressionById);
+  // 말투 필터 (?register=casual 등)
+  const regParam = searchParams.get("register");
+  const register = isRegisterFilter(regParam) ? regParam : "all";
+  const expressionIds = useMemo(
+    () => (register === "all" ? allExpressionIds : allExpressionIds.filter((id) => expressionById.get(id)?.register === register)),
+    [allExpressionIds, expressionById, register],
+  );
   const rating = useStore((s) => s.ratings.expression ?? INITIAL_RATING);
   const ratingTier = quantizeRating(rating);
 
@@ -176,9 +184,55 @@ function ExpressionsPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="expression" dueKey="expression" title="表現" titleVariant="subdued">
+    <ModePageShell statKey="expression" dueKey="expression" title="表現" titleVariant="subdued" afterHeader={<RegisterChips />}>
       {children}
     </ModePageShell>
+  );
+}
+
+type RegisterFilter = "all" | "casual" | "polite" | "humble";
+const REGISTER_FILTERS: readonly RegisterFilter[] = ["all", "casual", "polite", "humble"];
+const REGISTER_FILTER_LABEL: Record<RegisterFilter, string> = { all: "전체", casual: "반말", polite: "존댓말", humble: "겸양" };
+const isRegisterFilter = (raw: string | null): raw is RegisterFilter =>
+  raw !== null && (REGISTER_FILTERS as readonly string[]).includes(raw);
+
+/** 말투 칩: 모드·약점 설정은 유지한 채 ?register=만 바꾼다. */
+function RegisterChips() {
+  const searchParams = useSearchParams();
+  const expressions = useCardsStore((s) => s.expressions);
+  const raw = searchParams.get("register");
+  const active: RegisterFilter = isRegisterFilter(raw) ? raw : "all";
+  const counts = useMemo(() => {
+    const out = { all: expressions.length, casual: 0, polite: 0, humble: 0 } as Record<RegisterFilter, number>;
+    for (const e of expressions) out[e.register as Exclude<RegisterFilter, "all">] += 1;
+    return out;
+  }, [expressions]);
+  const hrefFor = (r: RegisterFilter) => {
+    const q = new URLSearchParams(searchParams.toString());
+    if (r === "all") q.delete("register");
+    else q.set("register", r);
+    const qs = q.toString();
+    return qs ? `/expressions?${qs}` : "/expressions";
+  };
+  return (
+    <nav aria-label="말투" className="-mt-2 mb-5 flex flex-wrap gap-1.5">
+      {REGISTER_FILTERS.filter((r) => r === "all" || counts[r] > 0).map((r) => (
+        <Link
+          key={r}
+          href={hrefFor(r)}
+          replace
+          aria-current={active === r ? "true" : undefined}
+          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+            active === r
+              ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+              : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
+          }`}
+        >
+          {REGISTER_FILTER_LABEL[r]}
+          <span className="tabular-nums text-tiny opacity-70">{counts[r]}</span>
+        </Link>
+      ))}
+    </nav>
   );
 }
 
