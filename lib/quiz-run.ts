@@ -15,6 +15,8 @@ export interface RunAnswer {
   /** 요약 화면에 보일 문제/정답 문자열 (페이지가 답할 때 채운다). */
   front: string;
   back: string;
+  /** 요약에서 들려줄 일본어 (없으면 발음 버튼 없음). */
+  speak?: string;
 }
 
 export interface RunState {

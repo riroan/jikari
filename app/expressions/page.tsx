@@ -174,7 +174,7 @@ function ExpressionsPageInner() {
             );
             recordQuizResult("expression", wasCorrect);
           }
-          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko);
+          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko, card.expression_jp);
           if (!run.retrying) advance();
         }}
       />

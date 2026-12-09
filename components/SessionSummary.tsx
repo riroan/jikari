@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { MixedScript } from "@/components/MixedScript";
+import { SpeakButton } from "@/components/SpeakButton";
 import { usePathname } from "next/navigation";
 import { SUBJECTS } from "@/lib/subjects";
 import { topDueKey } from "@/lib/due";
@@ -47,9 +49,6 @@ function XpLine({ from }: { from: number }) {
     </div>
   );
 }
-
-const font = (s: string) =>
-  /[가-힣]/.test(s) ? "var(--font-kr-sans)" : "var(--font-jp-sans)";
 
 const btn =
   "inline-flex items-center justify-center px-4 text-caption tracking-tab border rounded-sm transition-colors";
@@ -130,22 +129,17 @@ export function SessionSummary({
           </h2>
           <ul className="border-t border-[color:var(--line)]">
             {missed.map((m) => (
-              <li
-                key={m.id}
-                className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 border-b border-[color:var(--line)]"
-              >
-                <span
-                  className="text-body text-[color:var(--fg)]"
-                  style={{ fontFamily: font(m.front) }}
-                >
-                  {m.front}
-                </span>
-                <span
-                  className="text-body text-right ml-auto text-[color:var(--accent-progress-text)]"
-                  style={{ fontFamily: font(m.back) }}
-                >
-                  {m.back}
-                </span>
+              <li key={m.id} className="flex items-center gap-2 border-b border-[color:var(--line)]">
+                <div className="flex-1 min-w-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                  {/* 한 줄에 한국어·일본어가 섞이므로(食べる て형) 일본어 부분만 일본어 폰트 */}
+                  <span className="text-body text-[color:var(--fg)] break-words min-w-0">
+                    <MixedScript text={m.front} />
+                  </span>
+                  <span className="text-body text-right ml-auto text-[color:var(--accent-progress-text)] break-words min-w-0">
+                    <MixedScript text={m.back} />
+                  </span>
+                </div>
+                {m.speak && <SpeakButton text={m.speak} />}
               </li>
             ))}
           </ul>

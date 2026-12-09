@@ -191,7 +191,7 @@ function VocabPageInner() {
               );
               recordQuizResult("vocab", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.word, card.koreanMeanings[0] ?? "");
+            run.record(card.id, wasCorrect, card.word, card.koreanMeanings[0] ?? "", card.reading);
             if (!run.retrying) advance();
           }}
         />
