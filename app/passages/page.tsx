@@ -12,6 +12,8 @@ import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { PASSAGES, passageById, type Passage } from "@/lib/passages";
 import { useIsClient } from "@/lib/use-is-client";
 import { useStore } from "@/lib/store";
+import { useLocalPref } from "@/lib/use-local-pref";
+import { speak, speakSlow } from "@/lib/tts";
 import { useCardsStore } from "@/lib/cards-store";
 import { wordsInText } from "@/lib/passage-words";
 
@@ -50,6 +52,34 @@ function saveScore(id: string, correct: number) {
 }
 
 const LEVEL = { 5: "N5", 4: "N4", 3: "N3" } as const;
+
+/** 읽기: 글을 보고 푼다. 듣기: 글을 가리고 소리만 듣고 푼 뒤 글을 연다. */
+type Mode = "read" | "listen";
+const isMode = (raw: string): raw is Mode => raw === "read" || raw === "listen";
+const usePassageMode = () => useLocalPref<Mode>("jikari:passage-mode", "read", isMode);
+
+function ModeChips() {
+  const [mode, setMode] = usePassageMode();
+  return (
+    <div role="group" aria-label="푸는 방법" className="mb-4 flex gap-2">
+      {(["read", "listen"] as const).map((m) => (
+        <button
+          key={m}
+          type="button"
+          aria-pressed={mode === m}
+          onClick={() => setMode(m)}
+          className={`min-h-11 rounded-sm border px-4 text-small ${
+            mode === m
+              ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+              : "border-[color:var(--line)] text-[color:var(--fg-faint)]"
+          }`}
+        >
+          {m === "read" ? "읽고 풀기" : "듣고 풀기"}
+        </button>
+      ))}
+    </div>
+  );
+}
 const plain = (jp: string) => stripMarkup(parseMarkup(jp));
 
 function Inner() {
@@ -66,8 +96,9 @@ function PassageList() {
   return (
     <ModePageShell title="読解">
       <p className="mb-6 text-small leading-relaxed text-[color:var(--fg-soft)]">
-        메모·메일·공지처럼 생활에서 읽는 짧은 글. 끝까지 읽고 필요한 정보를 찾는 연습이에요.
+        메모·메일·공지처럼 생활에서 읽는 짧은 글. 끝까지 읽고 필요한 정보를 찾는 연습이에요. 듣고 풀기는 글을 가린 채 소리로만 풀어요.
       </p>
+      <ModeChips />
       <nav
         aria-label="짧은 글 목록"
         className="flex flex-col gap-px overflow-hidden rounded-sm border border-[color:var(--line)] bg-[color:var(--line)]"
@@ -103,8 +134,12 @@ function PassageRun({ passage }: { passage: Passage }) {
   const [qi, setQi] = useState(0);
   const [correct, setCorrect] = useState(0);
   const [showKo, setShowKo] = useState(false);
+  const [mode] = usePassageMode();
   const finished = qi >= passage.questions.length;
   const q = passage.questions[qi];
+  const spoken = passage.lines.map(([jp]) => plain(jp)).join("");
+  // 듣고 풀기: 글은 다 풀고 나서 연다
+  const hidden = mode === "listen" && !finished;
   const next = PASSAGES[(PASSAGES.indexOf(passage) + 1) % PASSAGES.length];
 
   return (
@@ -115,25 +150,47 @@ function PassageRun({ passage }: { passage: Passage }) {
           {passage.kind} · {LEVEL[passage.level]}
         </span>
       </div>
-      <section aria-label="본문" className="mb-6 border-y border-[color:var(--line)] py-3">
-        <div className="flex items-start gap-2">
-          <div className="flex min-w-0 flex-1 flex-col gap-2">
-            {passage.lines.map(([jp, ko], i) => (
-              <p key={i} className="flex flex-col gap-0.5">
-                <span
-                  lang="ja"
-                  className="text-[17px] leading-loose text-[color:var(--fg)] [overflow-wrap:anywhere]"
-                  style={{ fontFamily: "var(--font-jp-sans)" }}
-                >
-                  <RubyText text={jp} />
-                </span>
-                {finished && showKo && <span className="text-small text-[color:var(--fg-soft)]">{ko}</span>}
-              </p>
-            ))}
+      {hidden ? (
+        <section aria-label="듣기" className="mb-6 flex flex-col gap-3 border-y border-[color:var(--line)] py-4">
+          <p className="text-small text-[color:var(--fg-soft)]">글은 문제를 다 풀면 보여요. 몇 번이든 다시 들을 수 있어요.</p>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => speak(spoken)}
+              className="min-h-11 rounded-sm border border-[color:var(--fg)] px-5 text-small text-[color:var(--fg)]"
+            >
+              듣기
+            </button>
+            <button
+              type="button"
+              onClick={() => speakSlow(spoken)}
+              className="min-h-11 rounded-sm border border-[color:var(--line)] px-5 text-small text-[color:var(--fg-soft)]"
+            >
+              천천히
+            </button>
           </div>
-          <SpeakButton text={passage.lines.map(([jp]) => plain(jp)).join("")} />
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section aria-label="본문" className="mb-6 border-y border-[color:var(--line)] py-3">
+          <div className="flex items-start gap-2">
+            <div className="flex min-w-0 flex-1 flex-col gap-2">
+              {passage.lines.map(([jp, ko], i) => (
+                <p key={i} className="flex flex-col gap-0.5">
+                  <span
+                    lang="ja"
+                    className="text-[17px] leading-loose text-[color:var(--fg)] [overflow-wrap:anywhere]"
+                    style={{ fontFamily: "var(--font-jp-sans)" }}
+                  >
+                    <RubyText text={jp} />
+                  </span>
+                  {finished && showKo && <span className="text-small text-[color:var(--fg-soft)]">{ko}</span>}
+                </p>
+              ))}
+            </div>
+            <SpeakButton text={spoken} />
+          </div>
+        </section>
+      )}
 
       {!finished && q && (
         <QuizCard
