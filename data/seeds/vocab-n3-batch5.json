@@ -1,0 +1,1007 @@
+[
+  {
+    "id": "衛星",
+    "word": "衛星",
+    "reading": "えいせい",
+    "meanings": [
+      "satellite"
+    ],
+    "koreanMeanings": [
+      "위성"
+    ],
+    "ruby": "{衛星|えいせい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "利益",
+    "word": "利益",
+    "reading": "りえき",
+    "meanings": [
+      "profit"
+    ],
+    "koreanMeanings": [
+      "이익"
+    ],
+    "ruby": "{利益|りえき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "旧正月",
+    "word": "旧正月",
+    "reading": "きゅうしょうがつ",
+    "meanings": [
+      "Lunar New Year"
+    ],
+    "koreanMeanings": [
+      "설날"
+    ],
+    "ruby": "{旧正月|きゅうしょうがつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "群れ",
+    "word": "群れ",
+    "reading": "むれ",
+    "meanings": [
+      "herd"
+    ],
+    "koreanMeanings": [
+      "무리"
+    ],
+    "ruby": "{群|む}れ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "耕す",
+    "word": "耕す",
+    "reading": "たがやす",
+    "meanings": [
+      "till"
+    ],
+    "koreanMeanings": [
+      "갈다"
+    ],
+    "ruby": "{耕|たがや}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "採用",
+    "word": "採用",
+    "reading": "さいよう",
+    "meanings": [
+      "hiring"
+    ],
+    "koreanMeanings": [
+      "채용"
+    ],
+    "ruby": "{採用|さいよう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "志望",
+    "word": "志望",
+    "reading": "しぼう",
+    "meanings": [
+      "aspiration"
+    ],
+    "koreanMeanings": [
+      "지망"
+    ],
+    "ruby": "{志望|しぼう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "述べる",
+    "word": "述べる",
+    "reading": "のべる",
+    "meanings": [
+      "state"
+    ],
+    "koreanMeanings": [
+      "진술하다"
+    ],
+    "ruby": "{述|の}べる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "順序",
+    "word": "順序",
+    "reading": "じゅんじょ",
+    "meanings": [
+      "order"
+    ],
+    "koreanMeanings": [
+      "순서"
+    ],
+    "ruby": "{順序|じゅんじょ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "組織",
+    "word": "組織",
+    "reading": "そしき",
+    "meanings": [
+      "organization"
+    ],
+    "koreanMeanings": [
+      "조직"
+    ],
+    "ruby": "{組織|そしき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "精神",
+    "word": "精神",
+    "reading": "せいしん",
+    "meanings": [
+      "mind"
+    ],
+    "koreanMeanings": [
+      "정신"
+    ],
+    "ruby": "{精神|せいしん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "総合",
+    "word": "総合",
+    "reading": "そうごう",
+    "meanings": [
+      "synthesis"
+    ],
+    "koreanMeanings": [
+      "종합"
+    ],
+    "ruby": "{総合|そうごう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "製造",
+    "word": "製造",
+    "reading": "せいぞう",
+    "meanings": [
+      "manufacture"
+    ],
+    "koreanMeanings": [
+      "제조"
+    ],
+    "ruby": "{製造|せいぞう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "金属",
+    "word": "金属",
+    "reading": "きんぞく",
+    "meanings": [
+      "metal"
+    ],
+    "koreanMeanings": [
+      "금속"
+    ],
+    "ruby": "{金属|きんぞく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "指導",
+    "word": "指導",
+    "reading": "しどう",
+    "meanings": [
+      "guidance"
+    ],
+    "koreanMeanings": [
+      "지도"
+    ],
+    "ruby": "{指導|しどう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "銅メダル",
+    "word": "銅メダル",
+    "reading": "どうメダル",
+    "meanings": [
+      "bronze medal"
+    ],
+    "koreanMeanings": [
+      "동메달"
+    ],
+    "ruby": "{銅|どう}メダル",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "道徳",
+    "word": "道徳",
+    "reading": "どうとく",
+    "meanings": [
+      "morals"
+    ],
+    "koreanMeanings": [
+      "도덕"
+    ],
+    "ruby": "{道徳|どうとく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "武士",
+    "word": "武士",
+    "reading": "ぶし",
+    "meanings": [
+      "samurai"
+    ],
+    "koreanMeanings": [
+      "무사"
+    ],
+    "ruby": "{武士|ぶし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "仏",
+    "word": "仏",
+    "reading": "ほとけ",
+    "meanings": [
+      "Buddha"
+    ],
+    "koreanMeanings": [
+      "부처"
+    ],
+    "ruby": "{仏|ほとけ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "綿",
+    "word": "綿",
+    "reading": "めん",
+    "meanings": [
+      "cotton"
+    ],
+    "koreanMeanings": [
+      "면"
+    ],
+    "ruby": "{綿|めん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "確率",
+    "word": "確率",
+    "reading": "かくりつ",
+    "meanings": [
+      "probability"
+    ],
+    "koreanMeanings": [
+      "확률"
+    ],
+    "ruby": "{確率|かくりつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "省略",
+    "word": "省略",
+    "reading": "しょうりゃく",
+    "meanings": [
+      "omission"
+    ],
+    "koreanMeanings": [
+      "생략"
+    ],
+    "ruby": "{省略|しょうりゃく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "描く",
+    "word": "描く",
+    "reading": "かく",
+    "meanings": [
+      "draw"
+    ],
+    "koreanMeanings": [
+      "그리다"
+    ],
+    "ruby": "{描|か}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "世界遺産",
+    "word": "世界遺産",
+    "reading": "せかいいさん",
+    "meanings": [
+      "world heritage site"
+    ],
+    "koreanMeanings": [
+      "세계 유산"
+    ],
+    "ruby": "{世界遺産|せかいいさん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "恩",
+    "word": "恩",
+    "reading": "おん",
+    "meanings": [
+      "favor"
+    ],
+    "koreanMeanings": [
+      "은혜"
+    ],
+    "ruby": "{恩|おん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "拡大",
+    "word": "拡大",
+    "reading": "かくだい",
+    "meanings": [
+      "enlargement"
+    ],
+    "koreanMeanings": [
+      "확대"
+    ],
+    "ruby": "{拡大|かくだい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "株",
+    "word": "株",
+    "reading": "かぶ",
+    "meanings": [
+      "stock"
+    ],
+    "koreanMeanings": [
+      "주식"
+    ],
+    "ruby": "{株|かぶ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "指揮",
+    "word": "指揮",
+    "reading": "しき",
+    "meanings": [
+      "conducting"
+    ],
+    "koreanMeanings": [
+      "지휘"
+    ],
+    "ruby": "{指揮|しき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貴重",
+    "word": "貴重",
+    "reading": "きちょう",
+    "meanings": [
+      "precious"
+    ],
+    "koreanMeanings": [
+      "귀중하다"
+    ],
+    "ruby": "{貴重|きちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "劇場",
+    "word": "劇場",
+    "reading": "げきじょう",
+    "meanings": [
+      "theater"
+    ],
+    "koreanMeanings": [
+      "극장"
+    ],
+    "ruby": "{劇場|げきじょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "憲法",
+    "word": "憲法",
+    "reading": "けんぽう",
+    "meanings": [
+      "constitution"
+    ],
+    "koreanMeanings": [
+      "헌법"
+    ],
+    "ruby": "{憲法|けんぽう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "権利",
+    "word": "権利",
+    "reading": "けんり",
+    "meanings": [
+      "right"
+    ],
+    "koreanMeanings": [
+      "권리"
+    ],
+    "ruby": "{権利|けんり}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "絹",
+    "word": "絹",
+    "reading": "きぬ",
+    "meanings": [
+      "silk"
+    ],
+    "koreanMeanings": [
+      "비단"
+    ],
+    "ruby": "{絹|きぬ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "資源",
+    "word": "資源",
+    "reading": "しげん",
+    "meanings": [
+      "resources"
+    ],
+    "koreanMeanings": [
+      "자원"
+    ],
+    "ruby": "{資源|しげん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "穀物",
+    "word": "穀物",
+    "reading": "こくもつ",
+    "meanings": [
+      "grain"
+    ],
+    "koreanMeanings": [
+      "곡물"
+    ],
+    "ruby": "{穀物|こくもつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "裁判",
+    "word": "裁判",
+    "reading": "さいばん",
+    "meanings": [
+      "trial"
+    ],
+    "koreanMeanings": [
+      "재판"
+    ],
+    "ruby": "{裁判|さいばん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "対策",
+    "word": "対策",
+    "reading": "たいさく",
+    "meanings": [
+      "countermeasure"
+    ],
+    "koreanMeanings": [
+      "대책"
+    ],
+    "ruby": "{対策|たいさく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "視力",
+    "word": "視力",
+    "reading": "しりょく",
+    "meanings": [
+      "eyesight"
+    ],
+    "koreanMeanings": [
+      "시력"
+    ],
+    "ruby": "{視力|しりょく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "樹木",
+    "word": "樹木",
+    "reading": "じゅもく",
+    "meanings": [
+      "trees"
+    ],
+    "koreanMeanings": [
+      "수목"
+    ],
+    "ruby": "{樹木|じゅもく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "宗教",
+    "word": "宗教",
+    "reading": "しゅうきょう",
+    "meanings": [
+      "religion"
+    ],
+    "koreanMeanings": [
+      "종교"
+    ],
+    "ruby": "{宗教|しゅうきょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "処理",
+    "word": "処理",
+    "reading": "しょり",
+    "meanings": [
+      "processing"
+    ],
+    "koreanMeanings": [
+      "처리"
+    ],
+    "ruby": "{処理|しょり}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "承知",
+    "word": "承知",
+    "reading": "しょうち",
+    "meanings": [
+      "consent"
+    ],
+    "koreanMeanings": [
+      "승낙"
+    ],
+    "ruby": "{承知|しょうち}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "誠実",
+    "word": "誠実",
+    "reading": "せいじつ",
+    "meanings": [
+      "sincere"
+    ],
+    "koreanMeanings": [
+      "성실하다"
+    ],
+    "ruby": "{誠実|せいじつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "改善",
+    "word": "改善",
+    "reading": "かいぜん",
+    "meanings": [
+      "improvement"
+    ],
+    "koreanMeanings": [
+      "개선"
+    ],
+    "ruby": "{改善|かいぜん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "演奏",
+    "word": "演奏",
+    "reading": "えんそう",
+    "meanings": [
+      "musical performance"
+    ],
+    "koreanMeanings": [
+      "연주"
+    ],
+    "ruby": "{演奏|えんそう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "高層",
+    "word": "高層",
+    "reading": "こうそう",
+    "meanings": [
+      "high-rise"
+    ],
+    "koreanMeanings": [
+      "고층"
+    ],
+    "ruby": "{高層|こうそう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "著者",
+    "word": "著者",
+    "reading": "ちょしゃ",
+    "meanings": [
+      "author"
+    ],
+    "koreanMeanings": [
+      "저자"
+    ],
+    "ruby": "{著者|ちょしゃ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "県庁",
+    "word": "県庁",
+    "reading": "けんちょう",
+    "meanings": [
+      "prefectural office"
+    ],
+    "koreanMeanings": [
+      "도청"
+    ],
+    "ruby": "{県庁|けんちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "政党",
+    "word": "政党",
+    "reading": "せいとう",
+    "meanings": [
+      "political party"
+    ],
+    "koreanMeanings": [
+      "정당"
+    ],
+    "ruby": "{政党|せいとう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "検討",
+    "word": "検討",
+    "reading": "けんとう",
+    "meanings": [
+      "consideration"
+    ],
+    "koreanMeanings": [
+      "검토"
+    ],
+    "ruby": "{検討|けんとう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "肺",
+    "word": "肺",
+    "reading": "はい",
+    "meanings": [
+      "lung"
+    ],
+    "koreanMeanings": [
+      "폐"
+    ],
+    "ruby": "{肺|はい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "否定",
+    "word": "否定",
+    "reading": "ひてい",
+    "meanings": [
+      "denial"
+    ],
+    "koreanMeanings": [
+      "부정"
+    ],
+    "ruby": "{否定|ひてい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "批判",
+    "word": "批判",
+    "reading": "ひはん",
+    "meanings": [
+      "criticism"
+    ],
+    "koreanMeanings": [
+      "비판"
+    ],
+    "ruby": "{批判|ひはん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "朗らか",
+    "word": "朗らか",
+    "reading": "ほがらか",
+    "meanings": [
+      "cheerful"
+    ],
+    "koreanMeanings": [
+      "명랑하다"
+    ],
+    "ruby": "{朗|ほが}らか",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "一兆",
+    "word": "一兆",
+    "reading": "いっちょう",
+    "meanings": [
+      "one trillion"
+    ],
+    "koreanMeanings": [
+      "1조"
+    ],
+    "ruby": "{一兆|いっちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "兵隊",
+    "word": "兵隊",
+    "reading": "へいたい",
+    "meanings": [
+      "soldier"
+    ],
+    "koreanMeanings": [
+      "군인"
+    ],
+    "ruby": "{兵隊|へいたい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "副作用",
+    "word": "副作用",
+    "reading": "ふくさよう",
+    "meanings": [
+      "side effect"
+    ],
+    "koreanMeanings": [
+      "부작용"
+    ],
+    "ruby": "{副作用|ふくさよう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "報告",
+    "word": "報告",
+    "reading": "ほうこく",
+    "meanings": [
+      "report"
+    ],
+    "koreanMeanings": [
+      "보고"
+    ],
+    "ruby": "{報告|ほうこく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "巣",
+    "word": "巣",
+    "reading": "す",
+    "meanings": [
+      "nest"
+    ],
+    "koreanMeanings": [
+      "둥지"
+    ],
+    "ruby": "{巣|す}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "政府",
+    "word": "政府",
+    "reading": "せいふ",
+    "meanings": [
+      "government"
+    ],
+    "koreanMeanings": [
+      "정부"
+    ],
+    "ruby": "{政府|せいふ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "直径",
+    "word": "直径",
+    "reading": "ちょっけい",
+    "meanings": [
+      "diameter"
+    ],
+    "koreanMeanings": [
+      "지름"
+    ],
+    "ruby": "{直径|ちょっけい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "新潟",
+    "word": "新潟",
+    "reading": "にいがた",
+    "meanings": [
+      "Niigata"
+    ],
+    "koreanMeanings": [
+      "니가타"
+    ],
+    "ruby": "{新潟|にいがた}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "長崎",
+    "word": "長崎",
+    "reading": "ながさき",
+    "meanings": [
+      "Nagasaki"
+    ],
+    "koreanMeanings": [
+      "나가사키"
+    ],
+    "ruby": "{長崎|ながさき}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "奈良",
+    "word": "奈良",
+    "reading": "なら",
+    "meanings": [
+      "Nara"
+    ],
+    "koreanMeanings": [
+      "나라"
+    ],
+    "ruby": "{奈良|なら}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "滋賀",
+    "word": "滋賀",
+    "reading": "しが",
+    "meanings": [
+      "Shiga"
+    ],
+    "koreanMeanings": [
+      "시가"
+    ],
+    "ruby": "{滋賀|しが}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "佐賀",
+    "word": "佐賀",
+    "reading": "さが",
+    "meanings": [
+      "Saga"
+    ],
+    "koreanMeanings": [
+      "사가"
+    ],
+    "ruby": "{佐賀|さが}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "愛媛",
+    "word": "愛媛",
+    "reading": "えひめ",
+    "meanings": [
+      "Ehime"
+    ],
+    "koreanMeanings": [
+      "에히메"
+    ],
+    "ruby": "{愛媛|えひめ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
