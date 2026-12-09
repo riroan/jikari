@@ -18,6 +18,7 @@ import {
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 import { useCardsStore } from "@/lib/cards-store";
+import { lookupPattern, patternIndexFor } from "@/lib/grammar-lookup";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { fitFontSize } from "@/lib/fit-text";
@@ -423,6 +424,7 @@ function GrammarQuiz({
   const quiz: GrammarPatternQuiz | ParticleContrastQuiz = card.quizzes[quizIndex];
   const { correct, choices } = generateGrammarQuizChoices(quiz, seed);
 
+  const allGrammar = useCardsStore((s) => s.grammar);
   const sentenceSrc = quiz.sentenceRuby ?? quiz.sentence;
   const filledBack = sentenceSrc.replace("＿＿＿", `[[${correct}]]`);
 
@@ -453,6 +455,24 @@ function GrammarQuiz({
         choices,
         correct,
         choiceFontFamily: "var(--font-jp-sans)",
+      }}
+      explainChoice={(choice) => {
+        if (card.type === "particle_contrast") {
+          const gloss = PARTICLE_INFO[choice]?.gloss;
+          return gloss ? (
+            <>
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{choice}</span>
+              {" "}· {gloss}
+            </>
+          ) : null;
+        }
+        const other = lookupPattern(patternIndexFor(allGrammar), choice);
+        return other && other.id !== card.id ? (
+          <>
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{other.pattern}</span>
+            {" "}· {other.meaningKo}
+          </>
+        ) : null;
       }}
       back={
         <div className="flex flex-col gap-3">
