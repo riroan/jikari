@@ -1,0 +1,1022 @@
+[
+  {
+    "id": "一位",
+    "word": "一位",
+    "reading": "いちい",
+    "meanings": [
+      "first place"
+    ],
+    "koreanMeanings": [
+      "1위"
+    ],
+    "ruby": "{一位|いちい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "倉庫",
+    "word": "倉庫",
+    "reading": "そうこ",
+    "meanings": [
+      "warehouse"
+    ],
+    "koreanMeanings": [
+      "창고"
+    ],
+    "ruby": "{倉庫|そうこ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "児童",
+    "word": "児童",
+    "reading": "じどう",
+    "meanings": [
+      "schoolchild"
+    ],
+    "koreanMeanings": [
+      "아동"
+    ],
+    "ruby": "{児童|じどう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "共通",
+    "word": "共通",
+    "reading": "きょうつう",
+    "meanings": [
+      "common"
+    ],
+    "koreanMeanings": [
+      "공통"
+    ],
+    "ruby": "{共通|きょうつう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "苦労",
+    "word": "苦労",
+    "reading": "くろう",
+    "meanings": [
+      "hardship"
+    ],
+    "koreanMeanings": [
+      "고생"
+    ],
+    "ruby": "{苦労|くろう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "司会",
+    "word": "司会",
+    "reading": "しかい",
+    "meanings": [
+      "host of a meeting"
+    ],
+    "koreanMeanings": [
+      "사회"
+    ],
+    "ruby": "{司会|しかい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "合唱",
+    "word": "合唱",
+    "reading": "がっしょう",
+    "meanings": [
+      "chorus"
+    ],
+    "koreanMeanings": [
+      "합창"
+    ],
+    "ruby": "{合唱|がっしょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "囲む",
+    "word": "囲む",
+    "reading": "かこむ",
+    "meanings": [
+      "surround"
+    ],
+    "koreanMeanings": [
+      "둘러싸다"
+    ],
+    "ruby": "{囲|かこ}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "血液型",
+    "word": "血液型",
+    "reading": "けつえきがた",
+    "meanings": [
+      "blood type"
+    ],
+    "koreanMeanings": [
+      "혈액형"
+    ],
+    "ruby": "{血液型|けつえきがた}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "弁護士",
+    "word": "弁護士",
+    "reading": "べんごし",
+    "meanings": [
+      "lawyer"
+    ],
+    "koreanMeanings": [
+      "변호사"
+    ],
+    "ruby": "{弁護士|べんごし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "完成",
+    "word": "完成",
+    "reading": "かんせい",
+    "meanings": [
+      "completion"
+    ],
+    "koreanMeanings": [
+      "완성"
+    ],
+    "ruby": "{完成|かんせい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "底",
+    "word": "底",
+    "reading": "そこ",
+    "meanings": [
+      "bottom"
+    ],
+    "koreanMeanings": [
+      "바닥"
+    ],
+    "ruby": "{底|そこ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "選挙",
+    "word": "選挙",
+    "reading": "せんきょ",
+    "meanings": [
+      "election"
+    ],
+    "koreanMeanings": [
+      "선거"
+    ],
+    "ruby": "{選挙|せんきょ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "旗",
+    "word": "旗",
+    "reading": "はた",
+    "meanings": [
+      "flag"
+    ],
+    "koreanMeanings": [
+      "깃발"
+    ],
+    "ruby": "{旗|はた}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "松",
+    "word": "松",
+    "reading": "まつ",
+    "meanings": [
+      "pine tree"
+    ],
+    "koreanMeanings": [
+      "소나무"
+    ],
+    "ruby": "{松|まつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "栄養",
+    "word": "栄養",
+    "reading": "えいよう",
+    "meanings": [
+      "nutrition"
+    ],
+    "koreanMeanings": [
+      "영양"
+    ],
+    "ruby": "{栄養|えいよう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "北極",
+    "word": "北極",
+    "reading": "ほっきょく",
+    "meanings": [
+      "North Pole"
+    ],
+    "koreanMeanings": [
+      "북극"
+    ],
+    "ruby": "{北極|ほっきょく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気の毒",
+    "word": "気の毒",
+    "reading": "きのどく",
+    "meanings": [
+      "pitiful"
+    ],
+    "koreanMeanings": [
+      "딱하다"
+    ],
+    "ruby": "{気|き}の{毒|どく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "氏名",
+    "word": "氏名",
+    "reading": "しめい",
+    "meanings": [
+      "full name"
+    ],
+    "koreanMeanings": [
+      "성명"
+    ],
+    "ruby": "{氏名|しめい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "国民",
+    "word": "国民",
+    "reading": "こくみん",
+    "meanings": [
+      "citizens of a nation"
+    ],
+    "koreanMeanings": [
+      "국민"
+    ],
+    "ruby": "{国民|こくみん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "求める",
+    "word": "求める",
+    "reading": "もとめる",
+    "meanings": [
+      "seek"
+    ],
+    "koreanMeanings": [
+      "구하다"
+    ],
+    "ruby": "{求|もと}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "漁師",
+    "word": "漁師",
+    "reading": "りょうし",
+    "meanings": [
+      "fisherman"
+    ],
+    "koreanMeanings": [
+      "어부"
+    ],
+    "ruby": "{漁師|りょうし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "照れる",
+    "word": "照れる",
+    "reading": "てれる",
+    "meanings": [
+      "be shy"
+    ],
+    "koreanMeanings": [
+      "쑥스러워하다"
+    ],
+    "ruby": "{照|て}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "反省",
+    "word": "反省",
+    "reading": "はんせい",
+    "meanings": [
+      "reflection on oneself"
+    ],
+    "koreanMeanings": [
+      "반성"
+    ],
+    "ruby": "{反省|はんせい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "積もる",
+    "word": "積もる",
+    "reading": "つもる",
+    "meanings": [
+      "pile up"
+    ],
+    "koreanMeanings": [
+      "쌓이다"
+    ],
+    "ruby": "{積|つ}もる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "世紀",
+    "word": "世紀",
+    "reading": "せいき",
+    "meanings": [
+      "century"
+    ],
+    "koreanMeanings": [
+      "세기"
+    ],
+    "ruby": "{世紀|せいき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "大臣",
+    "word": "大臣",
+    "reading": "だいじん",
+    "meanings": [
+      "minister"
+    ],
+    "koreanMeanings": [
+      "장관"
+    ],
+    "ruby": "{大臣|だいじん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "航空",
+    "word": "航空",
+    "reading": "こうくう",
+    "meanings": [
+      "aviation"
+    ],
+    "koreanMeanings": [
+      "항공"
+    ],
+    "ruby": "{航空|こうくう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "芽",
+    "word": "芽",
+    "reading": "め",
+    "meanings": [
+      "sprout"
+    ],
+    "koreanMeanings": [
+      "싹"
+    ],
+    "ruby": "{芽|め}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "指輪",
+    "word": "指輪",
+    "reading": "ゆびわ",
+    "meanings": [
+      "ring"
+    ],
+    "koreanMeanings": [
+      "반지"
+    ],
+    "ruby": "{指輪|ゆびわ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "大陸",
+    "word": "大陸",
+    "reading": "たいりく",
+    "meanings": [
+      "continent"
+    ],
+    "koreanMeanings": [
+      "대륙"
+    ],
+    "ruby": "{大陸|たいりく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "血圧",
+    "word": "血圧",
+    "reading": "けつあつ",
+    "meanings": [
+      "blood pressure"
+    ],
+    "koreanMeanings": [
+      "혈압"
+    ],
+    "ruby": "{血圧|けつあつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "井戸",
+    "word": "井戸",
+    "reading": "いど",
+    "meanings": [
+      "well"
+    ],
+    "koreanMeanings": [
+      "우물"
+    ],
+    "ruby": "{井戸|いど}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "永遠",
+    "word": "永遠",
+    "reading": "えいえん",
+    "meanings": [
+      "eternity"
+    ],
+    "koreanMeanings": [
+      "영원"
+    ],
+    "ruby": "{永遠|えいえん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "出演",
+    "word": "出演",
+    "reading": "しゅつえん",
+    "meanings": [
+      "appearance on stage"
+    ],
+    "koreanMeanings": [
+      "출연"
+    ],
+    "ruby": "{出演|しゅつえん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "朝刊",
+    "word": "朝刊",
+    "reading": "ちょうかん",
+    "meanings": [
+      "morning paper"
+    ],
+    "koreanMeanings": [
+      "조간"
+    ],
+    "ruby": "{朝刊|ちょうかん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "国境",
+    "word": "国境",
+    "reading": "こっきょう",
+    "meanings": [
+      "border"
+    ],
+    "koreanMeanings": [
+      "국경"
+    ],
+    "ruby": "{国境|こっきょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "限る",
+    "word": "限る",
+    "reading": "かぎる",
+    "meanings": [
+      "limit"
+    ],
+    "koreanMeanings": [
+      "한정하다"
+    ],
+    "ruby": "{限|かぎ}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "犯罪",
+    "word": "犯罪",
+    "reading": "はんざい",
+    "meanings": [
+      "crime"
+    ],
+    "koreanMeanings": [
+      "범죄"
+    ],
+    "ruby": "{犯罪|はんざい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "示す",
+    "word": "示す",
+    "reading": "しめす",
+    "meanings": [
+      "show"
+    ],
+    "koreanMeanings": [
+      "나타내다"
+    ],
+    "ruby": "{示|しめ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "設計",
+    "word": "設計",
+    "reading": "せっけい",
+    "meanings": [
+      "design"
+    ],
+    "koreanMeanings": [
+      "설계"
+    ],
+    "ruby": "{設計|せっけい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "建築",
+    "word": "建築",
+    "reading": "けんちく",
+    "meanings": [
+      "architecture"
+    ],
+    "koreanMeanings": [
+      "건축"
+    ],
+    "ruby": "{建築|けんちく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "伝統",
+    "word": "伝統",
+    "reading": "でんとう",
+    "meanings": [
+      "tradition"
+    ],
+    "koreanMeanings": [
+      "전통"
+    ],
+    "ruby": "{伝統|でんとう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "出版",
+    "word": "出版",
+    "reading": "しゅっぱん",
+    "meanings": [
+      "publication"
+    ],
+    "koreanMeanings": [
+      "출판"
+    ],
+    "ruby": "{出版|しゅっぱん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "富士山",
+    "word": "富士山",
+    "reading": "ふじさん",
+    "meanings": [
+      "Mt. Fuji"
+    ],
+    "koreanMeanings": [
+      "후지산"
+    ],
+    "ruby": "{富士山|ふじさん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "乱暴",
+    "word": "乱暴",
+    "reading": "らんぼう",
+    "meanings": [
+      "rough"
+    ],
+    "koreanMeanings": [
+      "난폭하다"
+    ],
+    "ruby": "{乱暴|らんぼう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "寿司",
+    "word": "寿司",
+    "reading": "すし",
+    "meanings": [
+      "sushi"
+    ],
+    "koreanMeanings": [
+      "초밥"
+    ],
+    "ruby": "{寿司|すし}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "革",
+    "word": "革",
+    "reading": "かわ",
+    "meanings": [
+      "leather"
+    ],
+    "koreanMeanings": [
+      "가죽"
+    ],
+    "ruby": "{革|かわ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "心臓",
+    "word": "心臓",
+    "reading": "しんぞう",
+    "meanings": [
+      "heart"
+    ],
+    "koreanMeanings": [
+      "심장"
+    ],
+    "ruby": "{心臓|しんぞう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "磁石",
+    "word": "磁石",
+    "reading": "じしゃく",
+    "meanings": [
+      "magnet"
+    ],
+    "koreanMeanings": [
+      "자석"
+    ],
+    "ruby": "{磁石|じしゃく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "単純",
+    "word": "単純",
+    "reading": "たんじゅん",
+    "meanings": [
+      "simple"
+    ],
+    "koreanMeanings": [
+      "단순하다"
+    ],
+    "ruby": "{単純|たんじゅん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "消防署",
+    "word": "消防署",
+    "reading": "しょうぼうしょ",
+    "meanings": [
+      "fire station"
+    ],
+    "koreanMeanings": [
+      "소방서"
+    ],
+    "ruby": "{消防署|しょうぼうしょ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "服装",
+    "word": "服装",
+    "reading": "ふくそう",
+    "meanings": [
+      "attire"
+    ],
+    "koreanMeanings": [
+      "복장"
+    ],
+    "ruby": "{服装|ふくそう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "脳",
+    "word": "脳",
+    "reading": "のう",
+    "meanings": [
+      "brain"
+    ],
+    "koreanMeanings": [
+      "뇌"
+    ],
+    "ruby": "{脳|のう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "展覧会",
+    "word": "展覧会",
+    "reading": "てんらんかい",
+    "meanings": [
+      "exhibition"
+    ],
+    "koreanMeanings": [
+      "전람회"
+    ],
+    "ruby": "{展覧会|てんらんかい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "興奮",
+    "word": "興奮",
+    "reading": "こうふん",
+    "meanings": [
+      "excitement"
+    ],
+    "koreanMeanings": [
+      "흥분"
+    ],
+    "ruby": "{興奮|こうふん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "模様",
+    "word": "模様",
+    "reading": "もよう",
+    "meanings": [
+      "pattern"
+    ],
+    "koreanMeanings": [
+      "무늬"
+    ],
+    "ruby": "{模様|もよう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "臨時",
+    "word": "臨時",
+    "reading": "りんじ",
+    "meanings": [
+      "temporary"
+    ],
+    "koreanMeanings": [
+      "임시"
+    ],
+    "ruby": "{臨時|りんじ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "議論",
+    "word": "議論",
+    "reading": "ぎろん",
+    "meanings": [
+      "discussion"
+    ],
+    "koreanMeanings": [
+      "논의"
+    ],
+    "ruby": "{議論|ぎろん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "命令",
+    "word": "命令",
+    "reading": "めいれい",
+    "meanings": [
+      "order"
+    ],
+    "koreanMeanings": [
+      "명령"
+    ],
+    "ruby": "{命令|めいれい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "従う",
+    "word": "従う",
+    "reading": "したがう",
+    "meanings": [
+      "follow"
+    ],
+    "koreanMeanings": [
+      "따르다"
+    ],
+    "ruby": "{従|したが}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "縮む",
+    "word": "縮む",
+    "reading": "ちぢむ",
+    "meanings": [
+      "shrink"
+    ],
+    "koreanMeanings": [
+      "줄어들다"
+    ],
+    "ruby": "{縮|ちぢ}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "染める",
+    "word": "染める",
+    "reading": "そめる",
+    "meanings": [
+      "dye"
+    ],
+    "koreanMeanings": [
+      "물들이다"
+    ],
+    "ruby": "{染|そ}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "補う",
+    "word": "補う",
+    "reading": "おぎなう",
+    "meanings": [
+      "make up for"
+    ],
+    "koreanMeanings": [
+      "보충하다"
+    ],
+    "ruby": "{補|おぎな}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "異なる",
+    "word": "異なる",
+    "reading": "ことなる",
+    "meanings": [
+      "differ"
+    ],
+    "koreanMeanings": [
+      "다르다"
+    ],
+    "ruby": "{異|こと}なる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "縦",
+    "word": "縦",
+    "reading": "たて",
+    "meanings": [
+      "vertical"
+    ],
+    "koreanMeanings": [
+      "세로"
+    ],
+    "ruby": "{縦|たて}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "潮",
+    "word": "潮",
+    "reading": "しお",
+    "meanings": [
+      "tide"
+    ],
+    "koreanMeanings": [
+      "조수"
+    ],
+    "ruby": "{潮|しお}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "宣伝",
+    "word": "宣伝",
+    "reading": "せんでん",
+    "meanings": [
+      "advertising"
+    ],
+    "koreanMeanings": [
+      "선전"
+    ],
+    "ruby": "{宣伝|せんでん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
