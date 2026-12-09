@@ -62,6 +62,11 @@ export interface QuizCardProps {
   memoKey?: string;
   /** Shown only after a WRONG answer, below the next button (never shifts it). Null/undefined renders nothing. */
   missExample?: Example | null;
+  /**
+   * 틀린 선지를 골랐을 때 그 선지가 실제로 무엇인지 한 줄로 (예: "읽다 → 読む").
+   * 헷갈린 두 항목을 나란히 보여 줘 다음 구별을 돕는다. null이면 표시하지 않는다.
+   */
+  explainChoice?: (choice: string) => React.ReactNode | null;
   /** Called after feedback, caller advances to next card */
   onResolved: (wasCorrect: boolean, wrongPick?: string) => void;
   /**
@@ -81,6 +86,7 @@ export function QuizCard({
   speak,
   memoKey,
   missExample,
+  explainChoice,
   onResolved,
   minQuestionHeight = 260,
 }: QuizCardProps) {
@@ -265,6 +271,14 @@ export function QuizCard({
         )}
       </div>
 
+      {disabled && result === "wrong" && selectedChoice !== null && explainChoice && (() => {
+        const note = explainChoice(selectedChoice);
+        return note ? (
+          <p data-testid="choice-explain" className="anim-fade-in -mt-3 text-caption text-[color:var(--fg-soft)]">
+            고른 것: {note}
+          </p>
+        ) : null;
+      })()}
       {disabled && result !== null && ((result === "wrong" && missExample) || memo) && (
         // Below the button row, so it can never push the 다음 button. -mt-3: tucked closer than the card gap.
         <div
