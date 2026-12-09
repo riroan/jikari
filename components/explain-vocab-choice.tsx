@@ -51,6 +51,10 @@ export function explainVocabChoice(
   const v = vocab.find(
     (x) => x.id !== card.id && ((x.ruby ?? x.word) === choice || x.word === choice || normalizeJapanese(x.reading) === kana),
   );
-  return v ? <>{jp(v)} → {v.koreanMeanings[0]}{partner(v)}</> : null;
+  // 같은 소리 다른 한자 (덥다를 물었는데 熱い) — 읽기로는 못 가르니 한자 뜻이 요점
+  const sameSound = v && v.reading === card.reading && v.word !== card.word && (
+    <span className="whitespace-nowrap text-[color:var(--fg-faint)]"> · 같은 소리</span>
+  );
+  return v ? <>{jp(v)} → {v.koreanMeanings[0]}{partner(v)}{sameSound}</> : null;
 }
 

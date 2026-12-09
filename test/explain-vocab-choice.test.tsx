@@ -34,4 +34,9 @@ describe("explainVocabChoice", () => {
     expect(text(explainVocabChoice(verbs, verbs[0], "recall", "{止|と}める"))).toBe("止めるとめる → 세우다 · 짝 동사 〜を");
     expect(text(explainVocabChoice(verbs, verbs[0], "recognition", "세우다"))).toContain("짝 동사");
   });
+
+  it("marks a recall pick that only shares the card's sound (着る ↔ 切る)", () => {
+    expect(text(explainVocabChoice(vocab, vocab[2], "recall", "{着|き}る"))).toBe("着るきる → 입다 · 같은 소리");
+    expect(text(explainVocabChoice(vocab, vocab[2], "recall", "{見|み}る"))).not.toContain("같은 소리");
+  });
 });

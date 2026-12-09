@@ -477,17 +477,27 @@ export function generateVocabChoices(
   // 영어 뜻(stop)이 겹쳐도 남기고, 하나는 꼭 넣는다
   const partners = verbPairsOf(card, all);
   const partnerIds = new Set(partners.map((v) => v.id));
-  // 읽기가 같은 말(鼻·花 はな)도 뺀다 — 듣기에선 소리만 들으니 "코"와 "꽃"이 둘 다 정답이다
+  // 읽기가 같은 말(鼻·花 はな)은 뜻 고르기에서 뺀다 — 듣기에선 소리만 들으니 "코"와 "꽃"이 둘 다
+  // 정답이다. 뜻을 보고 단어를 고를 때(recall)는 반대로 가장 좋은 오답이다 — 덥다를 보고
+  // 暑い·熱い·厚い 중 한자로 골라야 한다. 뜻이 겹치거나(울다: 泣く·鳴く) 한쪽 뜻이 다른 쪽에
+  // 들어 있으면(빠르다 ⊂ 속도가 빠르다) 둘 다 맞으니 뺀다.
+  const sameSound = (v: VocabCard) =>
+    direction === "recall" &&
+    hasKanji(v.word) &&
+    hasKanji(card.word) &&
+    v.word !== card.word &&
+    !v.koreanMeanings.some((m) => card.koreanMeanings.some((c) => c.includes(m) || m.includes(c)));
   const others = all.filter(
     (v) =>
       v.id !== card.id &&
-      v.reading !== card.reading &&
+      (v.reading !== card.reading || sameSound(v)) &&
       !v.koreanMeanings.some((m) => meanings.has(m)) &&
-      (partnerIds.has(v.id) || !englishKeys(v).some((k) => english.has(k))),
+      (partnerIds.has(v.id) || sameSound(v) || !englishKeys(v).some((k) => english.has(k))),
   );
 
   if (direction === "recall") {
-    prefer = [...prefer, ...partners.map((v) => v.ruby ?? v.word)];
+    const homophones = others.filter((v) => v.reading === card.reading && vocabPos(v) === vocabPos(card));
+    prefer = [...prefer, ...partners.map((v) => v.ruby ?? v.word), ...homophones.map((v) => v.ruby ?? v.word)];
     const correct = card.ruby ?? card.word;
     // 표시 문자열 → 카드. 점수는 카드(품사)로 매기고 선지는 문자열로 낸다.
     const byLabel = new Map<string, VocabCard>();

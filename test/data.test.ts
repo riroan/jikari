@@ -500,6 +500,20 @@ describe("generateVocabChoices distractor quality", () => {
     }
   });
 
+  test("뜻 → 단어(recall)에서는 같은 소리 다른 한자가 꼭 오답에 선다 (다리 → 橋 / 箸)", () => {
+    seedDeck();
+    const bridge = { ...v("橋", "다리"), reading: "はし", ruby: undefined };
+    const chopsticks = { ...v("箸", "젓가락"), reading: "はし", ruby: undefined };
+    // 뜻이 겹치면(울다: 泣く·鳴く) 둘 다 맞으니 나오지 않는다
+    const cry = { ...v("泣く", "울다", "godan"), reading: "なく", ruby: undefined };
+    const chirp = { ...v("鳴く", "울다", "godan"), reading: "なく", ruby: undefined };
+    useCardsStore.setState({ vocab: [bridge, chopsticks, cry, chirp, ...useCardsStore.getState().vocab] });
+    for (let seed = 0; seed < 20; seed++) {
+      expect(generateVocabChoices(bridge, "recall", seed).choices).toContain("箸");
+      expect(generateVocabChoices(cry, "recall", seed).choices).not.toContain("鳴く");
+    }
+  });
+
   test("가나만인 정답이면 한자 오답도 가나로 보인다 (모양으로 고르지 않게)", () => {
     const k = (word: string, reading: string, ko: string): VocabCard => ({ ...v(word, ko, "godan"), reading, ruby: undefined });
     useCardsStore.setState({ vocab: [k("なくす", "なくす", "잃다"), k("貸す", "かす", "빌려주다"), k("出す", "だす", "내다"), k("話す", "はなす", "말하다")] });
