@@ -154,6 +154,7 @@ function GrammarPageInner() {
         <StudyCard
           body={<GrammarStudyBody card={card} onJump={(id) => grammarById.has(id) && setJumpId(id)} />}
           speak={card.examples[0]?.jp}
+          hideable
           position={index + 1}
           total={deck.length}
           onPrev={retreat}
@@ -311,7 +312,7 @@ function PatternStudyBody({
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
           韓
         </div>
-        <div className="text-body text-[color:var(--accent-korean)] font-medium">
+        <div data-answer className="text-body text-[color:var(--accent-korean)] font-medium">
           {card.koreanStructure}
         </div>
       </div>
@@ -320,7 +321,7 @@ function PatternStudyBody({
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
           意味
         </div>
-        <div className="text-meta text-[color:var(--fg-soft)]">
+        <div data-answer className="text-meta text-[color:var(--fg-soft)]">
           {card.meaningKo}
         </div>
       </div>
@@ -337,7 +338,7 @@ function PatternStudyBody({
             >
               <RubyText text={ex.jp} />
             </div>
-            <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+            <div data-answer className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
               {ex.ko}
             </div>
           </div>
@@ -401,7 +402,7 @@ function ParticleGroup({
           >
             <RubyText text={ex.jp} />
           </div>
-          <div className="text-label text-[color:var(--fg-faint)]">{ex.ko}</div>
+          <div data-answer className="text-label text-[color:var(--fg-faint)]">{ex.ko}</div>
         </div>
       ))}
     </div>
