@@ -5,7 +5,11 @@
     "sentenceRuby": "{銀行|ぎんこう}で＿＿＿を{借|か}りる。",
     "blank": "お金",
     "blankRuby": "お{金|かね}",
-    "distractors": ["予定", "手紙", "果物"],
+    "distractors": [
+      "予定",
+      "手紙",
+      "果物"
+    ],
     "translation": "은행에서 돈을 빌린다.",
     "jlptLevel": 5
   },
@@ -15,7 +19,11 @@
     "sentenceRuby": "＿＿＿を{毎日|まいにち}{食|た}べる。",
     "blank": "野菜",
     "blankRuby": "{野菜|やさい}",
-    "distractors": ["仕事", "車", "手紙"],
+    "distractors": [
+      "仕事",
+      "車",
+      "手紙"
+    ],
     "translation": "야채를 매일 먹는다.",
     "jlptLevel": 5
   },
@@ -25,7 +33,11 @@
     "sentenceRuby": "{時計|とけい}が＿＿＿です。",
     "blank": "古い",
     "blankRuby": "{古|ふる}い",
-    "distractors": ["寒い", "忙しい", "難しい"],
+    "distractors": [
+      "寒い",
+      "忙しい",
+      "難しい"
+    ],
     "translation": "시계가 오래됐다.",
     "jlptLevel": 5
   },
@@ -35,7 +47,11 @@
     "sentenceRuby": "{私|わたし}の＿＿＿は{田中|たなか}です。",
     "blank": "名前",
     "blankRuby": "{名前|なまえ}",
-    "distractors": ["会議", "公園", "果物"],
+    "distractors": [
+      "会議",
+      "公園",
+      "果物"
+    ],
     "translation": "제 이름은 다나카입니다.",
     "jlptLevel": 5
   },
@@ -45,7 +61,11 @@
     "sentenceRuby": "{毎朝|まいあさ}{顔|かお}を＿＿＿。",
     "blank": "洗う",
     "blankRuby": "{洗|あら}う",
-    "distractors": ["書く", "走る", "起きる"],
+    "distractors": [
+      "書く",
+      "走る",
+      "起きる"
+    ],
     "translation": "매일 아침 얼굴을 씻는다.",
     "jlptLevel": 5
   },
@@ -55,7 +75,11 @@
     "sentenceRuby": "この{部屋|へや}は＿＿＿です。",
     "blank": "暑い",
     "blankRuby": "{暑|あつ}い",
-    "distractors": ["忙しい", "眠い", "うれしい"],
+    "distractors": [
+      "忙しい",
+      "眠い",
+      "うれしい"
+    ],
     "translation": "이 방은 덥다.",
     "jlptLevel": 5
   },
@@ -65,7 +89,11 @@
     "sentenceRuby": "{姉|あね}は{会社|かいしゃ}で＿＿＿。",
     "blank": "働く",
     "blankRuby": "{働|はたら}く",
-    "distractors": ["寝る", "走る", "泳ぐ"],
+    "distractors": [
+      "寝る",
+      "走る",
+      "泳ぐ"
+    ],
     "translation": "언니는 회사에서 일한다.",
     "jlptLevel": 5
   },
@@ -75,7 +103,11 @@
     "sentenceRuby": "{窓|まど}を＿＿＿。",
     "blank": "開ける",
     "blankRuby": "{開|あ}ける",
-    "distractors": ["食べる", "泳ぐ", "走る"],
+    "distractors": [
+      "食べる",
+      "泳ぐ",
+      "走る"
+    ],
     "translation": "창문을 연다.",
     "jlptLevel": 5
   },
@@ -85,7 +117,11 @@
     "sentenceRuby": "{日本|にほん}は＿＿＿{国|くに}です。",
     "blank": "大きい",
     "blankRuby": "{大|おお}きい",
-    "distractors": ["暗い", "安い", "白い"],
+    "distractors": [
+      "暗い",
+      "安い",
+      "白い"
+    ],
     "translation": "일본은 큰 나라다.",
     "jlptLevel": 5
   },
@@ -95,7 +131,11 @@
     "sentenceRuby": "{週末|しゅうまつ}は{家|いえ}で＿＿＿。",
     "blank": "休む",
     "blankRuby": "{休|やす}む",
-    "distractors": ["走る", "泳ぐ", "変わる"],
+    "distractors": [
+      "走る",
+      "泳ぐ",
+      "変わる"
+    ],
     "translation": "주말에는 집에서 쉰다.",
     "jlptLevel": 5
   },
@@ -105,7 +145,11 @@
     "sentenceRuby": "{妹|いもうと}は＿＿＿が{好|す}きです。",
     "blank": "魚",
     "blankRuby": "{魚|さかな}",
-    "distractors": ["番号", "銀行", "手紙"],
+    "distractors": [
+      "番号",
+      "銀行",
+      "階段"
+    ],
     "translation": "여동생은 생선을 좋아한다.",
     "jlptLevel": 5
   },
@@ -115,7 +159,11 @@
     "sentenceRuby": "{朝|あさ}＿＿＿を{飲|の}む。",
     "blank": "水",
     "blankRuby": "{水|みず}",
-    "distractors": ["本", "冬", "手紙"],
+    "distractors": [
+      "本",
+      "冬",
+      "手紙"
+    ],
     "translation": "아침에 물을 마신다.",
     "jlptLevel": 5
   },
@@ -125,7 +173,11 @@
     "sentenceRuby": "＿＿＿で{友達|ともだち}に{会|あ}う。",
     "blank": "駅",
     "blankRuby": "{駅|えき}",
-    "distractors": ["切符", "果物", "魚"],
+    "distractors": [
+      "切符",
+      "果物",
+      "魚"
+    ],
     "translation": "역에서 친구를 만난다.",
     "jlptLevel": 5
   },
@@ -135,7 +187,11 @@
     "sentenceRuby": "{冬|ふゆ}はとても＿＿＿です。",
     "blank": "寒い",
     "blankRuby": "{寒|さむ}い",
-    "distractors": ["白い", "忙しい", "新しい"],
+    "distractors": [
+      "新しい",
+      "古い",
+      "安い"
+    ],
     "translation": "겨울은 매우 춥다.",
     "jlptLevel": 5
   },
@@ -145,7 +201,11 @@
     "sentenceRuby": "{母|はは}に＿＿＿を{書|か}く。",
     "blank": "手紙",
     "blankRuby": "{手紙|てがみ}",
-    "distractors": ["動物", "魚", "車"],
+    "distractors": [
+      "動物",
+      "魚",
+      "車"
+    ],
     "translation": "어머니께 편지를 쓴다.",
     "jlptLevel": 5
   },
@@ -155,7 +215,11 @@
     "sentenceRuby": "{日本語|にほんご}が{少|すこ}し＿＿＿。",
     "blank": "分かる",
     "blankRuby": "{分|わ}かる",
-    "distractors": ["飲む", "泳ぐ", "使う"],
+    "distractors": [
+      "飲む",
+      "泳ぐ",
+      "使う"
+    ],
     "translation": "일본어를 조금 안다.",
     "jlptLevel": 5
   },
@@ -165,7 +229,11 @@
     "sentenceRuby": "{彼|かれ}の{名前|なまえ}を＿＿＿います。",
     "blank": "知って",
     "blankRuby": "{知|し}って",
-    "distractors": ["飲んで", "閉めて", "走って"],
+    "distractors": [
+      "飲んで",
+      "閉めて",
+      "走って"
+    ],
     "translation": "그의 이름을 알고 있다.",
     "jlptLevel": 5
   },
@@ -175,7 +243,11 @@
     "sentenceRuby": "＿＿＿を{持|も}って{学校|がっこう}に{行|い}く。",
     "blank": "本",
     "blankRuby": "{本|ほん}",
-    "distractors": ["車", "駅", "病院"],
+    "distractors": [
+      "車",
+      "駅",
+      "病院"
+    ],
     "translation": "책을 가지고 학교에 간다.",
     "jlptLevel": 5
   },
@@ -185,7 +257,11 @@
     "sentenceRuby": "バスを＿＿＿。",
     "blank": "待つ",
     "blankRuby": "{待|ま}つ",
-    "distractors": ["食べる", "始まる", "書く"],
+    "distractors": [
+      "食べる",
+      "始まる",
+      "書く"
+    ],
     "translation": "버스를 기다린다.",
     "jlptLevel": 5
   },
@@ -195,7 +271,11 @@
     "sentenceRuby": "＿＿＿が{降|ふ}る。",
     "blank": "雨",
     "blankRuby": "{雨|あめ}",
-    "distractors": ["車", "台所", "手紙"],
+    "distractors": [
+      "車",
+      "台所",
+      "手紙"
+    ],
     "translation": "비가 내린다.",
     "jlptLevel": 5
   },
@@ -205,7 +285,11 @@
     "sentenceRuby": "{父|ちち}は{毎朝|まいあさ}{新聞|しんぶん}を＿＿＿。",
     "blank": "読む",
     "blankRuby": "{読|よ}む",
-    "distractors": ["食べる", "泳ぐ", "遊ぶ"],
+    "distractors": [
+      "食べる",
+      "泳ぐ",
+      "遊ぶ"
+    ],
     "translation": "아버지는 매일 아침 신문을 읽는다.",
     "jlptLevel": 5
   },
@@ -215,7 +299,11 @@
     "sentenceRuby": "{私|わたし}の{犬|いぬ}は＿＿＿です。",
     "blank": "小さい",
     "blankRuby": "{小|ちい}さい",
-    "distractors": ["寒い", "忙しい", "新しい"],
+    "distractors": [
+      "寒い",
+      "忙しい",
+      "新しい"
+    ],
     "translation": "제 개는 작다.",
     "jlptLevel": 5
   },
@@ -225,7 +313,11 @@
     "sentenceRuby": "＿＿＿で{野菜|やさい}を{買|か}う。",
     "blank": "店",
     "blankRuby": "{店|みせ}",
-    "distractors": ["車", "公園", "手紙"],
+    "distractors": [
+      "車",
+      "公園",
+      "手紙"
+    ],
     "translation": "가게에서 야채를 산다.",
     "jlptLevel": 5
   },
@@ -235,7 +327,11 @@
     "sentenceRuby": "{彼女|かのじょ}は＿＿＿{人|ひと}です。",
     "blank": "忙しい",
     "blankRuby": "{忙|いそが}しい",
-    "distractors": ["古い", "寒い", "安い"],
+    "distractors": [
+      "古い",
+      "寒い",
+      "安い"
+    ],
     "translation": "그녀는 바쁜 사람이다.",
     "jlptLevel": 5
   },
@@ -245,7 +341,11 @@
     "sentenceRuby": "お{父|とう}さんの＿＿＿は{高|たか}いです。",
     "blank": "車",
     "blankRuby": "{車|くるま}",
-    "distractors": ["手紙", "果物", "公園"],
+    "distractors": [
+      "手紙",
+      "果物",
+      "公園"
+    ],
     "translation": "아버지의 차는 비싸다.",
     "jlptLevel": 5
   }
