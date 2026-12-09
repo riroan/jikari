@@ -51,3 +51,25 @@ export function sinoKoreanHint(
   }
   return null;
 }
+
+/**
+ * 한자로만 된 단어의 한국 한자음 (学生 → 학생, 時間 → 시간). 한 글자라도 한자 카드가
+ * 없거나 가나가 섞이면 null — 일부만 보여 주면 오히려 헷갈린다. 각 한자의 대표 음
+ * (koreanSound[0])을 잇는다. 숙자훈(今日 등)은 한국 음과 일본 읽기가 대응하지 않지만,
+ * 한국어 단어로서의 한자어(금일)를 보여 주는 것이라 그대로 둔다.
+ */
+export function koreanReadingOfWord(
+  word: string,
+  kanjiById: ReadonlyMap<string, { koreanSound: readonly string[] }>,
+): string | null {
+  const chars = [...word];
+  if (chars.length < 2) return null;
+  const out: string[] = [];
+  for (const ch of chars) {
+    const k = kanjiById.get(ch);
+    const s = k?.koreanSound[0];
+    if (!s) return null;
+    out.push(s);
+  }
+  return out.join("");
+}

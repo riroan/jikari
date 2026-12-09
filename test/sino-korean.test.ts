@@ -34,3 +34,18 @@ describe("sinoKoreanHint", () => {
     expect(sinoKoreanHint(["a"], ["がく"])).toBeNull();
   });
 });
+
+describe("koreanReadingOfWord", () => {
+  test("한자로만 된 단어는 각 글자의 한국 음을 잇고, 아니면 null", async () => {
+    const { koreanReadingOfWord } = await import("@/lib/sino-korean");
+    const m = new Map([
+      ["学", { koreanSound: ["학"] }],
+      ["生", { koreanSound: ["생"] }],
+      ["時", { koreanSound: ["시"] }],
+    ]);
+    expect(koreanReadingOfWord("学生", m)).toBe("학생");
+    expect(koreanReadingOfWord("時間", m)).toBeNull(); // 間 카드 없음
+    expect(koreanReadingOfWord("学ぶ", m)).toBeNull(); // 가나 섞임
+    expect(koreanReadingOfWord("学", m)).toBeNull(); // 한 글자는 한자 카드가 이미 보여 줌
+  });
+});

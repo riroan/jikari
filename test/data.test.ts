@@ -1028,3 +1028,38 @@ describe("읽기 → 한자 선지", () => {
     }
   });
 });
+
+describe("읽기 → 한자: 생김새 비슷한 오답 우선", () => {
+  test("語(ご)를 물을 때 부품을 공유하는 話·読가 자주 오답으로 나온다", async () => {
+    const { generateKanjiFromReadingChoices } = await import("@/lib/data");
+    const k = (id: string, on: string[], lvl = 5) =>
+      ({ id, kanji: id, onReadings: on, kunReadings: [], jlptLevel: lvl, koreanMeaning: "", koreanSound: [], koreanHanja: id }) as unknown as KanjiCard;
+    const go = k("語", ["ご"]);
+    const filler = ["山", "川", "火", "水", "木", "金", "土", "人", "大", "小", "上", "下", "中", "右", "左", "円"].map((c, i) => k(c, [`x${i}`]));
+    useCardsStore.setState({ kanji: [go, k("話", ["わ"]), k("読", ["どく"]), ...filler] });
+    let hits = 0;
+    for (let seed = 0; seed < 40; seed++) {
+      const { choices } = generateKanjiFromReadingChoices(go, "ご", seed);
+      if (choices.includes("話") || choices.includes("読")) hits++;
+    }
+    expect(hits).toBeGreaterThan(30);
+  });
+});
+
+describe("부품 → 한자", () => {
+  test("정답 포함 4개, 오답은 부품을 공유하는 한자 우선, 부품 없는 한자는 null", async () => {
+    const { generateKanjiFromPartsChoices } = await import("@/lib/data");
+    const k = (id: string, lvl = 5) =>
+      ({ id, kanji: id, onReadings: ["x"], kunReadings: [], jlptLevel: lvl, koreanMeaning: "", koreanSound: [], koreanHanja: id }) as unknown as KanjiCard;
+    const deck = ["語", "話", "読", "説", "山", "川", "一", "二", "三"].map((c) => k(c));
+    useCardsStore.setState({ kanji: deck });
+    for (let seed = 0; seed < 20; seed++) {
+      const r = generateKanjiFromPartsChoices(deck[0], seed)!;
+      expect(r.correct).toBe("語");
+      expect(r.choices).toHaveLength(4);
+      expect(new Set(r.choices).size).toBe(4);
+      for (const c of r.choices.filter((c) => c !== "語")) expect(["話", "読", "説"]).toContain(c);
+    }
+    expect(generateKanjiFromPartsChoices(k("一"), 1)).toBeNull();
+  });
+});

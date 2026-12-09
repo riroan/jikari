@@ -131,6 +131,7 @@ function ConjugationPageInner() {
       <Shell>
         <StudyCard
           body={<ConjugationStudyBody verb={verb} />}
+          hideable
           position={index + 1}
           total={deck.length}
           onPrev={retreat}
@@ -283,7 +284,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
               className="text-em text-[color:var(--fg)] text-right"
               style={{ fontFamily: "var(--font-jp-sans)" }}
             >
-              {answer}
+              <span data-answer>{answer}</span>
               {answer !== "—" && (
                 <span className="inline-block align-middle -my-3 -mr-3 ml-1">
                   <SpeakButton text={answer} />

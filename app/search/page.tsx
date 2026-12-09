@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
@@ -35,6 +36,15 @@ function cachedIndex(src: SearchSource) {
 }
 
 export default function SearchPage() {
+  // useSearchParams는 Suspense 경계 안에서만 (정적 프리렌더 대응)
+  return (
+    <Suspense fallback={null}>
+      <SearchPageInner />
+    </Suspense>
+  );
+}
+
+function SearchPageInner() {
   const kanji = useCardsStore((s) => s.kanji);
   const vocab = useCardsStore((s) => s.vocab);
   const sentences = useCardsStore((s) => s.sentences);
@@ -45,8 +55,10 @@ export default function SearchPage() {
     [kanji, vocab, sentences, expressions, grammar],
   );
 
-  const [input, setInput] = useState("");
-  const [query, setQuery] = useState("");
+  // ?q=… 로 들어오면 그 검색어로 시작 (한자 공부의 "같은 부품" 링크 등)
+  const initialQ = useSearchParams().get("q") ?? "";
+  const [input, setInput] = useState(initialQ);
+  const [query, setQuery] = useState(initialQ);
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
   // useLocalPref: 서버 렌더에선 빈 목록, 마운트 뒤 기기 값 (hydration 불일치 없음).

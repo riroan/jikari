@@ -15,6 +15,8 @@ import { markAnswered, markShown } from "@/lib/srs";
 import { useMemos } from "@/lib/use-memos";
 import type { Example } from "@/lib/examples";
 import { useLocalPref } from "@/lib/use-local-pref";
+import { LEECH_MISSES, loadReviewLog, missCountOf } from "@/lib/review-log";
+import Link from "next/link";
 
 /** 설정 "맞히면 자동으로 다음" (이 기기만). 틀린 답은 확인하도록 그대로 기다린다. */
 export const AUTO_NEXT_KEY = "jikari-auto-next";
@@ -190,6 +192,14 @@ export function QuizCard({
     };
   }, []);
 
+  // 틀렸을 때만 기기 기록을 읽어 이 카드를 몇 번 틀렸는지 센다 (memoKey = cardKey).
+  const [leechMisses, setLeechMisses] = useState(0);
+  useEffect(() => {
+    if (result !== "wrong" || !memoKey) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage는 답한 뒤에만 읽는다
+    setLeechMisses(missCountOf(loadReviewLog(), memoKey));
+  }, [result, memoKey]);
+
   // 맞힌 답은 잠깐 보여 준 뒤 자동으로 다음 (설정에서 켰을 때). 정답 면이 있으면 읽을
   // 시간을 두 배로 준다. 힌트를 쓴 답·메모가 있는 카드는 기다린다.
   const [autoNext] = useLocalPref(AUTO_NEXT_KEY, "off", isOnOff);
@@ -286,6 +296,15 @@ export function QuizCard({
         )}
       </div>
 
+      {disabled && result === "wrong" && leechMisses >= LEECH_MISSES && (
+        // 또 틀린 "자주 틀리는 카드" — 반복보다 연상 메모가 필요하다는 신호
+        <p className="anim-fade-in -mt-3 text-caption text-[color:var(--accent-korean)]">
+          자주 틀리는 카드예요 ({leechMisses + 1}번째) ·{" "}
+          <Link href={`/mistakes#${encodeURIComponent(memoKey ?? "")}`} className="underline underline-offset-4">
+            메모 남기기 →
+          </Link>
+        </p>
+      )}
       {disabled && result === "wrong" && selectedChoice !== null && explainChoice && (() => {
         const note = explainChoice(selectedChoice);
         return note ? (

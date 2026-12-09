@@ -127,6 +127,7 @@ function ParticlePageInner() {
         <StudyCard
           body={<ParticleStudyBody card={card} />}
           speak={card.sentence.replace("＿＿＿", card.blank)}
+          hideable
           position={index + 1}
           total={deck.length}
           onPrev={retreat}
@@ -272,7 +273,11 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
 
   return (
     <div className="flex flex-col gap-4">
-      {info && <ParticleInfoBlock particle={card.blank} info={info} />}
+      {info && (
+        <div data-answer>
+          <ParticleInfoBlock particle={card.blank} info={info} />
+        </div>
+      )}
       <div
         className="text-h2 leading-[1.8] font-medium"
         style={{
@@ -282,7 +287,8 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
         }}
       >
         {hasRuby ? <RubyText text={before ?? ""} /> : before}
-        <span className="text-[color:var(--accent-progress-text)] font-semibold">
+        {/* 답 가리기: 조사 자리를 흐려 스스로 떠올려 보게 */}
+        <span data-answer className="text-[color:var(--accent-progress-text)] font-semibold">
           {hasRuby ? <RubyText text={answerSrc} /> : answerSrc}
         </span>
         {after !== undefined && (hasRuby ? <RubyText text={after} /> : after)}
@@ -290,7 +296,9 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
       <div className="text-small text-[color:var(--fg-soft)] leading-relaxed">
         {card.translation}
       </div>
-      <ConfusableNote kind="particle" refId={card.blank} />
+      <div data-answer>
+        <ConfusableNote kind="particle" refId={card.blank} />
+      </div>
     </div>
   );
 }

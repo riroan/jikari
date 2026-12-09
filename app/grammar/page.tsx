@@ -18,6 +18,7 @@ import {
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 import { useCardsStore } from "@/lib/cards-store";
+import { lookupPattern, patternIndexFor } from "@/lib/grammar-lookup";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { fitFontSize } from "@/lib/fit-text";
@@ -154,6 +155,7 @@ function GrammarPageInner() {
         <StudyCard
           body={<GrammarStudyBody card={card} onJump={(id) => grammarById.has(id) && setJumpId(id)} />}
           speak={card.examples[0]?.jp}
+          hideable
           position={index + 1}
           total={deck.length}
           onPrev={retreat}
@@ -311,7 +313,7 @@ function PatternStudyBody({
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
           韓
         </div>
-        <div className="text-body text-[color:var(--accent-korean)] font-medium">
+        <div data-answer className="text-body text-[color:var(--accent-korean)] font-medium">
           {card.koreanStructure}
         </div>
       </div>
@@ -320,7 +322,7 @@ function PatternStudyBody({
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
           意味
         </div>
-        <div className="text-meta text-[color:var(--fg-soft)]">
+        <div data-answer className="text-meta text-[color:var(--fg-soft)]">
           {card.meaningKo}
         </div>
       </div>
@@ -337,7 +339,7 @@ function PatternStudyBody({
             >
               <RubyText text={ex.jp} />
             </div>
-            <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+            <div data-answer className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
               {ex.ko}
             </div>
           </div>
@@ -401,7 +403,7 @@ function ParticleGroup({
           >
             <RubyText text={ex.jp} />
           </div>
-          <div className="text-label text-[color:var(--fg-faint)]">{ex.ko}</div>
+          <div data-answer className="text-label text-[color:var(--fg-faint)]">{ex.ko}</div>
         </div>
       ))}
     </div>
@@ -422,6 +424,7 @@ function GrammarQuiz({
   const quiz: GrammarPatternQuiz | ParticleContrastQuiz = card.quizzes[quizIndex];
   const { correct, choices } = generateGrammarQuizChoices(quiz, seed);
 
+  const allGrammar = useCardsStore((s) => s.grammar);
   const sentenceSrc = quiz.sentenceRuby ?? quiz.sentence;
   const filledBack = sentenceSrc.replace("＿＿＿", `[[${correct}]]`);
 
@@ -452,6 +455,24 @@ function GrammarQuiz({
         choices,
         correct,
         choiceFontFamily: "var(--font-jp-sans)",
+      }}
+      explainChoice={(choice) => {
+        if (card.type === "particle_contrast") {
+          const gloss = PARTICLE_INFO[choice]?.gloss;
+          return gloss ? (
+            <>
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{choice}</span>
+              {" "}· {gloss}
+            </>
+          ) : null;
+        }
+        const other = lookupPattern(patternIndexFor(allGrammar), choice);
+        return other && other.id !== card.id ? (
+          <>
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{other.pattern}</span>
+            {" "}· {other.meaningKo}
+          </>
+        ) : null;
       }}
       back={
         <div className="flex flex-col gap-3">

@@ -3,6 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
+import Link from "next/link";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -14,7 +15,7 @@ import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
-import { generateKanjiChoices, generateKanjiFromReadingChoices, getKanji, hashSeed } from "@/lib/data";
+import { generateKanjiChoices, generateKanjiFromPartsChoices, generateKanjiFromReadingChoices, getKanji, hashSeed } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
@@ -25,6 +26,7 @@ import { wordsWithKanji } from "@/lib/kanji-words";
 import { useKanjiMissExample } from "@/lib/use-miss-example";
 import type { KanjiCard, VocabCard } from "@/lib/types";
 import { splitOkurigana } from "@/lib/joyo";
+import { RADICAL_NAME_KO, partsOf, sharingParts } from "@/lib/kanji-parts";
 import { speak } from "@/lib/tts";
 
 type StudyMode = "study" | "quiz";
@@ -226,6 +228,42 @@ function KanjiQuiz({
   // 익숙한 카드(3단계 이상)는 넷 중 하나꼴로 반대 방향: 읽기를 보고 한자 고르기 (항상 4지선다).
   const box = useStore((s) => s.getBox("kanji", card.id));
   const fromReading = box >= 3 && readings.length > 0 && hashSeed(card.id, seed) % 4 === 0;
+  // 2단계 이상이면 여섯 문제 중 하나꼴로 "부품 → 한자" (읽기 → 한자와 겹치지 않게).
+  const fromParts =
+    !fromReading && box >= 2 && partsOf(card.kanji).length > 0 && hashSeed(card.id, seed + 17) % 6 === 0
+      ? generateKanjiFromPartsChoices(card, seed)
+      : null;
+  if (fromParts) {
+    return (
+      <QuizCard
+        memoKey={`kanji:${card.id}`}
+        missExample={missExample}
+        question={
+          <div lang="ja" className="text-[44px] leading-tight font-medium text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+            {partsOf(card.kanji).join(" + ")}
+          </div>
+        }
+        subtitle="이 부품으로 된 한자는?"
+        input={{ mode: "choice", choices: fromParts.choices, correct: fromParts.correct, choiceFontFamily: "var(--font-jp-serif)" }}
+        explainChoice={(choice) => {
+          const ps = partsOf(choice);
+          return ps.length ? (
+            <>
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+                {choice} = {ps.join(" + ")}
+              </span>
+            </>
+          ) : null;
+        }}
+        back={<KanjiBack card={card} />}
+        onResolved={(correct, wrongPick) => {
+          settleConfusion(`kanji-p:${card.id}`, correct, wrongPick);
+          onResolved(correct, "choice");
+        }}
+        minQuestionHeight={0}
+      />
+    );
+  }
   if (fromReading) {
     const { choices, correct } = generateKanjiFromReadingChoices(card, readings[0], seed);
     return (
@@ -340,7 +378,66 @@ function KanjiStudyBody({ card }: { card: KanjiCard }) {
         <ReadingChips label="훈독" kanji={card.kanji} readings={card.kunReadings} okurigana />
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
       </div>
+      <KanjiPartsRow kanji={card.kanji} />
       {words.length > 0 && <WordPager words={words} />}
+    </div>
+  );
+}
+
+/**
+ * 구성: 한 단계 아래 부품(語 = 言 + 吾)과, 같은 부품을 쓰는 덱의 다른 한자.
+ * 부품 데이터는 KanjiVG (CC BY-SA 3.0) — lib/kanji-parts.
+ */
+function KanjiPartsRow({ kanji }: { kanji: string }) {
+  const kanjiIds = useCardsStore((s) => s.kanjiIds);
+  const kanjiById = useCardsStore((s) => s.kanjiById);
+  const parts = partsOf(kanji);
+  const kin = sharingParts(kanji, kanjiIds);
+  if (parts.length === 0) return null;
+  const serif = { fontFamily: "var(--font-jp-serif)" } as const;
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="flex items-baseline gap-3">
+        <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-tiny text-[color:var(--fg-faint)]">
+          구성
+        </span>
+        <span className="flex flex-wrap items-baseline gap-x-1 text-body text-[color:var(--fg)]">
+          {parts.map((p, i) => {
+            // 부품의 뜻: 한자 카드가 있으면 그 훈음, 없으면 부수 이름
+            const card = kanjiById.get(p);
+            const gloss = card ? `${card.koreanMeaning} ${card.koreanSound[0] ?? ""}`.trim() : RADICAL_NAME_KO[p];
+            return (
+              <span key={`${p}${i}`} className="inline-flex items-baseline gap-1">
+                {i > 0 && <span className="text-[color:var(--fg-faint)]">+</span>}
+                <span lang="ja" style={serif}>
+                  {p}
+                </span>
+                {gloss && <span className="text-tiny text-[color:var(--fg-faint)]">{gloss}</span>}
+              </span>
+            );
+          })}
+        </span>
+      </div>
+      {kin.length > 0 && (
+        <div className="flex items-baseline gap-3">
+          <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] text-tiny text-[color:var(--fg-faint)]">
+            같은 부품
+          </span>
+          <span lang="ja" className="flex flex-wrap gap-x-1 text-body text-[color:var(--fg-soft)]" style={serif}>
+            {kin.map((k) => (
+              // 눌러서 그 한자를 검색으로 바로 본다
+              <Link
+                key={k}
+                href={`/search?q=${encodeURIComponent(k)}`}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+              >
+                {k}
+              </Link>
+            ))}
+          </span>
+        </div>
+      )}
     </div>
   );
 }
@@ -369,8 +466,19 @@ function ReadingChips({
           return (
             <span key={r}>
               {i > 0 && <span className="text-[color:var(--fg-faint)]">, </span>}
-              {stem}
-              {okuri && <span className="text-[color:var(--fg-faint)]">{okuri}</span>}
+              {/* 누르면 그 읽기를 들려준다 */}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  speak(r);
+                }}
+                aria-label={`${r} 발음 듣기`}
+                className="min-h-[32px] underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
+              >
+                {stem}
+                {okuri && <span className="text-[color:var(--fg-faint)]">{okuri}</span>}
+              </button>
             </span>
           );
         })}
@@ -516,6 +624,9 @@ function KanjiBack({ card }: { card: KanjiCard }) {
           </span>
         </div>
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
+        <div className="mt-2">
+          <KanjiPartsRow kanji={card.kanji} />
+        </div>
       </div>
     </div>
   );

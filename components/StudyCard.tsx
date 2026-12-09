@@ -20,6 +20,9 @@ import { useStore, type UndoSnapshot } from "@/lib/store";
 import { cardKey, previewKnownDays } from "@/lib/srs";
 import { toLocalDateKey } from "@/lib/heatmap";
 import { useLocalPref } from "@/lib/use-local-pref";
+import { speak as speakText } from "@/lib/tts";
+import { LEECH_MISSES, loadReviewLog, missCountOf } from "@/lib/review-log";
+import Link from "next/link";
 import type { CardMode } from "@/lib/types";
 
 export interface StudyGrade {
@@ -30,6 +33,9 @@ export interface StudyGrade {
 }
 
 const isOnOff = (r: string): r is "on" | "off" => r === "on" || r === "off";
+
+/** 설정 "공부 카드 자동 발음" (이 기기만). 카드가 바뀔 때마다 발음을 한 번 재생한다. */
+export const STUDY_AUTOPLAY_KEY = "jikari-study-autoplay";
 
 export function StudyCard({
   body,
@@ -93,9 +99,24 @@ export function StudyCard({
 
   const todayCount = heatmap[toLocalDateKey(now)] ?? 0;
   const progress = grade
-    ? { label: `${Math.min(todayCount, goal)}/${goal}`, ratio: Math.min(todayCount / goal, 1) }
+    ? {
+        // 오늘 목표에 닿으면 숫자 대신 "목표 달성"
+        label: todayCount >= goal ? `목표 달성 ${todayCount}` : `${todayCount}/${goal}`,
+        ratio: Math.min(todayCount / goal, 1),
+      }
     : { label: `${position} / ${total}`, ratio: total > 0 ? position / total : 0 };
   const knownDays = grade ? previewKnownDays(state, grade.mode, grade.cardId, now) : 0;
+  // 자주 틀리는 카드(기록상 LEECH_MISSES번 이상) — 반복보다 연상 메모가 필요하다는 신호.
+  // 카드가 바뀔 때만 기기 기록을 읽는다.
+  const gradeKey = grade ? cardKey(grade.mode, grade.cardId) : null;
+  const [leech, setLeech] = useState<{ key: string; n: number } | null>(null);
+  useEffect(() => {
+    if (!gradeKey) return;
+    const n = missCountOf(loadReviewLog(), gradeKey);
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage는 마운트 뒤에만 읽을 수 있다
+    setLeech({ key: gradeKey, n });
+  }, [gradeKey, state]);
+  const leechCount = leech && leech.key === gradeKey ? leech.n : 0;
   const status = again ? "↻ 다시" : !state || state.lastReviewed === 0 ? "New" : state.box >= 5 ? "익힘" : "학습 중";
 
   const judge = (known: boolean) => {
@@ -116,6 +137,12 @@ export function StudyCard({
     setHistory((h) => h.slice(0, -1));
     onPrev();
   };
+
+  // 카드가 바뀔 때 발음 자동 재생 (설정에서 켰을 때). iOS는 첫 탭 이후부터 소리가 난다.
+  const [autoplay] = useLocalPref(STUDY_AUTOPLAY_KEY, "off", isOnOff);
+  useEffect(() => {
+    if (autoplay === "on" && speak) speakText(speak);
+  }, [autoplay, speak]);
 
   const icon =
     "inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[color:var(--fg-faint)] hover:text-[color:var(--fg)] transition-colors";
@@ -156,6 +183,17 @@ export function StudyCard({
           >
             {status}
           </span>
+          {leechCount >= LEECH_MISSES && (
+            <Link
+              href={`/mistakes#${encodeURIComponent(gradeKey ?? "")}`}
+              onClick={(e) => e.stopPropagation()}
+              className="ml-2 mr-auto inline-flex items-center min-h-[32px] px-2 whitespace-nowrap text-tiny tracking-wide text-[color:var(--accent-korean)] underline underline-offset-4"
+              title="오답 노트에서 연상 메모를 남겨 보세요"
+              aria-label={`자주 틀리는 카드 (${leechCount}번) — 오답 노트에서 메모 남기기`}
+            >
+              자주 틀림 {leechCount}
+            </Link>
+          )}
           <div className="flex items-center">
             {hideable && (
               <button
@@ -177,6 +215,16 @@ export function StudyCard({
           data-hide-answers={hidden ? "" : undefined}
           className="select-none touch-pan-y [-webkit-touch-callout:none]"
           onClick={() => hidden && setRevealedFor(cardTag)}
+          // 가려져 있을 때는 키보드·낭독기로도 펼칠 수 있게 버튼처럼 동작
+          role={hidden ? "button" : undefined}
+          tabIndex={hidden ? 0 : undefined}
+          aria-label={hidden ? "가린 답 보기" : undefined}
+          onKeyDown={(e) => {
+            if (hidden && (e.key === "Enter" || e.key === " ")) {
+              e.preventDefault();
+              setRevealedFor(cardTag);
+            }
+          }}
           onTouchStart={(e) => {
             const t = e.touches[0];
             if (t.clientX < 20) return; // 왼쪽 끝은 iOS 뒤로 가기 몫
@@ -227,16 +275,24 @@ export function StudyCard({
             <button
               type="button"
               onClick={() => judge(false)}
-              className="min-h-[56px] rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-body text-[color:var(--fg)] active:opacity-80 transition-opacity"
+              className="min-h-[56px] rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-[color:var(--fg)] flex flex-col items-center justify-center active:opacity-80 transition-opacity"
             >
-              다시 학습
+              <span className="text-body">
+                <span className="hidden lg:inline mr-2 text-tiny tabular-nums text-[color:var(--fg-faint)]">1</span>
+                다시 학습
+              </span>
+              {/* 몰랐던 카드는 이번에 한 번 더(3장 뒤), 그리고 내일 다시 */}
+              <span className="text-tiny text-[color:var(--fg-faint)]">내일 다시</span>
             </button>
             <button
               type="button"
               onClick={() => judge(true)}
               className="min-h-[56px] rounded-sm bg-[color:var(--fg)] text-[color:var(--bg)] flex flex-col items-center justify-center active:opacity-80 transition-opacity"
             >
-              <span className="text-body font-semibold">알고있음</span>
+              <span className="text-body font-semibold">
+                <span className="hidden lg:inline mr-2 text-tiny tabular-nums opacity-60">2</span>
+                알고있음
+              </span>
               <span className="text-tiny opacity-80 tabular-nums">{knownDays}일 후 복습</span>
             </button>
           </div>

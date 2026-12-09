@@ -1,6 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+
+import { preferredFor } from "@/lib/confusion";
+import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
+import { useEffect, useRef, useState } from "react";
 import { ChapterQuizDeck } from "@/components/ChapterQuizDeck";
 import { ModePageShell } from "@/components/ModePageShell";
 import { useCardsStore } from "@/lib/cards-store";
@@ -120,12 +123,24 @@ export default function MistakesPage() {
 }
 
 function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => void }) {
-  const [open, setOpen] = useState(false);
+  // /mistakes#<cardKey> 로 들어오면 그 줄을 펼치고 화면에 가져온다 (퀴즈·공부의 "메모 남기기" 링크).
+  const [open, setOpen] = useState(
+    () => typeof window !== "undefined" && decodeURIComponent(window.location.hash.slice(1)) === r.miss.key,
+  );
+  const rowRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (open && decodeURIComponent(window.location.hash.slice(1)) === r.miss.key)
+      rowRef.current?.scrollIntoView({ block: "center" });
+    // 처음 한 번만
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [draft, setDraft] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const { front, back, serif } = faceBack(r.card);
+  // 펼쳤을 때만 읽는다 (localStorage) — 목록 렌더마다 읽지 않게.
+  const confused = open ? preferredFor(r.miss.key).map((l) => stripMarkup(parseMarkup(l))).slice(0, 3) : [];
   return (
-    <li className="border-b border-[color:var(--line)]">
+    <li ref={rowRef} className="border-b border-[color:var(--line)]">
       <div className="flex items-center gap-2">
         <button
           type="button"
@@ -162,6 +177,24 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
       {open && (
         <div className="pb-3 flex flex-col gap-2">
           <p className="text-caption leading-relaxed text-[color:var(--accent-progress-text)]">{back}</p>
+          {confused.length > 0 && (
+            // 이 카드에서 실제로 골랐던 오답 (기기 로컬 혼동 기록) — 무엇과 헷갈렸는지
+            <p className="text-caption leading-relaxed text-[color:var(--fg-soft)]">
+              헷갈린 것:{" "}
+              {confused.map((c, i) => {
+                // 일본어 선지면 Noto Sans JP, 한국어 뜻 선지면 기본(Pretendard)
+                const jp = /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(c);
+                return (
+                  <span key={c}>
+                    {i > 0 && " · "}
+                    <span lang={jp ? "ja" : "ko"} style={jp ? { fontFamily: "var(--font-jp-sans)" } : undefined}>
+                      {c}
+                    </span>
+                  </span>
+                );
+              })}
+            </p>
+          )}
           <input
             ref={input}
             lang="ko"
