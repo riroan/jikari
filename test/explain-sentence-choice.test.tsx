@@ -21,6 +21,11 @@ describe("explainSentenceChoice", () => {
     const { container } = render(<>{explainSentenceChoice(vocab, byWord, "きっぷ")}</>);
     expect(container.textContent).toBe("切符きっぷ · 표");
   });
+  it("shows both words when a form belongs to two (通って: 通る / 通う)", () => {
+    const two = [v("通る", "とおる", "지나가다", "godan"), v("通う", "かよう", "다니다", "godan")];
+    const { container } = render(<>{explainSentenceChoice(two, new Map(two.map((c) => [c.word, c])), "{通|かよ}って")}</>);
+    expect(container.textContent).toBe("通るとおる · 지나가다 / 通うかよう · 다니다 · て형");
+  });
   it("reads a counter word that has no card", () => {
     const { container } = render(<>{explainSentenceChoice(vocab, byWord, "{三冊|さんさつ}")}</>);
     expect(container.textContent).toBe("三冊さんさつ");
