@@ -559,6 +559,10 @@ export function generateSentenceChoices(
       distractorsRuby[0] = pair.ruby;
     }
   }
+  // 정답이 가나로만 쓰였는데 오답만 한자면 (いい · 長い · 細い · 高い) 표기만 보고 고른다 — 오답도 읽기로
+  if (!/[一-鿿]/.test(correct)) {
+    return generateChoices(correct, distractorsRuby.map((r) => r.replace(/\{[^|}]+\|([^}]*)\}/g, "$1")), seed);
+  }
   return generateChoices(correct, distractorsRuby, seed);
 }
 

@@ -14,7 +14,8 @@ export function explainSentenceChoice(
   choice: string,
 ): React.ReactNode | null {
   const word = stripMarkup(parseMarkup(choice));
-  const plain = vocabByWord.get(word);
+  // 정답이 가나면 오답도 가나로 나온다 (ながい) — 읽기로도 찾는다
+  const plain = vocabByWord.get(word) ?? vocab.find((v) => v.reading === word && v.word !== word);
   const conj = plain ? null : dictionaryFormOf(word, vocab);
   const base = plain ?? conj?.card;
   if (!base) return null;

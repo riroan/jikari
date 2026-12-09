@@ -17,6 +17,10 @@ describe("explainSentenceChoice", () => {
     const { container } = render(<>{explainSentenceChoice(vocab, byWord, "{止|と}めた")}</>);
     expect(container.textContent).toMatch(/^止めるとめる · 세우다 · /);
   });
+  it("finds a kana-written choice by its reading", () => {
+    const { container } = render(<>{explainSentenceChoice(vocab, byWord, "きっぷ")}</>);
+    expect(container.textContent).toBe("切符きっぷ · 표");
+  });
   it("returns null for words without a card", () => {
     expect(explainSentenceChoice(vocab, byWord, "泳いで")).toBeNull();
   });
