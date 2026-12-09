@@ -456,6 +456,20 @@ export const CHAPTERS: ChapterDef[] = [
   },
 
   {
+    id: "c4-keigo-basics",
+    name: "경어 기초",
+    intro:
+      "いらっしゃる·召し上がる(존경), 参る·伺う(겸양), お〜になる·お〜する, させていただく. 가게·회사·처음 만난 사람에게 실제로 듣고 쓰는 경어를 *누구를 높이는지* 기준으로 정리해요.",
+    sortOrder: 245,
+    match: {
+      grammarIds: [
+        "pattern-sonkeigo-verbs", "pattern-kenjougo-verbs", "pattern-o-ni-naru",
+        "pattern-o-suru", "pattern-sasete-itadaku",
+      ],
+    },
+  },
+
+  {
     id: "c5-n3-nuance",
     name: "N3 회화 문형",
     intro:
