@@ -33,7 +33,7 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd30: ["pattern-you-ni-iu", "pattern-sonkeigo-verbs", "pattern-kenjougo-verbs", "pattern-o-suru"],
   rd31: ["pattern-wari-ni", "pattern-saichuu-ni", "pattern-nakereba-naranai", "pattern-koto-ni-suru"],
   rd32: ["pattern-koto-wa-nai", "pattern-adv-zenzen", "pattern-casual-teru", "pattern-casual-shi"],
-  rd33: ["pattern-o-ni-naru", "pattern-o-suru", "pattern-kara-made", "pattern-toki"],
+  rd33: ["pattern-kenjougo-verbs", "pattern-o-ni-naru"],
   rd34: ["pattern-sasete-itadaku", "pattern-koto-ni-naru", "pattern-nakereba-naranai", "pattern-nakutemo-ii"],
   rd35: ["pattern-tai", "pattern-nara"],
   rd37: ["pattern-te-iru"],
