@@ -12,7 +12,7 @@ import {
 } from "@/lib/conjugation";
 import { ALL_CONJUGATION_FORMS, type ConjugationForm, type VerbGroup, type VocabCard } from "@/lib/types";
 import { verbRule } from "@/lib/conjugation-rule";
-import { identifyForm, isDictionaryForm } from "@/lib/identify-form";
+import { identifyForm, isDictionaryForm, mistakenGroup } from "@/lib/identify-form";
 
 export interface ConjugationCardProps {
   verb: VocabCard & { verbGroup: Exclude<VerbGroup, "not_verb"> };
@@ -59,7 +59,9 @@ export function ConjugationCard({
       identifyWrong={(input) => {
         if (isDictionaryForm(input, verb.word, verb.reading)) return "사전형(원형)";
         const f = identifyForm(input, ALL_CONJUGATION_FORMS, (x) => conjugateAll(verb.word, verb.reading, verb.verbGroup, x), form);
-        return f ? FORM_LABELS_KO[f] : null;
+        if (f) return FORM_LABELS_KO[f];
+        const g = mistakenGroup(input, verb.word, verb.reading, verb.verbGroup, form);
+        return g ? `${GROUP_LABELS_KO[g]}처럼 활용한 꼴` : null;
       }}
       rule={verbRule(verb.word, verb.reading, verb.verbGroup, form)}
       onResolved={onResolved}
