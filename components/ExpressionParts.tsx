@@ -1,5 +1,6 @@
 "use client";
 
+import { JpNote } from "@/components/JpNote";
 import { QuizCard } from "@/components/QuizCard";
 import { RubyText } from "@/components/Furigana";
 import { useCardsStore } from "@/lib/cards-store";
@@ -156,7 +157,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
 
       {card.note_ko && (
         <p className="text-[12px] text-[color:var(--fg-faint)] leading-relaxed border-t border-[color:var(--line)] pt-3">
-          {card.note_ko}
+          <JpNote text={card.note_ko} />
         </p>
       )}
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { JpNote } from "@/components/JpNote";
 import { explainParticleChoice } from "@/components/explain-grammar-choice";
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
@@ -316,7 +317,7 @@ function ParticleInfoBlock({
         <span className="text-label text-[color:var(--fg-soft)]">{info.gloss}</span>
       </div>
       <div className="text-caption text-[color:var(--fg-soft)] leading-relaxed">
-        {info.note}
+        <JpNote text={info.note} />
       </div>
     </div>
   );
