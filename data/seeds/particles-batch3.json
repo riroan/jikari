@@ -1,0 +1,604 @@
+[
+  {
+    "id": "p061",
+    "category": "particle",
+    "sentence": "バス＿＿＿乗って、学校へ行きます。",
+    "sentenceRuby": "バス＿＿＿{乗|の}って、{学校|がっこう}へ{行|い}きます。",
+    "blank": "に",
+    "distractors": [
+      "を",
+      "で",
+      "が"
+    ],
+    "translation": "버스를 타고 학교에 갑니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p062",
+    "category": "particle",
+    "sentence": "友だち＿＿＿映画を見ました。",
+    "sentenceRuby": "{友|とも}だち＿＿＿{映画|えいが}を{見|み}ました。",
+    "blank": "と",
+    "distractors": [
+      "を",
+      "に",
+      "へ"
+    ],
+    "translation": "친구와 영화를 봤습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p063",
+    "category": "particle",
+    "sentence": "駅＿＿＿家まで歩いて十分です。",
+    "sentenceRuby": "{駅|えき}＿＿＿{家|いえ}まで{歩|ある}いて{十分|じゅっぷん}です。",
+    "blank": "から",
+    "distractors": [
+      "に",
+      "を",
+      "で"
+    ],
+    "translation": "역에서 집까지 걸어서 10분입니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p064",
+    "category": "particle",
+    "sentence": "私は猫＿＿＿好きです。",
+    "sentenceRuby": "{私|わたし}は{猫|ねこ}＿＿＿{好|す}きです。",
+    "blank": "が",
+    "distractors": [
+      "に",
+      "で",
+      "へ"
+    ],
+    "translation": "저는 고양이를 좋아합니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p065",
+    "category": "particle",
+    "sentence": "日本語＿＿＿少し分かります。",
+    "sentenceRuby": "{日本語|にほんご}＿＿＿{少|すこ}し{分|わ}かります。",
+    "blank": "が",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "일본어를 조금 압니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p066",
+    "category": "particle",
+    "sentence": "公園＿＿＿子どもたちが遊んでいます。",
+    "sentenceRuby": "{公園|こうえん}＿＿＿{子|こ}どもたちが{遊|あそ}んでいます。",
+    "blank": "で",
+    "distractors": [
+      "に",
+      "を",
+      "へ"
+    ],
+    "translation": "공원에서 아이들이 놀고 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p067",
+    "category": "particle",
+    "sentence": "これは私＿＿＿かばんです。",
+    "sentenceRuby": "これは{私|わたし}＿＿＿かばんです。",
+    "blank": "の",
+    "distractors": [
+      "が",
+      "を",
+      "に"
+    ],
+    "translation": "이건 제 가방입니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p068",
+    "category": "particle",
+    "sentence": "毎日日記＿＿＿書いています。",
+    "sentenceRuby": "{毎日|まいにち}{日記|にっき}＿＿＿{書|か}いています。",
+    "blank": "を",
+    "distractors": [
+      "が",
+      "に",
+      "で"
+    ],
+    "translation": "매일 일기를 쓰고 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p069",
+    "category": "particle",
+    "sentence": "兄は医者＿＿＿なりました。",
+    "sentenceRuby": "{兄|あに}は{医者|いしゃ}＿＿＿なりました。",
+    "blank": "に",
+    "distractors": [
+      "が",
+      "を",
+      "で"
+    ],
+    "translation": "형은 의사가 되었습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p070",
+    "category": "particle",
+    "sentence": "ペン＿＿＿名前を書いてください。",
+    "sentenceRuby": "ペン＿＿＿{名前|なまえ}を{書|か}いてください。",
+    "blank": "で",
+    "distractors": [
+      "に",
+      "を",
+      "が"
+    ],
+    "translation": "펜으로 이름을 써 주세요.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p071",
+    "category": "particle",
+    "sentence": "窓＿＿＿開いています。",
+    "sentenceRuby": "{窓|まど}＿＿＿{開|あ}いています。",
+    "blank": "が",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "창문이 열려 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p072",
+    "category": "particle",
+    "sentence": "この店は十時＿＿＿開きます。",
+    "sentenceRuby": "この{店|みせ}は{十時|じゅうじ}＿＿＿{開|あ}きます。",
+    "blank": "に",
+    "distractors": [
+      "を",
+      "が",
+      "で"
+    ],
+    "translation": "이 가게는 10시에 엽니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p073",
+    "category": "particle",
+    "sentence": "明日は雨が降る＿＿＿もしれません。",
+    "sentenceRuby": "{明日|あした}は{雨|あめ}が{降|ふ}る＿＿＿もしれません。",
+    "blank": "か",
+    "distractors": [
+      "を",
+      "に",
+      "が"
+    ],
+    "translation": "내일은 비가 올지도 모릅니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p074",
+    "category": "particle",
+    "sentence": "母は料理＿＿＿上手です。",
+    "sentenceRuby": "{母|はは}は{料理|りょうり}＿＿＿{上手|じょうず}です。",
+    "blank": "が",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "어머니는 요리를 잘하십니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p075",
+    "category": "particle",
+    "sentence": "姉は背＿＿＿高いです。",
+    "sentenceRuby": "{姉|あね}は{背|せ}＿＿＿{高|たか}いです。",
+    "blank": "が",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "언니는 키가 큽니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p076",
+    "category": "particle",
+    "sentence": "この部屋にはテレビもエアコン＿＿＿ありません。",
+    "sentenceRuby": "この{部屋|へや}にはテレビもエアコン＿＿＿ありません。",
+    "blank": "も",
+    "distractors": [
+      "を",
+      "で",
+      "に"
+    ],
+    "translation": "이 방에는 TV도 에어컨도 없습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p077",
+    "category": "particle",
+    "sentence": "「明日、海に行くよ。」「私＿＿＿行きたい！」",
+    "sentenceRuby": "「{明日|あした}、{海|うみ}に{行|い}くよ。」「{私|わたし}＿＿＿{行|い}きたい！」",
+    "blank": "も",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "\"내일 바다 가.\" \"나도 가고 싶어!\"",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p078",
+    "category": "particle",
+    "sentence": "駅の前＿＿＿友だちを待ちます。",
+    "sentenceRuby": "{駅|えき}の{前|まえ}＿＿＿{友|とも}だちを{待|ま}ちます。",
+    "blank": "で",
+    "distractors": [
+      "に",
+      "を",
+      "が"
+    ],
+    "translation": "역 앞에서 친구를 기다립니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p079",
+    "category": "particle",
+    "sentence": "電車＿＿＿降りて、バスに乗りかえました。",
+    "sentenceRuby": "{電車|でんしゃ}＿＿＿{降|お}りて、バスに{乗|の}りかえました。",
+    "blank": "を",
+    "distractors": [
+      "に",
+      "で",
+      "が"
+    ],
+    "translation": "전철에서 내려서 버스로 갈아탔습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p080",
+    "category": "particle",
+    "sentence": "一日＿＿＿三回薬を飲みます。",
+    "sentenceRuby": "{一日|いちにち}＿＿＿{三回|さんかい}{薬|くすり}を{飲|の}みます。",
+    "blank": "に",
+    "distractors": [
+      "を",
+      "で",
+      "が"
+    ],
+    "translation": "하루에 세 번 약을 먹습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p081",
+    "category": "particle",
+    "sentence": "弟は私＿＿＿三つ下です。",
+    "sentenceRuby": "{弟|おとうと}は{私|わたし}＿＿＿{三|みっ}つ{下|した}です。",
+    "blank": "より",
+    "distractors": [
+      "を",
+      "で",
+      "が"
+    ],
+    "translation": "남동생은 저보다 세 살 아래입니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p082",
+    "category": "particle",
+    "sentence": "コーヒー＿＿＿紅茶と、どちらが好きですか。",
+    "sentenceRuby": "コーヒー＿＿＿{紅茶|こうちゃ}と、どちらが{好|す}きですか。",
+    "blank": "と",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "커피와 홍차 중 어느 쪽을 좋아합니까?",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p083",
+    "category": "particle",
+    "sentence": "大学＿＿＿経済を勉強しています。",
+    "sentenceRuby": "{大学|だいがく}＿＿＿{経済|けいざい}を{勉強|べんきょう}しています。",
+    "blank": "で",
+    "distractors": [
+      "に",
+      "を",
+      "が"
+    ],
+    "translation": "대학에서 경제를 공부하고 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p084",
+    "category": "particle",
+    "sentence": "このレポートは金曜日＿＿＿出してください。",
+    "sentenceRuby": "このレポートは{金曜日|きんようび}＿＿＿{出|だ}してください。",
+    "blank": "までに",
+    "distractors": [
+      "まで",
+      "から",
+      "で"
+    ],
+    "translation": "이 리포트는 금요일까지 내 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p085",
+    "category": "particle",
+    "sentence": "金曜日＿＿＿毎日働きます。",
+    "sentenceRuby": "{金曜日|きんようび}＿＿＿{毎日|まいにち}{働|はたら}きます。",
+    "blank": "まで",
+    "distractors": [
+      "までに",
+      "に",
+      "を"
+    ],
+    "translation": "금요일까지 매일 일합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p086",
+    "category": "particle",
+    "sentence": "三時＿＿＿五時まで会議です。",
+    "sentenceRuby": "{三時|さんじ}＿＿＿{五時|ごじ}まで{会議|かいぎ}です。",
+    "blank": "から",
+    "distractors": [
+      "に",
+      "で",
+      "を"
+    ],
+    "translation": "3시부터 5시까지 회의입니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p087",
+    "category": "particle",
+    "sentence": "日本の夏は韓国＿＿＿暑いです。",
+    "sentenceRuby": "{日本|にほん}の{夏|なつ}は{韓国|かんこく}＿＿＿{暑|あつ}いです。",
+    "blank": "より",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "일본의 여름은 한국보다 덥습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p088",
+    "category": "particle",
+    "sentence": "毎日自転車＿＿＿学校へ行きます。",
+    "sentenceRuby": "{毎日|まいにち}{自転車|じてんしゃ}＿＿＿{学校|がっこう}へ{行|い}きます。",
+    "blank": "で",
+    "distractors": [
+      "に",
+      "を",
+      "が"
+    ],
+    "translation": "매일 자전거로 학교에 갑니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p089",
+    "category": "particle",
+    "sentence": "先生に名前＿＿＿呼ばれました。",
+    "sentenceRuby": "{先生|せんせい}に{名前|なまえ}＿＿＿{呼|よ}ばれました。",
+    "blank": "を",
+    "distractors": [
+      "が",
+      "に",
+      "で"
+    ],
+    "translation": "선생님이 제 이름을 불렀습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p090",
+    "category": "particle",
+    "sentence": "いすの下＿＿＿猫がいます。",
+    "sentenceRuby": "いすの{下|した}＿＿＿{猫|ねこ}がいます。",
+    "blank": "に",
+    "distractors": [
+      "で",
+      "を",
+      "が"
+    ],
+    "translation": "의자 밑에 고양이가 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p091",
+    "category": "particle",
+    "sentence": "来月、引っ越すこと＿＿＿なりました。",
+    "sentenceRuby": "{来月|らいげつ}、{引|ひ}っ{越|こ}すこと＿＿＿なりました。",
+    "blank": "に",
+    "distractors": [
+      "が",
+      "を",
+      "で"
+    ],
+    "translation": "다음 달에 이사하게 되었습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p092",
+    "category": "particle",
+    "sentence": "どこ＿＿＿財布をなくしたか、分かりません。",
+    "sentenceRuby": "どこ＿＿＿{財布|さいふ}をなくしたか、{分|わ}かりません。",
+    "blank": "で",
+    "distractors": [
+      "を",
+      "が",
+      "と"
+    ],
+    "translation": "어디서 지갑을 잃어버렸는지 모르겠습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p093",
+    "category": "particle",
+    "sentence": "山＿＿＿登りました。",
+    "sentenceRuby": "{山|やま}＿＿＿{登|のぼ}りました。",
+    "blank": "に",
+    "distractors": [
+      "で",
+      "が",
+      "と"
+    ],
+    "translation": "산에 올랐습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p094",
+    "category": "particle",
+    "sentence": "会社＿＿＿休んで、病院に行きました。",
+    "sentenceRuby": "{会社|かいしゃ}＿＿＿{休|やす}んで、{病院|びょういん}に{行|い}きました。",
+    "blank": "を",
+    "distractors": [
+      "が",
+      "に",
+      "で"
+    ],
+    "translation": "회사를 쉬고 병원에 갔습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p095",
+    "category": "particle",
+    "sentence": "駅で友だち＿＿＿会いました。",
+    "sentenceRuby": "{駅|えき}で{友|とも}だち＿＿＿{会|あ}いました。",
+    "blank": "に",
+    "distractors": [
+      "を",
+      "で",
+      "へ"
+    ],
+    "translation": "역에서 친구를 만났습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p096",
+    "category": "particle",
+    "sentence": "この町は静か＿＿＿きれいです。",
+    "sentenceRuby": "この{町|まち}は{静|しず}か＿＿＿きれいです。",
+    "blank": "で",
+    "distractors": [
+      "と",
+      "を",
+      "に"
+    ],
+    "translation": "이 마을은 조용하고 깨끗합니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p097",
+    "category": "particle",
+    "sentence": "父は毎朝新聞＿＿＿読みます。",
+    "sentenceRuby": "{父|ちち}は{毎朝|まいあさ}{新聞|しんぶん}＿＿＿{読|よ}みます。",
+    "blank": "を",
+    "distractors": [
+      "が",
+      "に",
+      "で"
+    ],
+    "translation": "아버지는 매일 아침 신문을 읽습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p098",
+    "category": "particle",
+    "sentence": "窓の外＿＿＿見てください。",
+    "sentenceRuby": "{窓|まど}の{外|そと}＿＿＿{見|み}てください。",
+    "blank": "を",
+    "distractors": [
+      "が",
+      "に",
+      "と"
+    ],
+    "translation": "창밖을 보세요.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p099",
+    "category": "particle",
+    "sentence": "冷蔵庫に牛乳＿＿＿入っています。",
+    "sentenceRuby": "{冷蔵庫|れいぞうこ}に{牛乳|ぎゅうにゅう}＿＿＿{入|はい}っています。",
+    "blank": "が",
+    "distractors": [
+      "を",
+      "で",
+      "へ"
+    ],
+    "translation": "냉장고에 우유가 들어 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p100",
+    "category": "particle",
+    "sentence": "弟はサッカー＿＿＿できます。",
+    "sentenceRuby": "{弟|おとうと}はサッカー＿＿＿できます。",
+    "blank": "が",
+    "distractors": [
+      "を",
+      "に",
+      "で"
+    ],
+    "translation": "남동생은 축구를 할 수 있습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p101",
+    "category": "particle",
+    "sentence": "新しい靴＿＿＿ほしいです。",
+    "sentenceRuby": "{新|あたら}しい{靴|くつ}＿＿＿ほしいです。",
+    "blank": "が",
+    "distractors": [
+      "に",
+      "で",
+      "と"
+    ],
+    "translation": "새 신발이 갖고 싶습니다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "p102",
+    "category": "particle",
+    "sentence": "私は妹＿＿＿漢字を教えました。",
+    "sentenceRuby": "{私|わたし}は{妹|いもうと}＿＿＿{漢字|かんじ}を{教|おし}えました。",
+    "blank": "に",
+    "distractors": [
+      "を",
+      "で",
+      "が"
+    ],
+    "translation": "저는 여동생에게 한자를 가르쳐 주었습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "p103",
+    "category": "particle",
+    "sentence": "夏休みに家族＿＿＿旅行しました。",
+    "sentenceRuby": "{夏休|なつやす}みに{家族|かぞく}＿＿＿{旅行|りょこう}しました。",
+    "blank": "と",
+    "distractors": [
+      "を",
+      "に",
+      "が"
+    ],
+    "translation": "여름방학에 가족과 여행했습니다.",
+    "jlptLevel": 5
+  }
+]

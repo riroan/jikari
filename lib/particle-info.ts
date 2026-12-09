@@ -59,6 +59,11 @@ export const PARTICLE_INFO: Record<string, ParticleInfo> = {
     gloss: "~까지",
     note: "시간·장소의 도착점 또는 범위의 끝.",
   },
+  までに: {
+    label: "기한",
+    gloss: "~까지 (마감)",
+    note: "그때까지 한 번 끝내면 되는 마감. 「まで」는 그때까지 계속되는 일 (5時まで働く / 5時までに帰る).",
+  },
   の: {
     label: "수식·소유",
     gloss: "~의",
