@@ -306,5 +306,47 @@
     ],
     "translation": "달려서 목이 말랐습니다.",
     "jlptLevel": 3
+  },
+  {
+    "id": "s1280",
+    "sentence": "この商品はネットだけで＿＿＿しています。",
+    "sentenceRuby": "この{商品|しょうひん}はネットだけで＿＿＿しています。",
+    "blank": "販売",
+    "blankRuby": "{販売|はんばい}",
+    "distractors": [
+      "否定",
+      "指揮",
+      "演奏"
+    ],
+    "translation": "이 상품은 인터넷에서만 판매하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1281",
+    "sentence": "旅行の写真をブログに＿＿＿。",
+    "sentenceRuby": "{旅行|りょこう}の{写真|しゃしん}をブログに＿＿＿。",
+    "blank": "載せました",
+    "blankRuby": "{載|の}せました",
+    "distractors": [
+      "耕しました",
+      "述べました",
+      "縮みました"
+    ],
+    "translation": "여행 사진을 블로그에 올렸습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1282",
+    "sentence": "焼き鳥を＿＿＿から外して食べました。",
+    "sentenceRuby": "{焼|や}き{鳥|とり}を＿＿＿から{外|はず}して{食|た}べました。",
+    "blank": "串",
+    "blankRuby": "{串|くし}",
+    "distractors": [
+      "肺",
+      "恩",
+      "班"
+    ],
+    "translation": "야키토리를 꼬치에서 빼서 먹었습니다.",
+    "jlptLevel": 2
   }
 ]

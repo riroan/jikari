@@ -328,5 +328,52 @@
     "jlptLevel": 3,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
+  },
+  {
+    "id": "販売",
+    "word": "販売",
+    "reading": "はんばい",
+    "meanings": [
+      "sales"
+    ],
+    "koreanMeanings": [
+      "판매"
+    ],
+    "ruby": "{販売|はんばい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "載せる",
+    "word": "載せる",
+    "reading": "のせる",
+    "meanings": [
+      "publish",
+      "put on"
+    ],
+    "koreanMeanings": [
+      "싣다",
+      "게재하다"
+    ],
+    "ruby": "{載|の}せる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "串",
+    "word": "串",
+    "reading": "くし",
+    "meanings": [
+      "skewer"
+    ],
+    "koreanMeanings": [
+      "꼬치"
+    ],
+    "ruby": "{串|くし}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
   }
 ]
