@@ -185,7 +185,7 @@ export function StudyCard({
           </span>
           {leechCount >= LEECH_MISSES && (
             <Link
-              href="/mistakes"
+              href={`/mistakes#${encodeURIComponent(gradeKey ?? "")}`}
               onClick={(e) => e.stopPropagation()}
               className="ml-2 mr-auto inline-flex items-center min-h-[32px] px-2 whitespace-nowrap text-tiny tracking-wide text-[color:var(--accent-korean)] underline underline-offset-4"
               title="오답 노트에서 연상 메모를 남겨 보세요"

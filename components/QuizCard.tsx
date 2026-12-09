@@ -300,7 +300,7 @@ export function QuizCard({
         // 또 틀린 "자주 틀리는 카드" — 반복보다 연상 메모가 필요하다는 신호
         <p className="anim-fade-in -mt-3 text-caption text-[color:var(--accent-korean)]">
           자주 틀리는 카드예요 ({leechMisses + 1}번째) ·{" "}
-          <Link href="/mistakes" className="underline underline-offset-4">
+          <Link href={`/mistakes#${encodeURIComponent(memoKey ?? "")}`} className="underline underline-offset-4">
             메모 남기기 →
           </Link>
         </p>

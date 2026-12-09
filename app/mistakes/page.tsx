@@ -3,7 +3,7 @@
 
 import { preferredFor } from "@/lib/confusion";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChapterQuizDeck } from "@/components/ChapterQuizDeck";
 import { ModePageShell } from "@/components/ModePageShell";
 import { useCardsStore } from "@/lib/cards-store";
@@ -123,14 +123,24 @@ export default function MistakesPage() {
 }
 
 function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => void }) {
-  const [open, setOpen] = useState(false);
+  // /mistakes#<cardKey> 로 들어오면 그 줄을 펼치고 화면에 가져온다 (퀴즈·공부의 "메모 남기기" 링크).
+  const [open, setOpen] = useState(
+    () => typeof window !== "undefined" && decodeURIComponent(window.location.hash.slice(1)) === r.miss.key,
+  );
+  const rowRef = useRef<HTMLLIElement>(null);
+  useEffect(() => {
+    if (open && decodeURIComponent(window.location.hash.slice(1)) === r.miss.key)
+      rowRef.current?.scrollIntoView({ block: "center" });
+    // 처음 한 번만
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const [draft, setDraft] = useState<string | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const { front, back, serif } = faceBack(r.card);
   // 펼쳤을 때만 읽는다 (localStorage) — 목록 렌더마다 읽지 않게.
   const confused = open ? preferredFor(r.miss.key).map((l) => stripMarkup(parseMarkup(l))).slice(0, 3) : [];
   return (
-    <li className="border-b border-[color:var(--line)]">
+    <li ref={rowRef} className="border-b border-[color:var(--line)]">
       <div className="flex items-center gap-2">
         <button
           type="button"
