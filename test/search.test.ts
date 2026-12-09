@@ -71,3 +71,15 @@ describe("English prefix", () => {
     expect(search(i2, q).hits.map((h) => h.key)).toContain("vocab:v9");
   });
 });
+
+describe("부품으로 한자 찾기", () => {
+  it("言으로 검색하면 言을 부품으로 쓰는 한자도 나온다", async () => {
+    const { buildIndex, search } = await import("@/lib/search");
+    const k = (id: string) => ({ id, kanji: id, onReadings: [], kunReadings: [], koreanMeaning: "", koreanSound: [], koreanHanja: id, meanings: [], jlptLevel: 5 });
+    const idx = buildIndex({ kanji: [k("語"), k("話"), k("山")] as never, vocab: [], sentences: [], expressions: [], grammar: [] });
+    const keys = search(idx, "言").hits.map((h) => h.key);
+    expect(keys).toContain("kanji:語");
+    expect(keys).toContain("kanji:話");
+    expect(keys).not.toContain("kanji:山");
+  });
+});

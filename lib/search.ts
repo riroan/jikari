@@ -1,3 +1,4 @@
+import { partsOf } from "./kanji-parts";
 import { toHiragana } from "wanakana";
 import { parseMarkup, stripMarkup, type Segment } from "./jp-markup";
 import type {
@@ -82,9 +83,11 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
             `音 ${c.onReadings.join("・")}`,
             `訓 ${c.kunReadings.join("・")}`,
             `韓 ${c.koreanHanja} ${c.koreanSound.join("・")}`,
-          ].filter((l) => !/^[音訓] $/.test(l)),
+            partsOf(c.kanji).length ? `構 ${partsOf(c.kanji).join(" + ")}` : "",
+          ].filter((l) => l && !/^[音訓] $/.test(l)),
         },
-        [c.kanji, ...ons, ...kuns, c.koreanMeaning, ...c.koreanSound, ...c.meanings],
+        // 부품으로도 찾는다 (言 → 語・話・読)
+        [c.kanji, ...ons, ...kuns, c.koreanMeaning, ...c.koreanSound, ...c.meanings, ...partsOf(c.kanji)],
       ),
     );
   }
