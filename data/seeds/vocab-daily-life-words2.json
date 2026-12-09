@@ -22,9 +22,9 @@
    "staying up late"
   ],
   "koreanMeanings": [
-   "늦게까지 깨어 있음"
+   "밤늦게까지 안 잠"
   ],
-  "ruby": "{夜更|よふ}かし",
+  "ruby": "{夜|よ}{更|ふ}かし",
   "jlptLevel": 3,
   "verbGroup": "not_verb",
   "adjGroup": "not_adj"
@@ -189,7 +189,7 @@
    "입원"
   ],
   "ruby": "{入院|にゅういん}",
-  "jlptLevel": 3,
+  "jlptLevel": 4,
   "verbGroup": "not_verb",
   "adjGroup": "not_adj"
  },
@@ -246,7 +246,8 @@
    "back pain"
   ],
   "koreanMeanings": [
-   "요통"
+   "요통",
+   "허리 통증"
   ],
   "ruby": "{腰痛|ようつう}",
   "jlptLevel": 2,
@@ -291,7 +292,7 @@
    "burnable trash"
   ],
   "koreanMeanings": [
-   "타는 쓰레기"
+   "가연성 쓰레기"
   ],
   "ruby": "{燃|も}えるごみ",
   "jlptLevel": 3,
@@ -306,7 +307,7 @@
    "missed-delivery slip"
   ],
   "koreanMeanings": [
-   "부재 연락표"
+   "부재중 배달 안내문"
   ],
   "ruby": "{不在票|ふざいひょう}",
   "jlptLevel": 2,

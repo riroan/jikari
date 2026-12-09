@@ -1,0 +1,100 @@
+[
+ {
+  "id": "渋",
+  "kanji": "渋",
+  "onReadings": [
+   "じゅう"
+  ],
+  "kunReadings": [
+   "しぶ",
+   "しぶい",
+   "しぶる"
+  ],
+  "meanings": [
+   "astringent",
+   "reluctant"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "澁",
+  "koreanSound": [
+   "삽"
+  ],
+  "koreanMeaning": "떫을"
+ },
+ {
+  "id": "滞",
+  "kanji": "滞",
+  "onReadings": [
+   "たい"
+  ],
+  "kunReadings": [
+   "とどこおる"
+  ],
+  "meanings": [
+   "stagnate",
+   "stay"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "滯",
+  "koreanSound": [
+   "체"
+  ],
+  "koreanMeaning": "막힐"
+ },
+ {
+  "id": "扇",
+  "kanji": "扇",
+  "onReadings": [
+   "せん"
+  ],
+  "kunReadings": [
+   "おうぎ"
+  ],
+  "meanings": [
+   "fan"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "扇",
+  "koreanSound": [
+   "선"
+  ],
+  "koreanMeaning": "부채"
+ },
+ {
+  "id": "膚",
+  "kanji": "膚",
+  "onReadings": [
+   "ふ"
+  ],
+  "kunReadings": [],
+  "meanings": [
+   "skin"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "膚",
+  "koreanSound": [
+   "부"
+  ],
+  "koreanMeaning": "살갗"
+ },
+ {
+  "id": "鑑",
+  "kanji": "鑑",
+  "onReadings": [
+   "かん"
+  ],
+  "kunReadings": [
+   "かんがみる"
+  ],
+  "meanings": [
+   "mirror",
+   "model"
+  ],
+  "jlptLevel": 1,
+  "koreanHanja": "鑑",
+  "koreanSound": [
+   "감"
+  ],
+  "koreanMeaning": "거울"
+ }
+]
