@@ -28,7 +28,7 @@ import { wordsWithKanji } from "@/lib/kanji-words";
 import { useKanjiMissExample } from "@/lib/use-miss-example";
 import type { KanjiCard, VocabCard } from "@/lib/types";
 import { splitOkurigana } from "@/lib/joyo";
-import { RADICAL_NAME_KO, partsOf, sharingParts } from "@/lib/kanji-parts";
+import { RADICAL_NAME_KO, partsOf, sharingParts, soundSeries } from "@/lib/kanji-parts";
 import { speak } from "@/lib/tts";
 
 type StudyMode = "study" | "quiz";
@@ -419,6 +419,8 @@ function KanjiPartsRow({ kanji }: { kanji: string }) {
   const kanjiById = useCardsStore((s) => s.kanjiById);
   const parts = partsOf(kanji);
   const kin = sharingParts(kanji, kanjiIds);
+  const self = kanjiById.get(kanji);
+  const series = self ? soundSeries(self, kanjiById, kanjiIds) : [];
   if (parts.length === 0) return null;
   const serif = { fontFamily: "var(--font-jp-serif)" } as const;
   return (
@@ -460,6 +462,35 @@ function KanjiPartsRow({ kanji }: { kanji: string }) {
               >
                 {k}
               </Link>
+            ))}
+          </span>
+        </div>
+      )}
+      {series.length > 0 && (
+        // 소리 부품 계열 — 같은 부품·같은 음독 (晴 → せい 青·清·精). 처음 보는 한자의 음을 짐작하는 단서.
+        <div data-answer className="flex items-baseline gap-3">
+          <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] text-tiny text-[color:var(--fg-faint)]">
+            같은 소리
+          </span>
+          <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            {series.map((g) => (
+              <span key={g.reading} className="inline-flex items-baseline gap-1.5">
+                <span lang="ja" className="text-caption text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                  {g.reading}
+                </span>
+                <span lang="ja" className="flex flex-wrap gap-x-1 text-body text-[color:var(--fg-soft)]" style={serif}>
+                  {g.kanji.map((k) => (
+                    <Link
+                      key={k}
+                      href={`/search?q=${encodeURIComponent(k)}`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+                    >
+                      {k}
+                    </Link>
+                  ))}
+                </span>
+              </span>
             ))}
           </span>
         </div>
