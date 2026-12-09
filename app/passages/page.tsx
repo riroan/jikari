@@ -174,16 +174,22 @@ function PassageRun({ passage }: { passage: Passage }) {
         <section aria-label="본문" className="mb-6 border-y border-[color:var(--line)] py-3">
           <div className="flex items-start gap-2">
             <div className="flex min-w-0 flex-1 flex-col gap-2">
-              {passage.lines.map(([jp, ko], i) => (
-                <p key={i} className="flex flex-col gap-0.5">
-                  <span
-                    lang="ja"
-                    className="text-[17px] leading-loose text-[color:var(--fg)] [overflow-wrap:anywhere]"
-                    style={{ fontFamily: "var(--font-jp-sans)" }}
-                  >
-                    <RubyText text={jp} />
+              {passage.lines.map(([jp, ko, who], i) => (
+                <p key={i} className="flex gap-3">
+                  {/* 대화문이면 말하는 사람 (점원 · 손님) */}
+                  {who && (
+                    <span className="w-10 shrink-0 pt-[0.6em] text-label text-[color:var(--fg-faint)]">{who}</span>
+                  )}
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span
+                      lang="ja"
+                      className="text-[17px] leading-loose text-[color:var(--fg)] [overflow-wrap:anywhere]"
+                      style={{ fontFamily: "var(--font-jp-sans)" }}
+                    >
+                      <RubyText text={jp} />
+                    </span>
+                    {finished && showKo && <span className="text-small text-[color:var(--fg-soft)]">{ko}</span>}
                   </span>
-                  {finished && showKo && <span className="text-small text-[color:var(--fg-soft)]">{ko}</span>}
                 </p>
               ))}
             </div>
