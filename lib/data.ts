@@ -290,6 +290,33 @@ export function generateKanjiChoices(
 }
 
 /**
+ * 읽기 → 한자 4지선다 (익숙한 한자 카드용 반대 방향). 앞면은 가나 읽기뿐이라 한국어 힌트가 없다.
+ * 같은 읽기를 가진 다른 한자는 오답에서 뺀다 (きん이면 近·勤도 정답이 되므로).
+ * 오답은 같은 JLPT 레벨, 읽기가 비슷한(모라 수·편집거리) 한자를 우선한다.
+ */
+export function generateKanjiFromReadingChoices(
+  card: KanjiCard,
+  reading: string,
+  seed: number = Math.random(),
+): { correct: string; choices: string[] } {
+  const correct = card.kanji;
+  const pool = cards().kanji.filter(
+    (k) => k.id !== card.id && !k.onReadings.includes(reading) && !k.kunReadings.includes(reading),
+  );
+  const byKanji = new Map(pool.map((k) => [k.kanji, k]));
+  const mora = moraCount(reading);
+  const distractors = sampleScored([...byKanji.keys()], 3, seed, (ch) => {
+    const k = byKanji.get(ch)!;
+    const rs = [...k.onReadings, ...k.kunReadings];
+    let score = k.jlptLevel === card.jlptLevel ? 2 : 0;
+    if (rs.some((r) => moraCount(r) === mora)) score += 1;
+    if (rs.some((r) => kanaDistance(r, reading) <= 1)) score += 2;
+    return score;
+  });
+  return { correct, choices: shuffle([correct, ...distractors], seed + 1) };
+}
+
+/**
  * 선지가 전부 정답의 이웃(편집거리 1)이면 정답이 별 모양의 한가운데에 놓인다:
  * がく [かく, がい, はく] — "나머지와 가장 닮은 것"만 골라도 판독 없이 맞힌다
  * (시드 기준 기대 정답률 57%, 우연 25%). 몇 번 다시 뽑아서 정답이 유일한

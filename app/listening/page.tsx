@@ -12,6 +12,7 @@ import { DictationCard } from "@/components/DictationCard";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useCardsStore } from "@/lib/cards-store";
 import { useLocalPref } from "@/lib/use-local-pref";
+import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import {
   generateChoices,
   generateVocabChoices,
@@ -98,6 +99,7 @@ const noSpeech = (
 );
 
 function Listening({ kind }: { kind: "word" | "sentence" }) {
+  const allVocab = useCardsStore((st) => st.vocab);
   const sentence = kind === "sentence";
   const mounted = useIsClient();
   const wordIds = useCardsStore((s) => s.vocabIds);
@@ -146,6 +148,15 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
         question={<ListenPrompt text={full} />}
         minQuestionHeight={0}
         input={{ mode: "choice", choices, correct, choiceFontFamily: "var(--font-kr-sans)" }}
+        explainChoice={(choice) => {
+          // 고른 번역은 어떤 문장의 뜻인지 — 들은 문장과 비교해 볼 수 있게.
+          const other = deck.map((id) => getSentence(id)).find((c) => c && c.id !== card.id && c.translation === choice);
+          return other ? (
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">
+              {other.sentence.replace("＿＿＿", other.blank)}
+            </span>
+          ) : null;
+        }}
         back={
           <div className="flex flex-col gap-3">
             <div
@@ -173,6 +184,7 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
     <QuizCard
       key={card.id}
       question={<ListenPrompt text={card.reading} />}
+      explainChoice={(choice) => explainVocabChoice(allVocab, card, "recognition", choice)}
       minQuestionHeight={0}
       input={{
         mode: "choice",

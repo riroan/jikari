@@ -14,6 +14,12 @@ import { hintAnswer } from "@/lib/hint";
 import { markAnswered, markShown } from "@/lib/srs";
 import { useMemos } from "@/lib/use-memos";
 import type { Example } from "@/lib/examples";
+import { useLocalPref } from "@/lib/use-local-pref";
+
+/** 설정 "맞히면 자동으로 다음" (이 기기만). 틀린 답은 확인하도록 그대로 기다린다. */
+export const AUTO_NEXT_KEY = "jikari-auto-next";
+export const AUTO_NEXT_MS = 800;
+const isOnOff = (r: string): r is "on" | "off" => r === "on" || r === "off";
 
 /**
  * Common quiz card for all 3 modes.
@@ -62,6 +68,11 @@ export interface QuizCardProps {
   memoKey?: string;
   /** Shown only after a WRONG answer, below the next button (never shifts it). Null/undefined renders nothing. */
   missExample?: Example | null;
+  /**
+   * 틀린 선지를 골랐을 때 그 선지가 실제로 무엇인지 한 줄로 (예: "읽다 → 読む").
+   * 헷갈린 두 항목을 나란히 보여 줘 다음 구별을 돕는다. null이면 표시하지 않는다.
+   */
+  explainChoice?: (choice: string) => React.ReactNode | null;
   /** Called after feedback, caller advances to next card */
   onResolved: (wasCorrect: boolean, wrongPick?: string) => void;
   /**
@@ -81,6 +92,7 @@ export function QuizCard({
   speak,
   memoKey,
   missExample,
+  explainChoice,
   onResolved,
   minQuestionHeight = 260,
 }: QuizCardProps) {
@@ -178,6 +190,15 @@ export function QuizCard({
     };
   }, []);
 
+  // 맞힌 답은 잠깐 보여 준 뒤 자동으로 다음 (설정에서 켰을 때). 정답 면이 있으면 읽을
+  // 시간을 두 배로 준다. 힌트를 쓴 답·메모가 있는 카드는 기다린다.
+  const [autoNext] = useLocalPref(AUTO_NEXT_KEY, "off", isOnOff);
+  useEffect(() => {
+    if (autoNext !== "on" || result !== "correct" || hinted || memo) return;
+    const t = window.setTimeout(advance, back ? AUTO_NEXT_MS * 2 : AUTO_NEXT_MS);
+    return () => window.clearTimeout(t);
+  }, [autoNext, result, hinted, back, memo, advance]);
+
   // Space/Enter to advance once feedback is shown. Grace period swallows the
   // same Enter that submitted a typed answer (key-repeat would otherwise skip).
   useEffect(() => {
@@ -265,6 +286,14 @@ export function QuizCard({
         )}
       </div>
 
+      {disabled && result === "wrong" && selectedChoice !== null && explainChoice && (() => {
+        const note = explainChoice(selectedChoice);
+        return note ? (
+          <p data-testid="choice-explain" className="anim-fade-in -mt-3 text-caption text-[color:var(--fg-soft)]">
+            고른 것: {note}
+          </p>
+        ) : null;
+      })()}
       {disabled && result !== null && ((result === "wrong" && missExample) || memo) && (
         // Below the button row, so it can never push the 다음 button. -mt-3: tucked closer than the card gap.
         <div
@@ -346,6 +375,7 @@ function ChoicePanel({
           <button
             key={choice}
             onClick={() => onChoice(choice)}
+            aria-keyshortcuts={i < 9 ? String(i + 1) : undefined}
             disabled={disabled}
             data-state={state}
             className={`quiz-choice flex w-full items-baseline gap-3 text-left px-4 py-3.5 text-body text-[color:var(--fg)] border rounded-sm transition-colors ${stateClass} disabled:cursor-not-allowed`}

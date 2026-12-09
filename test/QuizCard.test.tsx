@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
-import { render, screen, cleanup, fireEvent } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent, act } from "@testing-library/react";
 import { QuizCard } from "@/components/QuizCard";
 
 afterEach(() => {
@@ -198,5 +198,58 @@ describe("QuizCard — keyboard choice (desktop)", () => {
     );
     fireEvent.keyDown(screen.getByLabelText("x"), { key: "1" });
     expect(screen.queryByText("다음 →")).toBeNull();
+  });
+});
+
+describe("QuizCard — 고른 오답 설명", () => {
+  it("틀린 선지를 고르면 그 선지가 무엇인지 보여 주고, 맞히면 보이지 않는다", () => {
+    const explain = (c: string) => (c === "ひ" ? "ひ → 日(날)" : null);
+    const { unmount } = render(
+      <QuizCard
+        question={<div>日</div>}
+        input={{ mode: "choice", choices: ["にち", "ひ", "じつ", "か"], correct: "にち" }}
+        explainChoice={explain}
+        onResolved={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByText("ひ"));
+    expect(screen.getByTestId("choice-explain").textContent).toContain("ひ → 日(날)");
+    unmount();
+    render(
+      <QuizCard
+        question={<div>日</div>}
+        input={{ mode: "choice", choices: ["にち", "ひ", "じつ", "か"], correct: "にち" }}
+        explainChoice={explain}
+        onResolved={vi.fn()}
+      />,
+    );
+    fireEvent.click(screen.getByText("にち"));
+    expect(screen.queryByTestId("choice-explain")).toBeNull();
+  });
+});
+
+describe("QuizCard — 맞히면 자동으로 다음", () => {
+  it("설정을 켜면 정답 뒤 잠시 후 onResolved, 오답은 기다린다", async () => {
+    const { AUTO_NEXT_KEY, AUTO_NEXT_MS } = await import("@/components/QuizCard");
+    localStorage.setItem(AUTO_NEXT_KEY, "on");
+    vi.useFakeTimers();
+    try {
+      const ok = vi.fn();
+      const { unmount } = render(
+        <QuizCard question={<div>日</div>} input={{ mode: "choice", choices: ["にち", "ひ"], correct: "にち" }} onResolved={ok} />,
+      );
+      fireEvent.click(screen.getByText("にち"));
+      act(() => vi.advanceTimersByTime(AUTO_NEXT_MS + 10));
+      expect(ok).toHaveBeenCalledWith(true);
+      unmount();
+      const bad = vi.fn();
+      render(<QuizCard question={<div>日</div>} input={{ mode: "choice", choices: ["にち", "ひ"], correct: "にち" }} onResolved={bad} />);
+      fireEvent.click(screen.getByText("ひ"));
+      act(() => vi.advanceTimersByTime(AUTO_NEXT_MS * 3));
+      expect(bad).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+      localStorage.removeItem(AUTO_NEXT_KEY);
+    }
   });
 });

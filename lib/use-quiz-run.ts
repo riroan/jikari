@@ -22,6 +22,10 @@ export type RunLengthPref = "10" | "endless";
 export const isRunLengthPref = (raw: string): raw is RunLengthPref =>
   raw === "10" || raw === "endless";
 
+/** 설정의 "틀린 문제 다시 묻기" (판 안 재학습). 기본 켜짐, 이 기기만. */
+export const RELEARN_KEY = "jikari-relearn";
+export const isOnOffPref = (raw: string): raw is "on" | "off" => raw === "on" || raw === "off";
+
 /**
  * 페이지에서: `run.record(id, correct, front, back)` 후 `if (!run.retrying) advance()`.
  * 덱이 RUN_LENGTH보다 짧으면 덱 길이만큼만 한 판. 카드 선택은 `run.retryId ?? deck[...]`, 요약은 `run.summary`가 있으면 렌더.
@@ -29,6 +33,8 @@ export const isRunLengthPref = (raw: string): raw is RunLengthPref =>
  */
 export function useQuizRun(deckLength = RUN_LENGTH, maxLength = RUN_LENGTH, allowEndless = true) {
   const [pref] = useLocalPref(RUN_LENGTH_KEY, "10", isRunLengthPref);
+  const [relearnPref] = useLocalPref(RELEARN_KEY, "on", isOnOffPref);
+  const relearn = relearnPref === "on";
   const length =
     allowEndless && pref === "endless" ? Infinity : Math.min(maxLength, deckLength);
   const [s, setS] = useState(initialRun);
@@ -57,7 +63,7 @@ export function useQuizRun(deckLength = RUN_LENGTH, maxLength = RUN_LENGTH, allo
     retryId: retryId(s, length),
     retrying: retryId(s, length) !== null,
     record: (id: string, correct: boolean, front: string, back: string) =>
-      setS((p) => recordAnswer(p, { id, correct, front, back }, length, true)),
+      setS((p) => recordAnswer(p, { id, correct, front, back }, length, relearn)),
     retryMissed: () => setS(retryMissed),
     /** 무한 판을 끝내고 요약으로. */
     finish: () => setS(finishRun),

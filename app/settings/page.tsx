@@ -13,7 +13,8 @@ import { useClientNow } from "@/lib/use-is-client";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { AUDIO_FIRST_KEY, isOnOff } from "@/components/AudioFirstPrompt";
 import { SPEED_KEY, SPEED_RATES, isSpeechSpeed, type SpeechSpeed } from "@/lib/tts-speed";
-import { RUN_LENGTH_KEY, isRunLengthPref, type RunLengthPref } from "@/lib/use-quiz-run";
+import { AUTO_NEXT_KEY } from "@/components/QuizCard";
+import { RELEARN_KEY, RUN_LENGTH_KEY, isOnOffPref, isRunLengthPref, type RunLengthPref } from "@/lib/use-quiz-run";
 import { speak } from "@/lib/tts";
 import {
   RESPACE_DAYS,
@@ -62,6 +63,8 @@ export default function SettingsPage() {
   const [speed, setSpeed] = useLocalPref<SpeechSpeed>(SPEED_KEY, "normal", isSpeechSpeed);
   const [audioFirst, setAudioFirst] = useLocalPref(AUDIO_FIRST_KEY, "off", isOnOff);
   const [runLength, setRunLength] = useLocalPref<RunLengthPref>(RUN_LENGTH_KEY, "10", isRunLengthPref);
+  const [relearn, setRelearn] = useLocalPref<"on" | "off">(RELEARN_KEY, "on", isOnOffPref);
+  const [autoNext, setAutoNext] = useLocalPref<"on" | "off">(AUTO_NEXT_KEY, "off", isOnOffPref);
   const [message, setMessage] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
   const [pending, setPending] = useState<PersistedState | null>(null);
   const pendingExtras = useRef<BackupExtras | undefined>(undefined);
@@ -360,6 +363,42 @@ export default function SettingsPage() {
           >
             <option value="10">10문제</option>
             <option value="endless">무한</option>
+          </select>
+        </label>
+        <label className="flex justify-between items-center text-small py-2">
+          <span className="text-[color:var(--fg-soft)]">
+            틀린 문제 다시 묻기
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              틀린 문제를 같은 판에서 3문제 뒤에 한 번 더
+            </span>
+          </span>
+          <select
+            value={relearn}
+            onChange={(e) => setRelearn(e.target.value as "on" | "off")}
+            aria-label="틀린 문제 다시 묻기"
+            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+            style={{ minHeight: 44, minWidth: 64 }}
+          >
+            <option value="on">켜기</option>
+            <option value="off">끄기</option>
+          </select>
+        </label>
+        <label className="flex justify-between items-center text-small py-2">
+          <span className="text-[color:var(--fg-soft)]">
+            맞히면 자동으로 다음
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              틀린 문제는 확인할 수 있게 기다려요
+            </span>
+          </span>
+          <select
+            value={autoNext}
+            onChange={(e) => setAutoNext(e.target.value as "on" | "off")}
+            aria-label="맞히면 자동으로 다음"
+            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+            style={{ minHeight: 44, minWidth: 64 }}
+          >
+            <option value="off">끄기</option>
+            <option value="on">켜기</option>
           </select>
         </label>
         <label className="flex justify-between items-center text-small py-2">

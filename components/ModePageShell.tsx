@@ -79,7 +79,7 @@ export function ModePageShell({
     <main className="flex-1 flex justify-center pl-[var(--safe-left)] pr-[var(--safe-right)]">
       <div className={`w-full max-w-[390px] ${desktopWidth === "wide" ? "lg:max-w-[960px]" : "lg:max-w-[600px]"} px-6 flex flex-col pt-[calc(var(--safe-top)+1rem)] md:pt-[calc(var(--safe-top)+2rem)] pb-[calc(max(1.5rem,var(--safe-bottom))_+_var(--sync-gap))] md:pb-[calc(max(2.5rem,var(--safe-bottom))_+_var(--sync-gap))]`}>
         <header
-          className="flex justify-between items-baseline mb-[var(--header-mb-mobile)] md:mb-[var(--header-mb)]"
+          className="flex justify-between items-baseline gap-2 mb-[var(--header-mb-mobile)] md:mb-[var(--header-mb)]"
           style={
             {
               "--header-mb": `${headerMarginPx}px`,

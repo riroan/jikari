@@ -12,8 +12,9 @@ import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
+import { useStudyAgain } from "@/lib/use-study-again";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
-import { generateKanjiChoices, getKanji } from "@/lib/data";
+import { generateKanjiChoices, generateKanjiFromReadingChoices, getKanji, hashSeed } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
@@ -81,6 +82,7 @@ function KanjiPageInner() {
   );
 
   const run = useQuizRun(deck.length);
+  const studyAgain = useStudyAgain();
 
   const advance = () => {
     setIndex((i) => {
@@ -127,7 +129,8 @@ function KanjiPageInner() {
         />
       </Shell>
     );
-  const cardId = run.retryId ?? deck[index % deck.length] ?? kanjiIds[0];
+  // 공부 모드: "다시 학습"한 카드가 차례가 되면 끼워 넣는다.
+  const cardId = (mode === "study" ? studyAgain.dueId : null) ?? run.retryId ?? deck[index % deck.length] ?? kanjiIds[0];
   const card: KanjiCard | undefined = getKanji(cardId);
   if (!card) {
     return <Shell />;
@@ -141,6 +144,8 @@ function KanjiPageInner() {
           key="study"
           body={<KanjiStudyBody key={card.id} card={card} />}
           grade={{ mode: "kanji", cardId: card.id, difficulty: jlptDifficulty(card) }}
+          again={studyAgain.dueId === card.id}
+          onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           hideable
           position={index + 1}
           total={deck.length}
@@ -205,6 +210,7 @@ function KanjiQuiz({
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
 }) {
   const missExample = useKanjiMissExample(card);
+  const allKanji = useCardsStore((st) => st.kanji);
   // 전에 고른 오답을 선지에 다시 올린다 (카드가 바뀔 때만 읽음).
   const prefer = useMemo(() => preferredFor(`kanji:${card.id}`), [card.id]);
   const qType: QType =
@@ -217,6 +223,36 @@ function KanjiQuiz({
       : "kun";
 
   const readings = qType === "on" ? card.onReadings : card.kunReadings;
+  // 익숙한 카드(3단계 이상)는 넷 중 하나꼴로 반대 방향: 읽기를 보고 한자 고르기 (항상 4지선다).
+  const box = useStore((s) => s.getBox("kanji", card.id));
+  const fromReading = box >= 3 && readings.length > 0 && hashSeed(card.id, seed) % 4 === 0;
+  if (fromReading) {
+    const { choices, correct } = generateKanjiFromReadingChoices(card, readings[0], seed);
+    return (
+      <QuizCard
+        memoKey={`kanji:${card.id}`}
+        missExample={missExample}
+        question={
+          <div className="flex items-baseline gap-3">
+            <span className="text-caption tracking-label text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              {qType === "on" ? "音" : "訓"}
+            </span>
+            <span lang="ja" className="text-[44px] leading-tight font-medium text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+              {readings[0]}
+            </span>
+          </div>
+        }
+        subtitle="이 읽기의 한자는?"
+        input={{ mode: "choice", choices, correct, choiceFontFamily: "var(--font-jp-serif)" }}
+        back={<KanjiBack card={card} />}
+        onResolved={(correct, wrongPick) => {
+          settleConfusion(`kanji-r:${card.id}`, correct, wrongPick);
+          onResolved(correct, "choice");
+        }}
+        minQuestionHeight={0}
+      />
+    );
+  }
   const input =
     answerMode === "choice"
       ? (() => {
@@ -255,6 +291,21 @@ function KanjiQuiz({
       }
       subtitle={qType === "on" ? "音読み" : "訓読み"}
       input={input}
+      explainChoice={(choice) => {
+        // 고른 읽기는 어느 한자의 읽기인지 (최대 3자) — 비슷한 소리를 구별하는 단서.
+        const owners = allKanji
+          .filter((k) => k.id !== card.id && (qType === "on" ? k.onReadings : k.kunReadings).includes(choice))
+          .slice(0, 3)
+          .map((k) => k.kanji);
+        return owners.length ? (
+          <>
+            {choice} →{" "}
+            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+              {owners.join("・")}
+            </span>
+          </>
+        ) : null;
+      }}
       back={<KanjiBack card={card} />}
       onResolved={(correct, wrongPick) => {
         settleConfusion(`kanji:${card.id}`, correct, wrongPick);

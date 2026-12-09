@@ -22,8 +22,10 @@ import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
+import { useStudyAgain } from "@/lib/use-study-again";
 import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
+import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import type { SentenceCard } from "@/lib/types";
@@ -81,6 +83,7 @@ function SentencePageInner() {
   );
 
   const run = useQuizRun(deck.length);
+  const studyAgain = useStudyAgain();
 
   const advance = () => {
     setIndex((i) => {
@@ -127,7 +130,8 @@ function SentencePageInner() {
         />
       </Shell>
     );
-  const cardId = run.retryId ?? deck[index % deck.length] ?? sentenceIds[0];
+  // 공부 모드: "다시 학습"한 카드가 차례가 되면 끼워 넣는다.
+  const cardId = (mode === "study" ? studyAgain.dueId : null) ?? run.retryId ?? deck[index % deck.length] ?? sentenceIds[0];
   const card: SentenceCard | undefined = getSentence(cardId);
   if (!card) {
     return <Shell />;
@@ -144,6 +148,9 @@ function SentencePageInner() {
           body={<SentenceFilled card={card} />}
           speak={card.sentence.replace("＿＿＿", card.blank)}
           grade={{ mode: "sentence", cardId: card.id, difficulty: jlptDifficulty(card) }}
+          hideable
+          again={studyAgain.dueId === card.id}
+          onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           shadow
           position={index + 1}
           total={deck.length}
@@ -206,6 +213,26 @@ function SentenceQuiz({
   onResolved: (correct: boolean) => void;
 }) {
   const choices = generateSentenceChoices(card, seed);
+  const vocabByWord = useCardsStore((st) => st.vocabByWord);
+  // 고른 오답 단어가 무슨 뜻인지 (단어 카드에 있으면): "切符 きっぷ · 표"
+  const explainChoice = (choice: string) => {
+    const word = stripMarkup(parseMarkup(choice));
+    const v = vocabByWord.get(word);
+    if (!v) return null;
+    return (
+      <>
+        <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
+          {v.word}
+        </span>
+        {v.reading !== v.word && (
+          <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="ml-1 text-[color:var(--fg-faint)]">
+            {v.reading}
+          </span>
+        )}{" "}
+        · {v.koreanMeanings[0]}
+      </>
+    );
+  };
   const sentenceText = (
     <div
       className="text-h2 leading-[1.8] font-medium mb-3"
@@ -237,6 +264,7 @@ function SentenceQuiz({
         </div>
       }
       subtitle="빈칸에 들어갈 말은?"
+      explainChoice={explainChoice}
       input={{
         mode: "choice",
         choices: choices.choices,

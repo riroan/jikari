@@ -5,6 +5,7 @@
 import { loadMemos, normalizeMemos, saveMemos, type Memo } from "./memos";
 import { loadMisses, normalizeMisses, saveMisses, type Miss } from "./misses";
 import { loadWeak, saveWeak } from "./reading";
+import { loadReviewLog, normalizeReviewLog, saveReviewLog, type ReviewLogEntry } from "./review-log";
 
 export const EXTRAS_VERSION = 1;
 const WEAK_CAP = 2000;
@@ -14,10 +15,17 @@ export interface BackupExtras {
   misses?: Miss[];
   memos?: Memo[];
   readingWeak?: string[];
+  reviewLog?: ReviewLogEntry[];
 }
 
 export function collectExtras(): BackupExtras {
-  return { v: EXTRAS_VERSION, misses: loadMisses(), memos: loadMemos(), readingWeak: [...loadWeak()] };
+  return {
+    v: EXTRAS_VERSION,
+    misses: loadMisses(),
+    memos: loadMemos(),
+    readingWeak: [...loadWeak()],
+    reviewLog: loadReviewLog(),
+  };
 }
 
 /** 절대 throw하지 않는다. 알 수 없는 버전/형식이면 undefined, 일부 필드만 깨졌으면 나머지만. */
@@ -32,6 +40,7 @@ export function parseExtras(raw: unknown): BackupExtras | undefined {
     out.readingWeak = e.readingWeak
       .filter((x): x is string => typeof x === "string" && x.length <= 64)
       .slice(0, WEAK_CAP);
+  if (Array.isArray(e.reviewLog)) out.reviewLog = normalizeReviewLog(e.reviewLog);
   return out;
 }
 
@@ -41,4 +50,5 @@ export function applyExtras(x: BackupExtras | undefined): void {
   if (x.misses) saveMisses(x.misses);
   if (x.memos) saveMemos(x.memos);
   if (x.readingWeak) saveWeak(new Set(x.readingWeak));
+  if (x.reviewLog) saveReviewLog(x.reviewLog);
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
+import Link from "next/link";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -16,6 +17,9 @@ import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
+import { useStudyAgain } from "@/lib/use-study-again";
+import { explainVocabChoice } from "@/components/explain-vocab-choice";
+import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import {
   generateVocabReadingChoices,
   generateVocabChoices,
@@ -52,8 +56,18 @@ function VocabPageInner() {
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const getBox = useStore((s) => s.getBox);
   const threshold = useStore((s) => s.settings.typingThresholdBox);
-  const vocabIds = useCardsStore((s) => s.vocabIds);
+  const allVocabIds = useCardsStore((s) => s.vocabIds);
   const vocabById = useCardsStore((s) => s.vocabById);
+  // 품사 필터 (?pos=verb 등). 카드의 verbGroup/adjGroup으로만 나눈다.
+  const posParam = searchParams.get("pos");
+  const pos: VocabPos = isVocabPos(posParam) ? posParam : "all";
+  const vocabIds = useMemo(
+    () => (pos === "all" ? allVocabIds : allVocabIds.filter((id) => {
+      const c = vocabById.get(id);
+      return !!c && matchesPos(c, pos);
+    })),
+    [allVocabIds, vocabById, pos],
+  );
   const rating = useStore((s) => s.ratings.vocab ?? INITIAL_RATING);
   const ratingTier = quantizeRating(rating);
 
@@ -82,6 +96,7 @@ function VocabPageInner() {
   );
 
   const run = useQuizRun(deck.length);
+  const studyAgain = useStudyAgain();
 
   const advance = () => {
     setIndex((i) => {
@@ -128,7 +143,8 @@ function VocabPageInner() {
         />
       </Shell>
     );
-  const cardId = run.retryId ?? deck[index % deck.length] ?? vocabIds[0];
+  // 공부 모드: "다시 학습"한 카드가 차례가 되면 끼워 넣는다.
+  const cardId = (mode === "study" ? studyAgain.dueId : null) ?? run.retryId ?? deck[index % deck.length] ?? vocabIds[0];
   const card: VocabCard | undefined = getVocab(cardId);
   if (!card) {
     return <Shell />;
@@ -142,6 +158,9 @@ function VocabPageInner() {
           body={<VocabStudyBody key={card.id} card={card} />}
           speak={card.reading}
           grade={{ mode: "vocab", cardId: card.id, difficulty: jlptDifficulty(card) }}
+          hideable
+          again={studyAgain.dueId === card.id}
+          onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           position={index + 1}
           total={deck.length}
           onPrev={retreat}
@@ -176,9 +195,49 @@ function VocabPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="vocab" dueKey="vocab" title="単語">
+    <ModePageShell statKey="vocab" dueKey="vocab" title="単語" afterHeader={<PosChips />}>
       {children}
     </ModePageShell>
+  );
+}
+
+/** 품사 칩: 같은 모드(공부/퀴즈)와 약점 덱 설정은 유지한 채 ?pos=만 바꾼다. */
+function PosChips() {
+  const searchParams = useSearchParams();
+  const vocab = useCardsStore((s) => s.vocab);
+  const posParam = searchParams.get("pos");
+  const active: VocabPos = isVocabPos(posParam) ? posParam : "all";
+  const counts = useMemo(() => {
+    const out = {} as Record<VocabPos, number>;
+    for (const p of VOCAB_POS) out[p] = vocab.filter((c) => matchesPos(c, p)).length;
+    return out;
+  }, [vocab]);
+  const hrefFor = (p: VocabPos) => {
+    const q = new URLSearchParams(searchParams.toString());
+    if (p === "all") q.delete("pos");
+    else q.set("pos", p);
+    const qs = q.toString();
+    return qs ? `/vocab?${qs}` : "/vocab";
+  };
+  return (
+    <nav aria-label="품사" className="-mt-2 mb-5 flex flex-wrap gap-1.5">
+      {VOCAB_POS.map((p) => (
+        <Link
+          key={p}
+          href={hrefFor(p)}
+          replace
+          aria-current={active === p ? "true" : undefined}
+          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+            active === p
+              ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+              : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
+          }`}
+        >
+          {VOCAB_POS_LABEL[p]}
+          <span className="tabular-nums text-tiny opacity-70">{counts[p]}</span>
+        </Link>
+      ))}
+    </nav>
   );
 }
 
@@ -208,6 +267,7 @@ function VocabQuiz({
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
 }) {
   const missExample = useVocabMissExample(card);
+  const allVocab = useCardsStore((s) => s.vocab);
   // 전에 고른 오답을 선지에 다시 올린다 (카드가 바뀔 때만 읽음).
   const prefer = useMemo(() => preferredFor(`vocab:${card.id}`), [card.id]);
   const input =
@@ -256,6 +316,7 @@ function VocabQuiz({
     <QuizCard
       memoKey={`vocab:${card.id}`}
       missExample={missExample}
+      explainChoice={(choice) => explainVocabChoice(allVocab, card, direction, choice)}
       speak={card.reading}
       question={
         direction === "reading" ? (
@@ -357,7 +418,7 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
                 >
                   <RubyText text={ex.ruby} />
                 </span>
-                <span className="text-small text-[color:var(--fg-soft)]">{ex.ko}</span>
+                <span data-answer className="text-small text-[color:var(--fg-soft)]">{ex.ko}</span>
               </div>
               <SpeakButton text={ex.plain} />
             </li>
@@ -383,13 +444,14 @@ function VocabBack({ card }: { card: VocabCard }) {
       </div>
       {!card.ruby && (
         <div
+          data-answer
           className="text-[16px] text-[color:var(--fg-faint)]"
           style={{ fontFamily: "var(--font-jp-sans)" }}
         >
           {card.reading}
         </div>
       )}
-      <div className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
+      <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
         {card.koreanMeanings.join(", ")}
       </div>
     </div>

@@ -13,6 +13,7 @@ import { forecastDue } from "@/lib/forecast";
 import { subjectMastery, sumMastery } from "@/lib/subject-mastery";
 import { RubyText } from "@/components/Furigana";
 import Link from "next/link";
+import { loadReviewLog, recentStats } from "@/lib/review-log";
 import type { KanjiCard } from "@/lib/types";
 
 /**
@@ -114,20 +115,23 @@ export default function ProgressPage() {
   const subjects = useMemo(() => {
     if (!mounted) return [];
     const pools = [
-      { ko: "한자", mode: "kanji", ids: cards.kanjiIds },
-      { ko: "단어", mode: "vocab", ids: cards.vocabIds },
-      { ko: "문장", mode: "sentence", ids: cards.sentenceIds },
-      { ko: "일상표현", mode: "expression", ids: cards.expressionIds },
+      { ko: "한자", mode: "kanji", href: "/kanji", ids: cards.kanjiIds },
+      { ko: "단어", mode: "vocab", href: "/vocab", ids: cards.vocabIds },
+      { ko: "문장", mode: "sentence", href: "/sentence", ids: cards.sentenceIds },
+      { ko: "일상표현", mode: "expression", href: "/expressions", ids: cards.expressionIds },
     ] as const;
     return pools
       .filter((p) => p.ids.length > 0)
-      .map((p) => ({ ko: p.ko, ...subjectMastery(states, p.mode, p.ids) }));
+      .map((p) => ({ ko: p.ko, href: p.href, ...subjectMastery(states, p.mode, p.ids) }));
   }, [mounted, states, cards]);
 
   // 머리 숫자는 전 과목 합계. 예전엔 한자만 셌는데 라벨이 없어 전체 진도로 읽혔고,
   // 바로 아래 BY SUBJECT의 한자 행과 숫자가 똑같았다. Pre-hydration엔 subjects가
   // 비어 0/0/0 — NEW 칩이 깜빡이지 않는다.
   const counts = useMemo(() => sumMastery(subjects), [subjects]);
+  // 기기 로컬 답변 기록 — 마운트 뒤에만 읽는다 (서버 렌더와 어긋나지 않게).
+  // states가 바뀌면(답한 뒤) 다시 읽는다.
+  const recent = useMemo(() => (now !== null && states ? recentStats(loadReviewLog(), now) : null), [now, states]);
   const { mastered: masteredCount, learning: learningCount, fresh: freshCount } = counts;
 
   return (
@@ -212,9 +216,51 @@ export default function ProgressPage() {
                   <span style={{ width: `${(s.mastered / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 65%, transparent)" }} />
                   <span style={{ width: `${(s.learning / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 25%, transparent)" }} />
                 </div>
-                <div className="mt-1 text-caption text-[color:var(--fg-faint)] tabular-nums">
-                  학습 중 {s.learning} · 미학습 {s.fresh}
+                <div className="mt-1 flex items-center justify-between gap-3 text-caption text-[color:var(--fg-faint)] tabular-nums">
+                  <span>
+                    학습 중 {s.learning} · 미학습 {s.fresh}
+                  </span>
+                  {s.fresh > 0 && (
+                    // 아직 안 본 카드만 모아 공부 (?new=1)
+                    <Link
+                      href={`${s.href}?mode=study&new=1`}
+                      className="inline-flex items-center min-h-[44px] -my-3 pl-3 text-[color:var(--accent-progress-text)] font-medium tracking-wide"
+                    >
+                      새 카드 →
+                    </Link>
+                  )}
                 </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {recent && (
+        // 최근 7일 답변 기록(기기 로컬 로그) — 선택형과 타이핑을 나눠 본다.
+        <section className="mb-8" aria-labelledby="progress-recent-heading">
+          <div
+            id="progress-recent-heading"
+            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
+          >
+            LAST 7 DAYS
+          </div>
+          <ul role="list">
+            {(
+              [
+                ["답변", `${recent.answers}개 · 하루 ${recent.perDay}개`],
+                ["정답률", `${recent.accuracy}%`],
+                ["선택형", recent.choice.n ? `${recent.choice.accuracy}% · ${recent.choice.n}개` : "—"],
+                ["타이핑", recent.typed.n ? `${recent.typed.accuracy}% · ${recent.typed.n}개` : "—"],
+              ] as const
+            ).map(([label, value]) => (
+              <li
+                key={label}
+                className="flex items-baseline justify-between py-2.5 border-t border-[color:var(--line)] text-body"
+                style={{ minHeight: 44 }}
+              >
+                <span className="text-[color:var(--fg)]">{label}</span>
+                <span className="tabular-nums text-[color:var(--fg-soft)]">{value}</span>
               </li>
             ))}
           </ul>

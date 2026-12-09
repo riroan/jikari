@@ -41,6 +41,8 @@ export function StudyCard({
   onNext,
   grade,
   hideable = false,
+  onJudged,
+  again = false,
 }: {
   body: React.ReactNode;
   /** Japanese text to pronounce (study shows both sides, so no answer leak). */
@@ -53,6 +55,10 @@ export function StudyCard({
   onNext: () => void;
   grade?: StudyGrade;
   hideable?: boolean;
+  /** 판정 뒤 다음 카드 결정을 페이지가 하고 싶을 때 (lib/use-study-again). 없으면 onNext. */
+  onJudged?: (known: boolean) => void;
+  /** 이 카드가 "다시 학습"으로 다시 나온 카드인지 — 배지로 알린다. */
+  again?: boolean;
 }) {
   const start = useRef<{ x: number; y: number } | null>(null);
   // 데스크톱: ← / → 넘겨 보기, 1 = 다시 학습, 2 = 알고있음 (판정 버튼이 있을 때)
@@ -90,14 +96,15 @@ export function StudyCard({
     ? { label: `${Math.min(todayCount, goal)}/${goal}`, ratio: Math.min(todayCount / goal, 1) }
     : { label: `${position} / ${total}`, ratio: total > 0 ? position / total : 0 };
   const knownDays = grade ? previewKnownDays(state, grade.mode, grade.cardId, now) : 0;
-  const status = !state || state.lastReviewed === 0 ? "New" : state.box >= 5 ? "익힘" : "학습 중";
+  const status = again ? "↻ 다시" : !state || state.lastReviewed === 0 ? "New" : state.box >= 5 ? "익힘" : "학습 중";
 
   const judge = (known: boolean) => {
     if (!grade) return;
     const snap = snapshotForUndo();
     review(grade.mode, grade.cardId, known, "choice", grade.difficulty);
     setHistory((h) => [...h.slice(-19), snap]);
-    onNext();
+    if (onJudged) onJudged(known);
+    else onNext();
   };
   useEffect(() => {
     nav.current = { onPrev, onNext, judge: grade ? judge : undefined };
@@ -142,6 +149,8 @@ export function StudyCard({
             className={`px-2 py-0.5 text-tiny tracking-wide rounded-sm border ${
               status === "New"
                 ? "border-[color:var(--accent-progress)] text-[color:var(--accent-progress-text)]"
+                : again
+                ? "border-[color:var(--accent-korean)] text-[color:var(--accent-korean)]"
                 : "border-[color:var(--line)] text-[color:var(--fg-faint)]"
             }`}
           >
