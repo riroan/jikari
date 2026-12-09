@@ -1,0 +1,317 @@
+[
+  {
+    "id": "e208",
+    "situation_ko": "병원 접수에서 처음 왔다고 말할 때",
+    "expression_jp": "初めてなんですが。",
+    "register": "polite",
+    "translation_ko": "처음 왔는데요.",
+    "note_ko": "접수에서 이렇게 말하면 문진표를 줘요",
+    "ruby": "{初|はじ}めてなんですが。"
+  },
+  {
+    "id": "e209",
+    "situation_ko": "병원에서 보험증을 내밀며",
+    "expression_jp": "保険証はこれです。",
+    "register": "polite",
+    "translation_ko": "보험증은 이거예요.",
+    "note_ko": "일본 병원은 보험증을 매달 한 번 보여 줘요",
+    "ruby": "{保険証|ほけんしょう}はこれです。"
+  },
+  {
+    "id": "e210",
+    "situation_ko": "의사에게 언제부터 아팠는지 말할 때",
+    "expression_jp": "三日前からです。",
+    "register": "polite",
+    "translation_ko": "사흘 전부터요.",
+    "note_ko": "「〜から」는 시작 시점",
+    "ruby": "{三日前|みっかまえ}からです。"
+  },
+  {
+    "id": "e211",
+    "situation_ko": "약국에서 약 먹는 법을 물을 때",
+    "expression_jp": "この薬は一日何回飲みますか。",
+    "register": "polite",
+    "translation_ko": "이 약은 하루에 몇 번 먹어요?",
+    "note_ko": "약은 「食べる」가 아니라 「飲む」",
+    "ruby": "この{薬|くすり}は{一日|いちにち}{何回|なんかい}{飲|の}みますか。"
+  },
+  {
+    "id": "e212",
+    "situation_ko": "의사에게 알레르기가 있다고 말할 때",
+    "expression_jp": "卵アレルギーがあります。",
+    "register": "polite",
+    "translation_ko": "달걀 알레르기가 있어요.",
+    "note_ko": "「〜アレルギー」 앞에 원인을 붙여요",
+    "ruby": "{卵|たまご}アレルギーがあります。"
+  },
+  {
+    "id": "e213",
+    "situation_ko": "호텔 체크아웃 시간을 물을 때",
+    "expression_jp": "チェックアウトは何時ですか。",
+    "register": "polite",
+    "translation_ko": "체크아웃은 몇 시예요?",
+    "note_ko": "체크인은 「チェックイン」",
+    "ruby": "チェックアウトは{何時|なんじ}ですか。"
+  },
+  {
+    "id": "e214",
+    "situation_ko": "호텔에 짐을 맡기고 싶을 때",
+    "expression_jp": "荷物を預けたいんですが。",
+    "register": "polite",
+    "translation_ko": "짐을 맡기고 싶은데요.",
+    "note_ko": "「預ける」는 맡기다, 「預かる」는 맡아 주다",
+    "ruby": "{荷物|にもつ}を{預|あず}けたいんですが。"
+  },
+  {
+    "id": "e215",
+    "situation_ko": "호텔 방의 와이파이 비밀번호를 물을 때",
+    "expression_jp": "Wi-Fiのパスワードを教えてください。",
+    "register": "polite",
+    "translation_ko": "와이파이 비밀번호를 알려 주세요.",
+    "note_ko": "「教える」는 가르치다뿐 아니라 알려 주다",
+    "ruby": "Wi-Fiのパスワードを{教|おし}えてください。"
+  },
+  {
+    "id": "e216",
+    "situation_ko": "호텔 방 에어컨이 고장 났을 때",
+    "expression_jp": "エアコンが動かないんですが。",
+    "register": "polite",
+    "translation_ko": "에어컨이 작동하지 않는데요.",
+    "note_ko": "「動かない」 = 움직이지 않다 → 작동하지 않다",
+    "ruby": "エアコンが{動|うご}かないんですが。"
+  },
+  {
+    "id": "e217",
+    "situation_ko": "회의에서 상대 말을 잘 못 알아들었을 때",
+    "expression_jp": "すみません、もう一度説明していただけますか。",
+    "register": "polite",
+    "translation_ko": "죄송하지만 한 번 더 설명해 주시겠어요?",
+    "note_ko": "「〜ていただけますか」는 「〜てもらえますか」보다 정중",
+    "ruby": "すみません、もう{一度|いちど}{説明|せつめい}していただけますか。"
+  },
+  {
+    "id": "e218",
+    "situation_ko": "상사에게 잠깐 질문해도 되는지 물을 때",
+    "expression_jp": "少しよろしいでしょうか。",
+    "register": "polite",
+    "translation_ko": "잠깐 괜찮으실까요?",
+    "note_ko": "「いいですか」의 정중한 말",
+    "ruby": "{少|すこ}しよろしいでしょうか。"
+  },
+  {
+    "id": "e219",
+    "situation_ko": "일을 맡았을 때 언제까지인지 확인할 때",
+    "expression_jp": "いつまでに必要ですか。",
+    "register": "polite",
+    "translation_ko": "언제까지 필요하세요?",
+    "note_ko": "「までに」는 기한",
+    "ruby": "いつまでに{必要|ひつよう}ですか。"
+  },
+  {
+    "id": "e220",
+    "situation_ko": "회의 시간에 늦을 것 같다고 연락할 때",
+    "expression_jp": "会議に十分ほど遅れます。",
+    "register": "polite",
+    "translation_ko": "회의에 10분쯤 늦겠습니다.",
+    "note_ko": "「ほど」는 '~쯤'",
+    "ruby": "{会議|かいぎ}に{十分|じゅっぷん}ほど{遅|おく}れます。"
+  },
+  {
+    "id": "e221",
+    "situation_ko": "외근을 나갈 때 사무실 사람들에게",
+    "expression_jp": "行ってまいります。",
+    "register": "humble",
+    "translation_ko": "다녀오겠습니다.",
+    "note_ko": "「行ってきます」의 겸양 표현. 회사에서 자주 써요",
+    "ruby": "{行|い}ってまいります。"
+  },
+  {
+    "id": "e222",
+    "situation_ko": "외근에서 돌아온 동료를 맞을 때",
+    "expression_jp": "お帰りなさい。",
+    "register": "polite",
+    "translation_ko": "다녀오셨어요.",
+    "note_ko": "「ただいま戻りました」에 대한 대답",
+    "ruby": "お{帰|かえ}りなさい。"
+  },
+  {
+    "id": "e223",
+    "situation_ko": "외근에서 회사로 돌아왔을 때",
+    "expression_jp": "ただいま戻りました。",
+    "register": "humble",
+    "translation_ko": "지금 돌아왔습니다.",
+    "note_ko": "회사에서는 「ただいま」만 말하지 않고 이렇게",
+    "ruby": "ただいま{戻|もど}りました。"
+  },
+  {
+    "id": "e224",
+    "situation_ko": "전화를 건 상대에게 누구인지 물을 때",
+    "expression_jp": "どちら様でしょうか。",
+    "register": "polite",
+    "translation_ko": "누구신가요?",
+    "note_ko": "「誰ですか」의 아주 정중한 말",
+    "ruby": "どちら{様|さま}でしょうか。"
+  },
+  {
+    "id": "e225",
+    "situation_ko": "전화에서 담당자를 바꿔 달라고 할 때",
+    "expression_jp": "担当の方をお願いします。",
+    "register": "polite",
+    "translation_ko": "담당하시는 분 부탁드립니다.",
+    "note_ko": "「方」는 「人」의 정중한 말",
+    "ruby": "{担当|たんとう}の{方|かた}をお{願|ねが}いします。"
+  },
+  {
+    "id": "e226",
+    "situation_ko": "전화 상대에게 메시지를 남겨 달라고 할 때",
+    "expression_jp": "伝言をお願いできますか。",
+    "register": "polite",
+    "translation_ko": "메시지 좀 전해 주실 수 있나요?",
+    "note_ko": "「伝言」 = 전할 말",
+    "ruby": "{伝言|でんごん}をお{願|ねが}いできますか。"
+  },
+  {
+    "id": "e227",
+    "situation_ko": "전화 연결이 나빠 잘 들리지 않을 때",
+    "expression_jp": "お電話が遠いようです。",
+    "register": "polite",
+    "translation_ko": "전화가 잘 안 들리는 것 같아요.",
+    "note_ko": "직역은 '전화가 멀다'. 잘 안 들릴 때의 관용 표현",
+    "ruby": "お{電話|でんわ}が{遠|とお}いようです。"
+  },
+  {
+    "id": "e228",
+    "situation_ko": "친구에게 먼저 가라고 할 때",
+    "expression_jp": "先に行ってて。",
+    "register": "casual",
+    "translation_ko": "먼저 가 있어.",
+    "note_ko": "「行っていて」의 줄임말",
+    "ruby": "{先|さき}に{行|い}ってて。"
+  },
+  {
+    "id": "e229",
+    "situation_ko": "친구 메시지에 늦게 답하며",
+    "expression_jp": "ごめん、今見た。",
+    "register": "casual",
+    "translation_ko": "미안, 지금 봤어.",
+    "note_ko": "답장이 늦었을 때 자주 쓰는 말",
+    "ruby": "ごめん、{今|いま}{見|み}た。"
+  },
+  {
+    "id": "e230",
+    "situation_ko": "무엇을 먹을지 친구에게 물을 때",
+    "expression_jp": "何食べたい？",
+    "register": "casual",
+    "translation_ko": "뭐 먹고 싶어?",
+    "note_ko": "회화에서는 「を」를 빼고 말해요",
+    "ruby": "{何|なに}{食|た}べたい？"
+  },
+  {
+    "id": "e231",
+    "situation_ko": "친구에게 맛있는 가게를 추천할 때",
+    "expression_jp": "あの店、おすすめだよ。",
+    "register": "casual",
+    "translation_ko": "그 가게 추천해.",
+    "note_ko": "「おすすめ」 = 추천",
+    "ruby": "あの{店|みせ}、おすすめだよ。"
+  },
+  {
+    "id": "e232",
+    "situation_ko": "친구의 고민을 들어 주겠다고 할 때",
+    "expression_jp": "話、聞くよ。",
+    "register": "casual",
+    "translation_ko": "얘기 들어 줄게.",
+    "note_ko": "「話を聞く」에서 「を」 대신 쉼표",
+    "ruby": "{話|はなし}、{聞|き}くよ。"
+  },
+  {
+    "id": "e233",
+    "situation_ko": "친구와 사진을 같이 찍자고 할 때",
+    "expression_jp": "一緒に写真撮ろう。",
+    "register": "casual",
+    "translation_ko": "같이 사진 찍자.",
+    "note_ko": "「撮ろう」는 「撮る」의 의지형",
+    "ruby": "{一緒|いっしょ}に{写真|しゃしん}{撮|と}ろう。"
+  },
+  {
+    "id": "e234",
+    "situation_ko": "친구에게 빌린 것을 돌려줄 때",
+    "expression_jp": "これ、返すね。ありがとう。",
+    "register": "casual",
+    "translation_ko": "이거 돌려줄게. 고마워.",
+    "note_ko": "「返す」 = 돌려주다",
+    "ruby": "これ、{返|かえ}すね。ありがとう。"
+  },
+  {
+    "id": "e235",
+    "situation_ko": "친구가 사과할 때 괜찮다고 받아 줄 때",
+    "expression_jp": "いいよ、気にしてないよ。",
+    "register": "casual",
+    "translation_ko": "괜찮아, 신경 안 써.",
+    "note_ko": "「気にしていない」의 회화체",
+    "ruby": "いいよ、{気|き}にしてないよ。"
+  },
+  {
+    "id": "e236",
+    "situation_ko": "이웃과 마주쳐 날씨 인사를 할 때",
+    "expression_jp": "いいお天気ですね。",
+    "register": "polite",
+    "translation_ko": "날씨 좋네요.",
+    "note_ko": "가벼운 인사로 자주 써요",
+    "ruby": "いいお{天気|てんき}ですね。"
+  },
+  {
+    "id": "e237",
+    "situation_ko": "택배 기사에게 문 앞에 두라고 할 때",
+    "expression_jp": "玄関の前に置いてください。",
+    "register": "polite",
+    "translation_ko": "현관 앞에 놓아 주세요.",
+    "note_ko": "「置き配」 = 문 앞 배달",
+    "ruby": "{玄関|げんかん}の{前|まえ}に{置|お}いてください。"
+  },
+  {
+    "id": "e238",
+    "situation_ko": "가게에서 선물 포장을 부탁할 때",
+    "expression_jp": "プレゼント用に包んでもらえますか。",
+    "register": "polite",
+    "translation_ko": "선물용으로 포장해 주시겠어요?",
+    "note_ko": "「〜用」 = ~용",
+    "ruby": "プレゼント{用|よう}に{包|つつ}んでもらえますか。"
+  },
+  {
+    "id": "e239",
+    "situation_ko": "가게에서 영수증 대신 교환 방법을 물을 때",
+    "expression_jp": "交換はできますか。",
+    "register": "polite",
+    "translation_ko": "교환할 수 있나요?",
+    "note_ko": "환불은 「返品」",
+    "ruby": "{交換|こうかん}はできますか。"
+  },
+  {
+    "id": "e240",
+    "situation_ko": "식당에서 기다리는 시간이 얼마나 되는지 물을 때",
+    "expression_jp": "どのくらい待ちますか。",
+    "register": "polite",
+    "translation_ko": "얼마나 기다려요?",
+    "note_ko": "「どのくらい」 = 얼마나",
+    "ruby": "どのくらい{待|ま}ちますか。"
+  },
+  {
+    "id": "e241",
+    "situation_ko": "식당에서 맵지 않게 해 달라고 할 때",
+    "expression_jp": "辛くしないでください。",
+    "register": "polite",
+    "translation_ko": "맵지 않게 해 주세요.",
+    "note_ko": "「辛い」는 맵다. 짜다는 「しょっぱい」",
+    "ruby": "{辛|から}くしないでください。"
+  },
+  {
+    "id": "e242",
+    "situation_ko": "식당에서 계산을 따로 하고 싶을 때",
+    "expression_jp": "別々でお願いします。",
+    "register": "polite",
+    "translation_ko": "따로 계산해 주세요.",
+    "note_ko": "일본에서는 더치페이를 「わりかん」이라고 해요",
+    "ruby": "{別々|べつべつ}でお{願|ねが}いします。"
+  }
+]
