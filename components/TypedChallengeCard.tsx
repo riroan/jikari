@@ -34,6 +34,8 @@ export interface TypedChallengeCardProps {
   meaningKo?: string;
   /** 틀린 입력이 다른 활용형이면 그 이름(「て형」) — 무엇을 헷갈렸는지 짚어 준다. */
   identifyWrong?: (input: string) => string | null;
+  /** 틀렸을 때 보여 줄 만드는 법 한 줄(「る를 떼고 + て」). */
+  rule?: string;
   onResolved: (wasCorrect: boolean) => void;
 }
 
@@ -49,6 +51,7 @@ export function TypedChallengeCard({
   groupLabelJp,
   meaningKo,
   identifyWrong,
+  rule,
   onResolved,
 }: TypedChallengeCardProps) {
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
@@ -240,6 +243,12 @@ export function TypedChallengeCard({
                 {groupLabelJp} · {formLabelJp} ─
               </span>
             </div>
+            {rule && (
+              <div className="text-caption text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
+                <span className="text-[color:var(--fg-faint)]">만드는 법 · </span>
+                <MixedScript text={rule} />
+              </div>
+            )}
             <div className="self-end mt-2 flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
             <button
@@ -298,5 +307,20 @@ export function TypedChallengeCard({
           </div>
         )}
     </div>
+  );
+}
+
+/** 한국어와 가나·한자가 섞인 줄 — 일본어 부분만 Noto Sans JP로. */
+function MixedScript({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/([\u3040-\u30ff\u4e00-\u9fff〜]+)/).map((part, i) =>
+        i % 2 === 1 ? (
+          <span key={i} lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>{part}</span>
+        ) : (
+          part
+        ),
+      )}
+    </>
   );
 }

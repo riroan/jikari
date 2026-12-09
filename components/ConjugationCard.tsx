@@ -11,6 +11,7 @@ import {
   GROUP_LABELS_KO,
 } from "@/lib/conjugation";
 import { ALL_CONJUGATION_FORMS, type ConjugationForm, type VerbGroup, type VocabCard } from "@/lib/types";
+import { verbRule } from "@/lib/conjugation-rule";
 import { identifyForm, isDictionaryForm } from "@/lib/identify-form";
 
 export interface ConjugationCardProps {
@@ -60,6 +61,7 @@ export function ConjugationCard({
         const f = identifyForm(input, ALL_CONJUGATION_FORMS, (x) => conjugateAll(verb.word, verb.reading, verb.verbGroup, x), form);
         return f ? FORM_LABELS_KO[f] : null;
       }}
+      rule={verbRule(verb.word, verb.reading, verb.verbGroup, form)}
       onResolved={onResolved}
     />
   );

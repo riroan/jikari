@@ -11,6 +11,7 @@ import {
   conjugateAdjAll,
 } from "@/lib/adjective";
 import { ADJ_FORMS_FOR, type AdjectiveForm, type AdjGroup, type VocabCard } from "@/lib/types";
+import { adjRule } from "@/lib/conjugation-rule";
 import { identifyForm, isDictionaryForm } from "@/lib/identify-form";
 
 export interface AdjectiveCardProps {
@@ -56,6 +57,7 @@ export function AdjectiveCard({ adj, form, onResolved }: AdjectiveCardProps) {
         const f = identifyForm(input, ADJ_FORMS_FOR[adj.adjGroup], (x) => conjugateAdjAll(adj.word, adj.reading, adj.adjGroup, x), form);
         return f ? ADJ_FORM_LABELS_KO[f] : null;
       }}
+      rule={adjRule(adj.word, adj.adjGroup, form)}
       onResolved={onResolved}
     />
   );
