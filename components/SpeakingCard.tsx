@@ -185,9 +185,11 @@ export function SpeakingCard({
         <p data-testid="speak-meaning" className="text-h2 leading-snug font-medium" style={{ fontFamily: "var(--font-kr-sans)", color: "var(--fg)" }}>
           {card.translation_ko}
         </p>
-        <p className="text-small text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
-          {card.situation_ko}
-        </p>
+        {card.situation_ko && (
+          <p className="text-small text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
+            {card.situation_ko}
+          </p>
+        )}
       </div>
 
       {phase !== "revealed" && (

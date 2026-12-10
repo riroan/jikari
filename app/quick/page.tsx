@@ -11,9 +11,10 @@ import { useCardsStore } from "@/lib/cards-store";
 import { useStore } from "@/lib/store";
 import { weightedShuffleIds } from "@/lib/deck";
 import { dictationReading } from "@/lib/dictation";
-import { takeSlow } from "@/lib/srs";
+import { cardKey, takeSlow } from "@/lib/srs";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
+import type { ExpressionCard } from "@/lib/types";
 
 /**
  * 순발력 말하기(瞬発) — 한국어 상황을 보고 제한 시간 안에 일본어로 말한다.
@@ -26,7 +27,10 @@ const MAX_READING = 24;
 const SURVIVAL_EXISTING = new Set(["e014", "e032", "e033", "e034", "e035", "e048", "e078", "e079", "e080"]);
 const isSurvival = (id: string) => id.startsWith("sv") || SURVIVAL_EXISTING.has(id);
 
-type DeckKind = "survival" | "all";
+type DeckKind = "survival" | "all" | "words";
+
+/** 단어 말하기: 뜻을 보고 단어 하나를 꺼내는 데는 표현보다 짧은 시간. */
+const WORD_SECONDS = 5;
 
 export default function QuickPage() {
   return (
@@ -37,8 +41,72 @@ export default function QuickPage() {
 }
 
 function KindSwitch() {
-  const kind: DeckKind = useSearchParams().get("set") === "all" ? "all" : "survival";
+  const set = useSearchParams().get("set");
+  const kind: DeckKind = set === "all" ? "all" : set === "words" ? "words" : "survival";
+  if (kind === "words") return <QuickWords />;
   return <Quick key={kind} kind={kind} />;
+}
+
+/**
+ * 단어 말하기 — 한국어 뜻을 보고 제한 시간 안에 일본어 단어를 말한다.
+ * 알아보는 단어를 입으로 꺼내는 연습이라 한 번이라도 공부한 N5·N4 단어만, 단어 SRS(mode "vocab")에 쌓는다.
+ */
+function QuickWords() {
+  const mounted = useIsClient();
+  const vocabIds = useCardsStore((s) => s.vocabIds);
+  const vocabById = useCardsStore((s) => s.vocabById);
+  const getBox = useStore((s) => s.getBox);
+  const review = useStore((s) => s.review);
+  const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
+  const [index, setIndex] = useState(0);
+  const learningStates = useStore((s) => s.learningStates);
+  // 공부한 단어 목록이 같으면 같은 문자열 — 판 도중 복습 기록이 바뀌어도 덱을 다시 섞지 않는다.
+  const seenKey = vocabIds.filter((id) => (learningStates[cardKey("vocab", id)]?.lastReviewed ?? 0) > 0).join("\n");
+  const deck = useMemo(() => {
+    const seen = new Set(seenKey.split("\n"));
+    const ids = vocabIds.filter((id) => {
+      const v = vocabById.get(id);
+      return seen.has(id) && !!v && v.jlptLevel >= 4 && v.reading.length <= MAX_READING;
+    });
+    return weightedShuffleIds(ids, (id) => getBox("vocab", id), seed);
+  }, [vocabIds, vocabById, seenKey, seed, getBox]);
+  const run = useQuizRun(deck.length);
+  const shell = (children?: React.ReactNode) => <Shell active="words">{children}</Shell>;
+
+  if (!mounted) return shell();
+  if (deck.length === 0) return shell(<EmptyCardsState label="말할 단어가 아직 없어요." hint="단어를 먼저 공부하면 여기에 나와요" />);
+  if (run.summary)
+    return shell(<SessionSummary summary={run.summary} onRetry={run.retryMissed} onNext={run.next} />);
+
+  const v = vocabById.get(run.retryId ?? deck[index % deck.length]);
+  if (!v) return shell();
+  // SpeakingCard는 표현 카드 모양을 받는다 — 단어를 그 모양으로 옮긴다.
+  const card: ExpressionCard = {
+    id: v.id,
+    situation_ko: "",
+    expression_jp: v.word,
+    ruby: v.ruby,
+    register: "polite",
+    translation_ko: v.koreanMeanings.join(", "),
+  };
+  return shell(
+    <SpeakingCard
+      key={`${v.id}:${index}`}
+      card={card}
+      reading={v.reading}
+      timeLimit={WORD_SECONDS}
+      onResolved={(ok) => {
+        if (!run.retrying) {
+          takeSlow();
+          review("vocab", v.id, ok, "typed");
+          recordQuizResult("vocab", ok);
+        }
+        run.record(v.id, ok, v.word, v.koreanMeanings[0] ?? "", v.reading);
+        if (!run.retrying) setIndex((i) => i + 1);
+      }}
+    />,
+  );
 }
 
 function Quick({ kind }: { kind: DeckKind }) {
@@ -100,6 +168,7 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
             [
               ["survival", "/quick", "생존 표현"],
               ["all", "/quick?set=all", "전체 표현"],
+              ["words", "/quick?set=words", "단어"],
             ] as const
           ).map(([kind, href, label]) => (
             <Link
