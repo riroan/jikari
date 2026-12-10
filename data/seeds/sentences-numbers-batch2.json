@@ -1,0 +1,520 @@
+[
+  {
+    "id": "snum01",
+    "sentence": "エレベーターで＿＿＿階に行きます。",
+    "sentenceRuby": "エレベーターで＿＿＿{階|かい}に{行|い}きます。",
+    "blank": "四",
+    "blankRuby": "{四|よん}",
+    "distractors": [
+      "六",
+      "七",
+      "九"
+    ],
+    "translation": "엘리베이터로 4층에 갑니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum02",
+    "sentence": "この映画は＿＿＿時に始まります。",
+    "sentenceRuby": "この{映画|えいが}は＿＿＿{時|じ}に{始|はじ}まります。",
+    "blank": "六",
+    "blankRuby": "{六|ろく}",
+    "distractors": [
+      "四",
+      "八",
+      "千"
+    ],
+    "translation": "이 영화는 6시에 시작합니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum03",
+    "sentence": "ラッキーナンバーは＿＿＿です。",
+    "sentenceRuby": "ラッキーナンバーは＿＿＿です。",
+    "blank": "七",
+    "blankRuby": "{七|なな}",
+    "distractors": [
+      "四",
+      "九",
+      "六"
+    ],
+    "translation": "행운의 숫자는 7입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum04",
+    "sentence": "＿＿＿時に駅で会いましょう。",
+    "sentenceRuby": "＿＿＿{時|じ}に{駅|えき}で{会|あ}いましょう。",
+    "blank": "八",
+    "blankRuby": "{八|はち}",
+    "distractors": [
+      "七",
+      "千",
+      "百"
+    ],
+    "translation": "8시에 역에서 만납시다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum05",
+    "sentence": "答えは＿＿＿です。",
+    "sentenceRuby": "{答|こた}えは＿＿＿です。",
+    "blank": "九",
+    "blankRuby": "{九|きゅう}",
+    "distractors": [
+      "六",
+      "八",
+      "四"
+    ],
+    "translation": "답은 9입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum06",
+    "sentence": "このパンは＿＿＿円もします。",
+    "sentenceRuby": "このパンは＿＿＿{円|えん}もします。",
+    "blank": "千",
+    "blankRuby": "{千|せん}",
+    "distractors": [
+      "百",
+      "一万",
+      "八千"
+    ],
+    "translation": "이 빵은 천 엔이나 합니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum07",
+    "sentence": "このくつは＿＿＿円でした。",
+    "sentenceRuby": "このくつは＿＿＿{円|えん}でした。",
+    "blank": "八千",
+    "blankRuby": "{八千|はっせん}",
+    "distractors": [
+      "三千",
+      "八百",
+      "千"
+    ],
+    "translation": "이 구두는 8천 엔이었습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum08",
+    "sentence": "会場には＿＿＿人が集まった。",
+    "sentenceRuby": "{会場|かいじょう}には＿＿＿{人|にん}が{集|あつ}まった。",
+    "blank": "一万",
+    "blankRuby": "{一万|いちまん}",
+    "distractors": [
+      "三千",
+      "百",
+      "八千"
+    ],
+    "translation": "행사장에는 만 명이 모였다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum09",
+    "sentence": "＿＿＿で払ってもいいですか。",
+    "sentenceRuby": "＿＿＿で{払|はら}ってもいいですか。",
+    "blank": "一万円",
+    "blankRuby": "{一万円|いちまんえん}",
+    "distractors": [
+      "千円",
+      "百円",
+      "半額"
+    ],
+    "translation": "만 엔(짜리)으로 내도 될까요?",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum10",
+    "sentence": "これは＿＿＿ですか。",
+    "sentenceRuby": "これは＿＿＿ですか。",
+    "blank": "何円",
+    "blankRuby": "{何円|なんえん}",
+    "distractors": [
+      "何本",
+      "何歳",
+      "何階"
+    ],
+    "translation": "이건 몇 엔이에요?",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum11",
+    "sentence": "駅まで歩いて＿＿＿かかりますか。",
+    "sentenceRuby": "{駅|えき}まで{歩|ある}いて＿＿＿かかりますか。",
+    "blank": "何分",
+    "blankRuby": "{何分|なんぷん}",
+    "distractors": [
+      "何円",
+      "何度",
+      "何人"
+    ],
+    "translation": "역까지 걸어서 몇 분 걸려요?",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum12",
+    "sentence": "あと＿＿＿だけ待ってください。",
+    "sentenceRuby": "あと＿＿＿だけ{待|ま}ってください。",
+    "blank": "一分",
+    "blankRuby": "{一分|いっぷん}",
+    "distractors": [
+      "一回",
+      "一本",
+      "一枚"
+    ],
+    "translation": "1분만 더 기다려 주세요",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum13",
+    "sentence": "お湯を入れて＿＿＿待ちます。",
+    "sentenceRuby": "お{湯|ゆ}を{入|い}れて＿＿＿{待|ま}ちます。",
+    "blank": "三分",
+    "blankRuby": "{三分|さんぷん}",
+    "distractors": [
+      "三回",
+      "三本",
+      "三階"
+    ],
+    "translation": "뜨거운 물을 붓고 3분 기다립니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum14",
+    "sentence": "次の電車は＿＿＿後に来ます。",
+    "sentenceRuby": "{次|つぎ}の{電車|でんしゃ}は＿＿＿{後|ご}に{来|き}ます。",
+    "blank": "四分",
+    "blankRuby": "{四分|よんぷん}",
+    "distractors": [
+      "四人",
+      "四日",
+      "四つ"
+    ],
+    "translation": "다음 전철은 4분 뒤에 옵니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum15",
+    "sentence": "家から駅まで自転車で＿＿＿です。",
+    "sentenceRuby": "{家|いえ}から{駅|えき}まで{自転車|じてんしゃ}で＿＿＿です。",
+    "blank": "六分",
+    "blankRuby": "{六分|ろっぷん}",
+    "distractors": [
+      "六日",
+      "六本",
+      "六匹"
+    ],
+    "translation": "집에서 역까지 자전거로 6분입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum16",
+    "sentence": "この卵は＿＿＿ゆでました。",
+    "sentenceRuby": "この{卵|たまご}は＿＿＿ゆでました。",
+    "blank": "八分",
+    "blankRuby": "{八分|はっぷん}",
+    "distractors": [
+      "八日",
+      "八本",
+      "八冊"
+    ],
+    "translation": "이 달걀은 8분 삶았습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum17",
+    "sentence": "会議は三時＿＿＿からです。",
+    "sentenceRuby": "{会議|かいぎ}は{三時|さんじ}＿＿＿からです。",
+    "blank": "半",
+    "blankRuby": "{半|はん}",
+    "distractors": [
+      "半分",
+      "半額",
+      "一分"
+    ],
+    "translation": "회의는 3시 반부터입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum18",
+    "sentence": "＿＿＿になると、毎日暑いです。",
+    "sentenceRuby": "＿＿＿になると、{毎日|まいにち}{暑|あつ}いです。",
+    "blank": "七月",
+    "blankRuby": "{七月|しちがつ}",
+    "distractors": [
+      "四月",
+      "七日",
+      "九日"
+    ],
+    "translation": "7월이 되면 매일 덥습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum19",
+    "sentence": "日本の学校は＿＿＿に二学期が始まります。",
+    "sentenceRuby": "{日本|にほん}の{学校|がっこう}は＿＿＿に{二学期|にがっき}が{始|はじ}まります。",
+    "blank": "九月",
+    "blankRuby": "{九月|くがつ}",
+    "distractors": [
+      "四月",
+      "九日",
+      "七日"
+    ],
+    "translation": "일본 학교는 9월에 2학기가 시작됩니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum20",
+    "sentence": "旅行は＿＿＿間でした。",
+    "sentenceRuby": "{旅行|りょこう}は＿＿＿{間|かん}でした。",
+    "blank": "四日",
+    "blankRuby": "{四日|よっか}",
+    "distractors": [
+      "四人",
+      "四分",
+      "四つ"
+    ],
+    "translation": "여행은 나흘간이었습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum21",
+    "sentence": "今日は三月＿＿＿です。",
+    "sentenceRuby": "{今日|きょう}は{三月|さんがつ}＿＿＿です。",
+    "blank": "六日",
+    "blankRuby": "{六日|むいか}",
+    "distractors": [
+      "六分",
+      "六つ",
+      "六本"
+    ],
+    "translation": "오늘은 3월 6일입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum22",
+    "sentence": "誕生日は五月＿＿＿です。",
+    "sentenceRuby": "{誕生日|たんじょうび}は{五月|ごがつ}＿＿＿です。",
+    "blank": "八日",
+    "blankRuby": "{八日|ようか}",
+    "distractors": [
+      "八分",
+      "八つ",
+      "八歳"
+    ],
+    "translation": "생일은 5월 8일입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum23",
+    "sentence": "りんごを＿＿＿ください。",
+    "sentenceRuby": "りんごを＿＿＿ください。",
+    "blank": "四つ",
+    "blankRuby": "{四つ|よっつ}",
+    "distractors": [
+      "四人",
+      "四日",
+      "四分"
+    ],
+    "translation": "사과를 네 개 주세요",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum24",
+    "sentence": "箱の中にケーキが＿＿＿あります。",
+    "sentenceRuby": "{箱|はこ}の{中|なか}にケーキが＿＿＿あります。",
+    "blank": "六つ",
+    "blankRuby": "{六つ|むっつ}",
+    "distractors": [
+      "六人",
+      "六日",
+      "六分"
+    ],
+    "translation": "상자 안에 케이크가 여섯 개 있습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum25",
+    "sentence": "この町には公園が＿＿＿あります。",
+    "sentenceRuby": "この{町|まち}には{公園|こうえん}が＿＿＿あります。",
+    "blank": "七つ",
+    "blankRuby": "{七つ|ななつ}",
+    "distractors": [
+      "七日",
+      "七時",
+      "七月"
+    ],
+    "translation": "이 동네에는 공원이 일곱 개 있습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum26",
+    "sentence": "おにぎりを＿＿＿も作った。",
+    "sentenceRuby": "おにぎりを＿＿＿も{作|つく}った。",
+    "blank": "八つ",
+    "blankRuby": "{八つ|やっつ}",
+    "distractors": [
+      "八日",
+      "八冊",
+      "八分"
+    ],
+    "translation": "주먹밥을 여덟 개나 만들었다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum27",
+    "sentence": "質問が＿＿＿あります。",
+    "sentenceRuby": "{質問|しつもん}が＿＿＿あります。",
+    "blank": "九つ",
+    "blankRuby": "{九つ|ここのつ}",
+    "distractors": [
+      "九日",
+      "九時",
+      "九月"
+    ],
+    "translation": "질문이 아홉 개 있습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum28",
+    "sentence": "ビールを＿＿＿お願いします。",
+    "sentenceRuby": "ビールを＿＿＿お{願|ねが}いします。",
+    "blank": "二本",
+    "blankRuby": "{二本|にほん}",
+    "distractors": [
+      "二人",
+      "二日",
+      "二階"
+    ],
+    "translation": "맥주 두 병 부탁합니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum29",
+    "sentence": "鉛筆を＿＿＿買いました。",
+    "sentenceRuby": "{鉛筆|えんぴつ}を＿＿＿{買|か}いました。",
+    "blank": "六本",
+    "blankRuby": "{六本|ろっぽん}",
+    "distractors": [
+      "六匹",
+      "六日",
+      "六つ"
+    ],
+    "translation": "연필을 여섯 자루 샀습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum30",
+    "sentence": "かさ立てにかさが＿＿＿入っている。",
+    "sentenceRuby": "かさ{立|た}てにかさが＿＿＿{入|はい}っている。",
+    "blank": "八本",
+    "blankRuby": "{八本|はっぽん}",
+    "distractors": [
+      "八冊",
+      "八日",
+      "八つ"
+    ],
+    "translation": "우산꽂이에 우산이 여덟 개 꽂혀 있다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum31",
+    "sentence": "うちは＿＿＿家族です。",
+    "sentenceRuby": "うちは＿＿＿{家族|かぞく}です。",
+    "blank": "四人",
+    "blankRuby": "{四人|よにん}",
+    "distractors": [
+      "四つ",
+      "四日",
+      "四時"
+    ],
+    "translation": "우리 집은 네 식구입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum32",
+    "sentence": "うちの猫が子猫を＿＿＿産んだ。",
+    "sentenceRuby": "うちの{猫|ねこ}が{子猫|こねこ}を＿＿＿{産|う}んだ。",
+    "blank": "六匹",
+    "blankRuby": "{六匹|ろっぴき}",
+    "distractors": [
+      "六本",
+      "六人",
+      "六つ"
+    ],
+    "translation": "우리 고양이가 새끼 고양이를 여섯 마리 낳았다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum33",
+    "sentence": "もう＿＿＿言ってください。",
+    "sentenceRuby": "もう＿＿＿{言|い}ってください。",
+    "blank": "一回",
+    "blankRuby": "{一回|いっかい}",
+    "distractors": [
+      "一分",
+      "一枚",
+      "一台"
+    ],
+    "translation": "한 번 더 말해 주세요",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum34",
+    "sentence": "弟は私より＿＿＿下です。",
+    "sentenceRuby": "{弟|おとうと}は{私|わたし}より＿＿＿{下|した}です。",
+    "blank": "一歳",
+    "blankRuby": "{一歳|いっさい}",
+    "distractors": [
+      "一階",
+      "一個",
+      "一冊"
+    ],
+    "translation": "남동생은 저보다 한 살 아래입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum35",
+    "sentence": "お子さんは＿＿＿ですか。",
+    "sentenceRuby": "お{子|こ}さんは＿＿＿ですか。",
+    "blank": "何歳",
+    "blankRuby": "{何歳|なんさい}",
+    "distractors": [
+      "何階",
+      "何本",
+      "何円"
+    ],
+    "translation": "자제분은 몇 살이에요?",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum36",
+    "sentence": "受付は＿＿＿にあります。",
+    "sentenceRuby": "{受付|うけつけ}は＿＿＿にあります。",
+    "blank": "一階",
+    "blankRuby": "{一階|いっかい}",
+    "distractors": [
+      "一歳",
+      "一個",
+      "一杯"
+    ],
+    "translation": "접수처는 1층에 있습니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "snum37",
+    "sentence": "トイレは＿＿＿ですか。",
+    "sentenceRuby": "トイレは＿＿＿ですか。",
+    "blank": "何階",
+    "blankRuby": "{何階|なんがい}",
+    "distractors": [
+      "何歳",
+      "何本",
+      "何人"
+    ],
+    "translation": "화장실은 몇 층이에요?",
+    "jlptLevel": 5
+  }
+]
