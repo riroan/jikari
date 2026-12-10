@@ -17,6 +17,7 @@ import { toSpeakable } from "../lib/tts";
 import { AUDIO_VOICE, audioKey } from "../lib/audio-key";
 import { MINIMAL_PAIRS } from "../lib/minimal-pairs";
 import { PHRASE_PACKS } from "../lib/phrase-packs";
+import { REPLY_PAIRS } from "../lib/reply-pairs";
 
 loadJikariEnv();
 
@@ -74,6 +75,7 @@ async function collect(conn: mysql.Connection): Promise<string[]> {
     add(pair.b.kana);
   }
   for (const pack of Object.values(PHRASE_PACKS)) for (const ph of pack.phrases) add(ph.jp);
+  for (const pair of REPLY_PAIRS) for (const a of pair.answers) add(a.jp); // 순발력 › 대답의 모범 대답
   add("ありがとう"); // 설정 › 말하기 속도 미리 듣기
   try {
     const [missing] = await conn.query<RowDataPacket[]>("SELECT text FROM audio_missing");
