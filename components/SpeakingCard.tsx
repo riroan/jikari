@@ -78,7 +78,7 @@ export function SpeakingCard({
       interchangeableWith(card.id).flatMap((id) => {
         const c = expressionById.get(id);
         const r = c && dictationReading(c.ruby ?? c.expression_jp);
-        return c && r ? [{ text: c.expression_jp, markup: c.ruby ?? c.expression_jp, reading: r, forms: acceptableForms(c.ruby ?? c.expression_jp) }] : [];
+        return c && r ? [{ text: c.expression_jp, markup: c.ruby ?? c.expression_jp, ko: c.translation_ko, reading: r, forms: acceptableForms(c.ruby ?? c.expression_jp) }] : [];
       }),
     [card.id, expressionById],
   );
@@ -297,19 +297,20 @@ export function SpeakingCard({
             </p>
           )}
           {others.some((o) => o.text !== altHit) && (
-            <div className="text-caption leading-loose text-[color:var(--fg-faint)]">
-              이렇게 말해도 돼요:{" "}
-              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {others
-                  .filter((o) => o.text !== altHit)
-                  .slice(0, 3)
-                  .map((o, i) => (
-                    <span key={o.text}>
-                      {i > 0 && " / "}
+            // 묶음은 "같은 상황에 통하는 말" — 뜻까지 같지는 않을 수 있어 뜻을 함께 보인다.
+            <div className="flex flex-col gap-0.5 text-caption leading-loose text-[color:var(--fg-faint)]">
+              <span>같은 상황에서 이런 말도 써요</span>
+              {others
+                .filter((o) => o.text !== altHit)
+                .slice(0, 3)
+                .map((o) => (
+                  <span key={o.text}>
+                    <span lang="ja" className="text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                       <RubyText text={o.markup} />
-                    </span>
-                  ))}
-              </span>
+                    </span>{" "}
+                    · {o.ko}
+                  </span>
+                ))}
             </div>
           )}
           {altHit && (

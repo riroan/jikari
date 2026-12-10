@@ -128,7 +128,7 @@ function RecognitionQuestion({ card }: { card: ExpressionCard }) {
 export function ExpressionBack({ card }: { card: ExpressionCard }) {
   const src = card.ruby ?? card.expression_jp;
   const expressionById = useCardsStore((s) => s.expressionById);
-  // 같은 상황에 그대로 통하는 다른 표현 (원어민 검수 묶음) — 한 상황에 말 하나만 외우지 않게.
+  // 같은 상황에 통하는 다른 표현 (원어민 검수 묶음, 뜻은 다를 수 있음) — 한 상황에 말 하나만 외우지 않게.
   const others = interchangeableWith(card.id)
     .map((id) => expressionById.get(id))
     .filter((e): e is ExpressionCard => !!e)
@@ -169,7 +169,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
       {others.length > 0 && (
         <div className="flex flex-col gap-1">
           <span className="text-tiny text-[color:var(--fg-faint)] tracking-label font-medium">
-            이렇게 말해도 돼요
+            같은 상황에서 이런 말도 써요
           </span>
           {others.map((e) => (
             <span key={e.id} className="text-caption text-[color:var(--fg-soft)] leading-relaxed">
