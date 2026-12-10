@@ -1190,3 +1190,71 @@ UPDATE sentence_cards
 UPDATE sentence_cards
   SET distractors = JSON_ARRAY('温度', '態度', '直接')
   WHERE id = 's1077';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('外国人', '外国語', '会話')
+  WHERE id = 's427';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('ラーメン', '食べ物', '肉')
+  WHERE id = 's439';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('ラーメン', '食べ物', '朝ご飯')
+  WHERE id = 's440';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('運転', '辞書', '自動車')
+  WHERE id = 's443';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('高校生', '中学生', '小学生')
+  WHERE id = 's444';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('外国人', '中学生', '町')
+  WHERE id = 's448';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('耳', '口', '足')
+  WHERE id = 's462';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('目', '足', '口')
+  WHERE id = 's463';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('飲み物', '紅茶', 'お水')
+  WHERE id = 's465';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('外国', '外国語', '自動車')
+  WHERE id = 's466';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('止めた', '決まった', '閉まった')
+  WHERE id = 's357';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('落として', '拾って', '買って')
+  WHERE id = 's360';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('故障', '準備', '名刺')
+  WHERE id = 's367';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('簡単で', '親切で', '丈夫で')
+  WHERE id = 's373';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('明るく', '広く', '丸く')
+  WHERE id = 's374';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('悪く', '深く', '暗く')
+  WHERE id = 's375';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('運転', '事故', '地震')
+  WHERE id = 's308';
