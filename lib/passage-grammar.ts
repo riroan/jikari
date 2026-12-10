@@ -111,6 +111,14 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd109: ["pattern-te-irai", "pattern-koto-wa-kedo", "pattern-te-hajimete", "pattern-to-iu-meishi"],
   rd110: ["pattern-sasete-morau", "pattern-ku-mieru", "pattern-te-miseru"],
   rd111: ["pattern-ni-chigai-nai", "pattern-adv-ku-ni", "pattern-sa-meishi"],
+  rd112: ["pattern-kara-made", "pattern-ku-naru", "pattern-te-kudasai"],
+  rd113: ["pattern-ga-hoshii", "pattern-kara-reason", "pattern-te-renketsu", "pattern-kedo-ga-contrast"],
+  rd114: ["pattern-conj-dakara", "pattern-goro-gurai"],
+  rd115: ["pattern-te-iru", "pattern-te-renketsu", "pattern-ni-iku", "pattern-tai"],
+  rd116: ["pattern-conj-jaa"],
+  rd117: ["pattern-tai", "pattern-te-kudasai", "pattern-goro-gurai"],
+  rd118: ["pattern-casual-ou", "pattern-casual-nai-invite", "pattern-kara-reason", "pattern-ni-iku"],
+  rd119: ["pattern-mashou-ka", "pattern-tai", "pattern-conj-jaa"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
