@@ -56,6 +56,8 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd56: ["pattern-naosu", "pattern-au", "pattern-casual-ou"],
   rd57: ["pattern-casual-to-ii", "pattern-casual-te-kurenai", "pattern-casual-mon", "pattern-casual-ba-suggest"],
   rd58: ["pattern-ku-suru", "pattern-de-ii", "pattern-te-iku-kuru", "pattern-nagara"],
+  rd60: ["pattern-naka-de-ichiban", "pattern-dochira", "pattern-dake-de-naku", "pattern-ni-yoru-to"],
+  rd61: ["pattern-dochira", "pattern-to-onaji", "pattern-ni-suru-choice", "pattern-te-morau"],
   rd59: ["pattern-koto-ni-naru", "pattern-casual-te-kurenai", "pattern-te-morau"],
 };
 
