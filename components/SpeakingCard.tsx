@@ -6,6 +6,7 @@ import { useCardsStore } from "@/lib/cards-store";
 import { dictationReading } from "@/lib/dictation";
 import { interchangeableWith } from "@/lib/expression-interchangeable";
 import { RubyText } from "./Furigana";
+import { JpNote } from "./JpNote";
 import { SpeakButton } from "./SpeakButton";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
 import type { ExpressionCard } from "@/lib/types";
@@ -288,6 +289,11 @@ export function SpeakingCard({
           >
             <RubyText text={card.ruby ?? card.expression_jp} />
           </div>
+          {card.note_ko && (
+            <p className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+              <JpNote text={card.note_ko} />
+            </p>
+          )}
           {others.some((o) => o.text !== altHit) && (
             <div className="text-caption text-[color:var(--fg-faint)]">
               이렇게 말해도 돼요:{" "}

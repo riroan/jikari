@@ -99,3 +99,11 @@ describe("SpeakingCard — 대안 표현 안내", () => {
     expect(screen.getByText("もう一度お願いします。")).toBeDefined();
   });
 });
+
+describe("SpeakingCard — 사용 노트", () => {
+  it("정답 공개 화면에 표현의 사용 노트를 보여 준다", () => {
+    render(<SpeakingCard card={{ ...card, note_ko: "회화에서 자연스러운 말이에요" }} reading="ちょっとまってください" onResolved={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "건너뛰기" }));
+    expect(screen.getByText("회화에서 자연스러운 말이에요")).toBeDefined();
+  });
+});
