@@ -32,4 +32,6 @@ export const REPLY_PAIRS: readonly ReplyPair[] = [
   { staffId: "e094", answers: [{ jp: "{一人|ひとり}です。", ko: "한 명이에요" }, { jp: "{二人|ふたり}です。", ko: "두 명이에요" }] },
   { staffId: "e097", answers: [{ jp: "ください。", ko: "주세요" }, NO_THANKS] },
   { staffId: "e098", answers: [{ jp: "カードでお{願|ねが}いします。", ko: "카드로 할게요" }, { jp: "{現金|げんきん}でお{願|ねが}いします。", ko: "현금으로 할게요" }] },
+  { staffId: "e247", answers: [{ jp: "どのくらい{待|ま}ちますか。", ko: "얼마나 기다려요?" }, { jp: "じゃあ、また{来|き}ます。", ko: "그럼 다음에 올게요" }] },
+  { staffId: "e096", answers: [{ jp: "ごちそうさまでした。", ko: "잘 먹었습니다 (식당에서 나갈 때)" }, { jp: "どうも。", ko: "고마워요" }] },
 ];
