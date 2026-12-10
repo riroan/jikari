@@ -6,6 +6,8 @@ const noOverflow = (page: Page) =>
   page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
 
 test("/review draws every due subject, answers update their boxes, no overflow at 393", async ({ page }) => {
+  // 일부러 틀리게 답하므로 판 안 재질문(↻ 아까 틀린 문제)이 끼면 「N / 9」 진행 표시가 밀린다 — 이 테스트에선 끈다.
+  await page.addInitScript(() => localStorage.setItem("jikari-relearn", "off"));
   const states: Record<string, unknown> = {};
   let saved: Record<string, { lastReviewed: number }> = {};
   await page.route("**/api/progress", async (r) => {
