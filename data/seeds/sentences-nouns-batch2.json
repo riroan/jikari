@@ -5,9 +5,9 @@
     "sentenceRuby": "{二人|ふたり}が{付|つ}き{合|あ}っているという＿＿＿を{聞|き}いた。",
     "blank": "うわさ",
     "distractors": [
-      "天井",
-      "食器",
-      "蛇口"
+      "悪口",
+      "文句",
+      "物語"
     ],
     "translation": "두 사람이 사귄다는 소문을 들었다",
     "jlptLevel": 3
@@ -19,9 +19,9 @@
     "blank": "運",
     "blankRuby": "{運|うん}",
     "distractors": [
-      "幅",
-      "泥",
-      "布"
+      "仲",
+      "腕",
+      "具合"
     ],
     "translation": "복권에 당첨되다니 정말 운이 좋네",
     "jlptLevel": 3
@@ -33,9 +33,9 @@
     "blank": "お祝い",
     "blankRuby": "お{祝|いわ}い",
     "distractors": [
-      "悪口",
-      "目印",
-      "天井"
+      "お礼",
+      "招待",
+      "準備"
     ],
     "translation": "친구 결혼 축하 선물로 시계를 줬다",
     "jlptLevel": 3
@@ -47,9 +47,9 @@
     "blank": "お礼",
     "blankRuby": "お{礼|れい}",
     "distractors": [
-      "天井",
-      "蛇口",
-      "夕日"
+      "お祝い",
+      "返事",
+      "記念"
     ],
     "translation": "도와준 사람에게 감사 인사를 했다",
     "jlptLevel": 4
@@ -61,9 +61,9 @@
     "blank": "温度",
     "blankRuby": "{温度|おんど}",
     "distractors": [
-      "夕日",
-      "茶わん",
-      "手首"
+      "天井",
+      "家賃",
+      "人気"
     ],
     "translation": "방 온도가 높아서 에어컨을 켰다",
     "jlptLevel": 3
@@ -75,9 +75,9 @@
     "blank": "会計",
     "blankRuby": "{会計|かいけい}",
     "distractors": [
-      "天井",
-      "虹",
-      "ほお"
+      "注文",
+      "試着",
+      "返品"
     ],
     "translation": "식사가 끝나서 계산대에서 계산을 했다",
     "jlptLevel": 3
@@ -89,9 +89,9 @@
     "blank": "顔色",
     "blankRuby": "{顔色|かおいろ}",
     "distractors": [
-      "天井",
-      "茶わん",
-      "蛇口"
+      "笑顔",
+      "性格",
+      "姿"
     ],
     "translation": "괜찮아? 안색이 안 좋아",
     "jlptLevel": 3
@@ -103,9 +103,9 @@
     "blank": "係",
     "blankRuby": "{係|かかり}",
     "distractors": [
-      "虹",
-      "泥",
-      "豆"
+      "社長",
+      "課長",
+      "大家"
     ],
     "translation": "접수 담당자에게 물어봐 주세요",
     "jlptLevel": 3
@@ -117,9 +117,9 @@
     "blank": "影",
     "blankRuby": "{影|かげ}",
     "distractors": [
-      "茶わん",
-      "ほお",
-      "豆"
+      "光",
+      "昼間",
+      "夕日"
     ],
     "translation": "저녁이 되면 그림자가 길어진다",
     "jlptLevel": 3
@@ -131,9 +131,9 @@
     "blank": "数",
     "blankRuby": "{数|かず}",
     "distractors": [
-      "癖",
-      "影",
-      "印"
+      "量",
+      "名前",
+      "順番"
     ],
     "translation": "참가하는 사람 수를 세어 주세요",
     "jlptLevel": 4
@@ -145,9 +145,9 @@
     "blank": "記念",
     "blankRuby": "{記念|きねん}",
     "distractors": [
-      "ほお",
-      "泥",
-      "蛇口"
+      "お祝い",
+      "お土産",
+      "予定"
     ],
     "translation": "여행 기념으로 다 같이 사진을 찍었다",
     "jlptLevel": 3
@@ -159,9 +159,9 @@
     "blank": "曲",
     "blankRuby": "{曲|きょく}",
     "distractors": [
-      "蛇口",
-      "茶わん",
-      "手首"
+      "絵",
+      "写真",
+      "漫画"
     ],
     "translation": "이 곡을 들으면 힘이 난다",
     "jlptLevel": 3
@@ -173,9 +173,9 @@
     "blank": "癖",
     "blankRuby": "{癖|くせ}",
     "distractors": [
-      "天井",
-      "虹",
-      "夕日"
+      "趣味",
+      "故障",
+      "用事"
     ],
     "translation": "손톱을 물어뜯는 버릇이 좀처럼 안 고쳐진다",
     "jlptLevel": 2
@@ -187,9 +187,9 @@
     "blank": "酒",
     "blankRuby": "{酒|さけ}",
     "distractors": [
-      "泥",
-      "幅",
-      "布"
+      "湯",
+      "米",
+      "皿"
     ],
     "translation": "술을 너무 많이 마셔서 머리가 아프다",
     "jlptLevel": 4
@@ -201,9 +201,9 @@
     "blank": "蛇口",
     "blankRuby": "{蛇口|じゃぐち}",
     "distractors": [
-      "天井",
-      "夕日",
-      "豆"
+      "鍵",
+      "手首",
+      "冷蔵庫"
     ],
     "translation": "물이 안 나와서 수도꼭지를 돌려 봤다",
     "jlptLevel": 2
@@ -215,9 +215,9 @@
     "blank": "主婦",
     "blankRuby": "{主婦|しゅふ}",
     "distractors": [
-      "天井",
-      "食器",
-      "泥"
+      "主人",
+      "夫婦",
+      "独身"
     ],
     "translation": "엄마는 일을 그만두고 주부가 되었다",
     "jlptLevel": 3
@@ -229,9 +229,9 @@
     "blank": "正月",
     "blankRuby": "{正月|しょうがつ}",
     "distractors": [
-      "天井",
-      "手首",
-      "ほお"
+      "風呂",
+      "客",
+      "湯"
     ],
     "translation": "설에는 가족이 다 같이 모인다",
     "jlptLevel": 4
@@ -243,9 +243,9 @@
     "blank": "食器",
     "blankRuby": "{食器|しょっき}",
     "distractors": [
-      "天井",
-      "虹",
-      "夕日"
+      "食品",
+      "食事",
+      "食堂"
     ],
     "translation": "밥을 먹고 나서 그릇을 씻었다",
     "jlptLevel": 3
@@ -257,9 +257,9 @@
     "blank": "印",
     "blankRuby": "{印|しるし}",
     "distractors": [
-      "虹",
-      "夕日",
-      "天井"
+      "名前",
+      "傷",
+      "電気"
     ],
     "translation": "중요한 곳에 빨간 펜으로 표시를 했다",
     "jlptLevel": 3
@@ -271,9 +271,9 @@
     "blank": "隙間",
     "blankRuby": "{隙間|すきま}",
     "distractors": [
-      "手首",
-      "ほお",
-      "豆"
+      "鍵",
+      "柱",
+      "番号"
     ],
     "translation": "문틈으로 찬 바람이 들어온다",
     "jlptLevel": 2
@@ -285,9 +285,9 @@
     "blank": "旅",
     "blankRuby": "{旅|たび}",
     "distractors": [
-      "泥",
-      "布",
-      "ほお"
+      "旅館",
+      "宿泊",
+      "遠足"
     ],
     "translation": "혼자 여행을 떠나는 걸 좋아한다",
     "jlptLevel": 3
@@ -299,9 +299,9 @@
     "blank": "知恵",
     "blankRuby": "{知恵|ちえ}",
     "distractors": [
-      "天井",
-      "ほお",
-      "虹"
+      "知り合い",
+      "熱",
+      "汗"
     ],
     "translation": "다 같이 지혜를 모아서 문제를 해결했다",
     "jlptLevel": 2
@@ -313,9 +313,9 @@
     "blank": "茶わん",
     "blankRuby": "{茶|ちゃ}わん",
     "distractors": [
-      "天井",
-      "虹",
-      "手首"
+      "箸",
+      "鍋",
+      "缶"
     ],
     "translation": "밥을 밥공기에 펐다",
     "jlptLevel": 4
@@ -327,9 +327,9 @@
     "blank": "手首",
     "blankRuby": "{手首|てくび}",
     "distractors": [
-      "天井",
-      "虹",
-      "食器"
+      "手袋",
+      "手帳",
+      "手前"
     ],
     "translation": "테니스를 치다가 손목을 다쳤다",
     "jlptLevel": 3
@@ -341,9 +341,9 @@
     "blank": "手間",
     "blankRuby": "{手間|てま}",
     "distractors": [
-      "虹",
-      "ほお",
-      "天井"
+      "手伝い",
+      "手前",
+      "鍵"
     ],
     "translation": "이 요리는 손이 많이 가지만 맛있다",
     "jlptLevel": 2
@@ -355,9 +355,9 @@
     "blank": "天井",
     "blankRuby": "{天井|てんじょう}",
     "distractors": [
-      "ほお",
-      "泥",
-      "癖"
+      "床",
+      "棚",
+      "柱"
     ],
     "translation": "이 방은 천장이 높아서 넓어 보인다",
     "jlptLevel": 3
@@ -369,9 +369,9 @@
     "blank": "泥",
     "blankRuby": "{泥|どろ}",
     "distractors": [
-      "虹",
-      "天井",
-      "知恵"
+      "汗",
+      "粉",
+      "泡"
     ],
     "translation": "빗속에서 축구를 해서 신발이 진흙투성이가 됐다",
     "jlptLevel": 3
@@ -383,9 +383,9 @@
     "blank": "虹",
     "blankRuby": "{虹|にじ}",
     "distractors": [
-      "ほお",
-      "癖",
-      "手首"
+      "雷",
+      "嵐",
+      "波"
     ],
     "translation": "비가 그치고 하늘에 무지개가 떴다",
     "jlptLevel": 3
@@ -397,9 +397,9 @@
     "blank": "布",
     "blankRuby": "{布|ぬの}",
     "distractors": [
-      "泥",
-      "虹",
-      "天井"
+      "枕",
+      "布団",
+      "豆腐"
     ],
     "translation": "부드러운 천으로 안경을 닦았다",
     "jlptLevel": 3
@@ -411,9 +411,9 @@
     "blank": "肌",
     "blankRuby": "{肌|はだ}",
     "distractors": [
-      "天井",
-      "虹",
-      "食器"
+      "汗",
+      "熱",
+      "鼻水"
     ],
     "translation": "겨울에는 공기가 건조해서 피부가 까칠해진다",
     "jlptLevel": 3
@@ -425,9 +425,9 @@
     "blank": "幅",
     "blankRuby": "{幅|はば}",
     "distractors": [
-      "ほお",
-      "虹",
-      "茶わん"
+      "坂",
+      "量",
+      "数"
     ],
     "translation": "이 길은 폭이 좁으니까 조심해",
     "jlptLevel": 3
@@ -439,9 +439,9 @@
     "blank": "腹",
     "blankRuby": "{腹|はら}",
     "distractors": [
-      "ほお",
-      "虹",
-      "天井"
+      "胸",
+      "腰",
+      "背中"
     ],
     "translation": "아침부터 아무것도 안 먹어서 벌써 배가 고프다",
     "jlptLevel": 3
@@ -453,9 +453,9 @@
     "blank": "日当たり",
     "blankRuby": "{日|ひ}{当|あ}たり",
     "distractors": [
+      "家賃",
       "隙間",
-      "手首",
-      "悪口"
+      "湿気"
     ],
     "translation": "이 방은 햇볕이 잘 들어서 밝다",
     "jlptLevel": 2
@@ -467,9 +467,9 @@
     "blank": "一人暮らし",
     "blankRuby": "{一人|ひとり}{暮|ぐ}らし",
     "distractors": [
-      "天井",
-      "虹",
-      "ほお"
+      "卒業",
+      "入学",
+      "退院"
     ],
     "translation": "대학에 들어가고 나서 자취를 시작했다",
     "jlptLevel": 3
@@ -481,9 +481,9 @@
     "blank": "昼間",
     "blankRuby": "{昼間|ひるま}",
     "distractors": [
-      "天井",
-      "手首",
-      "食器"
+      "夜中",
+      "冬",
+      "昼寝"
     ],
     "translation": "낮에는 덥지만 밤에는 시원하다",
     "jlptLevel": 4
@@ -495,9 +495,9 @@
     "blank": "部分",
     "blankRuby": "{部分|ぶぶん}",
     "distractors": [
-      "ほお",
-      "蛇口",
-      "泥"
+      "部屋",
+      "部長",
+      "順番"
     ],
     "translation": "이 영화는 마지막 부분이 제일 재미있다",
     "jlptLevel": 3
@@ -508,9 +508,9 @@
     "sentenceRuby": "{寒|さむ}くて、{子|こ}どもの＿＿＿が{赤|あか}くなっていた。",
     "blank": "ほお",
     "distractors": [
-      "天井",
-      "蛇口",
-      "食器"
+      "歯",
+      "髪",
+      "骨"
     ],
     "translation": "추워서 아이 볼이 빨개져 있었다",
     "jlptLevel": 2
@@ -522,9 +522,9 @@
     "blank": "豆",
     "blankRuby": "{豆|まめ}",
     "distractors": [
-      "泥",
-      "天井",
-      "印"
+      "種",
+      "砂糖",
+      "粒"
     ],
     "translation": "아침밥으로 콩 수프를 먹었다",
     "jlptLevel": 3
@@ -536,9 +536,9 @@
     "blank": "味方",
     "blankRuby": "{味方|みかた}",
     "distractors": [
-      "天井",
-      "蛇口",
-      "泥"
+      "味",
+      "方向",
+      "反対"
     ],
     "translation": "무슨 일이 있어도 나는 네 편이야",
     "jlptLevel": 3
@@ -550,9 +550,9 @@
     "blank": "目印",
     "blankRuby": "{目印|めじるし}",
     "distractors": [
-      "ほお",
-      "泥",
-      "癖"
+      "矢印",
+      "目的",
+      "目薬"
     ],
     "translation": "역 앞의 큰 나무가 표시예요",
     "jlptLevel": 2
@@ -564,9 +564,9 @@
     "blank": "物語",
     "blankRuby": "{物語|ものがたり}",
     "distractors": [
-      "蛇口",
-      "ほお",
-      "天井"
+      "品物",
+      "歌",
+      "映画"
     ],
     "translation": "자기 전에 아이에게 이야기를 읽어 주었다",
     "jlptLevel": 3
@@ -578,9 +578,9 @@
     "blank": "湯",
     "blankRuby": "{湯|ゆ}",
     "distractors": [
-      "泥",
-      "幅",
-      "ほお"
+      "酒",
+      "皿",
+      "客"
     ],
     "translation": "목욕물이 딱 좋은 온도다",
     "jlptLevel": 4
@@ -592,9 +592,9 @@
     "blank": "夕日",
     "blankRuby": "{夕日|ゆうひ}",
     "distractors": [
-      "天井",
-      "手首",
-      "蛇口"
+      "夕方",
+      "夕飯",
+      "虹"
     ],
     "translation": "바다로 지는 석양이 정말 예뻤다",
     "jlptLevel": 3
@@ -606,9 +606,9 @@
     "blank": "夜中",
     "blankRuby": "{夜中|よなか}",
     "distractors": [
-      "天井",
-      "ほお",
-      "食器"
+      "夜更かし",
+      "真ん中",
+      "背中"
     ],
     "translation": "한밤중에 잠이 깨서 잠을 못 자게 됐다",
     "jlptLevel": 3
@@ -620,9 +620,9 @@
     "blank": "悪口",
     "blankRuby": "{悪口|わるぐち}",
     "distractors": [
-      "天井",
-      "虹",
-      "豆"
+      "お礼",
+      "お祝い",
+      "笑顔"
     ],
     "translation": "남의 험담을 하는 건 좋지 않다",
     "jlptLevel": 3
