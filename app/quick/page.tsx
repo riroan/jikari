@@ -79,8 +79,9 @@ function QuickReplies() {
       key={`${id}:${index}:${run.retrying}`}
       staff={staff}
       answers={pair.answers}
-      onResolved={(ok) => {
-        if (!run.retrying) earnPractice(`reply:${id}`, ok, false);
+      onResolved={(ok, heard) => {
+        // 말로 만드는 대답이라 직접 입력과 같게, 음성으로 확인되면 말하기 가산까지
+        if (!run.retrying) earnPractice(`reply:${id}`, ok, true, heard);
         run.record(id, ok, staff.expression_jp, staff.translation_ko, staff.expression_jp);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
@@ -137,10 +138,10 @@ function QuickWords() {
       card={card}
       reading={v.reading}
       timeLimit={WORD_SECONDS}
-      onResolved={(ok) => {
+      onResolved={(ok, heard) => {
         if (!run.retrying) {
           takeSlow();
-          review("vocab", v.id, ok, "typed");
+          review("vocab", v.id, ok, heard ? "spoken" : "typed");
           recordQuizResult("vocab", ok);
         }
         run.record(v.id, ok, v.word, v.koreanMeanings[0] ?? "", v.reading);
@@ -202,10 +203,10 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: TripScene }) {
       card={card}
       reading={reading}
       timeLimit={SECONDS}
-      onResolved={(ok) => {
+      onResolved={(ok, heard) => {
         if (!run.retrying) {
           takeSlow(); // 시간은 여기서 따로 재므로 남아 있는 느림 표시는 버린다.
-          review("expression", card.id, ok, "typed");
+          review("expression", card.id, ok, heard ? "spoken" : "typed");
           recordQuizResult("expression", ok);
         }
         run.record(card.id, ok, card.expression_jp, card.translation_ko, card.expression_jp);

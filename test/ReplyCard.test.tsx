@@ -69,7 +69,7 @@ describe("ReplyCard", () => {
     expect(screen.getByText("잘 대답했어요")).toBeDefined();
     expect(screen.getByText("이렇게 대답해요")).toBeDefined();
     fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
-    expect(onResolved).toHaveBeenCalledWith(true);
+    expect(onResolved).toHaveBeenCalledWith(true, true); // 음성으로 확인된 대답
   });
 
   it("다른 말이면 정답을 열지 않고 다시 대답하게 한다", () => {
@@ -88,6 +88,6 @@ describe("ReplyCard", () => {
     expect(document.body.textContent).toContain("はご");
     fireEvent.click(screen.getByRole("button", { name: "정답 보기" }));
     fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
-    expect(onResolved).toHaveBeenCalledWith(false);
+    expect(onResolved).toHaveBeenCalledWith(false, false);
   });
 });

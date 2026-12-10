@@ -30,7 +30,7 @@ describe("SpeakingCard — 제한 시간", () => {
     tick(3);
     expect(screen.getByText("시간 초과")).toBeDefined();
     fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
-    expect(onResolved).toHaveBeenCalledWith(false);
+    expect(onResolved).toHaveBeenCalledWith(false, false);
   });
 
   it("제한 시간이 없으면(듣기의 말하기 탭) 타이머도 자동 공개도 없다", () => {
@@ -82,7 +82,7 @@ describe("SpeakingCard — 같은 상황에 통하는 다른 표현", () => {
     act(() => FakeRec.last!.onresult!({ results: [[{ transcript: "もう一度お願いします" }]] }));
     expect(screen.getByText("그 말도 통해요")).toBeDefined();
     fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
-    expect(onResolved).toHaveBeenCalledWith(true);
+    expect(onResolved).toHaveBeenCalledWith(true, true); // 음성으로 확인
     delete (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition;
   });
 });

@@ -341,3 +341,13 @@ describe("hesitation-aware promotion", () => {
     expect(takeSlow()).toBe(false);
   });
 });
+
+describe("spoken 답의 스케줄", () => {
+  it("틀리면 직접 입력처럼 한 단계만 내린다 (4지선다는 1단계로)", async () => {
+    const { advance, newLearningState } = await import("@/lib/srs");
+    const s = { ...newLearningState("expression", "e1", 0), box: 4 as const, lastReviewed: 1 };
+    expect(advance(s, false, 10, "spoken").box).toBe(3);
+    expect(advance(s, false, 10, "typed").box).toBe(3);
+    expect(advance(s, false, 10, "choice").box).toBe(1);
+  });
+});

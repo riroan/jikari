@@ -29,7 +29,8 @@ const INTERVAL_DAYS: Record<1 | 2 | 3 | 4 | 5, number> = {
   5: 14,
 };
 
-export type AnswerMode = "choice" | "typed";
+/** spoken: 음성 인식이 맞다고 확인한 말하기 답 — 스케줄은 typed와 같고, 경험치만 더 준다. */
+export type AnswerMode = "choice" | "typed" | "spoken";
 
 /** 0 = typing off (always 4-choice). */
 export type ThresholdBox = 0 | 2 | 3 | 4 | 5;
@@ -45,7 +46,7 @@ export type ThresholdBox = 0 | 2 | 3 | 4 | 5;
 export function pickMode(
   box: LearningState["box"],
   threshold: ThresholdBox,
-): AnswerMode {
+): Exclude<AnswerMode, "spoken"> {
   return threshold !== 0 && box >= threshold ? "typed" : "choice";
 }
 
@@ -129,7 +130,7 @@ export function markShown(): void {
  */
 export function markAnswered(mode: AnswerMode): boolean {
   const ms = Date.now() - shownAt;
-  const limit = mode === "typed" ? SLOW_TYPED_MS : SLOW_CHOICE_MS;
+  const limit = mode === "choice" ? SLOW_CHOICE_MS : SLOW_TYPED_MS;
   slowPending =
     shownAt > 0 &&
     !hiddenSinceShown &&
@@ -176,9 +177,9 @@ export function advance(
     };
   }
   const demotedBox =
-    answerMode === "typed"
-      ? (Math.max(1, state.box - 1) as 1 | 2 | 3 | 4 | 5)
-      : 1;
+    answerMode === "choice"
+      ? 1
+      : (Math.max(1, state.box - 1) as 1 | 2 | 3 | 4 | 5);
   return {
     ...state,
     box: demotedBox,

@@ -28,7 +28,8 @@ export function SpeakingCard({
   reading: string;
   /** 순발력 연습: 이 초 안에 마이크를 누르거나 직접 확인하지 않으면 오답으로 공개. */
   timeLimit?: number;
-  onResolved: (ok: boolean) => void;
+  /** heard: 음성 인식이 맞다고 확인한 정답 (스스로 표시한 것은 false). */
+  onResolved: (ok: boolean, heard: boolean) => void;
 }) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [left, setLeft] = useState(timeLimit ?? 0);
@@ -37,6 +38,7 @@ export function SpeakingCard({
   const [judge, setJudge] = useState<SpeechJudgement | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
+  const [heardOk, setHeardOk] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
   const rec = useRecognizer();
   const ctor = rec.supported;
@@ -87,6 +89,7 @@ export function SpeakingCard({
         setNotice(null);
         if (j.tier === "exact") {
           setOk(true);
+          setHeardOk(true);
           setPhase("revealed");
         } else setPhase("heard");
       },
@@ -102,9 +105,10 @@ export function SpeakingCard({
     setNotice(null);
     setPhase("idle");
   };
-  const reveal = (good: boolean) => {
+  const reveal = (good: boolean, heard = false) => {
     kill();
     setOk(good);
+    setHeardOk(good && heard);
     setPhase("revealed");
   };
 
@@ -210,7 +214,7 @@ export function SpeakingCard({
               </button>
             )}
             {phase === "heard" && judge?.tier === "close" && (
-              <button type="button" onClick={() => reveal(true)} className={ghost} style={{ minHeight: 44 }}>
+              <button type="button" onClick={() => reveal(true, true)} className={ghost} style={{ minHeight: 44 }}>
                 이 정도면 OK
               </button>
             )}
@@ -276,7 +280,7 @@ export function SpeakingCard({
             <button
               ref={nextRef}
               type="button"
-              onClick={() => onResolved(ok)}
+              onClick={() => onResolved(ok, heardOk)}
               aria-label="다음 문제"
               className={ghost}
               style={{ minHeight: 44 }}

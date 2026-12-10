@@ -50,9 +50,9 @@ export default function ReadingPage() {
     <ReadingCard
       key={`${item.id}:${index}:${run.retrying}`}
       item={item}
-      onResolved={(ok, peeked) => {
+      onResolved={(ok, peeked, heard) => {
         if (!run.retrying) {
-          earnPractice(`reading:${item.id}`, ok && !peeked, false);
+          earnPractice(`reading:${item.id}`, ok && !peeked, false, heard && ok && !peeked);
           const next = updateWeak(weak, item.id, ok, peeked);
           setWeak(next);
           saveWeak(next);

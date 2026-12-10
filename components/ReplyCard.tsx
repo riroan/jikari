@@ -28,7 +28,8 @@ export function ReplyCard({
 }: {
   staff: ExpressionCard;
   answers: readonly ReplyAnswer[];
-  onResolved: (ok: boolean) => void;
+  /** heard: 음성 인식이 맞다고 확인한 정답 (스스로 표시한 것은 false). */
+  onResolved: (ok: boolean, heard: boolean) => void;
 }) {
   const staffMarkup = staff.ruby ?? staff.expression_jp;
   const [phase, setPhase] = useState<Phase>("idle");
@@ -37,6 +38,7 @@ export function ReplyCard({
   const [hit, setHit] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
+  const [heardOk, setHeardOk] = useState(false);
   const rec = useRecognizer();
   const ctor = rec.supported;
   const nextRef = useRef<HTMLButtonElement>(null);
@@ -56,9 +58,10 @@ export function ReplyCard({
     if (phase === "revealed") nextRef.current?.focus();
   }, [phase]);
 
-  const reveal = (good: boolean) => {
+  const reveal = (good: boolean, heard = false) => {
     kill();
     setOk(good);
+    setHeardOk(good && heard);
     setPhase("revealed");
   };
 
@@ -74,7 +77,7 @@ export function ReplyCard({
         setJudge(pick?.j ?? null);
         setHit(exact ? exact.t.jp : null);
         setNotice(null);
-        if (exact) reveal(true);
+        if (exact) reveal(true, true);
         else setPhase("heard");
       },
       (message) => {
@@ -167,7 +170,7 @@ export function ReplyCard({
               </button>
             )}
             {phase === "heard" && judge?.tier === "close" && (
-              <button type="button" onClick={() => reveal(true)} className={ghost} style={{ minHeight: 44 }}>
+              <button type="button" onClick={() => reveal(true, true)} className={ghost} style={{ minHeight: 44 }}>
                 이 정도면 OK
               </button>
             )}
@@ -217,7 +220,7 @@ export function ReplyCard({
             <button
               ref={nextRef}
               type="button"
-              onClick={() => onResolved(ok)}
+              onClick={() => onResolved(ok, heardOk)}
               aria-label="다음 문제"
               className={ghost}
               style={{ minHeight: 44 }}

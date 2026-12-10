@@ -27,7 +27,8 @@ export function ReadingCard({
   onResolved,
 }: {
   item: ReadingItem;
-  onResolved: (ok: boolean, peeked: boolean) => void;
+  /** heard: 음성 인식이 읽기와 똑같이 들었음. */
+  onResolved: (ok: boolean, peeked: boolean, heard: boolean) => void;
 }) {
   const segs = useMemo(() => flatten(parseMarkup(item.markup)), [item.markup]);
   const [peeked, setPeeked] = useState<ReadonlySet<number>>(new Set());
@@ -199,7 +200,7 @@ export function ReadingCard({
             <button
               type="button"
               ref={nextRef}
-              onClick={() => onResolved(false, true)}
+              onClick={() => onResolved(false, true, false)}
               style={{ minHeight: 56 }}
               aria-label="다음 문제"
               className={`${btn} scroll-mb-[calc(var(--safe-bottom)+1rem)] border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
@@ -210,7 +211,7 @@ export function ReadingCard({
             <div className="flex gap-3 scroll-mb-[calc(var(--safe-bottom)+1rem)]">
               <button
                 type="button"
-                onClick={() => onResolved(false, false)}
+                onClick={() => onResolved(false, false, false)}
                 style={{ minHeight: 56 }}
                 className={`${btn} flex-1 border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]`}
               >
@@ -219,7 +220,7 @@ export function ReadingCard({
               <button
                 type="button"
                 ref={nextRef}
-                onClick={() => onResolved(true, false)}
+                onClick={() => onResolved(true, false, judge?.tier === "exact")}
                 style={{ minHeight: 56 }}
                 className={`${btn} flex-1 border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
               >

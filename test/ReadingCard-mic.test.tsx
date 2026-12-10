@@ -32,7 +32,7 @@ describe("ReadingCard — 마이크로 읽고 확인", () => {
     act(() => FakeRec.last!.onresult!({ results: [[{ transcript: "えきにいきます" }]] }));
     expect(screen.getByText("정확하게 읽었어요")).toBeDefined();
     fireEvent.click(screen.getByRole("button", { name: "맞았어요" }));
-    expect(onResolved).toHaveBeenCalledWith(true, false);
+    expect(onResolved).toHaveBeenCalledWith(true, false, true); // 음성으로 확인된 읽기
   });
 
   it("다르게 들리면 정답을 열지 않고 들린 말을 보여 준다", () => {

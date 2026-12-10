@@ -86,6 +86,8 @@ export function normalizeProgression(raw: unknown): Progression {
 export const EARN = {
   choice: 1,
   typed: 2,
+  /** 소리 내어 말한 답이 음성 인식으로 확인되면 typed에 더 얹는다 — 회화에 가장 가까운 연습. */
+  spoken: 1,
   mastered: 5,
   dailyGoal: 20,
   week: 50,
@@ -108,6 +110,8 @@ export interface AnswerContext {
   key: string;
   correct: boolean;
   typed: boolean;
+  /** 음성 인식으로 확인된 말하기 답 (typed 위에 EARN.spoken). */
+  spoken?: boolean;
   /** lib/rating 난이도 (없으면 가산 없음). */
   difficulty?: number;
   /** 이번 정답으로 5단계에 올라감 (store가 "틀렸다 다시 맞힘" 반복은 걸러서 넘긴다). */
@@ -129,7 +133,7 @@ export function earn(p: Progression, c: AnswerContext): Progression {
     const n = dayCounts[c.key] ?? 0;
     dayCounts[c.key] = n + 1;
     if (n < EARN.perCardPerDay) {
-      gained += (c.typed ? EARN.typed : EARN.choice) + difficultyBonus(c.difficulty);
+      gained += (c.typed ? EARN.typed : EARN.choice) + (c.spoken ? EARN.spoken : 0) + difficultyBonus(c.difficulty);
       if (c.mastered) gained += EARN.mastered;
     }
   }

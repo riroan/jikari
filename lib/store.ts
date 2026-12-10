@@ -67,7 +67,7 @@ interface StoreActions {
    * review()를 부르지 않는 연습(문장 만들기·음독)의 포인트 적립. SRS·히트맵은 그대로.
    * `key`는 반복 적립 방지용 (예: "build:s12").
    */
-  earnPractice: (key: string, correct: boolean, typed: boolean) => void;
+  earnPractice: (key: string, correct: boolean, typed: boolean, spoken?: boolean) => void;
 
   /**
    * 상점 — 살 수 없으면(잔액 부족 등) false. kind별 인자:
@@ -150,7 +150,7 @@ export const useStore = create<Store>()(
         const states = get().learningStates;
         const existing = states[key];
         const base = existing ?? newLearningState(mode, cardId, now);
-        appendReviewLog({ k: key, t: now, ok: correct, m: answerMode === "typed" ? "t" : "c", b: base.box });
+        appendReviewLog({ k: key, t: now, ok: correct, m: answerMode === "choice" ? "c" : "t", b: base.box });
         const next = srsAdvance(base, correct, now, answerMode, takeSlow());
         // 오늘 첫 답이면 그 전의 빈 날을 휴식권으로 메운 뒤 연속을 센다.
         let progression = consumeFreezes(progOf(get()), get().heatmap, now);
@@ -159,7 +159,8 @@ export const useStore = create<Store>()(
         progression = earn(progression, {
           key: earnKey ?? key,
           correct,
-          typed: answerMode === "typed",
+          typed: answerMode !== "choice",
+          spoken: answerMode === "spoken",
           difficulty,
           // 연속 정답 3회 뒤의 승급만 — 5단계에서 일부러 틀리고 다시 맞혀 +5를 반복하는 루프 차단.
           mastered: base.box < 5 && next.box === 5 && base.correctStreak >= 3,
@@ -189,13 +190,14 @@ export const useStore = create<Store>()(
         });
       },
 
-      earnPractice: (key, correct, typed) => {
+      earnPractice: (key, correct, typed, spoken = false) => {
         const now = Date.now();
         set({
           progression: earn(progOf(get()), {
             key,
             correct,
             typed,
+            spoken,
             mastered: false,
             todayCount: 0, // 히트맵에 안 잡히는 연습이라 하루 목표·연속 보너스는 review() 몫
             dailyGoal: Infinity,

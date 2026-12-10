@@ -520,6 +520,7 @@ function Dictation() {
 
 function Speaking() {
   const mounted = useIsClient();
+  const earnPractice = useStore((s) => s.earnPractice);
   const { expressionById, deck, index, setIndex } = useExpressionDeck(null);
   const run = useQuizRun(deck.length);
   const shell = (children?: React.ReactNode) => <Shell active="speaking">{children}</Shell>;
@@ -537,7 +538,9 @@ function Speaking() {
       key={card.id}
       card={card}
       reading={reading}
-      onResolved={(ok) => {
+      onResolved={(ok, heard) => {
+        // 연습이라 SRS는 그대로 (표현 SRS는 순발력 말하기 몫), 경험치만
+        if (!run.retrying) earnPractice(`speak:${card.id}`, ok, true, heard);
         run.record(card.id, ok, card.expression_jp, card.translation_ko);
         if (!run.retrying) setIndex((i) => i + 1);
       }}

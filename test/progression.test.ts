@@ -212,3 +212,14 @@ describe("mergeProgression", () => {
     expect([merged.spent, merged.items, merged.ledger.length]).toEqual([1500, ["frame:double"], 1]);
   });
 });
+
+describe("말하기 가산", () => {
+  it("음성으로 확인된 말하기 정답은 직접 입력보다 EARN.spoken만큼 더", async () => {
+    const { earn, EARN, DEFAULT_PROGRESSION } = await import("@/lib/progression");
+    const base = { key: "expression:e1", correct: true, mastered: false, todayCount: 0, dailyGoal: 20, streak: 0, now: Date.now() };
+    const typed = earn(DEFAULT_PROGRESSION, { ...base, typed: true });
+    const spoken = earn(DEFAULT_PROGRESSION, { ...base, typed: true, spoken: true });
+    expect(typed.xp).toBe(EARN.typed);
+    expect(spoken.xp).toBe(EARN.typed + EARN.spoken);
+  });
+});
