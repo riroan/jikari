@@ -5,6 +5,30 @@
 
 
 UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('へ', 'を', 'で')
+  WHERE id = 'p001';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('が', 'へ', 'で')
+  WHERE id = 'p026';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('を', 'で', 'へ')
+  WHERE id = 'p044';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('を', 'で', 'の')
+  WHERE id = 'p054';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('を', 'で', 'の')
+  WHERE id = 'p055';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('へ', 'に', 'で')
+  WHERE id = 'p089';
+
+UPDATE sentence_cards
   SET distractors = JSON_ARRAY('消防車', '泥棒', '家具')
   WHERE id = 's616';
 
