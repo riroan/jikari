@@ -86,3 +86,16 @@ describe("SpeakingCard — 같은 상황에 통하는 다른 표현", () => {
     delete (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition;
   });
 });
+
+describe("SpeakingCard — 대안 표현 안내", () => {
+  it("공개 화면에 같은 상황의 다른 표현을 보여 준다", async () => {
+    const { useCardsStore } = await import("@/lib/cards-store");
+    const e032: ExpressionCard = { id: "e032", situation_ko: "잘 못 들었을 때", expression_jp: "もう一度お願いします。", ruby: "もう{一度|いちど}お{願|ねが}いします。", register: "polite", translation_ko: "한 번 더 부탁해요" };
+    const sv001: ExpressionCard = { ...card, id: "sv001", expression_jp: "すみません、聞き取れませんでした。", ruby: undefined };
+    useCardsStore.setState({ expressionById: new Map([["sv001", sv001], ["e032", e032]]) });
+    render(<SpeakingCard card={sv001} reading="すみませんききとれませんでした" onResolved={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "건너뛰기" }));
+    expect(screen.getByText(/이렇게 말해도 돼요/)).toBeDefined();
+    expect(screen.getByText("もう一度お願いします。")).toBeDefined();
+  });
+});

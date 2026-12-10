@@ -286,6 +286,14 @@ export function SpeakingCard({
           >
             <RubyText text={card.ruby ?? card.expression_jp} />
           </div>
+          {others.some((o) => o.text !== altHit) && (
+            <div className="text-caption text-[color:var(--fg-faint)]">
+              이렇게 말해도 돼요:{" "}
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                {others.filter((o) => o.text !== altHit).slice(0, 3).map((o) => o.text).join(" / ")}
+              </span>
+            </div>
+          )}
           {altHit && (
             <div className="text-caption text-[color:var(--fg-faint)]">
               말한 표현:{" "}
