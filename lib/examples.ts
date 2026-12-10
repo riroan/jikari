@@ -48,6 +48,11 @@ const GODAN_TE_TA: Record<string, [string, string]> = {
   く: ["いて", "いた"], ぐ: ["いで", "いだ"], す: ["して", "した"],
 };
 
+// godan dictionary ending -> い段 (ます형 어간 끝)
+const GODAN_I: Record<string, string> = {
+  う: "い", つ: "ち", る: "り", む: "み", ぶ: "び", ぬ: "に", く: "き", ぐ: "ぎ", す: "し",
+};
+
 /** Full te/ta forms of a godan verb. Needs a kanji stem: kana-only (ある→あった, いう→いって) is too ambiguous. */
 export function godanTeTaForms(word: string): string[] {
   const stem = word.slice(0, -1);
@@ -66,7 +71,12 @@ function needles(v: Pick<VocabCard, "word" | "verbGroup" | "adjGroup">): string[
   if (v.verbGroup && v.verbGroup !== "not_verb") {
     out.push(w.endsWith("する") ? w.slice(0, -2) : w.slice(0, -1));
     // te/ta forms (index >= 2) are full strings, not stems.
-    if (v.verbGroup === "godan") out.push(...godanTeTaForms(w));
+    if (v.verbGroup === "godan") {
+      out.push(...godanTeTaForms(w));
+      // 가나만인 5그룹 (いたす·おる): て·た형은 못 찾거나 짧으니 ます형 그대로 (いたします·おります)
+      const i = GODAN_I[w.slice(-1)];
+      if (KANA_ONLY.test(w) && i) out.push(w.slice(0, -1) + i + "ます");
+    }
     // 가나만인 2그룹 (つける): 어간 つけ는 짧아 못 찾으니 활용꼴 그대로
     else if (v.verbGroup === "ichidan" && KANA_ONLY.test(w) && w.length >= 3) {
       const stem = w.slice(0, -1);
@@ -83,7 +93,7 @@ function found(text: string, n: string, isStem: boolean, conj = false): boolean 
   if (n.length === 0 || (KANA_ONLY.test(n) && n.length < 3)) return false;
   for (let i = text.indexOf(n); i !== -1; i = text.indexOf(n, i + 1)) {
     // conjugated form of a 1-kanji verb (行った) must not sit inside a compound (銀行った).
-    if (conj && !KANJI.test(n[1]) && KANJI.test(text[i - 1] ?? "")) continue;
+    if (conj && KANJI.test(n[0]) && !KANJI.test(n[1]) && KANJI.test(text[i - 1] ?? "")) continue;
     if (n.length > 1) return true;
     // 1-char kanji (本, 行): not part of a compound (日本, 銀行); stems must be followed by kana.
     const before = text[i - 1] ?? "";
