@@ -1,7 +1,7 @@
 "use client";
 
-import { stopSpeaking } from "@/lib/tts";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useRecognizer } from "@/lib/use-recognizer";
 import { useCardsStore } from "@/lib/cards-store";
 import { dictationReading } from "@/lib/dictation";
 import { interchangeableWith } from "@/lib/expression-interchangeable";
@@ -11,33 +11,6 @@ import { SpeakButton } from "./SpeakButton";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
 import { acceptableForms } from "@/lib/write-grade";
 import type { ExpressionCard } from "@/lib/types";
-
-/* 최소한의 Web Speech 인식 타입 (lib.dom에 없음). */
-export interface Recognition {
-  lang: string;
-  interimResults: boolean;
-  maxAlternatives: number;
-  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null;
-  onend: (() => void) | null;
-  start(): void;
-  abort(): void;
-}
-type RecognitionCtor = new () => Recognition;
-
-export function getCtor(): RecognitionCtor | null {
-  if (typeof window === "undefined") return null;
-  const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
-  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
-}
-
-export const ERRORS: Record<string, string> = {
-  "not-allowed": "마이크나 음성 인식 권한이 꺼져 있어요. 설정에서 허용하거나 아래로 직접 확인할 수 있어요.",
-  "service-not-allowed": "마이크나 음성 인식 권한이 꺼져 있어요. 설정에서 허용하거나 아래로 직접 확인할 수 있어요.",
-  "no-speech": "목소리가 들리지 않았어요.",
-  "audio-capture": "마이크를 찾지 못했어요.",
-  network: "음성 인식 서버에 닿지 못했어요.",
-};
 
 type Phase = "idle" | "listening" | "heard" | "revealed";
 
@@ -64,10 +37,9 @@ export function SpeakingCard({
   const [judge, setJudge] = useState<SpeechJudgement | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
-  const recRef = useRef<Recognition | null>(null);
-  const gotRef = useRef(false);
   const nextRef = useRef<HTMLButtonElement>(null);
-  const [ctor] = useState(getCtor);
+  const rec = useRecognizer();
+  const ctor = rec.supported;
   const text = card.expression_jp;
   const forms = useMemo(() => acceptableForms(card.ruby ?? card.expression_jp), [card.ruby, card.expression_jp]);
   // 같은 상황에 그대로 통하는 다른 표현(원어민 검수 묶음)으로 말해도 정답.
@@ -83,15 +55,7 @@ export function SpeakingCard({
     [card.id, expressionById],
   );
 
-  // abort()가 onend를 불러 상태를 덮어쓰지 않도록 핸들러를 먼저 뗀다.
-  const kill = () => {
-    const r = recRef.current;
-    if (!r) return;
-    r.onresult = r.onerror = r.onend = null;
-    r.abort();
-    recRef.current = null;
-  };
-  useEffect(() => kill, []);
+  const kill = rec.stop;
   // 제한 시간은 "말하기 시작"까지만 잰다 — 마이크를 누른 뒤에는 멈춘다.
   useEffect(() => {
     if (!ticking) return;
@@ -111,48 +75,26 @@ export function SpeakingCard({
   const start = () => {
     if (!ctor) return;
     setTried(true);
-    // iOS 오디오 세션: 재생 중이면 마이크가 막히거나 소리가 겹친다.
-    stopSpeaking();
-    kill();
-    const rec = new ctor();
-    rec.lang = "ja-JP";
-    rec.interimResults = false;
-    rec.maxAlternatives = 3;
-    gotRef.current = false;
-    rec.onresult = (e) => {
-      gotRef.current = true;
-      const alts = Array.from(e.results[0] ?? [], (a) => a.transcript);
-      let j = judgeSpeech(alts, reading, text, forms);
-      const hit = j.tier === "exact" ? undefined : others.find((o) => judgeSpeech(alts, o.reading, o.text, o.forms).tier === "exact");
-      if (hit) j = judgeSpeech(alts, hit.reading, hit.text, hit.forms);
-      setAltHit(hit?.text ?? null);
-      setJudge(j);
-      setNotice(null);
-      if (j.tier === "exact") {
-        setOk(true);
-        setPhase("revealed");
-      } else setPhase("heard");
-    };
-    rec.onerror = (e) => {
-      if (e.error === "aborted") return;
-      gotRef.current = true;
-      setNotice(ERRORS[e.error] ?? "음성 인식이 잘 되지 않았어요.");
-      setPhase("idle");
-    };
-    rec.onend = () => {
-      if (gotRef.current) return;
-      setNotice("목소리가 들리지 않았어요.");
-      setPhase("idle");
-    };
-    recRef.current = rec;
     setNotice(null);
     setPhase("listening");
-    try {
-      rec.start();
-    } catch {
-      setNotice("음성 인식을 시작하지 못했어요.");
-      setPhase("idle");
-    }
+    rec.listen(
+      (alts) => {
+        let j = judgeSpeech(alts, reading, text, forms);
+        const hit = j.tier === "exact" ? undefined : others.find((o) => judgeSpeech(alts, o.reading, o.text, o.forms).tier === "exact");
+        if (hit) j = judgeSpeech(alts, hit.reading, hit.text, hit.forms);
+        setAltHit(hit?.text ?? null);
+        setJudge(j);
+        setNotice(null);
+        if (j.tier === "exact") {
+          setOk(true);
+          setPhase("revealed");
+        } else setPhase("heard");
+      },
+      (message) => {
+        setNotice(message);
+        setPhase("idle");
+      },
+    );
   };
 
   const stop = () => {

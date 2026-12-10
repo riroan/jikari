@@ -3,13 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
-import { ERRORS, getCtor, type Recognition } from "@/components/SpeakingCard";
 import { dictationReading } from "@/lib/dictation";
 import { parseMarkup, type Segment } from "@/lib/jp-markup";
 import type { ReadingItem } from "@/lib/reading";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
 import { acceptableForms } from "@/lib/write-grade";
-import { stopSpeaking } from "@/lib/tts";
+import { useRecognizer } from "@/lib/use-recognizer";
 
 const btn =
   "inline-flex items-center justify-center rounded-sm border text-body font-medium transition-colors";
@@ -42,19 +41,12 @@ export function ReadingCard({
     segs.map((s) => (s.kind === "ruby" ? s.furigana : s.kind === "text" ? s.text : "")).join("");
 
   // 마이크로 읽고 확인 — 음성 인식이 읽기와 똑같이 들으면 바로 정답을 연다. 채점은 그대로 스스로.
-  const [ctor] = useState(getCtor);
+  const rec = useRecognizer();
+  const ctor = rec.supported;
   const [listening, setListening] = useState(false);
   const [judge, setJudge] = useState<SpeechJudgement | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const recRef = useRef<Recognition | null>(null);
-  const kill = () => {
-    const r = recRef.current;
-    if (!r) return;
-    r.onresult = r.onerror = r.onend = null;
-    r.abort();
-    recRef.current = null;
-  };
-  useEffect(() => kill, []);
+  const kill = rec.stop;
   const listen = () => {
     if (!ctor) return;
     if (listening) {
@@ -62,41 +54,22 @@ export function ReadingCard({
       setListening(false);
       return;
     }
-    stopSpeaking();
-    kill();
-    const rec = new ctor();
-    rec.lang = "ja-JP";
-    rec.interimResults = false;
-    rec.maxAlternatives = 3;
-    let got = false;
-    rec.onresult = (e) => {
-      got = true;
-      const j = judgeSpeech(Array.from(e.results[0] ?? [], (a) => a.transcript), kanaText, plainText, acceptableForms(item.markup));
-      setJudge(j);
-      setNotice(null);
-      setListening(false);
-      if (j.tier === "exact") setRevealed(true);
-    };
-    rec.onerror = (e) => {
-      if (e.error === "aborted") return;
-      got = true;
-      setNotice(ERRORS[e.error] ?? "음성 인식이 잘 되지 않았어요.");
-      setListening(false);
-    };
-    rec.onend = () => {
-      if (!got) setNotice("목소리가 들리지 않았어요.");
-      setListening(false);
-    };
-    recRef.current = rec;
     setJudge(null);
     setNotice(null);
     setListening(true);
-    try {
-      rec.start();
-    } catch {
-      setNotice("음성 인식을 시작하지 못했어요.");
-      setListening(false);
-    }
+    rec.listen(
+      (alts) => {
+        const j = judgeSpeech(alts, kanaText, plainText, acceptableForms(item.markup));
+        setJudge(j);
+        setNotice(null);
+        setListening(false);
+        if (j.tier === "exact") setRevealed(true);
+      },
+      (message) => {
+        setNotice(message);
+        setListening(false);
+      },
+    );
   };
 
   useEffect(() => {

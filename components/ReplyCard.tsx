@@ -3,12 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
-import { ERRORS, getCtor, type Recognition } from "./SpeakingCard";
 import { dictationReading } from "@/lib/dictation";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import type { ReplyAnswer } from "@/lib/reply-pairs";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
-import { speak, stopSpeaking } from "@/lib/tts";
+import { speak } from "@/lib/tts";
+import { useRecognizer } from "@/lib/use-recognizer";
 import type { ExpressionCard } from "@/lib/types";
 import { acceptableForms } from "@/lib/write-grade";
 
@@ -37,9 +37,8 @@ export function ReplyCard({
   const [hit, setHit] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
-  const [ctor] = useState(getCtor);
-  const recRef = useRef<Recognition | null>(null);
-  const gotRef = useRef(false);
+  const rec = useRecognizer();
+  const ctor = rec.supported;
   const nextRef = useRef<HTMLButtonElement>(null);
   const targets = useMemo(
     () =>
@@ -50,14 +49,7 @@ export function ReplyCard({
     [answers],
   );
 
-  const kill = () => {
-    const r = recRef.current;
-    if (!r) return;
-    r.onresult = r.onerror = r.onend = null;
-    r.abort();
-    recRef.current = null;
-  };
-  useEffect(() => kill, []);
+  const kill = rec.stop;
   // 문제가 나오면 점원 말을 한 번 들려준다
   useEffect(() => speak(staffMarkup), [staffMarkup]);
   useEffect(() => {
@@ -72,45 +64,24 @@ export function ReplyCard({
 
   const start = () => {
     if (!ctor) return;
-    stopSpeaking();
-    kill();
-    const rec = new ctor();
-    rec.lang = "ja-JP";
-    rec.interimResults = false;
-    rec.maxAlternatives = 3;
-    gotRef.current = false;
-    rec.onresult = (e) => {
-      gotRef.current = true;
-      const alts = Array.from(e.results[0] ?? [], (a) => a.transcript);
-      const js = targets.map((t) => ({ t, j: judgeSpeech(alts, t.reading, t.text, t.forms) }));
-      const exact = js.find((x) => x.j.tier === "exact");
-      const pick = exact ?? js.find((x) => x.j.tier === "close") ?? js[0];
-      setJudge(pick?.j ?? null);
-      setHit(exact ? exact.t.jp : null);
-      setNotice(null);
-      if (exact) reveal(true);
-      else setPhase("heard");
-    };
-    rec.onerror = (e) => {
-      if (e.error === "aborted") return;
-      gotRef.current = true;
-      setNotice(ERRORS[e.error] ?? "음성 인식이 잘 되지 않았어요.");
-      setPhase("idle");
-    };
-    rec.onend = () => {
-      if (gotRef.current) return;
-      setNotice("목소리가 들리지 않았어요.");
-      setPhase("idle");
-    };
-    recRef.current = rec;
     setNotice(null);
     setPhase("listening");
-    try {
-      rec.start();
-    } catch {
-      setNotice("음성 인식을 시작하지 못했어요.");
-      setPhase("idle");
-    }
+    rec.listen(
+      (alts) => {
+        const js = targets.map((t) => ({ t, j: judgeSpeech(alts, t.reading, t.text, t.forms) }));
+        const exact = js.find((x) => x.j.tier === "exact");
+        const pick = exact ?? js.find((x) => x.j.tier === "close") ?? js[0];
+        setJudge(pick?.j ?? null);
+        setHit(exact ? exact.t.jp : null);
+        setNotice(null);
+        if (exact) reveal(true);
+        else setPhase("heard");
+      },
+      (message) => {
+        setNotice(message);
+        setPhase("idle");
+      },
+    );
   };
 
   const status =
