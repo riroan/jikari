@@ -237,3 +237,15 @@ export const GRAMMAR_CONNECTION: Record<string, string | null> = {
   "pattern-nakereba-naranai": "동사 ない형 어간 + なければならない",
   "pattern-temo-ii": "동사 て형 + もいい (い형용사 く형 + てもいい, 명사·な형용사 + でもいい)",
 };
+
+// 뜻 풀이(meaningKo)가 「동사 사전형 + 一方だ. 상황이 …」처럼 접속 공식으로 시작하는 카드가 많다.
+// 接続 줄이 바로 위에 있으면 같은 공식이 두 번 보이므로, 첫 문장이 공식뿐일 때만 떼어 낸다.
+const FORMULA_WORDS =
+  /(な형용사는|명사는|い형용사|な형용사|형용사|동사|명사|보통형|사전형|た형|て형|ない형|ます형|ば형|가능형|의지형|가정형|사역형|수동형|현재형|원형|어간|를 뺀 형태|[ぁ-ゖァ-ヺー一-鿿々〜・·、,/+＋()（）→=\s])/g;
+
+export function meaningWithoutFormula(id: string, meaningKo: string): string {
+  if (!GRAMMAR_CONNECTION[id]) return meaningKo;
+  const m = /^([^]+?)\.\s+([^]+)$/.exec(meaningKo);
+  if (!m || !/[+＋]/.test(m[1])) return meaningKo;
+  return m[1].replace(FORMULA_WORDS, "") === "" ? m[2] : meaningKo;
+}
