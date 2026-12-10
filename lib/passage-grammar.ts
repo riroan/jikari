@@ -100,6 +100,14 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd98: ["pattern-te-shou-ga-nai", "pattern-noun-bakari", "pattern-you-na-mitai-na", "pattern-kedo-ga-contrast"],
   rd99: ["pattern-sou-ni-nai", "pattern-rashii-typical", "pattern-adj-garu", "pattern-juu-chuu"],
   rd100: ["pattern-wa-mochiron", "pattern-juu-chuu", "pattern-to-iu-koto-da"],
+  rd101: ["pattern-sasete-itadaku", "pattern-to-conditional", "pattern-o-suru", "pattern-ku-naru"],
+  rd102: ["pattern-ta-tokoro", "pattern-baai-wa", "pattern-yasui-nikui", "pattern-juu-chuu"],
+  rd103: ["pattern-shidai", "pattern-mama", "pattern-you-ni-naru", "pattern-naku-naru"],
+  rd104: ["pattern-te-kara", "pattern-te-oku", "pattern-to-conditional", "pattern-kata"],
+  rd105: ["pattern-wari-ni", "pattern-mieru-kikoeru", "pattern-conj-soreni", "pattern-te-kara"],
+  rd106: ["pattern-adv-sekkaku", "pattern-casual-toku", "pattern-gimonshi-ka", "pattern-casual-nai-invite"],
+  rd107: ["pattern-gimonshi-demo", "pattern-te-iku-kuru", "pattern-kata", "pattern-adv-mou-mada"],
+  rd108: ["pattern-nara", "pattern-goro-gurai", "pattern-tai", "pattern-te-kudasai"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
