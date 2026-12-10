@@ -1,0 +1,543 @@
+[
+  {
+    "id": "svb01",
+    "sentence": "おいしいお茶だから、ゆっくり＿＿＿飲んでね。",
+    "sentenceRuby": "おいしいお{茶|ちゃ}だから、ゆっくり＿＿＿{飲|の}んでね。",
+    "blank": "味わって",
+    "blankRuby": "{味|あじ}わって",
+    "distractors": [
+      "踊って",
+      "数えて",
+      "隠して"
+    ],
+    "translation": "맛있는 차니까 천천히 음미하면서 마셔",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb02",
+    "sentence": "人は水がないと＿＿＿いけない。",
+    "sentenceRuby": "{人|ひと}は{水|みず}がないと＿＿＿いけない。",
+    "blank": "生きて",
+    "blankRuby": "{生|い}きて",
+    "distractors": [
+      "笑って",
+      "歌って",
+      "似て"
+    ],
+    "translation": "사람은 물이 없으면 살아갈 수 없다",
+    "jlptLevel": 4
+  },
+  {
+    "id": "svb03",
+    "sentence": "うちの犬は、お風呂に入るのを＿＿＿。",
+    "sentenceRuby": "うちの{犬|いぬ}は、お{風呂|ふろ}に{入|はい}るのを＿＿＿。",
+    "blank": "嫌がる",
+    "blankRuby": "{嫌|いや}がる",
+    "distractors": [
+      "飾る",
+      "配る",
+      "植える"
+    ],
+    "translation": "우리 개는 목욕하는 걸 싫어한다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb04",
+    "sentence": "急にいいアイデアが＿＿＿。",
+    "sentenceRuby": "{急|きゅう}にいいアイデアが＿＿＿。",
+    "blank": "浮かんだ",
+    "blankRuby": "{浮|う}かんだ",
+    "distractors": [
+      "光った",
+      "沈んだ",
+      "混んだ"
+    ],
+    "translation": "갑자기 좋은 아이디어가 떠올랐다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb05",
+    "sentence": "試合に負けて、自信を＿＿＿。",
+    "sentenceRuby": "{試合|しあい}に{負|ま}けて、{自信|じしん}を＿＿＿。",
+    "blank": "失った",
+    "blankRuby": "{失|うしな}った",
+    "distractors": [
+      "配った",
+      "渡した",
+      "植えた"
+    ],
+    "translation": "시합에 져서 자신감을 잃었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb06",
+    "sentence": "うちの猫が、かわいい子猫を＿＿＿。",
+    "sentenceRuby": "うちの{猫|ねこ}が、かわいい{子猫|こねこ}を＿＿＿。",
+    "blank": "生んだ",
+    "blankRuby": "{生|う}んだ",
+    "distractors": [
+      "植えた",
+      "配った",
+      "編んだ"
+    ],
+    "translation": "우리 고양이가 귀여운 새끼 고양이를 낳았다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb07",
+    "sentence": "この仕事で、たくさんの経験を＿＿＿。",
+    "sentenceRuby": "この{仕事|しごと}で、たくさんの{経験|けいけん}を＿＿＿。",
+    "blank": "得た",
+    "blankRuby": "{得|え}た",
+    "distractors": [
+      "配った",
+      "拾った",
+      "盗んだ"
+    ],
+    "translation": "이 일로 많은 경험을 얻었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb08",
+    "sentence": "ドアが閉まらないように、手で＿＿＿いてね。",
+    "sentenceRuby": "ドアが{閉|し}まらないように、{手|て}で＿＿＿いてね。",
+    "blank": "押さえて",
+    "blankRuby": "{押|お}さえて",
+    "distractors": [
+      "塗って",
+      "数えて",
+      "隠して"
+    ],
+    "translation": "문이 닫히지 않게 손으로 잡고 있어 줘",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb09",
+    "sentence": "やっと一日の仕事を＿＿＿、家に帰った。",
+    "sentenceRuby": "やっと{一日|いちにち}の{仕事|しごと}を＿＿＿、{家|いえ}に{帰|かえ}った。",
+    "blank": "終えて",
+    "blankRuby": "{終|お}えて",
+    "distractors": [
+      "冷まして",
+      "編んで",
+      "縫って"
+    ],
+    "translation": "겨우 하루 일을 끝내고 집에 돌아갔다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb10",
+    "sentence": "彼女は大きな荷物を＿＿＿歩いていた。",
+    "sentenceRuby": "{彼女|かのじょ}は{大|おお}きな{荷物|にもつ}を＿＿＿{歩|ある}いていた。",
+    "blank": "抱えて",
+    "blankRuby": "{抱|かか}えて",
+    "distractors": [
+      "削って",
+      "刻んで",
+      "絞って"
+    ],
+    "translation": "그녀는 큰 짐을 안고 걷고 있었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb11",
+    "sentence": "アルバイトで旅行のお金を＿＿＿。",
+    "sentenceRuby": "アルバイトで{旅行|りょこう}のお{金|かね}を＿＿＿。",
+    "blank": "稼いだ",
+    "blankRuby": "{稼|かせ}いだ",
+    "distractors": [
+      "干した",
+      "焼いた",
+      "掃いた"
+    ],
+    "translation": "아르바이트로 여행 갈 돈을 벌었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb12",
+    "sentence": "食べる時は、よく＿＿＿ことが大切だ。",
+    "sentenceRuby": "{食|た}べる{時|とき}は、よく＿＿＿ことが{大切|たいせつ}だ。",
+    "blank": "かむ",
+    "distractors": [
+      "踊る",
+      "泳ぐ",
+      "掃く"
+    ],
+    "translation": "먹을 때는 꼭꼭 씹는 것이 중요하다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb13",
+    "sentence": "財布がないことに、家に着いてから＿＿＿。",
+    "sentenceRuby": "{財布|さいふ}がないことに、{家|いえ}に{着|つ}いてから＿＿＿。",
+    "blank": "気づいた",
+    "blankRuby": "{気|き}づいた",
+    "distractors": [
+      "磨いた",
+      "吐いた",
+      "拭いた"
+    ],
+    "translation": "지갑이 없다는 걸 집에 도착하고 나서 알아차렸다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb14",
+    "sentence": "彼はうそをつく人を＿＿＿いる。",
+    "sentenceRuby": "{彼|かれ}はうそをつく{人|ひと}を＿＿＿いる。",
+    "blank": "嫌って",
+    "blankRuby": "{嫌|きら}って",
+    "distractors": [
+      "植えて",
+      "焼いて",
+      "編んで"
+    ],
+    "translation": "그는 거짓말하는 사람을 싫어한다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb15",
+    "sentence": "同じ失敗を何度も＿＿＿しまった。",
+    "sentenceRuby": "{同|おな}じ{失敗|しっぱい}を{何度|なんど}も＿＿＿しまった。",
+    "blank": "繰り返して",
+    "blankRuby": "{繰|く}り{返|かえ}して",
+    "distractors": [
+      "編んで",
+      "刻んで",
+      "削って"
+    ],
+    "translation": "같은 실수를 몇 번이나 되풀이하고 말았다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb16",
+    "sentence": "サッカーでは、ボールを足で＿＿＿。",
+    "sentenceRuby": "サッカーでは、ボールを{足|あし}で＿＿＿。",
+    "blank": "蹴る",
+    "blankRuby": "{蹴|け}る",
+    "distractors": [
+      "洗う",
+      "縫う",
+      "炊く"
+    ],
+    "translation": "축구에서는 공을 발로 찬다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb17",
+    "sentence": "家族が、いつも私を＿＿＿くれた。",
+    "sentenceRuby": "{家族|かぞく}が、いつも{私|わたし}を＿＿＿くれた。",
+    "blank": "支えて",
+    "blankRuby": "{支|ささ}えて",
+    "distractors": [
+      "削って",
+      "塗って",
+      "干して"
+    ],
+    "translation": "가족이 늘 나를 지탱해 주었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb18",
+    "sentence": "新聞をひもで＿＿＿、ごみに出した。",
+    "sentenceRuby": "{新聞|しんぶん}をひもで＿＿＿、ごみに{出|だ}した。",
+    "blank": "縛って",
+    "blankRuby": "{縛|しば}って",
+    "distractors": [
+      "焼いて",
+      "炊いて",
+      "吸って"
+    ],
+    "translation": "신문을 끈으로 묶어서 쓰레기로 내놓았다",
+    "jlptLevel": 2
+  },
+  {
+    "id": "svb19",
+    "sentence": "その医者は多くの命を＿＿＿。",
+    "sentenceRuby": "その{医者|いしゃ}は{多|おお}くの{命|いのち}を＿＿＿。",
+    "blank": "救った",
+    "blankRuby": "{救|すく}った",
+    "distractors": [
+      "配った",
+      "刻んだ",
+      "干した"
+    ],
+    "translation": "그 의사는 많은 생명을 구했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb20",
+    "sentence": "全員が＿＿＿ので、会議を始めます。",
+    "sentenceRuby": "{全員|ぜんいん}が＿＿＿ので、{会議|かいぎ}を{始|はじ}めます。",
+    "blank": "そろった",
+    "distractors": [
+      "光った",
+      "曲がった",
+      "凍った"
+    ],
+    "translation": "모두 모였으니 회의를 시작하겠습니다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb21",
+    "sentence": "トントンと誰かがドアを＿＿＿いる。",
+    "sentenceRuby": "トントンと{誰|だれ}かがドアを＿＿＿いる。",
+    "blank": "たたいて",
+    "distractors": [
+      "編んで",
+      "炊いて",
+      "掃いて"
+    ],
+    "translation": "똑똑 누군가가 문을 두드리고 있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb22",
+    "sentence": "先生が来ると、みんな急に＿＿＿。",
+    "sentenceRuby": "{先生|せんせい}が{来|く}ると、みんな{急|きゅう}に＿＿＿。",
+    "blank": "黙った",
+    "blankRuby": "{黙|だま}った",
+    "distractors": [
+      "縮んだ",
+      "沸いた",
+      "焦げた"
+    ],
+    "translation": "선생님이 오자 모두 갑자기 입을 다물었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb23",
+    "sentence": "新しいシャンプーを、ちょっと＿＿＿みた。",
+    "sentenceRuby": "{新|あたら}しいシャンプーを、ちょっと＿＿＿みた。",
+    "blank": "試して",
+    "blankRuby": "{試|ため}して",
+    "distractors": [
+      "畳んで",
+      "縫って",
+      "刻んで"
+    ],
+    "translation": "새 샴푸를 한번 시험 삼아 써 봤다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb24",
+    "sentence": "旅行のために、毎月お金を＿＿＿いる。",
+    "sentenceRuby": "{旅行|りょこう}のために、{毎月|まいつき}お{金|かね}を＿＿＿いる。",
+    "blank": "貯めて",
+    "blankRuby": "{貯|た}めて",
+    "distractors": [
+      "焼いて",
+      "縫って",
+      "磨いて"
+    ],
+    "translation": "여행을 위해 매달 돈을 모으고 있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb25",
+    "sentence": "風で桜の花が＿＿＿しまった。",
+    "sentenceRuby": "{風|かぜ}で{桜|さくら}の{花|はな}が＿＿＿しまった。",
+    "blank": "散って",
+    "blankRuby": "{散|ち}って",
+    "distractors": [
+      "焦げて",
+      "冷めて",
+      "沸いて"
+    ],
+    "translation": "바람에 벚꽃이 져 버렸다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb26",
+    "sentence": "子どもと手を＿＿＿歩いた。",
+    "sentenceRuby": "{子|こ}どもと{手|て}を＿＿＿{歩|ある}いた。",
+    "blank": "つないで",
+    "distractors": [
+      "削って",
+      "刻んで",
+      "焼いて"
+    ],
+    "translation": "아이와 손을 잡고 걸었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb27",
+    "sentence": "空き缶を足で＿＿＿から捨てる。",
+    "sentenceRuby": "{空|あ}き{缶|かん}を{足|あし}で＿＿＿から{捨|す}てる。",
+    "blank": "潰して",
+    "blankRuby": "{潰|つぶ}して",
+    "distractors": [
+      "炊いて",
+      "編んで",
+      "縫って"
+    ],
+    "translation": "빈 캔을 발로 찌그러뜨린 다음 버린다",
+    "jlptLevel": 2
+  },
+  {
+    "id": "svb28",
+    "sentence": "引っ越しの荷物を車に＿＿＿。",
+    "sentenceRuby": "{引|ひ}っ{越|こ}しの{荷物|にもつ}を{車|くるま}に＿＿＿。",
+    "blank": "積んだ",
+    "blankRuby": "{積|つ}んだ",
+    "distractors": [
+      "沈んだ",
+      "刻んだ",
+      "編んだ"
+    ],
+    "translation": "이삿짐을 차에 실었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb29",
+    "sentence": "目を＿＿＿、ゆっくり深呼吸して。",
+    "sentenceRuby": "{目|め}を＿＿＿、ゆっくり{深呼吸|しんこきゅう}して。",
+    "blank": "閉じて",
+    "blankRuby": "{閉|と}じて",
+    "distractors": [
+      "磨いて",
+      "干して",
+      "塗って"
+    ],
+    "translation": "눈을 감고 천천히 심호흡해",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb30",
+    "sentence": "髪を少し＿＿＿みようかな。",
+    "sentenceRuby": "{髪|かみ}を{少|すこ}し＿＿＿みようかな。",
+    "blank": "伸ばして",
+    "blankRuby": "{伸|の}ばして",
+    "distractors": [
+      "縫って",
+      "炊いて",
+      "吐いて"
+    ],
+    "translation": "머리를 좀 길러 볼까",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb31",
+    "sentence": "危ないから、火から＿＿＿ください。",
+    "sentenceRuby": "{危|あぶ}ないから、{火|ひ}から＿＿＿ください。",
+    "blank": "離れて",
+    "blankRuby": "{離|はな}れて",
+    "distractors": [
+      "冷めて",
+      "溶けて",
+      "植えて"
+    ],
+    "translation": "위험하니까 불에서 떨어지세요",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb32",
+    "sentence": "風邪を＿＿＿ために、よく手を洗う。",
+    "sentenceRuby": "{風邪|かぜ}を＿＿＿ために、よく{手|て}を{洗|あら}う。",
+    "blank": "防ぐ",
+    "blankRuby": "{防|ふせ}ぐ",
+    "distractors": [
+      "配る",
+      "飾る",
+      "縫う"
+    ],
+    "translation": "감기를 예방하려고 손을 자주 씻는다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb33",
+    "sentence": "計算が＿＿＿いたので、やり直した。",
+    "sentenceRuby": "{計算|けいさん}が＿＿＿いたので、やり{直|なお}した。",
+    "blank": "間違って",
+    "blankRuby": "{間違|まちが}って",
+    "distractors": [
+      "冷えて",
+      "割れて",
+      "腫れて"
+    ],
+    "translation": "계산이 틀려서 다시 했다",
+    "jlptLevel": 4
+  },
+  {
+    "id": "svb34",
+    "sentence": "大学で日本の歴史を＿＿＿います。",
+    "sentenceRuby": "{大学|だいがく}で{日本|にほん}の{歴史|れきし}を＿＿＿います。",
+    "blank": "学んで",
+    "blankRuby": "{学|まな}んで",
+    "distractors": [
+      "炊いて",
+      "縫って",
+      "吐いて"
+    ],
+    "translation": "대학에서 일본 역사를 배우고 있습니다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb35",
+    "sentence": "朝、鳥の声で＿＿＿。",
+    "sentenceRuby": "{朝|あさ}、{鳥|とり}の{声|こえ}で＿＿＿。",
+    "blank": "目覚めた",
+    "blankRuby": "{目覚|めざ}めた",
+    "distractors": [
+      "焦げた",
+      "溶けた",
+      "冷めた"
+    ],
+    "translation": "아침에 새소리에 잠이 깼다",
+    "jlptLevel": 2
+  },
+  {
+    "id": "svb36",
+    "sentence": "庭で落ち葉を＿＿＿。",
+    "sentenceRuby": "{庭|にわ}で{落|お}ち{葉|ば}を＿＿＿。",
+    "blank": "燃やした",
+    "blankRuby": "{燃|も}やした",
+    "distractors": [
+      "干した",
+      "編んだ",
+      "刻んだ"
+    ],
+    "translation": "마당에서 낙엽을 태웠다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb37",
+    "sentence": "毎日走って、三キロ＿＿＿。",
+    "sentenceRuby": "{毎日|まいにち}{走|はし}って、{三|さん}キロ＿＿＿。",
+    "blank": "やせた",
+    "distractors": [
+      "焦げた",
+      "溶けた",
+      "腫れた"
+    ],
+    "translation": "매일 달려서 3킬로 빠졌다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb38",
+    "sentence": "シャツが＿＿＿、穴があいてしまった。",
+    "sentenceRuby": "シャツが＿＿＿、{穴|あな}があいてしまった。",
+    "blank": "破れて",
+    "blankRuby": "{破|やぶ}れて",
+    "distractors": [
+      "冷えて",
+      "晴れて",
+      "腫れて"
+    ],
+    "translation": "셔츠가 찢어져서 구멍이 나 버렸다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "svb39",
+    "sentence": "来月で、今の会社を＿＿＿。",
+    "sentenceRuby": "{来月|らいげつ}で、{今|いま}の{会社|かいしゃ}を＿＿＿。",
+    "blank": "辞めます",
+    "blankRuby": "{辞|や}めます",
+    "distractors": [
+      "植えます",
+      "編みます",
+      "炊きます"
+    ],
+    "translation": "다음 달로 지금 회사를 그만둡니다",
+    "jlptLevel": 4
+  }
+]

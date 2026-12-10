@@ -1,0 +1,644 @@
+[
+  {
+    "id": "味わう",
+    "word": "味わう",
+    "reading": "あじわう",
+    "meanings": [
+      "savor",
+      "taste"
+    ],
+    "koreanMeanings": [
+      "맛보다",
+      "음미하다"
+    ],
+    "ruby": "{味|あじ}わう",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "生きる",
+    "word": "生きる",
+    "reading": "いきる",
+    "meanings": [
+      "live"
+    ],
+    "koreanMeanings": [
+      "살다"
+    ],
+    "ruby": "{生|い}きる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "嫌がる",
+    "word": "嫌がる",
+    "reading": "いやがる",
+    "meanings": [
+      "dislike",
+      "be unwilling"
+    ],
+    "koreanMeanings": [
+      "싫어하다",
+      "꺼리다"
+    ],
+    "ruby": "{嫌|いや}がる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "浮かぶ",
+    "word": "浮かぶ",
+    "reading": "うかぶ",
+    "meanings": [
+      "float",
+      "come to mind"
+    ],
+    "koreanMeanings": [
+      "뜨다",
+      "떠오르다"
+    ],
+    "ruby": "{浮|う}かぶ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "失う",
+    "word": "失う",
+    "reading": "うしなう",
+    "meanings": [
+      "lose"
+    ],
+    "koreanMeanings": [
+      "잃다"
+    ],
+    "ruby": "{失|うしな}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "生む",
+    "word": "生む",
+    "reading": "うむ",
+    "meanings": [
+      "give birth",
+      "produce"
+    ],
+    "koreanMeanings": [
+      "낳다",
+      "만들어 내다"
+    ],
+    "ruby": "{生|う}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "得る",
+    "word": "得る",
+    "reading": "える",
+    "meanings": [
+      "gain",
+      "obtain"
+    ],
+    "koreanMeanings": [
+      "얻다"
+    ],
+    "ruby": "{得|え}る",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "押さえる",
+    "word": "押さえる",
+    "reading": "おさえる",
+    "meanings": [
+      "hold down",
+      "press"
+    ],
+    "koreanMeanings": [
+      "누르다",
+      "잡고 있다"
+    ],
+    "ruby": "{押|お}さえる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "終える",
+    "word": "終える",
+    "reading": "おえる",
+    "meanings": [
+      "finish"
+    ],
+    "koreanMeanings": [
+      "끝내다",
+      "마치다"
+    ],
+    "ruby": "{終|お}える",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "抱える",
+    "word": "抱える",
+    "reading": "かかえる",
+    "meanings": [
+      "hold in one's arms",
+      "carry"
+    ],
+    "koreanMeanings": [
+      "안다",
+      "껴안다"
+    ],
+    "ruby": "{抱|かか}える",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "稼ぐ",
+    "word": "稼ぐ",
+    "reading": "かせぐ",
+    "meanings": [
+      "earn"
+    ],
+    "koreanMeanings": [
+      "벌다"
+    ],
+    "ruby": "{稼|かせ}ぐ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "かむ",
+    "word": "かむ",
+    "reading": "かむ",
+    "meanings": [
+      "chew",
+      "bite"
+    ],
+    "koreanMeanings": [
+      "씹다",
+      "물다"
+    ],
+    "ruby": "かむ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気づく",
+    "word": "気づく",
+    "reading": "きづく",
+    "meanings": [
+      "notice",
+      "realize"
+    ],
+    "koreanMeanings": [
+      "알아차리다",
+      "깨닫다"
+    ],
+    "ruby": "{気|き}づく",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "嫌う",
+    "word": "嫌う",
+    "reading": "きらう",
+    "meanings": [
+      "hate",
+      "dislike"
+    ],
+    "koreanMeanings": [
+      "싫어하다"
+    ],
+    "ruby": "{嫌|きら}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "繰り返す",
+    "word": "繰り返す",
+    "reading": "くりかえす",
+    "meanings": [
+      "repeat"
+    ],
+    "koreanMeanings": [
+      "반복하다",
+      "되풀이하다"
+    ],
+    "ruby": "{繰|く}り{返|かえ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "蹴る",
+    "word": "蹴る",
+    "reading": "ける",
+    "meanings": [
+      "kick"
+    ],
+    "koreanMeanings": [
+      "차다"
+    ],
+    "ruby": "{蹴|け}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "支える",
+    "word": "支える",
+    "reading": "ささえる",
+    "meanings": [
+      "support"
+    ],
+    "koreanMeanings": [
+      "받치다",
+      "지탱하다"
+    ],
+    "ruby": "{支|ささ}える",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "縛る",
+    "word": "縛る",
+    "reading": "しばる",
+    "meanings": [
+      "tie",
+      "bind"
+    ],
+    "koreanMeanings": [
+      "묶다"
+    ],
+    "ruby": "{縛|しば}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "救う",
+    "word": "救う",
+    "reading": "すくう",
+    "meanings": [
+      "save",
+      "rescue"
+    ],
+    "koreanMeanings": [
+      "구하다"
+    ],
+    "ruby": "{救|すく}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "そろう",
+    "word": "そろう",
+    "reading": "そろう",
+    "meanings": [
+      "be all present",
+      "be complete"
+    ],
+    "koreanMeanings": [
+      "모이다",
+      "갖추어지다"
+    ],
+    "ruby": "そろう",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "たたく",
+    "word": "たたく",
+    "reading": "たたく",
+    "meanings": [
+      "hit",
+      "knock"
+    ],
+    "koreanMeanings": [
+      "두드리다",
+      "때리다"
+    ],
+    "ruby": "たたく",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "黙る",
+    "word": "黙る",
+    "reading": "だまる",
+    "meanings": [
+      "be silent"
+    ],
+    "koreanMeanings": [
+      "입을 다물다",
+      "잠자코 있다"
+    ],
+    "ruby": "{黙|だま}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "試す",
+    "word": "試す",
+    "reading": "ためす",
+    "meanings": [
+      "try",
+      "test"
+    ],
+    "koreanMeanings": [
+      "시험해 보다"
+    ],
+    "ruby": "{試|ため}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貯める",
+    "word": "貯める",
+    "reading": "ためる",
+    "meanings": [
+      "save money",
+      "store"
+    ],
+    "koreanMeanings": [
+      "모으다",
+      "저축하다"
+    ],
+    "ruby": "{貯|た}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "散る",
+    "word": "散る",
+    "reading": "ちる",
+    "meanings": [
+      "scatter",
+      "fall"
+    ],
+    "koreanMeanings": [
+      "지다",
+      "흩어지다"
+    ],
+    "ruby": "{散|ち}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "つなぐ",
+    "word": "つなぐ",
+    "reading": "つなぐ",
+    "meanings": [
+      "connect",
+      "hold hands"
+    ],
+    "koreanMeanings": [
+      "잇다",
+      "연결하다"
+    ],
+    "ruby": "つなぐ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "潰す",
+    "word": "潰す",
+    "reading": "つぶす",
+    "meanings": [
+      "crush",
+      "kill time"
+    ],
+    "koreanMeanings": [
+      "찌그러뜨리다",
+      "으깨다"
+    ],
+    "ruby": "{潰|つぶ}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "積む",
+    "word": "積む",
+    "reading": "つむ",
+    "meanings": [
+      "pile up",
+      "load"
+    ],
+    "koreanMeanings": [
+      "쌓다",
+      "싣다"
+    ],
+    "ruby": "{積|つ}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "閉じる",
+    "word": "閉じる",
+    "reading": "とじる",
+    "meanings": [
+      "close",
+      "shut"
+    ],
+    "koreanMeanings": [
+      "닫다",
+      "감다"
+    ],
+    "ruby": "{閉|と}じる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "伸ばす",
+    "word": "伸ばす",
+    "reading": "のばす",
+    "meanings": [
+      "lengthen",
+      "stretch",
+      "grow out"
+    ],
+    "koreanMeanings": [
+      "늘이다",
+      "펴다",
+      "기르다"
+    ],
+    "ruby": "{伸|の}ばす",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "離れる",
+    "word": "離れる",
+    "reading": "はなれる",
+    "meanings": [
+      "leave",
+      "be apart"
+    ],
+    "koreanMeanings": [
+      "떨어지다",
+      "떠나다"
+    ],
+    "ruby": "{離|はな}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "防ぐ",
+    "word": "防ぐ",
+    "reading": "ふせぐ",
+    "meanings": [
+      "prevent",
+      "protect against"
+    ],
+    "koreanMeanings": [
+      "막다",
+      "방지하다"
+    ],
+    "ruby": "{防|ふせ}ぐ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "間違う",
+    "word": "間違う",
+    "reading": "まちがう",
+    "meanings": [
+      "be wrong",
+      "make a mistake"
+    ],
+    "koreanMeanings": [
+      "틀리다",
+      "잘못되다"
+    ],
+    "ruby": "{間違|まちが}う",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "学ぶ",
+    "word": "学ぶ",
+    "reading": "まなぶ",
+    "meanings": [
+      "learn",
+      "study"
+    ],
+    "koreanMeanings": [
+      "배우다"
+    ],
+    "ruby": "{学|まな}ぶ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目覚める",
+    "word": "目覚める",
+    "reading": "めざめる",
+    "meanings": [
+      "wake up"
+    ],
+    "koreanMeanings": [
+      "잠이 깨다",
+      "눈뜨다"
+    ],
+    "ruby": "{目覚|めざ}める",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "燃やす",
+    "word": "燃やす",
+    "reading": "もやす",
+    "meanings": [
+      "burn"
+    ],
+    "koreanMeanings": [
+      "태우다"
+    ],
+    "ruby": "{燃|も}やす",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "やせる",
+    "word": "やせる",
+    "reading": "やせる",
+    "meanings": [
+      "lose weight",
+      "become thin"
+    ],
+    "koreanMeanings": [
+      "살이 빠지다",
+      "마르다"
+    ],
+    "ruby": "やせる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "破れる",
+    "word": "破れる",
+    "reading": "やぶれる",
+    "meanings": [
+      "tear",
+      "rip"
+    ],
+    "koreanMeanings": [
+      "찢어지다"
+    ],
+    "ruby": "{破|やぶ}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "辞める",
+    "word": "辞める",
+    "reading": "やめる",
+    "meanings": [
+      "quit",
+      "resign"
+    ],
+    "koreanMeanings": [
+      "그만두다"
+    ],
+    "ruby": "{辞|や}める",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  }
+]
