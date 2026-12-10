@@ -4,6 +4,38 @@
  * 문법 카드 id → 한 줄. DB 스키마를 건드리지 않으려고 코드에 둔다.
  */
 export const GRAMMAR_CONNECTION: Record<string, string | null> = {
+  "pattern-casual-to-ii": "동사·い형용사 사전형 + といい (な형용사·명사는 だといい)",
+  "pattern-casual-ou": "동사 1그룹 お단 + う (行こう) / 2그룹 어간 + よう (食べよう) / する → しよう, 来る → こよう",
+  "pattern-casual-te-kurenai": "동사 て형 + くれない? / くれる? / もらえる?",
+  "pattern-casual-ba-suggest": "동사 ば형 + ? (行けば·寝れば·すれば)",
+  "pattern-casual-mon": "보통형 + もん (명사·な형용사는 だもん)",
+  "pattern-de-ii": "명사 + でいい / がいい",
+  "pattern-ku-suru": "い형용사 어간 + くする / な형용사·명사 + にする",
+  "pattern-naka-de-ichiban": "명사(범위) + の中で + 명사 + が一番",
+  "pattern-ippou-da": "동사 사전형 + 一方だ (변화 동사)",
+  "pattern-ta-tokoro": "동사 た형 + ところ",
+  "pattern-ta-mono-da": "동사 た형 + ものだ",
+  "pattern-koto-da": "동사 사전형·ない형 + ことだ",
+  "pattern-furi-o-suru": "보통형 + ふりをする (명사 + の / な형용사 + な)",
+  "pattern-te-kara-de-nai-to": "동사 て형 + からでないと",
+  "pattern-ni-tsurete": "동사 사전형·명사 + につれて",
+  "pattern-muki": "명사 + 向き / 向け",
+  "pattern-shidai": "동사 ます형(ます 뺌) + 次第",
+  "pattern-ni-shite-mo": "보통형·명사 + にしても",
+  "pattern-nai-kagiri": "동사 ない형 + かぎり",
+  "pattern-to-shitara": "보통형 + としたら / とすれば",
+  "pattern-koto-ni-natte-iru": "동사 사전형·ない형 + ことになっている",
+  "pattern-casual-tatte": "동사 た형 + って / い형용사 くたって / 명사·な형용사 + だって",
+  "pattern-tara-ii-noni": "동사 た형 + らいいのに / 가정형 + ばいいのに",
+  "pattern-casual-nanka": "명사 + なんか",
+  "pattern-kurai-nara": "동사 사전형 + くらいなら",
+  "pattern-kara-ni-wa": "보통형 + からには (명사·な형용사 + である)",
+  "pattern-dokoro-ka": "명사·보통형 + どころか",
+  "pattern-dochira": "명사 + と + 명사 + とどちらが / 명사 + のほうが (동사·형용사는 보통형 + ほうが)",
+  "pattern-ni-yoru-to": "명사 + によると (뒤는 〜そうだ·〜らしい)",
+  "pattern-dake-de-naku": "명사 / 보통형 + だけでなく (な형용사 + な)",
+  "pattern-to-onaji": "명사 + と同じ / と違って (명사 앞: と同じ + 명사)",
+  "pattern-ga-hoshii": "명사 + が + ほしい",
   "pattern-casual-teru": "동사 て형 + る (〜ている의 い 생략: 読んでる)",
   "pattern-casual-chau": "동사 て형의 て → ちゃう / で → じゃう (忘れちゃう·飲んじゃう)",
   "pattern-casual-nakya": "동사 ない형 어간 + なきゃ / なくちゃ (行かなきゃ)",
@@ -205,3 +237,15 @@ export const GRAMMAR_CONNECTION: Record<string, string | null> = {
   "pattern-nakereba-naranai": "동사 ない형 어간 + なければならない",
   "pattern-temo-ii": "동사 て형 + もいい (い형용사 く형 + てもいい, 명사·な형용사 + でもいい)",
 };
+
+// 뜻 풀이(meaningKo)가 「동사 사전형 + 一方だ. 상황이 …」처럼 접속 공식으로 시작하는 카드가 많다.
+// 接続 줄이 바로 위에 있으면 같은 공식이 두 번 보이므로, 첫 문장이 공식뿐일 때만 떼어 낸다.
+const FORMULA_WORDS =
+  /(な형용사는|명사는|い형용사|な형용사|형용사|동사|명사|보통형|사전형|た형|て형|ない형|ます형|ば형|가능형|의지형|가정형|사역형|수동형|현재형|원형|어간|를 뺀 형태|[ぁ-ゖァ-ヺー一-鿿々〜・·、,/+＋()（）→=\s])/g;
+
+export function meaningWithoutFormula(id: string, meaningKo: string): string {
+  if (!GRAMMAR_CONNECTION[id]) return meaningKo;
+  const m = /^([^]+?)\.\s+([^]+)$/.exec(meaningKo);
+  if (!m || !/[+＋]/.test(m[1])) return meaningKo;
+  return m[1].replace(FORMULA_WORDS, "") === "" ? m[2] : meaningKo;
+}

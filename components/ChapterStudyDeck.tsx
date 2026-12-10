@@ -10,6 +10,7 @@ import { CompoundLine } from "@/components/CompoundLine";
 import { WordInPassages } from "@/components/WordInPassages";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { GrammarConnection } from "@/components/GrammarConnection";
+import { meaningWithoutFormula } from "@/lib/grammar-connection";
 import { useCardsStore } from "@/lib/cards-store";
 import { findExamples, getExampleIndex } from "@/lib/examples";
 import { fitFontSize } from "@/lib/fit-text";
@@ -148,7 +149,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
           </div>
           {isPattern && <GrammarConnection id={g.id} />}
           {isPattern && (
-            <div className="text-meta text-[color:var(--fg-soft)]"><JpNote text={g.meaningKo} /></div>
+            <div className="text-meta text-[color:var(--fg-soft)]"><JpNote text={meaningWithoutFormula(g.id, g.meaningKo)} /></div>
           )}
           <ul className="border-t border-[color:var(--line)]">
             {g.examples.slice(0, 2).map((ex, idx) => (

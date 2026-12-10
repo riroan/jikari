@@ -1,3 +1,5 @@
+import { baseWordOf } from "@/lib/base-word";
+import { explainSentenceChoice } from "@/components/explain-sentence-choice";
 import { JpNote } from "@/components/JpNote";
 import type { GrammarCard, VocabCard } from "@/lib/types";
 import { lookupPattern, patternIndexFor, patternsContaining } from "@/lib/grammar-lookup";
@@ -68,7 +70,7 @@ export function explainGrammarChoice(
   if (particle) return particle;
   // 핵심만 남은 선지 (ばかりです → 〜たばかり / 〜てばかりいる)
   const near = patternsContaining(patternIndexFor(all), choice).filter((p) => p.id !== card.id);
-  if (!near.length) return explainWordChoice(vocab, choice) ?? explainEnding(choice);
+  if (!near.length) return explainWordChoice(vocab, choice) ?? explainConjugated(vocab, raw, choice) ?? explainEnding(choice);
   return (
     <>
       {near.map((p, i) => (
@@ -80,6 +82,26 @@ export function explainGrammarChoice(
       ))}
     </>
   );
+}
+
+const byWordCache = new WeakMap<readonly VocabCard[], Map<string, VocabCard>>();
+function byWordFor(vocab: readonly VocabCard[]): Map<string, VocabCard> {
+  let m = byWordCache.get(vocab);
+  if (!m) {
+    m = new Map(vocab.map((v) => [v.word, v]));
+    byWordCache.set(vocab, m);
+  }
+  return m;
+}
+
+/**
+ * 같은 동사의 다른 활용형 선지 (〜(よ)う 자리에 帰った·帰ってる) — 원형과 꼴을 보여 준다
+ * (「帰る かえる · 돌아가다 · 과거형」). 짧은 가나 조각(し·かも)은 단어로 잘못 잡히니 3자 이상만.
+ */
+function explainConjugated(vocab: readonly VocabCard[], raw: string, choice: string): React.ReactNode | null {
+  if (choice.length < 3) return null;
+  const byWord = byWordFor(vocab);
+  return baseWordOf(choice, vocab, byWord)?.label ? explainSentenceChoice(vocab, byWord, raw) : null;
 }
 
 const plainText = (s: string) => s.replace(/\{([^|}]*)\|[^}]*\}/g, "$1");

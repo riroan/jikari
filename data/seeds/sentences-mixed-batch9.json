@@ -6,9 +6,9 @@
     "blank": "場合",
     "blankRuby": "{場合|ばあい}",
     "distractors": [
-      "坂",
-      "門",
-      "秒"
+      "具合",
+      "都合",
+      "試合"
     ],
     "translation": "비가 올 경우에는 집에서 영화를 봅니다.",
     "jlptLevel": 4
@@ -34,9 +34,9 @@
     "blank": "村",
     "blankRuby": "{村|むら}",
     "distractors": [
-      "血",
-      "秒",
-      "糸"
+      "湖",
+      "池",
+      "岩"
     ],
     "translation": "할아버지는 산속의 작은 마을에 살고 계십니다.",
     "jlptLevel": 4
@@ -62,9 +62,9 @@
     "blank": "森",
     "blankRuby": "{森|もり}",
     "distractors": [
-      "秒",
-      "糸",
-      "血"
+      "湖",
+      "川",
+      "池"
     ],
     "translation": "깊은 숲속에서 길을 잃었습니다.",
     "jlptLevel": 4
@@ -342,7 +342,7 @@
     "blank": "緑",
     "blankRuby": "{緑|みどり}",
     "distractors": [
-      "航空",
+      "茶色",
       "毛",
       "太陽"
     ],
@@ -357,8 +357,8 @@
     "blankRuby": "{血|ち}",
     "distractors": [
       "毛",
-      "本屋",
-      "運河"
+      "糸",
+      "皮"
     ],
     "translation": "손가락을 베어서 피가 났습니다.",
     "jlptLevel": 4
@@ -370,9 +370,9 @@
     "blank": "進む",
     "blankRuby": "{進|すす}む",
     "distractors": [
-      "投げる",
-      "勝つ",
-      "打つ"
+      "進める",
+      "曲がる",
+      "止まる"
     ],
     "translation": "이 길을 곧장 가면 역에 도착합니다.",
     "jlptLevel": 4
@@ -468,9 +468,9 @@
     "blank": "中央",
     "blankRuby": "{中央|ちゅうおう}",
     "distractors": [
-      "予想",
-      "整理",
-      "農業"
+      "中心",
+      "中止",
+      "予想"
     ],
     "translation": "역 중앙 출구에서 만납시다.",
     "jlptLevel": 3
@@ -762,9 +762,9 @@
     "blank": "市役所",
     "blankRuby": "{市役所|しやくしょ}",
     "distractors": [
-      "原因",
-      "洋服",
-      "天才"
+      "交番",
+      "映画館",
+      "本屋"
     ],
     "translation": "이사하면 시청에서 주소 절차를 밟습니다.",
     "jlptLevel": 4

@@ -1,0 +1,209 @@
+[
+  {
+    "id": "与",
+    "kanji": "与",
+    "onReadings": [
+      "よ"
+    ],
+    "kunReadings": [
+      "あたえる"
+    ],
+    "meanings": [
+      "give"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "與",
+    "koreanSound": [
+      "여"
+    ],
+    "koreanMeaning": "줄"
+  },
+  {
+    "id": "互",
+    "kanji": "互",
+    "onReadings": [
+      "ご"
+    ],
+    "kunReadings": [
+      "たがい"
+    ],
+    "meanings": [
+      "mutual"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "互",
+    "koreanSound": [
+      "호"
+    ],
+    "koreanMeaning": "서로"
+  },
+  {
+    "id": "勧",
+    "kanji": "勧",
+    "onReadings": [
+      "かん"
+    ],
+    "kunReadings": [
+      "すすめる"
+    ],
+    "meanings": [
+      "recommend",
+      "persuade"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "勸",
+    "koreanSound": [
+      "권"
+    ],
+    "koreanMeaning": "권할"
+  },
+  {
+    "id": "影",
+    "kanji": "影",
+    "onReadings": [
+      "えい"
+    ],
+    "kunReadings": [
+      "かげ"
+    ],
+    "meanings": [
+      "shadow"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "影",
+    "koreanSound": [
+      "영"
+    ],
+    "koreanMeaning": "그림자"
+  },
+  {
+    "id": "徴",
+    "kanji": "徴",
+    "onReadings": [
+      "ちょう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "sign",
+      "collect"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "徵",
+    "koreanSound": [
+      "징"
+    ],
+    "koreanMeaning": "부를"
+  },
+  {
+    "id": "扱",
+    "kanji": "扱",
+    "onReadings": [],
+    "kunReadings": [
+      "あつかう"
+    ],
+    "meanings": [
+      "handle"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "扱",
+    "koreanSound": [
+      "급"
+    ],
+    "koreanMeaning": "거둘"
+  },
+  {
+    "id": "拍",
+    "kanji": "拍",
+    "onReadings": [
+      "はく",
+      "ひょう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "clap",
+      "beat"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "拍",
+    "koreanSound": [
+      "박"
+    ],
+    "koreanMeaning": "칠"
+  },
+  {
+    "id": "被",
+    "kanji": "被",
+    "onReadings": [
+      "ひ"
+    ],
+    "kunReadings": [
+      "こうむる"
+    ],
+    "meanings": [
+      "suffer",
+      "cover"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "被",
+    "koreanSound": [
+      "피"
+    ],
+    "koreanMeaning": "입을"
+  },
+  {
+    "id": "雇",
+    "kanji": "雇",
+    "onReadings": [
+      "こ"
+    ],
+    "kunReadings": [
+      "やとう"
+    ],
+    "meanings": [
+      "employ"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "雇",
+    "koreanSound": [
+      "고"
+    ],
+    "koreanMeaning": "품팔"
+  },
+  {
+    "id": "雰",
+    "kanji": "雰",
+    "onReadings": [
+      "ふん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "atmosphere"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "雰",
+    "koreanSound": [
+      "분"
+    ],
+    "koreanMeaning": "눈 날릴"
+  },
+  {
+    "id": "響",
+    "kanji": "響",
+    "onReadings": [
+      "きょう"
+    ],
+    "kunReadings": [
+      "ひびく"
+    ],
+    "meanings": [
+      "echo",
+      "resound"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "響",
+    "koreanSound": [
+      "향"
+    ],
+    "koreanMeaning": "울릴"
+  }
+]

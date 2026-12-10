@@ -1,0 +1,122 @@
+[
+  {
+    "id": "了",
+    "kanji": "了",
+    "onReadings": [
+      "りょう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "finish",
+      "complete"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "了",
+    "koreanSound": [
+      "료"
+    ],
+    "koreanMeaning": "마치다"
+  },
+  {
+    "id": "詐",
+    "kanji": "詐",
+    "onReadings": [
+      "さ"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "lie",
+      "deceive"
+    ],
+    "jlptLevel": 1,
+    "koreanHanja": "詐",
+    "koreanSound": [
+      "사"
+    ],
+    "koreanMeaning": "속이다"
+  },
+  {
+    "id": "欺",
+    "kanji": "欺",
+    "onReadings": [
+      "ぎ"
+    ],
+    "kunReadings": [
+      "あざむく"
+    ],
+    "meanings": [
+      "deceive",
+      "cheat"
+    ],
+    "jlptLevel": 1,
+    "koreanHanja": "欺",
+    "koreanSound": [
+      "기"
+    ],
+    "koreanMeaning": "속이다"
+  },
+  {
+    "id": "慢",
+    "kanji": "慢",
+    "onReadings": [
+      "まん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "ridicule",
+      "laziness",
+      "conceit"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "慢",
+    "koreanSound": [
+      "만"
+    ],
+    "koreanMeaning": "거만하다"
+  },
+  {
+    "id": "荒",
+    "kanji": "荒",
+    "onReadings": [
+      "こう"
+    ],
+    "kunReadings": [
+      "あらい",
+      "あれる",
+      "あらす"
+    ],
+    "meanings": [
+      "rough",
+      "wild",
+      "laid waste"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "荒",
+    "koreanSound": [
+      "황"
+    ],
+    "koreanMeaning": "거칠다"
+  },
+  {
+    "id": "添",
+    "kanji": "添",
+    "onReadings": [
+      "てん"
+    ],
+    "kunReadings": [
+      "そえる",
+      "そう"
+    ],
+    "meanings": [
+      "annex",
+      "accompany",
+      "add"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "添",
+    "koreanSound": [
+      "첨"
+    ],
+    "koreanMeaning": "더하다"
+  }
+]

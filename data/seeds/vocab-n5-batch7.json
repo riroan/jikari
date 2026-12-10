@@ -1,0 +1,394 @@
+[
+  {
+    "id": "一緒",
+    "word": "一緒",
+    "reading": "いっしょ",
+    "meanings": [
+      "together"
+    ],
+    "koreanMeanings": [
+      "함께",
+      "같이"
+    ],
+    "ruby": "{一緒|いっしょ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "上着",
+    "word": "上着",
+    "reading": "うわぎ",
+    "meanings": [
+      "jacket"
+    ],
+    "koreanMeanings": [
+      "겉옷",
+      "윗옷"
+    ],
+    "ruby": "{上着|うわぎ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "英語",
+    "word": "英語",
+    "reading": "えいご",
+    "meanings": [
+      "English"
+    ],
+    "koreanMeanings": [
+      "영어"
+    ],
+    "ruby": "{英語|えいご}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "奥さん",
+    "word": "奥さん",
+    "reading": "おくさん",
+    "meanings": [
+      "(someone's) wife"
+    ],
+    "koreanMeanings": [
+      "부인",
+      "사모님"
+    ],
+    "ruby": "{奥|おく}さん",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "花瓶",
+    "word": "花瓶",
+    "reading": "かびん",
+    "meanings": [
+      "vase"
+    ],
+    "koreanMeanings": [
+      "꽃병"
+    ],
+    "ruby": "{花瓶|かびん}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "警官",
+    "word": "警官",
+    "reading": "けいかん",
+    "meanings": [
+      "police officer"
+    ],
+    "koreanMeanings": [
+      "경찰관"
+    ],
+    "ruby": "{警官|けいかん}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "先",
+    "word": "先",
+    "reading": "さき",
+    "meanings": [
+      "ahead",
+      "first"
+    ],
+    "koreanMeanings": [
+      "앞",
+      "먼저"
+    ],
+    "ruby": "{先|さき}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "差す",
+    "word": "差す",
+    "reading": "さす",
+    "meanings": [
+      "put up (umbrella)"
+    ],
+    "koreanMeanings": [
+      "우산을 쓰다"
+    ],
+    "ruby": "{差|さ}す",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "背",
+    "word": "背",
+    "reading": "せ",
+    "meanings": [
+      "height",
+      "back"
+    ],
+    "koreanMeanings": [
+      "키",
+      "등"
+    ],
+    "ruby": "{背|せ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "洗濯",
+    "word": "洗濯",
+    "reading": "せんたく",
+    "meanings": [
+      "laundry"
+    ],
+    "koreanMeanings": [
+      "빨래",
+      "세탁"
+    ],
+    "ruby": "{洗濯|せんたく}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "大使館",
+    "word": "大使館",
+    "reading": "たいしかん",
+    "meanings": [
+      "embassy"
+    ],
+    "koreanMeanings": [
+      "대사관"
+    ],
+    "ruby": "{大使館|たいしかん}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "茶色",
+    "word": "茶色",
+    "reading": "ちゃいろ",
+    "meanings": [
+      "brown"
+    ],
+    "koreanMeanings": [
+      "갈색"
+    ],
+    "ruby": "{茶色|ちゃいろ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "つまらない",
+    "word": "つまらない",
+    "reading": "つまらない",
+    "meanings": [
+      "boring"
+    ],
+    "koreanMeanings": [
+      "재미없다",
+      "시시하다"
+    ],
+    "ruby": "つまらない",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "所",
+    "word": "所",
+    "reading": "ところ",
+    "meanings": [
+      "place"
+    ],
+    "koreanMeanings": [
+      "곳",
+      "장소"
+    ],
+    "ruby": "{所|ところ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ぬるい",
+    "word": "ぬるい",
+    "reading": "ぬるい",
+    "meanings": [
+      "lukewarm"
+    ],
+    "koreanMeanings": [
+      "미지근하다"
+    ],
+    "ruby": "ぬるい",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "葉書",
+    "word": "葉書",
+    "reading": "はがき",
+    "meanings": [
+      "postcard"
+    ],
+    "koreanMeanings": [
+      "엽서"
+    ],
+    "ruby": "{葉書|はがき}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "昼",
+    "word": "昼",
+    "reading": "ひる",
+    "meanings": [
+      "noon",
+      "daytime"
+    ],
+    "koreanMeanings": [
+      "낮",
+      "점심"
+    ],
+    "ruby": "{昼|ひる}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "風呂",
+    "word": "風呂",
+    "reading": "ふろ",
+    "meanings": [
+      "bath"
+    ],
+    "koreanMeanings": [
+      "목욕",
+      "욕조"
+    ],
+    "ruby": "{風呂|ふろ}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "本棚",
+    "word": "本棚",
+    "reading": "ほんだな",
+    "meanings": [
+      "bookshelf"
+    ],
+    "koreanMeanings": [
+      "책장"
+    ],
+    "ruby": "{本棚|ほんだな}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "本当",
+    "word": "本当",
+    "reading": "ほんとう",
+    "meanings": [
+      "truth",
+      "real"
+    ],
+    "koreanMeanings": [
+      "정말",
+      "진짜"
+    ],
+    "ruby": "{本当|ほんとう}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "まずい",
+    "word": "まずい",
+    "reading": "まずい",
+    "meanings": [
+      "bad-tasting"
+    ],
+    "koreanMeanings": [
+      "맛없다"
+    ],
+    "ruby": "まずい",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "皆",
+    "word": "皆",
+    "reading": "みんな",
+    "meanings": [
+      "everyone"
+    ],
+    "koreanMeanings": [
+      "모두",
+      "다들"
+    ],
+    "ruby": "{皆|みんな}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "物",
+    "word": "物",
+    "reading": "もの",
+    "meanings": [
+      "thing"
+    ],
+    "koreanMeanings": [
+      "것",
+      "물건"
+    ],
+    "ruby": "{物|もの}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "夕べ",
+    "word": "夕べ",
+    "reading": "ゆうべ",
+    "meanings": [
+      "last night"
+    ],
+    "koreanMeanings": [
+      "어젯밤"
+    ],
+    "ruby": "{夕|ゆう}べ",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "再来年",
+    "word": "再来年",
+    "reading": "さらいねん",
+    "meanings": [
+      "year after next"
+    ],
+    "koreanMeanings": [
+      "내후년"
+    ],
+    "ruby": "{再来年|さらいねん}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

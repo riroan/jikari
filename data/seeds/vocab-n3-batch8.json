@@ -1,0 +1,675 @@
+[
+  {
+    "id": "明らか",
+    "word": "明らか",
+    "reading": "あきらか",
+    "meanings": [
+      "clear",
+      "obvious"
+    ],
+    "koreanMeanings": [
+      "분명함",
+      "명백함"
+    ],
+    "ruby": "{明|あき}らか",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "与える",
+    "word": "与える",
+    "reading": "あたえる",
+    "meanings": [
+      "give",
+      "grant"
+    ],
+    "koreanMeanings": [
+      "주다",
+      "부여하다"
+    ],
+    "ruby": "{与|あた}える",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "扱う",
+    "word": "扱う",
+    "reading": "あつかう",
+    "meanings": [
+      "handle",
+      "treat"
+    ],
+    "koreanMeanings": [
+      "다루다",
+      "취급하다"
+    ],
+    "ruby": "{扱|あつか}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "争う",
+    "word": "争う",
+    "reading": "あらそう",
+    "meanings": [
+      "compete",
+      "fight over"
+    ],
+    "koreanMeanings": [
+      "다투다",
+      "경쟁하다"
+    ],
+    "ruby": "{争|あらそ}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "現れる",
+    "word": "現れる",
+    "reading": "あらわれる",
+    "meanings": [
+      "appear",
+      "show up"
+    ],
+    "koreanMeanings": [
+      "나타나다"
+    ],
+    "ruby": "{現|あらわ}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "表す",
+    "word": "表す",
+    "reading": "あらわす",
+    "meanings": [
+      "express",
+      "represent"
+    ],
+    "koreanMeanings": [
+      "나타내다",
+      "표현하다"
+    ],
+    "ruby": "{表|あらわ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "生き物",
+    "word": "生き物",
+    "reading": "いきもの",
+    "meanings": [
+      "living thing",
+      "creature"
+    ],
+    "koreanMeanings": [
+      "생물",
+      "살아 있는 것"
+    ],
+    "ruby": "{生|い}き{物|もの}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "居眠り",
+    "word": "居眠り",
+    "reading": "いねむり",
+    "meanings": [
+      "dozing off",
+      "nodding off"
+    ],
+    "koreanMeanings": [
+      "앉아서 졸기",
+      "깜빡 졺"
+    ],
+    "ruby": "{居眠|いねむ}り",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "印象",
+    "word": "印象",
+    "reading": "いんしょう",
+    "meanings": [
+      "impression"
+    ],
+    "koreanMeanings": [
+      "인상"
+    ],
+    "ruby": "{印象|いんしょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "影響",
+    "word": "影響",
+    "reading": "えいきょう",
+    "meanings": [
+      "influence",
+      "effect"
+    ],
+    "koreanMeanings": [
+      "영향"
+    ],
+    "ruby": "{影響|えいきょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "追う",
+    "word": "追う",
+    "reading": "おう",
+    "meanings": [
+      "chase",
+      "follow"
+    ],
+    "koreanMeanings": [
+      "쫓다",
+      "뒤따르다"
+    ],
+    "ruby": "{追|お}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "教わる",
+    "word": "教わる",
+    "reading": "おそわる",
+    "meanings": [
+      "be taught",
+      "learn from"
+    ],
+    "koreanMeanings": [
+      "배우다",
+      "가르침을 받다"
+    ],
+    "ruby": "{教|おそ}わる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "落ち着く",
+    "word": "落ち着く",
+    "reading": "おちつく",
+    "meanings": [
+      "calm down",
+      "settle down"
+    ],
+    "koreanMeanings": [
+      "진정되다",
+      "차분해지다"
+    ],
+    "ruby": "{落|お}ち{着|つ}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "思い出",
+    "word": "思い出",
+    "reading": "おもいで",
+    "meanings": [
+      "memory",
+      "recollection"
+    ],
+    "koreanMeanings": [
+      "추억"
+    ],
+    "ruby": "{思|おも}い{出|で}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "思い付く",
+    "word": "思い付く",
+    "reading": "おもいつく",
+    "meanings": [
+      "think of",
+      "come up with"
+    ],
+    "koreanMeanings": [
+      "생각해 내다",
+      "떠오르다"
+    ],
+    "ruby": "{思|おも}い{付|つ}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "確認",
+    "word": "確認",
+    "reading": "かくにん",
+    "meanings": [
+      "confirmation",
+      "check"
+    ],
+    "koreanMeanings": [
+      "확인"
+    ],
+    "ruby": "{確認|かくにん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "重ねる",
+    "word": "重ねる",
+    "reading": "かさねる",
+    "meanings": [
+      "pile up",
+      "layer"
+    ],
+    "koreanMeanings": [
+      "겹치다",
+      "포개다"
+    ],
+    "ruby": "{重|かさ}ねる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "片方",
+    "word": "片方",
+    "reading": "かたほう",
+    "meanings": [
+      "one side",
+      "one of a pair"
+    ],
+    "koreanMeanings": [
+      "한쪽"
+    ],
+    "ruby": "{片方|かたほう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "活動",
+    "word": "活動",
+    "reading": "かつどう",
+    "meanings": [
+      "activity"
+    ],
+    "koreanMeanings": [
+      "활동"
+    ],
+    "ruby": "{活動|かつどう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "期限",
+    "word": "期限",
+    "reading": "きげん",
+    "meanings": [
+      "deadline",
+      "time limit"
+    ],
+    "koreanMeanings": [
+      "기한"
+    ],
+    "ruby": "{期限|きげん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "記録",
+    "word": "記録",
+    "reading": "きろく",
+    "meanings": [
+      "record"
+    ],
+    "koreanMeanings": [
+      "기록"
+    ],
+    "ruby": "{記録|きろく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "合格",
+    "word": "合格",
+    "reading": "ごうかく",
+    "meanings": [
+      "passing an exam"
+    ],
+    "koreanMeanings": [
+      "합격"
+    ],
+    "ruby": "{合格|ごうかく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "混雑",
+    "word": "混雑",
+    "reading": "こんざつ",
+    "meanings": [
+      "congestion",
+      "crowding"
+    ],
+    "koreanMeanings": [
+      "혼잡",
+      "붐빔"
+    ],
+    "ruby": "{混雑|こんざつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "最高",
+    "word": "最高",
+    "reading": "さいこう",
+    "meanings": [
+      "best",
+      "highest"
+    ],
+    "koreanMeanings": [
+      "최고"
+    ],
+    "ruby": "{最高|さいこう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "最低",
+    "word": "最低",
+    "reading": "さいてい",
+    "meanings": [
+      "worst",
+      "lowest"
+    ],
+    "koreanMeanings": [
+      "최저",
+      "최악"
+    ],
+    "ruby": "{最低|さいてい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "資格",
+    "word": "資格",
+    "reading": "しかく",
+    "meanings": [
+      "qualification",
+      "license"
+    ],
+    "koreanMeanings": [
+      "자격"
+    ],
+    "ruby": "{資格|しかく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "時期",
+    "word": "時期",
+    "reading": "じき",
+    "meanings": [
+      "time",
+      "season",
+      "period"
+    ],
+    "koreanMeanings": [
+      "시기",
+      "철"
+    ],
+    "ruby": "{時期|じき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "事実",
+    "word": "事実",
+    "reading": "じじつ",
+    "meanings": [
+      "fact",
+      "truth"
+    ],
+    "koreanMeanings": [
+      "사실"
+    ],
+    "ruby": "{事実|じじつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "実際",
+    "word": "実際",
+    "reading": "じっさい",
+    "meanings": [
+      "reality",
+      "actually"
+    ],
+    "koreanMeanings": [
+      "실제",
+      "실제로"
+    ],
+    "ruby": "{実際|じっさい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "指定",
+    "word": "指定",
+    "reading": "してい",
+    "meanings": [
+      "designation",
+      "specifying"
+    ],
+    "koreanMeanings": [
+      "지정"
+    ],
+    "ruby": "{指定|してい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "自然",
+    "word": "自然",
+    "reading": "しぜん",
+    "meanings": [
+      "nature",
+      "natural"
+    ],
+    "koreanMeanings": [
+      "자연",
+      "자연스러움"
+    ],
+    "ruby": "{自然|しぜん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "借金",
+    "word": "借金",
+    "reading": "しゃっきん",
+    "meanings": [
+      "debt",
+      "loan"
+    ],
+    "koreanMeanings": [
+      "빚"
+    ],
+    "ruby": "{借金|しゃっきん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "出身",
+    "word": "出身",
+    "reading": "しゅっしん",
+    "meanings": [
+      "hometown",
+      "origin"
+    ],
+    "koreanMeanings": [
+      "출신"
+    ],
+    "ruby": "{出身|しゅっしん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "上達",
+    "word": "上達",
+    "reading": "じょうたつ",
+    "meanings": [
+      "improvement in skill"
+    ],
+    "koreanMeanings": [
+      "숙달",
+      "실력 향상"
+    ],
+    "ruby": "{上達|じょうたつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "初心者",
+    "word": "初心者",
+    "reading": "しょしんしゃ",
+    "meanings": [
+      "beginner"
+    ],
+    "koreanMeanings": [
+      "초보자"
+    ],
+    "ruby": "{初心者|しょしんしゃ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "進歩",
+    "word": "進歩",
+    "reading": "しんぽ",
+    "meanings": [
+      "progress",
+      "advance"
+    ],
+    "koreanMeanings": [
+      "진보",
+      "발전"
+    ],
+    "ruby": "{進歩|しんぽ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "数字",
+    "word": "数字",
+    "reading": "すうじ",
+    "meanings": [
+      "number",
+      "digit"
+    ],
+    "koreanMeanings": [
+      "숫자"
+    ],
+    "ruby": "{数字|すうじ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "過ごす",
+    "word": "過ごす",
+    "reading": "すごす",
+    "meanings": [
+      "spend time"
+    ],
+    "koreanMeanings": [
+      "보내다",
+      "지내다"
+    ],
+    "ruby": "{過|す}ごす",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "進める",
+    "word": "進める",
+    "reading": "すすめる",
+    "meanings": [
+      "move forward",
+      "proceed with"
+    ],
+    "koreanMeanings": [
+      "진행하다",
+      "나아가게 하다"
+    ],
+    "ruby": "{進|すす}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "勧める",
+    "word": "勧める",
+    "reading": "すすめる",
+    "meanings": [
+      "recommend",
+      "advise"
+    ],
+    "koreanMeanings": [
+      "권하다",
+      "추천하다"
+    ],
+    "ruby": "{勧|すす}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "済ませる",
+    "word": "済ませる",
+    "reading": "すませる",
+    "meanings": [
+      "finish",
+      "get done"
+    ],
+    "koreanMeanings": [
+      "끝내다",
+      "마치다"
+    ],
+    "ruby": "{済|す}ませる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  }
+]

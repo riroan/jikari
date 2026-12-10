@@ -6,9 +6,9 @@
     "blank": "移動",
     "blankRuby": "{移動|いどう}",
     "distractors": [
-      "延期",
-      "印刷",
-      "録音"
+      "出発",
+      "運転",
+      "通勤"
     ],
     "translation": "회의실로는 엘리베이터로 이동해 주세요.",
     "jlptLevel": 3
@@ -20,9 +20,9 @@
     "blank": "応援",
     "blankRuby": "{応援|おうえん}",
     "distractors": [
-      "誤解",
-      "延期",
-      "印刷"
+      "拍手",
+      "参加",
+      "期待"
     ],
     "translation": "매주 주말 좋아하는 축구팀을 응원하고 있습니다.",
     "jlptLevel": 3
@@ -35,8 +35,8 @@
     "blankRuby": "{価格|かかく}",
     "distractors": [
       "性格",
-      "規則",
-      "疑問"
+      "種類",
+      "割合"
     ],
     "translation": "이 가게는 채소 가격이 쌉니다.",
     "jlptLevel": 3
@@ -48,9 +48,9 @@
     "blank": "可能",
     "blankRuby": "{可能|かのう}",
     "distractors": [
-      "独身",
-      "夫婦",
-      "犯人"
+      "有名",
+      "便利",
+      "特別"
     ],
     "translation": "내일까지 전부 끝내는 것이 가능합니까?",
     "jlptLevel": 3
@@ -62,8 +62,8 @@
     "blank": "解決",
     "blankRuby": "{解決|かいけつ}",
     "distractors": [
-      "輸入",
-      "録音",
+      "修理",
+      "計算",
       "延期"
     ],
     "translation": "다 같이 의논해서 문제를 해결했습니다.",
@@ -77,8 +77,8 @@
     "blankRuby": "{規則|きそく}",
     "distractors": [
       "価格",
-      "姿",
-      "舌"
+      "制服",
+      "校長"
     ],
     "translation": "학교 규칙으로 스마트폰은 쓸 수 없습니다.",
     "jlptLevel": 3
@@ -90,9 +90,9 @@
     "blank": "技術",
     "blankRuby": "{技術|ぎじゅつ}",
     "distractors": [
-      "疑問",
-      "涙",
-      "骨"
+      "手術",
+      "芸術",
+      "習慣"
     ],
     "translation": "새로운 기술을 써서 자동차를 만들고 있습니다.",
     "jlptLevel": 3
@@ -104,9 +104,9 @@
     "blank": "禁止",
     "blankRuby": "{禁止|きんし}",
     "distractors": [
-      "目的",
-      "希望",
-      "専門"
+      "中止",
+      "開始",
+      "目的"
     ],
     "translation": "여기서 담배를 피우는 것은 금지입니다.",
     "jlptLevel": 3
@@ -118,9 +118,9 @@
     "blank": "許可",
     "blankRuby": "{許可|きょか}",
     "distractors": [
-      "疑問",
+      "注意",
       "誤解",
-      "筋肉"
+      "名刺"
     ],
     "translation": "선생님 허락을 받고 일찍 돌아갔습니다.",
     "jlptLevel": 3
@@ -132,9 +132,9 @@
     "blank": "興味",
     "blankRuby": "{興味|きょうみ}",
     "distractors": [
+      "趣味",
       "効果",
-      "責任",
-      "費用"
+      "人気"
     ],
     "translation": "일본 역사에 흥미가 있습니다.",
     "jlptLevel": 3
@@ -160,9 +160,9 @@
     "blank": "再来週",
     "blankRuby": "{再来週|さらいしゅう}",
     "distractors": [
-      "独身",
-      "老人",
-      "課長"
+      "先週",
+      "先月",
+      "去年"
     ],
     "translation": "다음 주는 바쁘니까 다다음 주에 만납시다.",
     "jlptLevel": 3
@@ -174,9 +174,9 @@
     "blank": "桜",
     "blankRuby": "{桜|さくら}",
     "distractors": [
-      "紫",
-      "鼻",
-      "舌"
+      "松",
+      "竹",
+      "芽"
     ],
     "translation": "봄이 되면 공원의 벚꽃이 예쁘게 핍니다.",
     "jlptLevel": 3
@@ -188,9 +188,9 @@
     "blank": "感謝",
     "blankRuby": "{感謝|かんしゃ}",
     "distractors": [
-      "録音",
-      "印刷",
-      "移動"
+      "尊敬",
+      "心配",
+      "招待"
     ],
     "translation": "도와준 친구에게 감사하고 있습니다.",
     "jlptLevel": 3
@@ -202,9 +202,9 @@
     "blank": "招待",
     "blankRuby": "{招待|しょうたい}",
     "distractors": [
-      "延期",
-      "印刷",
-      "録音"
+      "想像",
+      "予約",
+      "延期"
     ],
     "translation": "친구 결혼식에 초대받았습니다.",
     "jlptLevel": 3
@@ -216,9 +216,9 @@
     "blank": "情報",
     "blankRuby": "{情報|じょうほう}",
     "distractors": [
-      "責任",
-      "性格",
-      "骨"
+      "予定",
+      "予約",
+      "性格"
     ],
     "translation": "인터넷으로 여행 정보를 모았습니다.",
     "jlptLevel": 3
@@ -230,9 +230,9 @@
     "blank": "条件",
     "blankRuby": "{条件|じょうけん}",
     "distractors": [
-      "姿",
-      "舌",
-      "涙"
+      "給料",
+      "原因",
+      "期限"
     ],
     "translation": "이 일의 조건은 영어를 할 수 있는 것입니다.",
     "jlptLevel": 3
@@ -244,9 +244,9 @@
     "blank": "職業",
     "blankRuby": "{職業|しょくぎょう}",
     "distractors": [
-      "姿",
-      "筋肉",
-      "舌"
+      "授業",
+      "卒業",
+      "営業"
     ],
     "translation": "서류에 이름과 직업을 써 주세요.",
     "jlptLevel": 3
@@ -259,8 +259,8 @@
     "blankRuby": "{性格|せいかく}",
     "distractors": [
       "価格",
-      "規則",
-      "法律"
+      "資格",
+      "規則"
     ],
     "translation": "형은 밝은 성격이라 친구가 많습니다.",
     "jlptLevel": 3
@@ -272,9 +272,9 @@
     "blank": "政治",
     "blankRuby": "{政治|せいじ}",
     "distractors": [
-      "涙",
-      "鼻",
-      "胸"
+      "政府",
+      "政党",
+      "内閣"
     ],
     "translation": "대학에서 경제와 정치를 공부하고 있습니다.",
     "jlptLevel": 3
@@ -286,9 +286,9 @@
     "blank": "責任",
     "blankRuby": "{責任|せきにん}",
     "distractors": [
-      "希望",
-      "興味",
-      "目的"
+      "権利",
+      "自由",
+      "希望"
     ],
     "translation": "이건 제 책임이니까 제가 사과하겠습니다.",
     "jlptLevel": 3
@@ -300,9 +300,9 @@
     "blank": "絶対",
     "blankRuby": "{絶対|ぜったい}",
     "distractors": [
-      "例えば",
-      "適当",
-      "独身"
+      "特別",
+      "確か",
+      "適当"
     ],
     "translation": "내일은 절대로 늦지 마세요.",
     "jlptLevel": 3
@@ -328,9 +328,9 @@
     "blank": "製品",
     "blankRuby": "{製品|せいひん}",
     "distractors": [
-      "犯人",
-      "骨",
-      "舌"
+      "製造",
+      "社員",
+      "規則"
     ],
     "translation": "이 회사 제품은 모두 인기가 있습니다.",
     "jlptLevel": 3
@@ -342,9 +342,9 @@
     "blank": "適当",
     "blankRuby": "{適当|てきとう}",
     "distractors": [
-      "独身",
-      "絶対",
-      "犯人"
+      "正直",
+      "熱心",
+      "親切"
     ],
     "translation": "파티에 입고 갈 적당한 옷이 없습니다.",
     "jlptLevel": 3
@@ -356,9 +356,9 @@
     "blank": "独身",
     "blankRuby": "{独身|どくしん}",
     "distractors": [
-      "犯人",
       "夫婦",
-      "宇宙"
+      "結婚",
+      "老人"
     ],
     "translation": "형은 서른 살이지만 아직 독신입니다.",
     "jlptLevel": 3
@@ -370,9 +370,9 @@
     "blank": "能力",
     "blankRuby": "{能力|のうりょく}",
     "distractors": [
-      "疑問",
-      "姿",
-      "舌"
+      "努力",
+      "協力",
+      "疑問"
     ],
     "translation": "그는 문제를 해결하는 능력이 뛰어납니다.",
     "jlptLevel": 3
@@ -384,8 +384,8 @@
     "blank": "判断",
     "blankRuby": "{判断|はんだん}",
     "distractors": [
-      "録音",
-      "輸入",
+      "相談",
+      "遠慮",
       "延期"
     ],
     "translation": "어느 쪽이 좋을지 스스로 판단하세요.",
@@ -398,9 +398,9 @@
     "blank": "犯人",
     "blankRuby": "{犯人|はんにん}",
     "distractors": [
-      "宇宙",
-      "涙",
-      "舌"
+      "犯罪",
+      "事故",
+      "被害"
     ],
     "translation": "경찰이 마침내 범인을 찾아냈습니다.",
     "jlptLevel": 3
@@ -412,9 +412,9 @@
     "blank": "評判",
     "blankRuby": "{評判|ひょうばん}",
     "distractors": [
-      "骨",
-      "舌",
-      "胸"
+      "具合",
+      "仲",
+      "頭"
     ],
     "translation": "저 레스토랑은 평판이 좋습니다.",
     "jlptLevel": 3
@@ -440,9 +440,9 @@
     "blank": "輸入",
     "blankRuby": "{輸入|ゆにゅう}",
     "distractors": [
-      "印刷",
-      "録音",
-      "延期"
+      "輸出",
+      "貿易",
+      "販売"
     ],
     "translation": "일본은 외국에서 많은 먹을거리를 수입하고 있습니다.",
     "jlptLevel": 3
@@ -497,8 +497,8 @@
     "blankRuby": "{紫|むらさき}",
     "distractors": [
       "灰色",
-      "梅",
-      "桜"
+      "茶色",
+      "緑"
     ],
     "translation": "빨강과 파랑을 섞으면 보라색이 됩니다.",
     "jlptLevel": 3
@@ -510,9 +510,9 @@
     "blank": "先輩",
     "blankRuby": "{先輩|せんぱい}",
     "distractors": [
-      "犯人",
-      "宇宙",
-      "鼻"
+      "先週",
+      "先月",
+      "資料"
     ],
     "translation": "회사 선배에게 일하는 방법을 배웠습니다.",
     "jlptLevel": 3
@@ -538,9 +538,9 @@
     "blank": "凍って",
     "blankRuby": "{凍|こお}って",
     "distractors": [
-      "酔って",
-      "撮って",
-      "祝って"
+      "溶けて",
+      "沸いて",
+      "燃えて"
     ],
     "translation": "추워서 연못 물이 얼어 있습니다.",
     "jlptLevel": 3
@@ -566,9 +566,9 @@
     "blank": "延期",
     "blankRuby": "{延期|えんき}",
     "distractors": [
-      "録音",
-      "印刷",
-      "輸入"
+      "中止",
+      "予約",
+      "録音"
     ],
     "translation": "비 때문에 운동회는 다음 주로 연기되었습니다.",
     "jlptLevel": 3
@@ -581,8 +581,8 @@
     "blankRuby": "{灰色|はいいろ}",
     "distractors": [
       "紫",
-      "桜",
-      "梅"
+      "茶色",
+      "緑"
     ],
     "translation": "오늘은 하늘이 회색이라 비가 올 것 같습니다.",
     "jlptLevel": 3
@@ -594,9 +594,9 @@
     "blank": "看護師",
     "blankRuby": "{看護師|かんごし}",
     "distractors": [
-      "犯人",
-      "老人",
-      "宇宙"
+      "患者",
+      "漁師",
+      "老人"
     ],
     "translation": "언니는 병원에서 간호사로 일하고 있습니다.",
     "jlptLevel": 3
@@ -622,9 +622,9 @@
     "blank": "胸",
     "blankRuby": "{胸|むね}",
     "distractors": [
-      "学校",
-      "客",
-      "鼻"
+      "腕",
+      "腰",
+      "胃"
     ],
     "translation": "긴장해서 가슴이 두근거립니다.",
     "jlptLevel": 3
@@ -636,9 +636,9 @@
     "blank": "筋肉",
     "blankRuby": "{筋肉|きんにく}",
     "distractors": [
-      "日曜日",
-      "料金",
-      "涙"
+      "骨",
+      "牛肉",
+      "肺"
     ],
     "translation": "매일 운동해서 근육을 키우고 있습니다.",
     "jlptLevel": 3
@@ -650,9 +650,9 @@
     "blank": "尊敬",
     "blankRuby": "{尊敬|そんけい}",
     "distractors": [
-      "録音",
-      "輸入",
-      "印刷"
+      "感謝",
+      "感動",
+      "安心"
     ],
     "translation": "저는 아버지를 매우 존경합니다.",
     "jlptLevel": 3
@@ -664,9 +664,9 @@
     "blank": "誤解",
     "blankRuby": "{誤解|ごかい}",
     "distractors": [
-      "小学校",
-      "輸入",
-      "印刷"
+      "理解",
+      "尊敬",
+      "招待"
     ],
     "translation": "제 말투가 나빠서 친구에게 오해를 샀습니다.",
     "jlptLevel": 3
@@ -678,9 +678,9 @@
     "blank": "骨",
     "blankRuby": "{骨|ほね}",
     "distractors": [
-      "客",
-      "胸",
-      "鼻"
+      "筋肉",
+      "肌",
+      "血"
     ],
     "translation": "넘어져서 다리뼈가 부러졌습니다.",
     "jlptLevel": 3
@@ -706,9 +706,9 @@
     "blank": "傷",
     "blankRuby": "{傷|きず}",
     "distractors": [
-      "腸",
-      "地震",
-      "胸"
+      "汗",
+      "熱",
+      "腸"
     ],
     "translation": "넘어져서 무릎에 상처가 생겼습니다.",
     "jlptLevel": 3
@@ -720,9 +720,9 @@
     "blank": "針",
     "blankRuby": "{針|はり}",
     "distractors": [
-      "拡大",
-      "鼻",
-      "胸"
+      "鉛筆",
+      "箸",
+      "刀"
     ],
     "translation": "바늘과 실로 단추를 달았습니다.",
     "jlptLevel": 3
@@ -734,9 +734,9 @@
     "blank": "舌",
     "blankRuby": "{舌|した}",
     "distractors": [
-      "専門",
-      "針",
-      "量"
+      "歯",
+      "耳",
+      "針"
     ],
     "translation": "뜨거운 수프를 마시다가 혀를 데었습니다.",
     "jlptLevel": 3
@@ -748,9 +748,9 @@
     "blank": "専門",
     "blankRuby": "{専門|せんもん}",
     "distractors": [
-      "承知",
-      "量",
-      "姿"
+      "生活",
+      "成績",
+      "門"
     ],
     "translation": "대학 전공은 경제입니다.",
     "jlptLevel": 3
@@ -762,9 +762,9 @@
     "blank": "担当",
     "blankRuby": "{担当|たんとう}",
     "distractors": [
-      "量",
-      "旧正月",
-      "姿"
+      "本当",
+      "当然",
+      "予定"
     ],
     "translation": "이 업무 담당은 다나카 씨입니다.",
     "jlptLevel": 3
@@ -790,9 +790,9 @@
     "blank": "翌日",
     "blankRuby": "{翌日|よくじつ}",
     "distractors": [
-      "再来週",
-      "鼻",
-      "区役所"
+      "平日",
+      "毎日",
+      "再来週"
     ],
     "translation": "시험 다음 날은 하루 종일 잤습니다.",
     "jlptLevel": 3
@@ -818,9 +818,9 @@
     "blank": "例えば",
     "blankRuby": "{例|たと}えば",
     "distractors": [
-      "絶対",
-      "適当",
-      "独身"
+      "全然",
+      "決して",
+      "絶対"
     ],
     "translation": "과일을 좋아합니다. 예를 들면 사과나 귤이요.",
     "jlptLevel": 3
@@ -832,9 +832,9 @@
     "blank": "印刷",
     "blankRuby": "{印刷|いんさつ}",
     "distractors": [
-      "林",
-      "輸入",
-      "延期"
+      "録音",
+      "発表",
+      "輸入"
     ],
     "translation": "이 서류를 10장 인쇄해 주세요.",
     "jlptLevel": 3
@@ -846,9 +846,9 @@
     "blank": "協力",
     "blankRuby": "{協力|きょうりょく}",
     "distractors": [
-      "誤解",
-      "疑問",
-      "犯人"
+      "迷惑",
+      "反対",
+      "誤解"
     ],
     "translation": "모두의 협력 덕분에 잘 됐습니다.",
     "jlptLevel": 3
@@ -860,9 +860,9 @@
     "blank": "努力",
     "blankRuby": "{努力|どりょく}",
     "distractors": [
-      "注意",
-      "輸入",
-      "延期"
+      "遅刻",
+      "欠席",
+      "注意"
     ],
     "translation": "매일 노력해서 시험에 합격했습니다.",
     "jlptLevel": 3
@@ -874,9 +874,9 @@
     "blank": "希望",
     "blankRuby": "{希望|きぼう}",
     "distractors": [
-      "検討",
-      "量",
-      "横"
+      "経験",
+      "歴史",
+      "生活"
     ],
     "translation": "장래 희망은 의사가 되는 것입니다.",
     "jlptLevel": 3
@@ -902,9 +902,9 @@
     "blank": "材料",
     "blankRuby": "{材料|ざいりょう}",
     "distractors": [
-      "費用",
-      "責任",
-      "疑問"
+      "料金",
+      "送料",
+      "費用"
     ],
     "translation": "카레 재료를 사러 갑니다.",
     "jlptLevel": 3
@@ -916,9 +916,9 @@
     "blank": "梅",
     "blankRuby": "{梅|うめ}",
     "distractors": [
-      "紫",
-      "灰色",
-      "平均"
+      "柿",
+      "竹",
+      "松"
     ],
     "translation": "2월이 되면 매화가 피기 시작합니다.",
     "jlptLevel": 3
@@ -930,9 +930,9 @@
     "blank": "欠席",
     "blankRuby": "{欠席|けっせき}",
     "distractors": [
-      "人",
-      "輸入",
-      "趣味"
+      "卒業",
+      "入学",
+      "退院"
     ],
     "translation": "열이 있어서 오늘은 학교를 결석합니다.",
     "jlptLevel": 3
@@ -944,9 +944,9 @@
     "blank": "法律",
     "blankRuby": "{法律|ほうりつ}",
     "distractors": [
-      "机",
-      "夏休み",
-      "妹"
+      "文法",
+      "方法",
+      "料金"
     ],
     "translation": "일본에서는 만 20세 미만은 술 마시는 것이 법률로 금지되어 있습니다.",
     "jlptLevel": 3
@@ -958,9 +958,9 @@
     "blank": "目的",
     "blankRuby": "{目的|もくてき}",
     "distractors": [
-      "医者",
-      "客",
-      "量"
+      "目印",
+      "費用",
+      "期間"
     ],
     "translation": "이번 여행의 목적은 온천에 들어가는 것입니다.",
     "jlptLevel": 3
@@ -986,8 +986,8 @@
     "blank": "種類",
     "blankRuby": "{種類|しゅるい}",
     "distractors": [
-      "年",
-      "潮",
+      "衣類",
+      "番組",
       "中央"
     ],
     "translation": "이 가게에는 여러 종류의 빵이 있습니다.",
@@ -1000,9 +1000,9 @@
     "blank": "競争",
     "blankRuby": "{競争|きょうそう}",
     "distractors": [
-      "学生",
-      "弁護士",
-      "寿司"
+      "戦争",
+      "協力",
+      "運動"
     ],
     "translation": "형제끼리 누가 빨리 먹는지 경쟁했습니다.",
     "jlptLevel": 3
@@ -1028,8 +1028,8 @@
     "blank": "芸術",
     "blankRuby": "{芸術|げいじゅつ}",
     "distractors": [
-      "親孝行",
-      "革",
+      "手術",
+      "武士",
       "電車"
     ],
     "translation": "파리는 예술의 도시로 유명합니다.",
@@ -1042,9 +1042,9 @@
     "blank": "街",
     "blankRuby": "{街|まち}",
     "distractors": [
-      "以内",
-      "犬",
-      "胸"
+      "空",
+      "森",
+      "墓"
     ],
     "translation": "밤거리는 매우 북적입니다.",
     "jlptLevel": 3
@@ -1070,9 +1070,9 @@
     "blank": "費用",
     "blankRuby": "{費用|ひよう}",
     "distractors": [
-      "競争",
-      "森",
-      "言葉"
+      "送料",
+      "給料",
+      "期間"
     ],
     "translation": "여행 비용은 한 사람당 5만 엔 정도입니다.",
     "jlptLevel": 3
@@ -1112,9 +1112,9 @@
     "blank": "録音",
     "blankRuby": "{録音|ろくおん}",
     "distractors": [
-      "綿",
-      "延期",
-      "移動"
+      "発音",
+      "演奏",
+      "延期"
     ],
     "translation": "선생님 말씀을 녹음해도 됩니까?",
     "jlptLevel": 3
@@ -1140,9 +1140,9 @@
     "blank": "鼻",
     "blankRuby": "{鼻|はな}",
     "distractors": [
-      "春",
-      "許可",
-      "針"
+      "歯",
+      "胃",
+      "鼻水"
     ],
     "translation": "추워서 코가 빨개졌습니다.",
     "jlptLevel": 3

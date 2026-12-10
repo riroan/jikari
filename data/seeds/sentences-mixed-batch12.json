@@ -6,8 +6,8 @@
     "blank": "誰",
     "blankRuby": "{誰|だれ}",
     "distractors": [
-      "箱",
       "机",
+      "箱",
       "窓"
     ],
     "translation": "저 남자는 누구입니까?",
@@ -35,7 +35,7 @@
     "blankRuby": "{弓|ゆみ}",
     "distractors": [
       "笛",
-      "詩",
+      "刀",
       "炭"
     ],
     "translation": "활로 화살을 멀리까지 날렸습니다.",
@@ -286,9 +286,9 @@
     "blank": "茨城",
     "blankRuby": "{茨城|いばらき}",
     "distractors": [
-      "用事",
-      "文字",
-      "大陸"
+      "栃木",
+      "埼玉",
+      "静岡"
     ],
     "translation": "형은 이바라키현 미토에 살고 있습니다.",
     "jlptLevel": 4
@@ -328,9 +328,9 @@
     "blank": "栃木",
     "blankRuby": "{栃木|とちぎ}",
     "distractors": [
-      "中国",
-      "晩ご飯",
-      "毎月"
+      "埼玉",
+      "茨城",
+      "岐阜"
     ],
     "translation": "닛코는 도치기현에 있습니다.",
     "jlptLevel": 4

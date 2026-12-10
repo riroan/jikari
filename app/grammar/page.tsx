@@ -20,6 +20,7 @@ import {
   getGrammar,
 } from "@/lib/data";
 import { GrammarConnection } from "@/components/GrammarConnection";
+import { meaningWithoutFormula } from "@/lib/grammar-connection";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { compoundWordsFor } from "@/lib/compound-verbs";
 import { useCardsStore } from "@/lib/cards-store";
@@ -332,7 +333,7 @@ function PatternStudyBody({
           意味
         </div>
         <div data-answer className="text-meta text-[color:var(--fg-soft)]">
-          <JpNote text={card.meaningKo} />
+          <JpNote text={meaningWithoutFormula(card.id, card.meaningKo)} />
         </div>
       </div>
 

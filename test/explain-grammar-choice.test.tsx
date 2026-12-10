@@ -59,6 +59,11 @@ describe("explainGrammarChoice", () => {
     const own = render(<>{explainGrammarChoice(mou, mou[0], "もう", vocab)}</>);
     expect(own.container.textContent).toBe("もう · 벌써");
   });
+  it("names the base word and form of another conjugation of the same verb", () => {
+    const kaeru = { id: "帰る", word: "帰る", reading: "かえる", meanings: [], koreanMeanings: ["돌아가다"], jlptLevel: 5, verbGroup: "godan", adjGroup: "not_adj" } as VocabCard;
+    const { container } = render(<>{explainGrammarChoice(all, all[0], "{帰|かえ}った", [kaeru], "{帰|かえ}ろう")}</>);
+    expect(container.textContent).toBe("帰るかえる · 돌아가다 · 과거형");
+  });
   it("explains a particle swapped in front of the same ending", () => {
     const { container } = render(<>{explainGrammarChoice(all, all[0], "を{言|い}いました", [], "と{言|い}いました")}</>);
     expect(container.textContent).toMatch(/^を /);

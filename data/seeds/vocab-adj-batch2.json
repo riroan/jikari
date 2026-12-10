@@ -1,0 +1,304 @@
+[
+  {
+    "id": "かわいい",
+    "word": "かわいい",
+    "reading": "かわいい",
+    "meanings": [
+      "cute"
+    ],
+    "koreanMeanings": [
+      "귀엽다"
+    ],
+    "ruby": "かわいい",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "うるさい",
+    "word": "うるさい",
+    "reading": "うるさい",
+    "meanings": [
+      "noisy",
+      "annoying"
+    ],
+    "koreanMeanings": [
+      "시끄럽다",
+      "성가시다"
+    ],
+    "ruby": "うるさい",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "かわいそう",
+    "word": "かわいそう",
+    "reading": "かわいそう",
+    "meanings": [
+      "pitiful"
+    ],
+    "koreanMeanings": [
+      "불쌍함",
+      "가엾음"
+    ],
+    "ruby": "かわいそう",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "おとなしい",
+    "word": "おとなしい",
+    "reading": "おとなしい",
+    "meanings": [
+      "quiet",
+      "well-behaved"
+    ],
+    "koreanMeanings": [
+      "얌전하다",
+      "순하다"
+    ],
+    "ruby": "おとなしい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "気持ちいい",
+    "word": "気持ちいい",
+    "reading": "きもちいい",
+    "meanings": [
+      "feel good"
+    ],
+    "koreanMeanings": [
+      "기분 좋다",
+      "상쾌하다"
+    ],
+    "ruby": "{気持|きも}ちいい",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "くさい",
+    "word": "くさい",
+    "reading": "くさい",
+    "meanings": [
+      "smelly"
+    ],
+    "koreanMeanings": [
+      "냄새나다",
+      "구리다"
+    ],
+    "ruby": "くさい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "親しい",
+    "word": "親しい",
+    "reading": "したしい",
+    "meanings": [
+      "close",
+      "intimate"
+    ],
+    "koreanMeanings": [
+      "친하다"
+    ],
+    "ruby": "{親|した}しい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "ずるい",
+    "word": "ずるい",
+    "reading": "ずるい",
+    "meanings": [
+      "unfair",
+      "sly"
+    ],
+    "koreanMeanings": [
+      "치사하다",
+      "교활하다"
+    ],
+    "ruby": "ずるい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "まぶしい",
+    "word": "まぶしい",
+    "reading": "まぶしい",
+    "meanings": [
+      "dazzling"
+    ],
+    "koreanMeanings": [
+      "눈부시다"
+    ],
+    "ruby": "まぶしい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "おしい",
+    "word": "おしい",
+    "reading": "おしい",
+    "meanings": [
+      "so close",
+      "regrettable"
+    ],
+    "koreanMeanings": [
+      "아깝다",
+      "아쉽다"
+    ],
+    "ruby": "おしい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "騒がしい",
+    "word": "騒がしい",
+    "reading": "さわがしい",
+    "meanings": [
+      "noisy",
+      "boisterous"
+    ],
+    "koreanMeanings": [
+      "떠들썩하다"
+    ],
+    "ruby": "{騒|さわ}がしい",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "薄暗い",
+    "word": "薄暗い",
+    "reading": "うすぐらい",
+    "meanings": [
+      "dim"
+    ],
+    "koreanMeanings": [
+      "어둑하다"
+    ],
+    "ruby": "{薄暗|うすぐら}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "意地悪",
+    "word": "意地悪",
+    "reading": "いじわる",
+    "meanings": [
+      "mean",
+      "spiteful"
+    ],
+    "koreanMeanings": [
+      "심술궂음",
+      "짓궂음"
+    ],
+    "ruby": "{意地悪|いじわる}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "真っ赤",
+    "word": "真っ赤",
+    "reading": "まっか",
+    "meanings": [
+      "bright red"
+    ],
+    "koreanMeanings": [
+      "새빨감"
+    ],
+    "ruby": "{真|ま}っ{赤|か}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "真っ白",
+    "word": "真っ白",
+    "reading": "まっしろ",
+    "meanings": [
+      "pure white"
+    ],
+    "koreanMeanings": [
+      "새하얌"
+    ],
+    "ruby": "{真|ま}っ{白|しろ}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "冷静",
+    "word": "冷静",
+    "reading": "れいせい",
+    "meanings": [
+      "calm",
+      "composed"
+    ],
+    "koreanMeanings": [
+      "침착함",
+      "차분함"
+    ],
+    "ruby": "{冷静|れいせい}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "最悪",
+    "word": "最悪",
+    "reading": "さいあく",
+    "meanings": [
+      "the worst"
+    ],
+    "koreanMeanings": [
+      "최악"
+    ],
+    "ruby": "{最悪|さいあく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "重要",
+    "word": "重要",
+    "reading": "じゅうよう",
+    "meanings": [
+      "important"
+    ],
+    "koreanMeanings": [
+      "중요함"
+    ],
+    "ruby": "{重要|じゅうよう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "心配",
+    "word": "心配",
+    "reading": "しんぱい",
+    "meanings": [
+      "worry"
+    ],
+    "koreanMeanings": [
+      "걱정"
+    ],
+    "ruby": "{心配|しんぱい}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  }
+]

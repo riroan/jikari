@@ -1,0 +1,861 @@
+[
+  {
+    "id": "ガソリン",
+    "word": "ガソリン",
+    "reading": "ガソリン",
+    "meanings": [
+      "gasoline",
+      "petrol"
+    ],
+    "koreanMeanings": [
+      "휘발유",
+      "기름"
+    ],
+    "ruby": "ガソリン",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ベランダ",
+    "word": "ベランダ",
+    "reading": "ベランダ",
+    "meanings": [
+      "balcony",
+      "veranda"
+    ],
+    "koreanMeanings": [
+      "베란다",
+      "발코니"
+    ],
+    "ruby": "ベランダ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "エスカレーター",
+    "word": "エスカレーター",
+    "reading": "エスカレーター",
+    "meanings": [
+      "escalator"
+    ],
+    "koreanMeanings": [
+      "에스컬레이터"
+    ],
+    "ruby": "エスカレーター",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ティッシュ",
+    "word": "ティッシュ",
+    "reading": "ティッシュ",
+    "meanings": [
+      "tissue",
+      "facial tissue"
+    ],
+    "koreanMeanings": [
+      "티슈",
+      "화장지"
+    ],
+    "ruby": "ティッシュ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "シャンプー",
+    "word": "シャンプー",
+    "reading": "シャンプー",
+    "meanings": [
+      "shampoo"
+    ],
+    "koreanMeanings": [
+      "샴푸"
+    ],
+    "ruby": "シャンプー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ネット",
+    "word": "ネット",
+    "reading": "ネット",
+    "meanings": [
+      "internet",
+      "the net"
+    ],
+    "koreanMeanings": [
+      "인터넷",
+      "넷"
+    ],
+    "ruby": "ネット",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "サイト",
+    "word": "サイト",
+    "reading": "サイト",
+    "meanings": [
+      "website",
+      "site"
+    ],
+    "koreanMeanings": [
+      "사이트",
+      "웹사이트"
+    ],
+    "ruby": "サイト",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "プリンター",
+    "word": "プリンター",
+    "reading": "プリンター",
+    "meanings": [
+      "printer"
+    ],
+    "koreanMeanings": [
+      "프린터",
+      "인쇄기"
+    ],
+    "ruby": "プリンター",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ファイル",
+    "word": "ファイル",
+    "reading": "ファイル",
+    "meanings": [
+      "file",
+      "folder"
+    ],
+    "koreanMeanings": [
+      "파일",
+      "서류철"
+    ],
+    "ruby": "ファイル",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "データ",
+    "word": "データ",
+    "reading": "データ",
+    "meanings": [
+      "data"
+    ],
+    "koreanMeanings": [
+      "데이터",
+      "자료"
+    ],
+    "ruby": "データ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "バッテリー",
+    "word": "バッテリー",
+    "reading": "バッテリー",
+    "meanings": [
+      "battery"
+    ],
+    "koreanMeanings": [
+      "배터리",
+      "전지"
+    ],
+    "ruby": "バッテリー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ドライヤー",
+    "word": "ドライヤー",
+    "reading": "ドライヤー",
+    "meanings": [
+      "hair dryer"
+    ],
+    "koreanMeanings": [
+      "드라이어",
+      "헤어드라이어"
+    ],
+    "ruby": "ドライヤー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "スプーン",
+    "word": "スプーン",
+    "reading": "スプーン",
+    "meanings": [
+      "spoon"
+    ],
+    "koreanMeanings": [
+      "숟가락",
+      "스푼"
+    ],
+    "ruby": "スプーン",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "フォーク",
+    "word": "フォーク",
+    "reading": "フォーク",
+    "meanings": [
+      "fork"
+    ],
+    "koreanMeanings": [
+      "포크"
+    ],
+    "ruby": "フォーク",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ナイフ",
+    "word": "ナイフ",
+    "reading": "ナイフ",
+    "meanings": [
+      "knife"
+    ],
+    "koreanMeanings": [
+      "칼",
+      "나이프"
+    ],
+    "ruby": "ナイフ",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ストロー",
+    "word": "ストロー",
+    "reading": "ストロー",
+    "meanings": [
+      "straw",
+      "drinking straw"
+    ],
+    "koreanMeanings": [
+      "빨대",
+      "스트로"
+    ],
+    "ruby": "ストロー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "サラダ",
+    "word": "サラダ",
+    "reading": "サラダ",
+    "meanings": [
+      "salad"
+    ],
+    "koreanMeanings": [
+      "샐러드"
+    ],
+    "ruby": "サラダ",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "デザート",
+    "word": "デザート",
+    "reading": "デザート",
+    "meanings": [
+      "dessert"
+    ],
+    "koreanMeanings": [
+      "디저트",
+      "후식"
+    ],
+    "ruby": "デザート",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ランチ",
+    "word": "ランチ",
+    "reading": "ランチ",
+    "meanings": [
+      "lunch"
+    ],
+    "koreanMeanings": [
+      "점심",
+      "런치"
+    ],
+    "ruby": "ランチ",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ディナー",
+    "word": "ディナー",
+    "reading": "ディナー",
+    "meanings": [
+      "dinner"
+    ],
+    "koreanMeanings": [
+      "저녁 식사",
+      "디너"
+    ],
+    "ruby": "ディナー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "テイクアウト",
+    "word": "テイクアウト",
+    "reading": "テイクアウト",
+    "meanings": [
+      "takeout",
+      "to go"
+    ],
+    "koreanMeanings": [
+      "포장",
+      "테이크아웃"
+    ],
+    "ruby": "テイクアウト",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "レンタル",
+    "word": "レンタル",
+    "reading": "レンタル",
+    "meanings": [
+      "rental",
+      "renting"
+    ],
+    "koreanMeanings": [
+      "대여",
+      "렌털"
+    ],
+    "ruby": "レンタル",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ツアー",
+    "word": "ツアー",
+    "reading": "ツアー",
+    "meanings": [
+      "tour",
+      "package tour"
+    ],
+    "koreanMeanings": [
+      "투어",
+      "단체 여행"
+    ],
+    "ruby": "ツアー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ガイド",
+    "word": "ガイド",
+    "reading": "ガイド",
+    "meanings": [
+      "guide",
+      "tour guide"
+    ],
+    "koreanMeanings": [
+      "가이드",
+      "안내인"
+    ],
+    "ruby": "ガイド",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ホーム",
+    "word": "ホーム",
+    "reading": "ホーム",
+    "meanings": [
+      "platform",
+      "station platform"
+    ],
+    "koreanMeanings": [
+      "승강장",
+      "플랫폼"
+    ],
+    "ruby": "ホーム",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ルール",
+    "word": "ルール",
+    "reading": "ルール",
+    "meanings": [
+      "rule",
+      "rules"
+    ],
+    "koreanMeanings": [
+      "규칙",
+      "룰"
+    ],
+    "ruby": "ルール",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ミス",
+    "word": "ミス",
+    "reading": "ミス",
+    "meanings": [
+      "mistake",
+      "error"
+    ],
+    "koreanMeanings": [
+      "실수",
+      "미스"
+    ],
+    "ruby": "ミス",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "パート",
+    "word": "パート",
+    "reading": "パート",
+    "meanings": [
+      "part-time work",
+      "part-timer"
+    ],
+    "koreanMeanings": [
+      "파트타임",
+      "시간제 근무"
+    ],
+    "ruby": "パート",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ボーナス",
+    "word": "ボーナス",
+    "reading": "ボーナス",
+    "meanings": [
+      "bonus"
+    ],
+    "koreanMeanings": [
+      "보너스",
+      "상여금"
+    ],
+    "ruby": "ボーナス",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ミーティング",
+    "word": "ミーティング",
+    "reading": "ミーティング",
+    "meanings": [
+      "meeting"
+    ],
+    "koreanMeanings": [
+      "미팅",
+      "회의"
+    ],
+    "ruby": "ミーティング",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "プロジェクト",
+    "word": "プロジェクト",
+    "reading": "プロジェクト",
+    "meanings": [
+      "project"
+    ],
+    "koreanMeanings": [
+      "프로젝트"
+    ],
+    "ruby": "プロジェクト",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ダイエット",
+    "word": "ダイエット",
+    "reading": "ダイエット",
+    "meanings": [
+      "diet",
+      "dieting"
+    ],
+    "koreanMeanings": [
+      "다이어트"
+    ],
+    "ruby": "ダイエット",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ジョギング",
+    "word": "ジョギング",
+    "reading": "ジョギング",
+    "meanings": [
+      "jogging"
+    ],
+    "koreanMeanings": [
+      "조깅"
+    ],
+    "ruby": "ジョギング",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ストレッチ",
+    "word": "ストレッチ",
+    "reading": "ストレッチ",
+    "meanings": [
+      "stretching",
+      "stretch"
+    ],
+    "koreanMeanings": [
+      "스트레칭"
+    ],
+    "ruby": "ストレッチ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "アレルギー",
+    "word": "アレルギー",
+    "reading": "アレルギー",
+    "meanings": [
+      "allergy"
+    ],
+    "koreanMeanings": [
+      "알레르기"
+    ],
+    "ruby": "アレルギー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ウイルス",
+    "word": "ウイルス",
+    "reading": "ウイルス",
+    "meanings": [
+      "virus",
+      "computer virus"
+    ],
+    "koreanMeanings": [
+      "바이러스"
+    ],
+    "ruby": "ウイルス",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ワクチン",
+    "word": "ワクチン",
+    "reading": "ワクチン",
+    "meanings": [
+      "vaccine"
+    ],
+    "koreanMeanings": [
+      "백신"
+    ],
+    "ruby": "ワクチン",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "カロリー",
+    "word": "カロリー",
+    "reading": "カロリー",
+    "meanings": [
+      "calorie",
+      "calories"
+    ],
+    "koreanMeanings": [
+      "칼로리",
+      "열량"
+    ],
+    "ruby": "カロリー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "エネルギー",
+    "word": "エネルギー",
+    "reading": "エネルギー",
+    "meanings": [
+      "energy"
+    ],
+    "koreanMeanings": [
+      "에너지",
+      "기운"
+    ],
+    "ruby": "エネルギー",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "リサイクル",
+    "word": "リサイクル",
+    "reading": "リサイクル",
+    "meanings": [
+      "recycling"
+    ],
+    "koreanMeanings": [
+      "재활용",
+      "리사이클"
+    ],
+    "ruby": "リサイクル",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "イメージ",
+    "word": "イメージ",
+    "reading": "イメージ",
+    "meanings": [
+      "image",
+      "impression"
+    ],
+    "koreanMeanings": [
+      "이미지",
+      "인상"
+    ],
+    "ruby": "イメージ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "タイプ",
+    "word": "タイプ",
+    "reading": "タイプ",
+    "meanings": [
+      "type",
+      "kind of person"
+    ],
+    "koreanMeanings": [
+      "타입",
+      "유형"
+    ],
+    "ruby": "タイプ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "レベル",
+    "word": "レベル",
+    "reading": "レベル",
+    "meanings": [
+      "level"
+    ],
+    "koreanMeanings": [
+      "수준",
+      "레벨"
+    ],
+    "ruby": "レベル",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ペース",
+    "word": "ペース",
+    "reading": "ペース",
+    "meanings": [
+      "pace"
+    ],
+    "koreanMeanings": [
+      "페이스",
+      "속도"
+    ],
+    "ruby": "ペース",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "バランス",
+    "word": "バランス",
+    "reading": "バランス",
+    "meanings": [
+      "balance"
+    ],
+    "koreanMeanings": [
+      "균형",
+      "밸런스"
+    ],
+    "ruby": "バランス",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "テーマ",
+    "word": "テーマ",
+    "reading": "テーマ",
+    "meanings": [
+      "theme",
+      "topic"
+    ],
+    "koreanMeanings": [
+      "주제",
+      "테마"
+    ],
+    "ruby": "テーマ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ヒント",
+    "word": "ヒント",
+    "reading": "ヒント",
+    "meanings": [
+      "hint",
+      "clue"
+    ],
+    "koreanMeanings": [
+      "힌트",
+      "실마리"
+    ],
+    "ruby": "ヒント",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "スーツ",
+    "word": "スーツ",
+    "reading": "スーツ",
+    "meanings": [
+      "suit",
+      "business suit"
+    ],
+    "koreanMeanings": [
+      "양복",
+      "정장"
+    ],
+    "ruby": "スーツ",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "シャツ",
+    "word": "シャツ",
+    "reading": "シャツ",
+    "meanings": [
+      "shirt"
+    ],
+    "koreanMeanings": [
+      "셔츠"
+    ],
+    "ruby": "シャツ",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ズボン",
+    "word": "ズボン",
+    "reading": "ズボン",
+    "meanings": [
+      "trousers",
+      "pants"
+    ],
+    "koreanMeanings": [
+      "바지"
+    ],
+    "ruby": "ズボン",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "コーヒー",
+    "word": "コーヒー",
+    "reading": "コーヒー",
+    "meanings": [
+      "coffee"
+    ],
+    "koreanMeanings": [
+      "커피"
+    ],
+    "ruby": "コーヒー",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ハンガー",
+    "word": "ハンガー",
+    "reading": "ハンガー",
+    "meanings": [
+      "clothes hanger"
+    ],
+    "koreanMeanings": [
+      "옷걸이",
+      "행거"
+    ],
+    "ruby": "ハンガー",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "スリッパ",
+    "word": "スリッパ",
+    "reading": "スリッパ",
+    "meanings": [
+      "slippers"
+    ],
+    "koreanMeanings": [
+      "슬리퍼",
+      "실내화"
+    ],
+    "ruby": "スリッパ",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
