@@ -1,0 +1,562 @@
+[
+  {
+    "id": "ずいぶん",
+    "word": "ずいぶん",
+    "reading": "ずいぶん",
+    "meanings": [
+      "quite",
+      "considerably"
+    ],
+    "koreanMeanings": [
+      "꽤",
+      "상당히"
+    ],
+    "ruby": "ずいぶん",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "さっそく",
+    "word": "さっそく",
+    "reading": "さっそく",
+    "meanings": [
+      "at once",
+      "right away"
+    ],
+    "koreanMeanings": [
+      "즉시",
+      "당장"
+    ],
+    "ruby": "さっそく",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "とうとう",
+    "word": "とうとう",
+    "reading": "とうとう",
+    "meanings": [
+      "finally",
+      "in the end"
+    ],
+    "koreanMeanings": [
+      "드디어",
+      "결국"
+    ],
+    "ruby": "とうとう",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ついに",
+    "word": "ついに",
+    "reading": "ついに",
+    "meanings": [
+      "finally",
+      "at last"
+    ],
+    "koreanMeanings": [
+      "마침내",
+      "드디어"
+    ],
+    "ruby": "ついに",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "しばらく",
+    "word": "しばらく",
+    "reading": "しばらく",
+    "meanings": [
+      "for a while",
+      "for some time"
+    ],
+    "koreanMeanings": [
+      "잠시",
+      "한동안"
+    ],
+    "ruby": "しばらく",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "たまたま",
+    "word": "たまたま",
+    "reading": "たまたま",
+    "meanings": [
+      "by chance",
+      "happen to"
+    ],
+    "koreanMeanings": [
+      "우연히",
+      "마침"
+    ],
+    "ruby": "たまたま",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "わざわざ",
+    "word": "わざわざ",
+    "reading": "わざわざ",
+    "meanings": [
+      "go to the trouble of",
+      "expressly"
+    ],
+    "koreanMeanings": [
+      "일부러",
+      "굳이"
+    ],
+    "ruby": "わざわざ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ちゃんと",
+    "word": "ちゃんと",
+    "reading": "ちゃんと",
+    "meanings": [
+      "properly",
+      "neatly"
+    ],
+    "koreanMeanings": [
+      "제대로",
+      "똑바로"
+    ],
+    "ruby": "ちゃんと",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "きちんと",
+    "word": "きちんと",
+    "reading": "きちんと",
+    "meanings": [
+      "properly",
+      "neatly",
+      "accurately"
+    ],
+    "koreanMeanings": [
+      "깔끔하게",
+      "정확하게",
+      "제대로"
+    ],
+    "ruby": "きちんと",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "しっかり",
+    "word": "しっかり",
+    "reading": "しっかり",
+    "meanings": [
+      "firmly",
+      "properly",
+      "well"
+    ],
+    "koreanMeanings": [
+      "단단히",
+      "확실히",
+      "제대로"
+    ],
+    "ruby": "しっかり",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "そろそろ",
+    "word": "そろそろ",
+    "reading": "そろそろ",
+    "meanings": [
+      "soon",
+      "it's about time"
+    ],
+    "koreanMeanings": [
+      "슬슬",
+      "이제 곧"
+    ],
+    "ruby": "そろそろ",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "まさか",
+    "word": "まさか",
+    "reading": "まさか",
+    "meanings": [
+      "no way",
+      "never would have thought"
+    ],
+    "koreanMeanings": [
+      "설마"
+    ],
+    "ruby": "まさか",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "どうせ",
+    "word": "どうせ",
+    "reading": "どうせ",
+    "meanings": [
+      "anyway",
+      "after all"
+    ],
+    "koreanMeanings": [
+      "어차피",
+      "어쨌든"
+    ],
+    "ruby": "どうせ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "せめて",
+    "word": "せめて",
+    "reading": "せめて",
+    "meanings": [
+      "at least"
+    ],
+    "koreanMeanings": [
+      "적어도",
+      "하다못해"
+    ],
+    "ruby": "せめて",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "いきなり",
+    "word": "いきなり",
+    "reading": "いきなり",
+    "meanings": [
+      "suddenly",
+      "abruptly"
+    ],
+    "koreanMeanings": [
+      "갑자기",
+      "느닷없이"
+    ],
+    "ruby": "いきなり",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "突然",
+    "word": "突然",
+    "reading": "とつぜん",
+    "meanings": [
+      "suddenly",
+      "abruptly"
+    ],
+    "koreanMeanings": [
+      "갑자기",
+      "돌연"
+    ],
+    "ruby": "{突然|とつぜん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "結局",
+    "word": "結局",
+    "reading": "けっきょく",
+    "meanings": [
+      "after all",
+      "in the end"
+    ],
+    "koreanMeanings": [
+      "결국"
+    ],
+    "ruby": "{結局|けっきょく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "一応",
+    "word": "一応",
+    "reading": "いちおう",
+    "meanings": [
+      "just in case",
+      "for the time being"
+    ],
+    "koreanMeanings": [
+      "일단",
+      "혹시 몰라서"
+    ],
+    "ruby": "{一応|いちおう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "案外",
+    "word": "案外",
+    "reading": "あんがい",
+    "meanings": [
+      "unexpectedly",
+      "surprisingly"
+    ],
+    "koreanMeanings": [
+      "의외로",
+      "예상외로"
+    ],
+    "ruby": "{案外|あんがい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "意外と",
+    "word": "意外と",
+    "reading": "いがいと",
+    "meanings": [
+      "surprisingly",
+      "unexpectedly"
+    ],
+    "koreanMeanings": [
+      "의외로"
+    ],
+    "ruby": "{意外|いがい}と",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "むしろ",
+    "word": "むしろ",
+    "reading": "むしろ",
+    "meanings": [
+      "rather",
+      "if anything"
+    ],
+    "koreanMeanings": [
+      "오히려",
+      "차라리"
+    ],
+    "ruby": "むしろ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "かなり",
+    "word": "かなり",
+    "reading": "かなり",
+    "meanings": [
+      "fairly",
+      "considerably"
+    ],
+    "koreanMeanings": [
+      "꽤",
+      "상당히"
+    ],
+    "ruby": "かなり",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ほぼ",
+    "word": "ほぼ",
+    "reading": "ほぼ",
+    "meanings": [
+      "almost",
+      "nearly"
+    ],
+    "koreanMeanings": [
+      "거의"
+    ],
+    "ruby": "ほぼ",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ほとんど",
+    "word": "ほとんど",
+    "reading": "ほとんど",
+    "meanings": [
+      "almost",
+      "mostly",
+      "hardly (with negative)"
+    ],
+    "koreanMeanings": [
+      "거의",
+      "대부분"
+    ],
+    "ruby": "ほとんど",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "なるべく",
+    "word": "なるべく",
+    "reading": "なるべく",
+    "meanings": [
+      "as much as possible",
+      "if possible"
+    ],
+    "koreanMeanings": [
+      "되도록",
+      "가능한 한"
+    ],
+    "ruby": "なるべく",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "できるだけ",
+    "word": "できるだけ",
+    "reading": "できるだけ",
+    "meanings": [
+      "as much as possible"
+    ],
+    "koreanMeanings": [
+      "가능한 한",
+      "최대한"
+    ],
+    "ruby": "できるだけ",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "早めに",
+    "word": "早めに",
+    "reading": "はやめに",
+    "meanings": [
+      "early",
+      "a little early"
+    ],
+    "koreanMeanings": [
+      "일찌감치",
+      "좀 일찍"
+    ],
+    "ruby": "{早|はや}めに",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "思わず",
+    "word": "思わず",
+    "reading": "おもわず",
+    "meanings": [
+      "involuntarily",
+      "without thinking"
+    ],
+    "koreanMeanings": [
+      "나도 모르게",
+      "무심코"
+    ],
+    "ruby": "{思|おも}わず",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "つい",
+    "word": "つい",
+    "reading": "つい",
+    "meanings": [
+      "unintentionally",
+      "just (couldn't help)"
+    ],
+    "koreanMeanings": [
+      "그만",
+      "무심코"
+    ],
+    "ruby": "つい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "うっかり",
+    "word": "うっかり",
+    "reading": "うっかり",
+    "meanings": [
+      "carelessly",
+      "by mistake"
+    ],
+    "koreanMeanings": [
+      "깜빡",
+      "무심코"
+    ],
+    "ruby": "うっかり",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "すっかり",
+    "word": "すっかり",
+    "reading": "すっかり",
+    "meanings": [
+      "completely",
+      "totally"
+    ],
+    "koreanMeanings": [
+      "완전히",
+      "말끔히"
+    ],
+    "ruby": "すっかり",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ぎりぎり",
+    "word": "ぎりぎり",
+    "reading": "ぎりぎり",
+    "meanings": [
+      "just barely",
+      "at the last moment"
+    ],
+    "koreanMeanings": [
+      "아슬아슬하게",
+      "간신히"
+    ],
+    "ruby": "ぎりぎり",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ばったり",
+    "word": "ばったり",
+    "reading": "ばったり",
+    "meanings": [
+      "unexpectedly (meet)",
+      "bump into"
+    ],
+    "koreanMeanings": [
+      "딱",
+      "우연히"
+    ],
+    "ruby": "ばったり",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
