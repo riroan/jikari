@@ -1,0 +1,97 @@
+[
+  {
+    "id": "恵",
+    "kanji": "恵",
+    "onReadings": [
+      "けい",
+      "え"
+    ],
+    "kunReadings": [
+      "めぐむ"
+    ],
+    "meanings": [
+      "blessing",
+      "favor"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "惠",
+    "koreanSound": [
+      "혜"
+    ],
+    "koreanMeaning": "은혜"
+  },
+  {
+    "id": "幅",
+    "kanji": "幅",
+    "onReadings": [
+      "ふく"
+    ],
+    "kunReadings": [
+      "はば"
+    ],
+    "meanings": [
+      "width"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "幅",
+    "koreanSound": [
+      "폭"
+    ],
+    "koreanMeaning": "폭"
+  },
+  {
+    "id": "癖",
+    "kanji": "癖",
+    "onReadings": [
+      "へき"
+    ],
+    "kunReadings": [
+      "くせ"
+    ],
+    "meanings": [
+      "habit"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "癖",
+    "koreanSound": [
+      "벽"
+    ],
+    "koreanMeaning": "버릇"
+  },
+  {
+    "id": "虹",
+    "kanji": "虹",
+    "onReadings": [],
+    "kunReadings": [
+      "にじ"
+    ],
+    "meanings": [
+      "rainbow"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "虹",
+    "koreanSound": [
+      "홍"
+    ],
+    "koreanMeaning": "무지개"
+  },
+  {
+    "id": "隙",
+    "kanji": "隙",
+    "onReadings": [
+      "げき"
+    ],
+    "kunReadings": [
+      "すき"
+    ],
+    "meanings": [
+      "gap"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "隙",
+    "koreanSound": [
+      "극"
+    ],
+    "koreanMeaning": "틈"
+  }
+]
