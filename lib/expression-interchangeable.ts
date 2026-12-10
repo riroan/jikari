@@ -97,6 +97,12 @@ export const INTERCHANGEABLE_EXPRESSIONS: readonly (readonly string[])[] = [
   ["e060", "e155"],
   ["e060", "e061"],
   ["e034", "sv028"],
+  // expressions-daily-batch7 (2026-12-10)
+  ["e042", "e263"],
+  ["e262", "sv019"],
+  ["e055", "e299"],
+  ["e120", "e306"],
+  ["e105", "e261"],
 ];
 
 const partners = new Map<string, Set<string>>();
