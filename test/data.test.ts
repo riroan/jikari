@@ -472,6 +472,17 @@ describe("generateVocabChoices distractor quality", () => {
     });
   }
 
+  test("헷갈리는 단어 쌍(借りる ↔ 貸す)은 오답에 꼭 들어간다", () => {
+    seedDeck();
+    const borrow = { ...v("借りる", "빌리다", "ichidan"), meanings: ["borrow"] };
+    const lend = { ...v("貸す", "빌려주다", "godan"), meanings: ["lend"] };
+    useCardsStore.setState({ vocab: [...useCardsStore.getState().vocab, borrow, lend] });
+    for (let seed = 0; seed < 10; seed++) {
+      expect(generateVocabChoices(borrow, "recall", seed).choices).toContain("貸す");
+      expect(generateVocabChoices(borrow, "recognition", seed).choices).toContain("빌려주다");
+    }
+  });
+
   test("recognition 뜻 선지도 같은 품사에서 나온다", () => {
     seedDeck();
     const target = v("犬", "개");
