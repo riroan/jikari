@@ -5,6 +5,7 @@ import { QuizCard } from "@/components/QuizCard";
 import { RubyText } from "@/components/Furigana";
 import { useCardsStore } from "@/lib/cards-store";
 import { generateExpressionChoices, type QuizDirection } from "@/lib/data";
+import { interchangeableWith } from "@/lib/expression-interchangeable";
 import type { ExpressionCard, Register } from "@/lib/types";
 
 // Shared by /expressions and chapter members (mode "expression").
@@ -126,6 +127,12 @@ function RecognitionQuestion({ card }: { card: ExpressionCard }) {
 
 export function ExpressionBack({ card }: { card: ExpressionCard }) {
   const src = card.ruby ?? card.expression_jp;
+  const expressionById = useCardsStore((s) => s.expressionById);
+  // 같은 상황에 그대로 통하는 다른 표현 (원어민 검수 묶음) — 한 상황에 말 하나만 외우지 않게.
+  const others = interchangeableWith(card.id)
+    .map((id) => expressionById.get(id))
+    .filter((e): e is ExpressionCard => !!e)
+    .slice(0, 3);
 
   return (
     <div className="flex flex-col gap-5">
@@ -158,6 +165,22 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
           {card.situation_ko}
         </span>
       </div>
+
+      {others.length > 0 && (
+        <div className="flex flex-col gap-1">
+          <span className="text-tiny text-[color:var(--fg-faint)] tracking-[0.18em] font-medium">
+            이렇게 말해도 돼요
+          </span>
+          {others.map((e) => (
+            <span key={e.id} className="text-caption text-[color:var(--fg-soft)] leading-relaxed">
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                <RubyText text={e.ruby ?? e.expression_jp} />
+              </span>{" "}
+              · {e.translation_ko}
+            </span>
+          ))}
+        </div>
+      )}
 
       {card.note_ko && (
         <p className="text-[12px] text-[color:var(--fg-faint)] leading-relaxed border-t border-[color:var(--line)] pt-3">
