@@ -1,0 +1,349 @@
+[
+  {
+    "id": "sn5v01",
+    "sentence": "今度、＿＿＿に映画を見に行きませんか。",
+    "sentenceRuby": "{今度|こんど}、＿＿＿に{映画|えいが}を{見|み}に{行|い}きませんか。",
+    "blank": "一緒",
+    "blankRuby": "{一緒|いっしょ}",
+    "distractors": [
+      "本当",
+      "先",
+      "昼"
+    ],
+    "translation": "다음에 같이 영화 보러 가지 않을래요?",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v02",
+    "sentence": "寒いから、＿＿＿を着て行きなさい。",
+    "sentenceRuby": "{寒|さむ}いから、＿＿＿を{着|き}て{行|い}きなさい。",
+    "blank": "上着",
+    "blankRuby": "{上着|うわぎ}",
+    "distractors": [
+      "花瓶",
+      "葉書",
+      "本棚"
+    ],
+    "translation": "추우니까 겉옷을 입고 가렴",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v03",
+    "sentence": "私は毎朝＿＿＿のニュースを聞いている。",
+    "sentenceRuby": "{私|わたし}は{毎朝|まいあさ}＿＿＿のニュースを{聞|き}いている。",
+    "blank": "英語",
+    "blankRuby": "{英語|えいご}",
+    "distractors": [
+      "茶色",
+      "洗濯",
+      "風呂"
+    ],
+    "translation": "나는 매일 아침 영어 뉴스를 듣고 있다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v04",
+    "sentence": "田中さんの＿＿＿は、料理がとても上手です。",
+    "sentenceRuby": "{田中|たなか}さんの＿＿＿は、{料理|りょうり}がとても{上手|じょうず}です。",
+    "blank": "奥さん",
+    "blankRuby": "{奥|おく}さん",
+    "distractors": [
+      "警官",
+      "大使館",
+      "上着"
+    ],
+    "translation": "다나카 씨 부인은 요리를 아주 잘해요",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v05",
+    "sentence": "テーブルの上の＿＿＿に花を入れた。",
+    "sentenceRuby": "テーブルの{上|うえ}の＿＿＿に{花|はな}を{入|い}れた。",
+    "blank": "花瓶",
+    "blankRuby": "{花瓶|かびん}",
+    "distractors": [
+      "本棚",
+      "葉書",
+      "風呂"
+    ],
+    "translation": "테이블 위 꽃병에 꽃을 꽂았다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v06",
+    "sentence": "道が分からないので、交番の＿＿＿に聞いた。",
+    "sentenceRuby": "{道|みち}が{分|わ}からないので、{交番|こうばん}の＿＿＿に{聞|き}いた。",
+    "blank": "警官",
+    "blankRuby": "{警官|けいかん}",
+    "distractors": [
+      "奥さん",
+      "大使館",
+      "英語"
+    ],
+    "translation": "길을 몰라서 파출소 경찰관에게 물었다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v07",
+    "sentence": "お先にどうぞ。私は＿＿＿で大丈夫です。",
+    "sentenceRuby": "お{先|さき}にどうぞ。{私|わたし}は＿＿＿で{大丈夫|だいじょうぶ}です。",
+    "blank": "後",
+    "blankRuby": "{後|あと}",
+    "distractors": [
+      "先",
+      "昼",
+      "背"
+    ],
+    "translation": "먼저 하세요. 저는 나중에 해도 괜찮아요",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v08",
+    "sentence": "雨が降ってきたので、傘を＿＿＿。",
+    "sentenceRuby": "{雨|あめ}が{降|ふ}ってきたので、{傘|かさ}を＿＿＿。",
+    "blank": "差した",
+    "blankRuby": "{差|さ}した",
+    "distractors": [
+      "洗った",
+      "置いた",
+      "貸した"
+    ],
+    "translation": "비가 와서 우산을 썼다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v09",
+    "sentence": "弟は私より＿＿＿が高い。",
+    "sentenceRuby": "{弟|おとうと}は{私|わたし}より＿＿＿が{高|たか}い。",
+    "blank": "背",
+    "blankRuby": "{背|せ}",
+    "distractors": [
+      "先",
+      "所",
+      "物"
+    ],
+    "translation": "남동생은 나보다 키가 크다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v10",
+    "sentence": "天気がいいから、＿＿＿をしよう。",
+    "sentenceRuby": "{天気|てんき}がいいから、＿＿＿をしよう。",
+    "blank": "洗濯",
+    "blankRuby": "{洗濯|せんたく}",
+    "distractors": [
+      "英語",
+      "茶色",
+      "大使館"
+    ],
+    "translation": "날씨가 좋으니까 빨래를 하자",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v11",
+    "sentence": "ビザをもらうために、＿＿＿に行った。",
+    "sentenceRuby": "ビザをもらうために、＿＿＿に{行|い}った。",
+    "blank": "大使館",
+    "blankRuby": "{大使館|たいしかん}",
+    "distractors": [
+      "花瓶",
+      "本棚",
+      "風呂"
+    ],
+    "translation": "비자를 받으려고 대사관에 갔다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v12",
+    "sentence": "秋になって、木の葉が＿＿＿になった。",
+    "sentenceRuby": "{秋|あき}になって、{木|き}の{葉|は}が＿＿＿になった。",
+    "blank": "茶色",
+    "blankRuby": "{茶色|ちゃいろ}",
+    "distractors": [
+      "英語",
+      "洗濯",
+      "上着"
+    ],
+    "translation": "가을이 되어 나뭇잎이 갈색이 되었다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v13",
+    "sentence": "この映画は＿＿＿から、途中で寝てしまった。",
+    "sentenceRuby": "この{映画|えいが}は＿＿＿から、{途中|とちゅう}で{寝|ね}てしまった。",
+    "blank": "つまらない",
+    "distractors": [
+      "まずい",
+      "ぬるい",
+      "うるさい"
+    ],
+    "translation": "이 영화는 재미없어서 도중에 자 버렸다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v14",
+    "sentence": "静かな＿＿＿で本を読みたい。",
+    "sentenceRuby": "{静|しず}かな＿＿＿で{本|ほん}を{読|よ}みたい。",
+    "blank": "所",
+    "blankRuby": "{所|ところ}",
+    "distractors": [
+      "物",
+      "背",
+      "先"
+    ],
+    "translation": "조용한 곳에서 책을 읽고 싶다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v15",
+    "sentence": "お風呂のお湯が＿＿＿。",
+    "sentenceRuby": "お{風呂|ふろ}のお{湯|ゆ}が＿＿＿。",
+    "blank": "ぬるい",
+    "distractors": [
+      "まずい",
+      "つまらない",
+      "うるさい"
+    ],
+    "translation": "목욕물이 미지근하다",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sn5v16",
+    "sentence": "旅行先から友達に＿＿＿を出した。",
+    "sentenceRuby": "{旅行先|りょこうさき}から{友達|ともだち}に＿＿＿を{出|だ}した。",
+    "blank": "葉書",
+    "blankRuby": "{葉書|はがき}",
+    "distractors": [
+      "花瓶",
+      "上着",
+      "本棚"
+    ],
+    "translation": "여행지에서 친구에게 엽서를 보냈다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v17",
+    "sentence": "今日の＿＿＿は何を食べようか。",
+    "sentenceRuby": "{今日|きょう}の＿＿＿は{何|なに}を{食|た}べようか。",
+    "blank": "昼",
+    "blankRuby": "{昼|ひる}",
+    "distractors": [
+      "背",
+      "先",
+      "所"
+    ],
+    "translation": "오늘 점심은 뭘 먹을까",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v18",
+    "sentence": "疲れたから、早くお＿＿＿に入りたい。",
+    "sentenceRuby": "{疲|つか}れたから、{早|はや}くお＿＿＿に{入|はい}りたい。",
+    "blank": "風呂",
+    "blankRuby": "{風呂|ふろ}",
+    "distractors": [
+      "花瓶",
+      "本棚",
+      "上着"
+    ],
+    "translation": "피곤해서 빨리 목욕하고 싶다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v19",
+    "sentence": "読み終わった本を＿＿＿に戻す。",
+    "sentenceRuby": "{読|よ}み{終|お}わった{本|ほん}を＿＿＿に{戻|もど}す。",
+    "blank": "本棚",
+    "blankRuby": "{本棚|ほんだな}",
+    "distractors": [
+      "花瓶",
+      "葉書",
+      "風呂"
+    ],
+    "translation": "다 읽은 책을 책장에 돌려놓는다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v20",
+    "sentence": "「明日、休みだって。」「え、＿＿＿？」",
+    "sentenceRuby": "「{明日|あした}、{休|やす}みだって。」「え、＿＿＿？」",
+    "blank": "本当",
+    "blankRuby": "{本当|ほんとう}",
+    "distractors": [
+      "一緒",
+      "先",
+      "昼"
+    ],
+    "translation": "\"내일 쉰대.\" \"어, 정말?\"",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v21",
+    "sentence": "この店のラーメンは高いのに＿＿＿。",
+    "sentenceRuby": "この{店|みせ}のラーメンは{高|たか}いのに＿＿＿。",
+    "blank": "まずい",
+    "distractors": [
+      "ぬるい",
+      "うるさい",
+      "つまらない"
+    ],
+    "translation": "이 가게 라면은 비싼데 맛없다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v22",
+    "sentence": "今日は＿＿＿でカレーを作りましょう。",
+    "sentenceRuby": "{今日|きょう}は＿＿＿でカレーを{作|つく}りましょう。",
+    "blank": "皆",
+    "blankRuby": "{皆|みんな}",
+    "distractors": [
+      "物",
+      "所",
+      "背"
+    ],
+    "translation": "오늘은 다 같이 카레를 만들어요",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v23",
+    "sentence": "要らない＿＿＿は捨ててください。",
+    "sentenceRuby": "{要|い}らない＿＿＿は{捨|す}ててください。",
+    "blank": "物",
+    "blankRuby": "{物|もの}",
+    "distractors": [
+      "所",
+      "背",
+      "先"
+    ],
+    "translation": "필요 없는 물건은 버려 주세요",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v24",
+    "sentence": "＿＿＿は遅くまでテレビを見ていた。",
+    "sentenceRuby": "＿＿＿は{遅|おそ}くまでテレビを{見|み}ていた。",
+    "blank": "夕べ",
+    "blankRuby": "{夕|ゆう}べ",
+    "distractors": [
+      "再来年",
+      "昼",
+      "先"
+    ],
+    "translation": "어젯밤에는 늦게까지 텔레비전을 봤다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "sn5v25",
+    "sentence": "兄は＿＿＿大学を卒業する。",
+    "sentenceRuby": "{兄|あに}は＿＿＿{大学|だいがく}を{卒業|そつぎょう}する。",
+    "blank": "再来年",
+    "blankRuby": "{再来年|さらいねん}",
+    "distractors": [
+      "夕べ",
+      "昼",
+      "先"
+    ],
+    "translation": "형은 내후년에 대학을 졸업한다",
+    "jlptLevel": 5
+  }
+]

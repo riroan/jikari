@@ -1,0 +1,161 @@
+[
+  {
+    "id": "懸",
+    "kanji": "懸",
+    "onReadings": [
+      "けん",
+      "け"
+    ],
+    "kunReadings": [
+      "かける",
+      "かかる"
+    ],
+    "meanings": [
+      "hang",
+      "suspend"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "懸",
+    "koreanSound": [
+      "현"
+    ],
+    "koreanMeaning": "매달"
+  },
+  {
+    "id": "捕",
+    "kanji": "捕",
+    "onReadings": [
+      "ほ"
+    ],
+    "kunReadings": [
+      "とらえる",
+      "とらわれる",
+      "とる",
+      "つかまえる",
+      "つかまる"
+    ],
+    "meanings": [
+      "catch",
+      "capture"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "捕",
+    "koreanSound": [
+      "포"
+    ],
+    "koreanMeaning": "잡을"
+  },
+  {
+    "id": "漫",
+    "kanji": "漫",
+    "onReadings": [
+      "まん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "random",
+      "cartoon"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "漫",
+    "koreanSound": [
+      "만"
+    ],
+    "koreanMeaning": "흩어질"
+  },
+  {
+    "id": "翻",
+    "kanji": "翻",
+    "onReadings": [
+      "ほん"
+    ],
+    "kunReadings": [
+      "ひるがえる",
+      "ひるがえす"
+    ],
+    "meanings": [
+      "flip",
+      "translate"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "翻",
+    "koreanSound": [
+      "번"
+    ],
+    "koreanMeaning": "번역할"
+  },
+  {
+    "id": "途",
+    "kanji": "途",
+    "onReadings": [
+      "と"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "route",
+      "way"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "途",
+    "koreanSound": [
+      "도"
+    ],
+    "koreanMeaning": "길"
+  },
+  {
+    "id": "郊",
+    "kanji": "郊",
+    "onReadings": [
+      "こう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "suburbs"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "郊",
+    "koreanSound": [
+      "교"
+    ],
+    "koreanMeaning": "들"
+  },
+  {
+    "id": "隅",
+    "kanji": "隅",
+    "onReadings": [
+      "ぐう"
+    ],
+    "kunReadings": [
+      "すみ"
+    ],
+    "meanings": [
+      "corner",
+      "nook"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "隅",
+    "koreanSound": [
+      "우"
+    ],
+    "koreanMeaning": "모퉁이"
+  },
+  {
+    "id": "飾",
+    "kanji": "飾",
+    "onReadings": [
+      "しょく"
+    ],
+    "kunReadings": [
+      "かざる"
+    ],
+    "meanings": [
+      "decorate"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "飾",
+    "koreanSound": [
+      "식"
+    ],
+    "koreanMeaning": "꾸밀"
+  }
+]
