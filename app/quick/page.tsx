@@ -4,6 +4,7 @@ import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
+import { ReplyCard } from "@/components/ReplyCard";
 import { SpeakingCard } from "@/components/SpeakingCard";
 import { SessionSummary } from "@/components/SessionSummary";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
@@ -11,6 +12,7 @@ import { useCardsStore } from "@/lib/cards-store";
 import { useStore } from "@/lib/store";
 import { weightedShuffleIds } from "@/lib/deck";
 import { dictationReading } from "@/lib/dictation";
+import { REPLY_PAIRS } from "@/lib/reply-pairs";
 import { cardKey, takeSlow } from "@/lib/srs";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -39,7 +41,7 @@ const STAFF_LINES = new Set([
 /** 「가게·식당」 묶음: 상황 설명에 가게·식당 장면 말이 들어간 표현 (점원 말은 위에서 뺀다). */
 const SHOP_SCENE = /가게|식당|편의점|점원|주문|계산|메뉴|카페|술집|약국|마트|영수증|봉투/;
 
-type DeckKind = "survival" | "shop" | "all" | "words";
+type DeckKind = "survival" | "shop" | "reply" | "all" | "words";
 
 /** 단어 말하기: 뜻을 보고 단어 하나를 꺼내는 데는 표현보다 짧은 시간. */
 const WORD_SECONDS = 5;
@@ -54,9 +56,49 @@ export default function QuickPage() {
 
 function KindSwitch() {
   const set = useSearchParams().get("set");
-  const kind: DeckKind = set === "all" || set === "shop" || set === "words" ? set : "survival";
+  const kind: DeckKind = set === "all" || set === "shop" || set === "reply" || set === "words" ? set : "survival";
   if (kind === "words") return <QuickWords />;
+  if (kind === "reply") return <QuickReplies />;
   return <Quick key={kind} kind={kind} />;
+}
+
+/**
+ * 대답 연습 — 점원 말을 듣고 내 대답을 말한다 (lib/reply-pairs). 표현 SRS가 아니라 연습 기록만 남긴다.
+ */
+function QuickReplies() {
+  const mounted = useIsClient();
+  const expressionById = useCardsStore((s) => s.expressionById);
+  const earnPractice = useStore((s) => s.earnPractice);
+  const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
+  const [index, setIndex] = useState(0);
+  const deck = useMemo(
+    () => weightedShuffleIds(REPLY_PAIRS.filter((p) => expressionById.has(p.staffId)).map((p) => p.staffId), () => 1, seed),
+    [expressionById, seed],
+  );
+  const run = useQuizRun(deck.length);
+  const shell = (children?: React.ReactNode) => <Shell active="reply">{children}</Shell>;
+
+  if (!mounted) return shell();
+  if (deck.length === 0) return shell(<EmptyCardsState label="대답할 점원 말이 아직 없어요." hint="가게 표현 카드 시드 필요" />);
+  if (run.summary)
+    return shell(<SessionSummary summary={run.summary} onRetry={run.retryMissed} onNext={run.next} />);
+
+  const id = run.retryId ?? deck[index % deck.length];
+  const staff = expressionById.get(id);
+  const pair = REPLY_PAIRS.find((p) => p.staffId === id);
+  if (!staff || !pair) return shell();
+  return shell(
+    <ReplyCard
+      key={`${id}:${index}:${run.retrying}`}
+      staff={staff}
+      answers={pair.answers}
+      onResolved={(ok) => {
+        if (!run.retrying) earnPractice(`reply:${id}`, ok, false);
+        run.record(id, ok, staff.expression_jp, staff.translation_ko, staff.expression_jp);
+        if (!run.retrying) setIndex((i) => i + 1);
+      }}
+    />,
+  );
 }
 
 /**
@@ -177,11 +219,12 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
     <ModePageShell
       title="瞬発"
       afterHeader={
-        <div role="tablist" aria-label="표현 묶음" className="flex gap-5 mb-8 border-b border-[color:var(--line)]">
+        <div role="tablist" aria-label="표현 묶음" className="flex gap-4 min-[380px]:gap-5 mb-8 border-b border-[color:var(--line)]">
           {(
             [
               ["survival", "/quick", "생존 표현"],
               ["shop", "/quick?set=shop", "가게·식당"],
+              ["reply", "/quick?set=reply", "대답"],
               ["all", "/quick?set=all", "전체 표현"],
               ["words", "/quick?set=words", "단어"],
             ] as const
