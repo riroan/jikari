@@ -57,3 +57,8 @@ UPDATE sentence_cards
       sentence_ruby = '{多|おお}すぎて、{料理|りょうり}を{少|すこ}し＿＿＿しまった。',
       translation = '너무 많아서 요리를 조금 남겨 버렸다.'
   WHERE id = 'sv60';
+
+-- e021(もうすぐ着くよ)과 상황 문구가 같아 정답이 둘이던 표현 카드.
+UPDATE expression_cards
+  SET situation_ko = '10분 뒤 도착한다고 알릴 때'
+  WHERE id = 'en14';

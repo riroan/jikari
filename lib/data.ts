@@ -20,6 +20,7 @@ import { parseMarkup, stripMarkup } from "./jp-markup";
 import { inflectedRuby } from "./inflected-ruby";
 import { baseWordOf } from "./base-word";
 import { counterReading } from "./counter-reading";
+import { areInterchangeable } from "./expression-interchangeable";
 
 export type QuizDirection = "recall" | "recognition";
 /** 단어 퀴즈 전용: 한자만 보고 가나 읽기를 고르는 형식이 하나 더 있다. */
@@ -650,6 +651,7 @@ export function generateExpressionChoices(
   const others = cards().expressions.filter((e) =>
     e.id !== card.id &&
     e.expression_jp !== card.expression_jp &&
+    !areInterchangeable(card.id, e.id) &&
     normalizeKorean(e.translation_ko) !== normalizeKorean(card.translation_ko),
   );
   const recall = direction === "recall";

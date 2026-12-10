@@ -4,6 +4,7 @@ import { describe, expect, test } from "vitest";
 import { validate as validateExpression } from "../scripts/add-expression";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { parseGrammarCardArray } from "@/lib/grammar-schema";
+import { INTERCHANGEABLE_EXPRESSIONS } from "@/lib/expression-interchangeable";
 import { joyoReadingProblems, nonJoyoChars } from "@/lib/joyo";
 import { conjugate } from "@/lib/conjugation";
 import { conjugateAdj } from "@/lib/adjective";
@@ -259,6 +260,26 @@ describe("generateExpressionChoices distractor quality", () => {
       expect(recognition).not.toContain(sameExpression.translation_ko);
       expect(recognition).not.toContain(sameMeaning.translation_ko);
     }
+  });
+
+  test("서로의 상황에 맞는 표현(すみません·ごめんなさい 등)은 오답으로 내지 않는다", () => {
+    const target = e("e032", "polite");
+    const partner = e("e079", "polite");
+    useCardsStore.setState({ expressions: [target, partner, e("x1", "polite"), e("x2", "polite"), e("x3", "polite")] });
+    for (let seed = 0; seed < 20; seed++) {
+      expect(generateExpressionChoices(target, "recall", seed).choices).not.toContain(partner.expression_jp);
+      expect(generateExpressionChoices(partner, "recognition", seed).choices).not.toContain(target.translation_ko);
+    }
+  });
+
+  test("바꿔 쓸 수 있는 표현 목록의 id는 모두 시드에 있다", () => {
+    const ids = new Set(
+      readdirSync(path.join(process.cwd(), "data/seeds"))
+        .filter((f) => f.startsWith("expressions-") && f.endsWith(".json"))
+        .flatMap((f) => (JSON.parse(readFileSync(path.join(process.cwd(), "data/seeds", f), "utf8")) as { id: string }[]).map((c) => c.id)),
+    );
+    const missing = INTERCHANGEABLE_EXPRESSIONS.flat().filter((id) => !ids.has(id));
+    expect(missing).toEqual([]);
   });
 });
 

@@ -117,7 +117,7 @@
   },
   {
     "id": "en14",
-    "situation_ko": "곧 도착한다고 알릴 때",
+    "situation_ko": "10분 뒤 도착한다고 알릴 때",
     "expression_jp": "あと十分で着くよ。",
     "ruby": "あと{十分|じゅっぷん}で{着|つ}くよ。",
     "register": "casual",
