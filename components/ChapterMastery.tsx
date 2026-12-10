@@ -164,26 +164,27 @@ export function ChapterMastery({
                 }`}
               >
                 <span className="flex-1 flex items-baseline gap-2 min-w-0">
+                  {/* 표시(達·복습 수)는 이름 안에 인라인으로 — 이름이 두 줄이 돼도 끝 단어 바로 뒤에 붙는다 */}
                   <span className="text-small text-[color:var(--fg)] min-w-0 break-keep [text-wrap:pretty]">
                     <MixedScript text={chapter.name} />
+                    {mastered && !showDue && (
+                      <span
+                        className="ml-2 whitespace-nowrap text-tiny tracking-wide text-[color:var(--accent-progress-text)]"
+                        aria-hidden="true"
+                        style={{ fontFamily: "var(--font-jp-serif)" }}
+                      >
+                        達
+                      </span>
+                    )}
+                    {showDue && (
+                      <span
+                        className="ml-2 whitespace-nowrap text-tiny tabular-nums tracking-wide text-[color:var(--accent-progress-text)] font-medium"
+                        aria-hidden="true"
+                      >
+                        ・{dueCount}
+                      </span>
+                    )}
                   </span>
-                  {mastered && !showDue && (
-                    <span
-                      className="shrink-0 text-tiny tracking-wide text-[color:var(--accent-progress-text)]"
-                      aria-hidden="true"
-                      style={{ fontFamily: "var(--font-jp-serif)" }}
-                    >
-                      達
-                    </span>
-                  )}
-                  {showDue && (
-                    <span
-                      className="shrink-0 text-tiny tabular-nums tracking-wide text-[color:var(--accent-progress-text)] font-medium"
-                      aria-hidden="true"
-                    >
-                      ・{dueCount}
-                    </span>
-                  )}
                 </span>
 
                 {/*
