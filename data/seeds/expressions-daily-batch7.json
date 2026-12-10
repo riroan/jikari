@@ -1,0 +1,461 @@
+[
+ {
+  "id": "e258",
+  "situation_ko": "친구의 지적이 듣고 보니 맞는 말이라 수긍할 때",
+  "expression_jp": "確かに。",
+  "ruby": "{確|たし}かに。",
+  "register": "casual",
+  "translation_ko": "듣고 보니 그렇네",
+  "note_ko": "'듣고 보니 맞네'. 상대 말의 일리를 인정하는 맞장구. 정중하게는 「確かにそうですね」"
+ },
+ {
+  "id": "e259",
+  "situation_ko": "걱정하던 친구의 일이 잘 풀렸다는 말을 들었을 때",
+  "expression_jp": "よかったね。",
+  "register": "casual",
+  "translation_ko": "잘됐다",
+  "note_ko": "친구의 걱정거리가 해결됐을 때 함께 안도하며 기뻐하는 말. 정중하게는 「よかったですね」"
+ },
+ {
+  "id": "e260",
+  "situation_ko": "내가 말한 대로 됐다며 으쓱할 때",
+  "expression_jp": "でしょ？",
+  "register": "casual",
+  "translation_ko": "거봐, 내 말 맞지?",
+  "note_ko": "「でしょう」의 구어. 끝을 올려 말하면 '그렇지?'라고 동의를 구하는 느낌"
+ },
+ {
+  "id": "e261",
+  "situation_ko": "거래처의 제안을 정중하게 거절할 때",
+  "expression_jp": "今回は見送らせていただきます。",
+  "ruby": "{今回|こんかい}は{見送|みおく}らせていただきます。",
+  "register": "humble",
+  "translation_ko": "이번에는 보류하겠습니다",
+  "note_ko": "「見送る」(보류하다)+「〜させていただく」. 비즈니스에서 '안 하겠다'를 부드럽게 전하는 정형 표현"
+ },
+ {
+  "id": "e262",
+  "situation_ko": "길거리 호객이나 판매 권유를 딱 잘라 거절할 때",
+  "expression_jp": "結構です。",
+  "ruby": "{結構|けっこう}です。",
+  "register": "polite",
+  "translation_ko": "됐습니다",
+  "note_ko": "손을 저으며 말하면 분명한 거절. 말투가 차갑게 들릴 수 있어 친한 사이에는 「大丈夫です」가 무난"
+ },
+ {
+  "id": "e263",
+  "situation_ko": "참석이 확실하지 않은 모임에 초대받았을 때",
+  "expression_jp": "行けたら行くね。",
+  "ruby": "{行|い}けたら{行|い}くね。",
+  "register": "casual",
+  "translation_ko": "갈 수 있으면 갈게",
+  "note_ko": "말 그대로의 뜻이지만, 실제로는 안 갈 가능성이 높다는 뉘앙스로 받아들여지기도 한다"
+ },
+ {
+  "id": "e264",
+  "situation_ko": "친구가 '난 재능이 없나 봐'라며 자신을 깎아내리자 아니라고 할 때",
+  "expression_jp": "そんなことないよ。",
+  "register": "casual",
+  "translation_ko": "아니야, 그렇지 않아",
+  "note_ko": "상대의 자기 비하를 부정해 주는 말. 칭찬을 겸손하게 받을 때도 쓴다"
+ },
+ {
+  "id": "e265",
+  "situation_ko": "친구에게 칭찬을 듣고 쑥스러울 때",
+  "expression_jp": "照れるなあ。",
+  "ruby": "{照|て}れるなあ。",
+  "register": "casual",
+  "translation_ko": "쑥스럽네",
+  "note_ko": "「照れる」는 '쑥스러워하다·멋쩍다'. 웃으며 머리를 긁는 느낌"
+ },
+ {
+  "id": "e266",
+  "situation_ko": "상대가 거절하기 편하도록 여지를 두며 같이 하자고 권할 때",
+  "expression_jp": "もしよかったら、一緒にどうですか。",
+  "ruby": "もしよかったら、{一緒|いっしょ}にどうですか。",
+  "register": "polite",
+  "translation_ko": "괜찮으시면 같이 어떠세요?",
+  "note_ko": "「もしよかったら」를 앞에 붙이면 거절해도 된다는 여지를 남겨 권유가 부드러워진다"
+ },
+ {
+  "id": "e267",
+  "situation_ko": "부탁하면서 서두르지 않아도 된다고 덧붙일 때",
+  "expression_jp": "急ぎじゃないので、時間がある時にお願いします。",
+  "ruby": "{急|いそ}ぎじゃないので、{時間|じかん}がある{時|とき}にお{願|ねが}いします。",
+  "register": "polite",
+  "translation_ko": "급하지 않으니까 시간 있을 때 부탁드려요",
+  "note_ko": "상대의 부담을 덜어 주는 배려 표현. 친구에게는 「急がなくていいよ」"
+ },
+ {
+  "id": "e268",
+  "situation_ko": "동료에게 걸려 온 전화를 넘겨받았을 때",
+  "expression_jp": "お電話代わりました。",
+  "ruby": "お{電話|でんわ}{代|か}わりました。",
+  "register": "polite",
+  "translation_ko": "전화 바꿨습니다",
+  "note_ko": "다른 사람이 받은 전화를 이어받아 첫마디로 하는 말. 뒤에 「田中です」처럼 이름을 붙인다"
+ },
+ {
+  "id": "e269",
+  "situation_ko": "찾는 사람이 자리에 없다고 전화로 알릴 때",
+  "expression_jp": "ただいま席を外しております。",
+  "ruby": "ただいま{席|せき}を{外|はず}しております。",
+  "register": "humble",
+  "translation_ko": "지금 자리에 안 계십니다",
+  "note_ko": "회사 전화 응대의 정형 표현. 사내 사람이므로 「いらっしゃいません」이 아니라 겸양 「おります」를 쓴다"
+ },
+ {
+  "id": "e270",
+  "situation_ko": "전화 상대의 연락처를 정중하게 물을 때",
+  "expression_jp": "お電話番号を伺ってもよろしいでしょうか。",
+  "ruby": "お{電話|でんわ}{番号|ばんごう}を{伺|うかが}ってもよろしいでしょうか。",
+  "register": "humble",
+  "translation_ko": "전화번호를 여쭤봐도 될까요?",
+  "note_ko": "「伺う」는 '묻다'의 겸양어. 「お伺いする」는 이중 경어로 보는 사람도 있어 「伺って」가 깔끔하다. 나중에 다시 연락하기 위해 번호를 받을 때"
+ },
+ {
+  "id": "e271",
+  "situation_ko": "전화를 잘못 걸었을 때",
+  "expression_jp": "すみません、間違えました。",
+  "ruby": "すみません、{間違|まちが}えました。",
+  "register": "polite",
+  "translation_ko": "죄송합니다, 잘못 걸었습니다",
+  "note_ko": "모르는 사람이 받았을 때 짧게 사과하고 끊는 말"
+ },
+ {
+  "id": "e272",
+  "situation_ko": "병원에서 속이 메스껍다고 말할 때",
+  "expression_jp": "吐き気がします。",
+  "ruby": "{吐|は}き{気|け}がします。",
+  "register": "polite",
+  "translation_ko": "속이 메스꺼워요",
+  "note_ko": "「吐き気」는 구역질. 「〜がします」는 감각·증상을 말할 때 쓰는 꼴"
+ },
+ {
+  "id": "e273",
+  "situation_ko": "병원에서 어지럽다고 말할 때",
+  "expression_jp": "めまいがします。",
+  "register": "polite",
+  "translation_ko": "어지러워요",
+  "note_ko": "「めまい」는 현기증. 일어설 때 핑 돌면 「立ちくらみ」라고도 한다"
+ },
+ {
+  "id": "e274",
+  "situation_ko": "약국에서 콧물이 멈추지 않는다고 말할 때",
+  "expression_jp": "鼻水が止まりません。",
+  "ruby": "{鼻水|はなみず}が{止|と}まりません。",
+  "register": "polite",
+  "translation_ko": "콧물이 멈추지 않아요",
+  "note_ko": "코가 막혔을 때는 「鼻が詰まっています」"
+ },
+ {
+  "id": "e275",
+  "situation_ko": "약국에서 졸리지 않는 약을 찾을 때",
+  "expression_jp": "眠くならない薬はありますか。",
+  "ruby": "{眠|ねむ}くならない{薬|くすり}はありますか。",
+  "register": "polite",
+  "translation_ko": "졸리지 않는 약 있나요?",
+  "note_ko": "감기약·알레르기약은 졸음이 오는 것이 많아서 일하는 날에 자주 묻는다"
+ },
+ {
+  "id": "e276",
+  "situation_ko": "병원에서 발목을 삐었다고 말할 때",
+  "expression_jp": "足首をひねってしまいました。",
+  "ruby": "{足首|あしくび}をひねってしまいました。",
+  "register": "polite",
+  "translation_ko": "발목을 삐었어요",
+  "note_ko": "「ひねる」는 '비틀다·삐다'. 「〜てしまいました」로 뜻하지 않게 다쳤다는 느낌을 낸다"
+ },
+ {
+  "id": "e277",
+  "situation_ko": "의사에게 지금 먹는 약이 있다고 말할 때",
+  "expression_jp": "今、飲んでいる薬があります。",
+  "ruby": "{今|いま}、{飲|の}んでいる{薬|くすり}があります。",
+  "register": "polite",
+  "translation_ko": "지금 먹고 있는 약이 있어요",
+  "note_ko": "일본어로 약은 '먹다'가 아니라 「飲む」(마시다)를 쓴다. 약 수첩(お薬手帳)을 함께 보여 주면 좋다"
+ },
+ {
+  "id": "e278",
+  "situation_ko": "식당에서 음식에 파를 빼 달라고 할 때",
+  "expression_jp": "ネギ抜きでお願いします。",
+  "ruby": "ネギ{抜|ぬ}きでお{願|ねが}いします。",
+  "register": "polite",
+  "translation_ko": "파는 빼 주세요",
+  "note_ko": "「〜抜き」는 '〜를 뺀 것'. 「わさび抜き」「氷抜き」처럼 무엇이든 붙일 수 있다"
+ },
+ {
+  "id": "e279",
+  "situation_ko": "식당에서 리필이 되는지 물을 때",
+  "expression_jp": "これ、おかわりできますか。",
+  "register": "polite",
+  "translation_ko": "이거 리필 되나요?",
+  "note_ko": "「おかわり」는 같은 음식·음료를 한 번 더 받는 것. 밥·음료가 무료 리필인 가게도 많다"
+ },
+ {
+  "id": "e280",
+  "situation_ko": "주문한 음식이 한참 안 나와 점원에게 알릴 때",
+  "expression_jp": "注文したものがまだ来ていないんですが。",
+  "ruby": "{注文|ちゅうもん}したものがまだ{来|き}ていないんですが。",
+  "register": "polite",
+  "translation_ko": "주문한 게 아직 안 나왔는데요",
+  "note_ko": "「〜んですが」로 끝을 흐리면 따지는 느낌 없이 상황만 알리는 말이 된다"
+ },
+ {
+  "id": "e281",
+  "situation_ko": "주문하지 않은 음식이 나왔을 때",
+  "expression_jp": "これ、頼んでいないんですが。",
+  "ruby": "これ、{頼|たの}んでいないんですが。",
+  "register": "polite",
+  "translation_ko": "이거 안 시켰는데요",
+  "note_ko": "「頼む」는 '부탁하다' 외에 '주문하다'의 뜻으로 일상에서 자주 쓴다"
+ },
+ {
+  "id": "e282",
+  "situation_ko": "식당에서 양을 곱빼기로 하고 싶을 때",
+  "expression_jp": "大盛りにできますか。",
+  "ruby": "{大盛|おおも}りにできますか。",
+  "register": "polite",
+  "translation_ko": "곱빼기로 되나요?",
+  "note_ko": "덮밥·라멘집에서 흔한 질문. 양을 줄일 때는 「少なめ」"
+ },
+ {
+  "id": "e283",
+  "situation_ko": "식당에서 밥을 적게 달라고 할 때",
+  "expression_jp": "ご飯は少なめでお願いします。",
+  "ruby": "ご{飯|はん}は{少|すく}なめでお{願|ねが}いします。",
+  "register": "polite",
+  "translation_ko": "밥은 조금만 주세요",
+  "note_ko": "「〜め」는 '약간 〜하게'. 「多め」「少なめ」「濃いめ」처럼 쓴다"
+ },
+ {
+  "id": "e284",
+  "situation_ko": "술자리에서 첫 주문을 할 때",
+  "expression_jp": "とりあえず生ビールでお願いします。",
+  "ruby": "とりあえず{生|なま}ビールでお{願|ねが}いします。",
+  "register": "polite",
+  "translation_ko": "일단 생맥주로 주세요",
+  "note_ko": "일본 술자리의 정석 첫 주문. 줄여서 「とりあえず生で」라고도 한다"
+ },
+ {
+  "id": "e285",
+  "situation_ko": "전철에서 내릴 역을 지나쳤을 때",
+  "expression_jp": "乗り過ごしてしまいました。",
+  "ruby": "{乗|の}り{過|す}ごしてしまいました。",
+  "register": "polite",
+  "translation_ko": "내릴 역을 지나쳐 버렸어요",
+  "note_ko": "「乗り過ごす」는 졸거나 깜빡해서 내릴 곳을 지나치는 것. 역무원에게 말하면 정산 방법을 알려 준다"
+ },
+ {
+  "id": "e286",
+  "situation_ko": "사고로 전철이 멈췄다고 친구에게 알릴 때",
+  "expression_jp": "電車、止まってるみたい。",
+  "ruby": "{電車|でんしゃ}、{止|と}まってるみたい。",
+  "register": "casual",
+  "translation_ko": "전철이 멈춘 것 같아",
+  "note_ko": "「〜てる」는 「〜ている」의 구어, 「みたい」는 '〜인 것 같다'. 늦어질 때 미리 보내는 연락"
+ },
+ {
+  "id": "e287",
+  "situation_ko": "택시 기사에게 주소를 보여 주며 목적지를 말할 때",
+  "expression_jp": "この住所までお願いします。",
+  "ruby": "この{住所|じゅうしょ}までお{願|ねが}いします。",
+  "register": "polite",
+  "translation_ko": "이 주소까지 가 주세요",
+  "note_ko": "휴대폰 지도나 메모를 보여 주며 말하면 발음 걱정 없이 통한다"
+ },
+ {
+  "id": "e288",
+  "situation_ko": "막차 시간을 친구에게 확인할 때",
+  "expression_jp": "終電って何時だっけ？",
+  "ruby": "{終電|しゅうでん}って{何時|なんじ}だっけ？",
+  "register": "casual",
+  "translation_ko": "막차 몇 시였더라?",
+  "note_ko": "「〜っけ」는 알던 것을 다시 확인할 때 붙인다. 「終電」은 그날의 마지막 전철"
+ },
+ {
+  "id": "e289",
+  "situation_ko": "이웃에게 밤 소음을 사과할 때",
+  "expression_jp": "夜遅くにうるさくして、すみませんでした。",
+  "ruby": "{夜|よる}{遅|おそ}くにうるさくして、すみませんでした。",
+  "register": "polite",
+  "translation_ko": "밤늦게 시끄럽게 해서 죄송했어요",
+  "note_ko": "일본 공동주택에서는 소음 문제가 민감해서, 손님이 왔던 다음 날 미리 사과하는 경우도 많다"
+ },
+ {
+  "id": "e290",
+  "situation_ko": "이웃에게 쓰레기 버리는 날을 물을 때",
+  "expression_jp": "ゴミの日は何曜日ですか。",
+  "ruby": "ゴミの{日|ひ}は{何曜日|なんようび}ですか。",
+  "register": "polite",
+  "translation_ko": "쓰레기 버리는 날이 무슨 요일이에요?",
+  "note_ko": "일본은 지역마다 타는 쓰레기·플라스틱 등 종류별로 버리는 요일이 정해져 있다"
+ },
+ {
+  "id": "e291",
+  "situation_ko": "열쇠를 두고 나와 집에 못 들어갈 때",
+  "expression_jp": "鍵を部屋の中に忘れて、入れないんです。",
+  "ruby": "{鍵|かぎ}を{部屋|へや}の{中|なか}に{忘|わす}れて、{入|はい}れないんです。",
+  "register": "polite",
+  "translation_ko": "열쇠를 방 안에 두고 나와서 못 들어가요",
+  "note_ko": "관리 회사나 집주인에게 사정을 설명할 때. 「〜んです」로 곤란한 사정을 전한다"
+ },
+ {
+  "id": "e292",
+  "situation_ko": "많이 받은 음식을 이웃에게 나눠 줄 때",
+  "expression_jp": "たくさんいただいたので、おすそ分けです。",
+  "ruby": "たくさんいただいたので、おすそ{分|わ}けです。",
+  "register": "polite",
+  "translation_ko": "많이 받아서 조금 나눠 드려요",
+  "note_ko": "「おすそ分け」는 받은 것을 주변에 나누는 것. 과일·채소를 건네며 자주 하는 말"
+ },
+ {
+  "id": "e293",
+  "situation_ko": "마침 찾던 사람이 눈앞에 나타났을 때",
+  "expression_jp": "あ、ちょうどよかった。",
+  "register": "casual",
+  "translation_ko": "아, 마침 잘됐다",
+  "note_ko": "부탁하거나 할 말이 있던 참에 상대가 왔을 때. 뒤에 용건을 바로 꺼낸다"
+ },
+ {
+  "id": "e294",
+  "situation_ko": "친구에게 시험·면접 결과를 물을 때",
+  "expression_jp": "どうだった？",
+  "register": "casual",
+  "translation_ko": "어땠어?",
+  "note_ko": "결과나 감상을 묻는 만능 질문. 정중하게는 「どうでしたか」"
+ },
+ {
+  "id": "e295",
+  "situation_ko": "친구의 부탁에 자신 있게 맡으라고 할 때",
+  "expression_jp": "任せて！",
+  "ruby": "{任|まか}せて！",
+  "register": "casual",
+  "translation_ko": "나한테 맡겨!",
+  "note_ko": "「任せる」는 '맡기다'. 가슴을 두드리며 말하는 느낌"
+ },
+ {
+  "id": "e296",
+  "situation_ko": "친구에게 비밀로 해 달라고 할 때",
+  "expression_jp": "内緒だよ。",
+  "ruby": "{内緒|ないしょ}だよ。",
+  "register": "casual",
+  "translation_ko": "비밀이야",
+  "note_ko": "입에 손가락을 대며 말하는 느낌. 「ここだけの話」(우리끼리 얘긴데)와 함께 쓰기도 한다"
+ },
+ {
+  "id": "e297",
+  "situation_ko": "나갈 준비가 됐는지 가족·친구에게 물을 때",
+  "expression_jp": "準備できた？",
+  "ruby": "{準備|じゅんび}できた？",
+  "register": "casual",
+  "translation_ko": "준비 다 됐어?",
+  "note_ko": "출발 전에 재촉하며 묻는 말. 되었으면 「できたよ」"
+ },
+ {
+  "id": "e298",
+  "situation_ko": "걱정하던 일이 무사히 끝나 안도할 때",
+  "expression_jp": "ほっとした。",
+  "register": "casual",
+  "translation_ko": "한시름 놨어",
+  "note_ko": "「ほっとする」는 긴장이 풀리며 한숨 돌리는 느낌"
+ },
+ {
+  "id": "e299",
+  "situation_ko": "할 일이 너무 많아 한계에 다다랐을 때",
+  "expression_jp": "もう無理。",
+  "ruby": "もう{無理|むり}。",
+  "register": "casual",
+  "translation_ko": "이제 못 하겠어",
+  "note_ko": "더는 감당이 안 된다는 푸념. 음식을 더 못 먹겠을 때도 쓴다"
+ },
+ {
+  "id": "e300",
+  "situation_ko": "뜻밖의 선물을 받고 기쁠 때",
+  "expression_jp": "わあ、うれしい！",
+  "register": "casual",
+  "translation_ko": "와, 너무 좋다!",
+  "note_ko": "감정을 그대로 드러내는 말. 선물을 준 사람에게 가장 자연스러운 첫 반응"
+ },
+ {
+  "id": "e301",
+  "situation_ko": "사람들 앞에서 실수해 창피할 때",
+  "expression_jp": "恥ずかしい。",
+  "ruby": "{恥|は}ずかしい。",
+  "register": "casual",
+  "translation_ko": "창피해",
+  "note_ko": "창피할 때도, 부끄러워 쑥스러울 때도 쓴다"
+ },
+ {
+  "id": "e302",
+  "situation_ko": "시합이나 시험에서 아깝게 졌을 때",
+  "expression_jp": "悔しい！",
+  "ruby": "{悔|くや}しい！",
+  "register": "casual",
+  "translation_ko": "분해!",
+  "note_ko": "「悔しい」는 져서 억울하고 분한 마음. 한국어 '아깝다'에 가까운 장면에서 많이 쓴다"
+ },
+ {
+  "id": "e303",
+  "situation_ko": "나쁜 일이 연달아 겹쳤을 때",
+  "expression_jp": "最悪。",
+  "ruby": "{最悪|さいあく}。",
+  "register": "casual",
+  "translation_ko": "최악이야",
+  "note_ko": "비를 맞고 전철까지 놓친 날 같은 때의 푸념. 혼잣말로 자주 한다"
+ },
+ {
+  "id": "e304",
+  "situation_ko": "친구가 멀리 이사 간다고 알려 왔을 때",
+  "expression_jp": "寂しくなるね。",
+  "ruby": "{寂|さび}しくなるね。",
+  "register": "casual",
+  "translation_ko": "쓸쓸해지겠다",
+  "note_ko": "'네가 없으면 쓸쓸해지겠다'는 아쉬움. 송별회에서도 자주 듣는다"
+ },
+ {
+  "id": "e305",
+  "situation_ko": "남의 자리에 잘못 앉았거나 방을 잘못 열었을 때",
+  "expression_jp": "あ、失礼しました。",
+  "ruby": "あ、{失礼|しつれい}しました。",
+  "register": "polite",
+  "translation_ko": "아, 실례했습니다",
+  "note_ko": "가벼운 실수를 바로 알아채고 사과하는 말. 「すみません」보다 조금 격식 있다"
+ },
+ {
+  "id": "e306",
+  "situation_ko": "친구에게 진심으로 크게 사과할 때",
+  "expression_jp": "本当にごめん。もうしないから。",
+  "ruby": "{本当|ほんとう}にごめん。もうしないから。",
+  "register": "casual",
+  "translation_ko": "진짜 미안해. 다신 안 그럴게",
+  "note_ko": "「ごめん」에 「本当に」를 붙여 무게를 더한다. 사과의 단계: ごめん → すみません → 申し訳ございません"
+ },
+ {
+  "id": "e307",
+  "situation_ko": "한 번 사양했는데 상대가 다시 권해서 고맙게 받아들일 때",
+  "expression_jp": "お言葉に甘えて。",
+  "ruby": "お{言葉|ことば}に{甘|あま}えて。",
+  "register": "polite",
+  "translation_ko": "그럼 사양하지 않고 그렇게 할게요",
+  "note_ko": "'말씀에 기대어'. 한 번 사양했다가 다시 권하면 받아들이며 하는 말"
+ },
+ {
+  "id": "e308",
+  "situation_ko": "상대의 가족이나 동료에게 안부를 전해 달라고 할 때",
+  "expression_jp": "よろしくお伝えください。",
+  "ruby": "よろしくお{伝|つた}えください。",
+  "register": "polite",
+  "translation_ko": "안부 전해 주세요",
+  "note_ko": "「ご家族によろしくお伝えください」처럼 누구에게 전할지 앞에 붙인다"
+ },
+ {
+  "id": "e309",
+  "situation_ko": "몸이 안 좋은 나를 걱정해 준 상대에게 감사할 때",
+  "expression_jp": "お気遣いありがとうございます。",
+  "ruby": "お{気遣|きづか}いありがとうございます。",
+  "register": "polite",
+  "translation_ko": "신경 써 주셔서 감사합니다",
+  "note_ko": "「気遣い」는 배려·마음 씀. 걱정해 주거나 작은 선물을 받았을 때"
+ }
+]

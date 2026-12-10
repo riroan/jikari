@@ -1,0 +1,682 @@
+[
+  {
+    "id": "愚痴",
+    "word": "愚痴",
+    "reading": "ぐち",
+    "meanings": [
+      "complaint",
+      "grumbling"
+    ],
+    "koreanMeanings": [
+      "푸념",
+      "넋두리"
+    ],
+    "ruby": "{愚痴|ぐち}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "僧侶",
+    "word": "僧侶",
+    "reading": "そうりょ",
+    "meanings": [
+      "Buddhist priest",
+      "monk"
+    ],
+    "koreanMeanings": [
+      "승려"
+    ],
+    "ruby": "{僧侶|そうりょ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "甲羅",
+    "word": "甲羅",
+    "reading": "こうら",
+    "meanings": [
+      "shell",
+      "carapace"
+    ],
+    "koreanMeanings": [
+      "등딱지",
+      "껍데기"
+    ],
+    "ruby": "{甲羅|こうら}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "憂鬱",
+    "word": "憂鬱",
+    "reading": "ゆううつ",
+    "meanings": [
+      "depression",
+      "gloom",
+      "melancholy"
+    ],
+    "koreanMeanings": [
+      "우울함"
+    ],
+    "ruby": "{憂鬱|ゆううつ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "洞窟",
+    "word": "洞窟",
+    "reading": "どうくつ",
+    "meanings": [
+      "cave",
+      "cavern"
+    ],
+    "koreanMeanings": [
+      "동굴"
+    ],
+    "ruby": "{洞窟|どうくつ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "搾る",
+    "word": "搾る",
+    "reading": "しぼる",
+    "meanings": [
+      "to squeeze",
+      "to wring",
+      "to milk"
+    ],
+    "koreanMeanings": [
+      "짜다",
+      "짜내다"
+    ],
+    "ruby": "{搾|しぼ}る",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "捻挫",
+    "word": "捻挫",
+    "reading": "ねんざ",
+    "meanings": [
+      "sprain"
+    ],
+    "koreanMeanings": [
+      "삠",
+      "염좌"
+    ],
+    "ruby": "{捻挫|ねんざ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "過疎",
+    "word": "過疎",
+    "reading": "かそ",
+    "meanings": [
+      "depopulation",
+      "underpopulation"
+    ],
+    "koreanMeanings": [
+      "과소",
+      "인구 감소"
+    ],
+    "ruby": "{過疎|かそ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "座禅",
+    "word": "座禅",
+    "reading": "ざぜん",
+    "meanings": [
+      "zazen",
+      "seated meditation"
+    ],
+    "koreanMeanings": [
+      "좌선"
+    ],
+    "ruby": "{座禅|ざぜん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "丘",
+    "word": "丘",
+    "reading": "おか",
+    "meanings": [
+      "hill",
+      "heights"
+    ],
+    "koreanMeanings": [
+      "언덕"
+    ],
+    "ruby": "{丘|おか}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "侍",
+    "word": "侍",
+    "reading": "さむらい",
+    "meanings": [
+      "samurai"
+    ],
+    "koreanMeanings": [
+      "사무라이",
+      "무사"
+    ],
+    "ruby": "{侍|さむらい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "傑作",
+    "word": "傑作",
+    "reading": "けっさく",
+    "meanings": [
+      "masterpiece"
+    ],
+    "koreanMeanings": [
+      "걸작"
+    ],
+    "ruby": "{傑作|けっさく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "僅か",
+    "word": "僅か",
+    "reading": "わずか",
+    "meanings": [
+      "only",
+      "merely",
+      "slight"
+    ],
+    "koreanMeanings": [
+      "불과",
+      "약간",
+      "조금"
+    ],
+    "ruby": "{僅|わず}か",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "呪う",
+    "word": "呪う",
+    "reading": "のろう",
+    "meanings": [
+      "to curse"
+    ],
+    "koreanMeanings": [
+      "저주하다"
+    ],
+    "ruby": "{呪|のろ}う",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "堕落",
+    "word": "堕落",
+    "reading": "だらく",
+    "meanings": [
+      "degeneration",
+      "corruption",
+      "depravity"
+    ],
+    "koreanMeanings": [
+      "타락"
+    ],
+    "ruby": "{堕落|だらく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "古墳",
+    "word": "古墳",
+    "reading": "こふん",
+    "meanings": [
+      "ancient burial mound",
+      "tumulus"
+    ],
+    "koreanMeanings": [
+      "고분"
+    ],
+    "ruby": "{古墳|こふん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "突如",
+    "word": "突如",
+    "reading": "とつじょ",
+    "meanings": [
+      "suddenly",
+      "all of a sudden"
+    ],
+    "koreanMeanings": [
+      "돌연",
+      "갑자기"
+    ],
+    "ruby": "{突如|とつじょ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "妖怪",
+    "word": "妖怪",
+    "reading": "ようかい",
+    "meanings": [
+      "yokai",
+      "monster",
+      "specter"
+    ],
+    "koreanMeanings": [
+      "요괴"
+    ],
+    "ruby": "{妖怪|ようかい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "帆",
+    "word": "帆",
+    "reading": "ほ",
+    "meanings": [
+      "sail"
+    ],
+    "koreanMeanings": [
+      "돛"
+    ],
+    "ruby": "{帆|ほ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "弔う",
+    "word": "弔う",
+    "reading": "とむらう",
+    "meanings": [
+      "to mourn for",
+      "to hold a memorial service for"
+    ],
+    "koreanMeanings": [
+      "애도하다",
+      "명복을 빌다"
+    ],
+    "ruby": "{弔|とむら}う",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "彫刻",
+    "word": "彫刻",
+    "reading": "ちょうこく",
+    "meanings": [
+      "sculpture",
+      "carving"
+    ],
+    "koreanMeanings": [
+      "조각"
+    ],
+    "ruby": "{彫刻|ちょうこく}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "危惧",
+    "word": "危惧",
+    "reading": "きぐ",
+    "meanings": [
+      "fear",
+      "apprehension",
+      "concern"
+    ],
+    "koreanMeanings": [
+      "우려",
+      "염려"
+    ],
+    "ruby": "{危惧|きぐ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "素朴",
+    "word": "素朴",
+    "reading": "そぼく",
+    "meanings": [
+      "simple",
+      "unsophisticated",
+      "plain"
+    ],
+    "koreanMeanings": [
+      "소박함"
+    ],
+    "ruby": "{素朴|そぼく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "朽ちる",
+    "word": "朽ちる",
+    "reading": "くちる",
+    "meanings": [
+      "to rot",
+      "to decay"
+    ],
+    "koreanMeanings": [
+      "썩다",
+      "썩어 문드러지다"
+    ],
+    "ruby": "{朽|く}ちる",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "生涯",
+    "word": "生涯",
+    "reading": "しょうがい",
+    "meanings": [
+      "lifetime",
+      "one's whole life"
+    ],
+    "koreanMeanings": [
+      "생애",
+      "평생"
+    ],
+    "ruby": "{生涯|しょうがい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "漆",
+    "word": "漆",
+    "reading": "うるし",
+    "meanings": [
+      "lacquer",
+      "urushi"
+    ],
+    "koreanMeanings": [
+      "옻",
+      "옻칠"
+    ],
+    "ruby": "{漆|うるし}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "牙",
+    "word": "牙",
+    "reading": "きば",
+    "meanings": [
+      "fang",
+      "tusk"
+    ],
+    "koreanMeanings": [
+      "엄니",
+      "송곳니"
+    ],
+    "ruby": "{牙|きば}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "猟師",
+    "word": "猟師",
+    "reading": "りょうし",
+    "meanings": [
+      "hunter"
+    ],
+    "koreanMeanings": [
+      "사냥꾼"
+    ],
+    "ruby": "{猟師|りょうし}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "玩具",
+    "word": "玩具",
+    "reading": "がんぐ",
+    "meanings": [
+      "toy",
+      "plaything"
+    ],
+    "koreanMeanings": [
+      "장난감",
+      "완구"
+    ],
+    "ruby": "{玩具|がんぐ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "真珠",
+    "word": "真珠",
+    "reading": "しんじゅ",
+    "meanings": [
+      "pearl"
+    ],
+    "koreanMeanings": [
+      "진주"
+    ],
+    "ruby": "{真珠|しんじゅ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "親睦",
+    "word": "親睦",
+    "reading": "しんぼく",
+    "meanings": [
+      "friendship",
+      "fellowship"
+    ],
+    "koreanMeanings": [
+      "친목"
+    ],
+    "ruby": "{親睦|しんぼく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "明瞭",
+    "word": "明瞭",
+    "reading": "めいりょう",
+    "meanings": [
+      "clear",
+      "distinct",
+      "plain"
+    ],
+    "koreanMeanings": [
+      "명료함",
+      "뚜렷함"
+    ],
+    "ruby": "{明瞭|めいりょう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "紺",
+    "word": "紺",
+    "reading": "こん",
+    "meanings": [
+      "navy blue",
+      "dark blue"
+    ],
+    "koreanMeanings": [
+      "감색",
+      "남색"
+    ],
+    "ruby": "{紺|こん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "罵る",
+    "word": "罵る",
+    "reading": "ののしる",
+    "meanings": [
+      "to abuse verbally",
+      "to revile"
+    ],
+    "koreanMeanings": [
+      "욕을 퍼붓다",
+      "매도하다"
+    ],
+    "ruby": "{罵|ののし}る",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "選択肢",
+    "word": "選択肢",
+    "reading": "せんたくし",
+    "meanings": [
+      "choice",
+      "option",
+      "alternative"
+    ],
+    "koreanMeanings": [
+      "선택지"
+    ],
+    "ruby": "{選択肢|せんたくし}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "艶",
+    "word": "艶",
+    "reading": "つや",
+    "meanings": [
+      "gloss",
+      "luster",
+      "shine"
+    ],
+    "koreanMeanings": [
+      "윤기",
+      "광택"
+    ],
+    "ruby": "{艶|つや}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "藍色",
+    "word": "藍色",
+    "reading": "あいいろ",
+    "meanings": [
+      "indigo",
+      "deep blue"
+    ],
+    "koreanMeanings": [
+      "쪽빛",
+      "남색"
+    ],
+    "ruby": "{藍色|あいいろ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "蛍",
+    "word": "蛍",
+    "reading": "ほたる",
+    "meanings": [
+      "firefly"
+    ],
+    "koreanMeanings": [
+      "반딧불이",
+      "개똥벌레"
+    ],
+    "ruby": "{蛍|ほたる}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "鎌",
+    "word": "鎌",
+    "reading": "かま",
+    "meanings": [
+      "sickle"
+    ],
+    "koreanMeanings": [
+      "낫"
+    ],
+    "ruby": "{鎌|かま}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "雌",
+    "word": "雌",
+    "reading": "めす",
+    "meanings": [
+      "female animal"
+    ],
+    "koreanMeanings": [
+      "암컷"
+    ],
+    "ruby": "{雌|めす}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "醜い",
+    "word": "醜い",
+    "reading": "みにくい",
+    "meanings": [
+      "ugly",
+      "unsightly",
+      "unseemly"
+    ],
+    "koreanMeanings": [
+      "추하다",
+      "보기 흉하다"
+    ],
+    "ruby": "{醜|みにく}い",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  }
+]

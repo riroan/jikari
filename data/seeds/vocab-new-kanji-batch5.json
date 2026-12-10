@@ -1,0 +1,914 @@
+[
+  {
+    "id": "刈る",
+    "word": "刈る",
+    "reading": "かる",
+    "meanings": [
+      "cut",
+      "mow",
+      "reap"
+    ],
+    "koreanMeanings": [
+      "베다",
+      "깎다"
+    ],
+    "ruby": "{刈|か}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "卸売",
+    "word": "卸売",
+    "reading": "おろしうり",
+    "meanings": [
+      "wholesale"
+    ],
+    "koreanMeanings": [
+      "도매"
+    ],
+    "ruby": "{卸売|おろしうり}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お尻",
+    "word": "お尻",
+    "reading": "おしり",
+    "meanings": [
+      "buttocks",
+      "bottom"
+    ],
+    "koreanMeanings": [
+      "엉덩이"
+    ],
+    "ruby": "お{尻|しり}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "脇",
+    "word": "脇",
+    "reading": "わき",
+    "meanings": [
+      "armpit",
+      "side"
+    ],
+    "koreanMeanings": [
+      "겨드랑이",
+      "옆"
+    ],
+    "ruby": "{脇|わき}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "湧く",
+    "word": "湧く",
+    "reading": "わく",
+    "meanings": [
+      "gush out",
+      "spring up"
+    ],
+    "koreanMeanings": [
+      "솟다",
+      "솟아나다"
+    ],
+    "ruby": "{湧|わ}く",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "溝",
+    "word": "溝",
+    "reading": "みぞ",
+    "meanings": [
+      "ditch",
+      "gutter",
+      "groove"
+    ],
+    "koreanMeanings": [
+      "도랑",
+      "홈"
+    ],
+    "ruby": "{溝|みぞ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "溺れる",
+    "word": "溺れる",
+    "reading": "おぼれる",
+    "meanings": [
+      "drown",
+      "be drowning"
+    ],
+    "koreanMeanings": [
+      "물에 빠지다"
+    ],
+    "ruby": "{溺|おぼ}れる",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "殴る",
+    "word": "殴る",
+    "reading": "なぐる",
+    "meanings": [
+      "hit",
+      "punch"
+    ],
+    "koreanMeanings": [
+      "때리다",
+      "치다"
+    ],
+    "ruby": "{殴|なぐ}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "狙う",
+    "word": "狙う",
+    "reading": "ねらう",
+    "meanings": [
+      "aim at",
+      "target"
+    ],
+    "koreanMeanings": [
+      "노리다",
+      "겨누다"
+    ],
+    "ruby": "{狙|ねら}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "眺める",
+    "word": "眺める",
+    "reading": "ながめる",
+    "meanings": [
+      "gaze at",
+      "look out over"
+    ],
+    "koreanMeanings": [
+      "바라보다",
+      "조망하다"
+    ],
+    "ruby": "{眺|なが}める",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "砕ける",
+    "word": "砕ける",
+    "reading": "くだける",
+    "meanings": [
+      "shatter",
+      "break into pieces"
+    ],
+    "koreanMeanings": [
+      "부서지다",
+      "깨지다"
+    ],
+    "ruby": "{砕|くだ}ける",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "裂ける",
+    "word": "裂ける",
+    "reading": "さける",
+    "meanings": [
+      "tear",
+      "split"
+    ],
+    "koreanMeanings": [
+      "찢어지다",
+      "갈라지다"
+    ],
+    "ruby": "{裂|さ}ける",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "裸",
+    "word": "裸",
+    "reading": "はだか",
+    "meanings": [
+      "naked",
+      "nudity"
+    ],
+    "koreanMeanings": [
+      "알몸",
+      "맨몸"
+    ],
+    "ruby": "{裸|はだか}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "襟",
+    "word": "襟",
+    "reading": "えり",
+    "meanings": [
+      "collar"
+    ],
+    "koreanMeanings": [
+      "옷깃",
+      "칼라"
+    ],
+    "ruby": "{襟|えり}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "誓う",
+    "word": "誓う",
+    "reading": "ちかう",
+    "meanings": [
+      "swear",
+      "vow"
+    ],
+    "koreanMeanings": [
+      "맹세하다"
+    ],
+    "ruby": "{誓|ちか}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "賭ける",
+    "word": "賭ける",
+    "reading": "かける",
+    "meanings": [
+      "bet",
+      "wager"
+    ],
+    "koreanMeanings": [
+      "걸다",
+      "내기하다"
+    ],
+    "ruby": "{賭|か}ける",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "遮る",
+    "word": "遮る",
+    "reading": "さえぎる",
+    "meanings": [
+      "block",
+      "interrupt"
+    ],
+    "koreanMeanings": [
+      "가리다",
+      "가로막다"
+    ],
+    "ruby": "{遮|さえぎ}る",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "餌",
+    "word": "餌",
+    "reading": "えさ",
+    "meanings": [
+      "feed",
+      "bait"
+    ],
+    "koreanMeanings": [
+      "먹이",
+      "미끼"
+    ],
+    "ruby": "{餌|えさ}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "飽きる",
+    "word": "飽きる",
+    "reading": "あきる",
+    "meanings": [
+      "get tired of",
+      "lose interest"
+    ],
+    "koreanMeanings": [
+      "질리다",
+      "싫증 나다"
+    ],
+    "ruby": "{飽|あ}きる",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "闇",
+    "word": "闇",
+    "reading": "やみ",
+    "meanings": [
+      "darkness"
+    ],
+    "koreanMeanings": [
+      "어둠"
+    ],
+    "ruby": "{闇|やみ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "鯨",
+    "word": "鯨",
+    "reading": "くじら",
+    "meanings": [
+      "whale"
+    ],
+    "koreanMeanings": [
+      "고래"
+    ],
+    "ruby": "{鯨|くじら}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "霜",
+    "word": "霜",
+    "reading": "しも",
+    "meanings": [
+      "frost"
+    ],
+    "koreanMeanings": [
+      "서리"
+    ],
+    "ruby": "{霜|しも}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "奪う",
+    "word": "奪う",
+    "reading": "うばう",
+    "meanings": [
+      "take away",
+      "rob"
+    ],
+    "koreanMeanings": [
+      "빼앗다"
+    ],
+    "ruby": "{奪|うば}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "妊娠",
+    "word": "妊娠",
+    "reading": "にんしん",
+    "meanings": [
+      "pregnancy"
+    ],
+    "koreanMeanings": [
+      "임신"
+    ],
+    "ruby": "{妊娠|にんしん}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "妨げる",
+    "word": "妨げる",
+    "reading": "さまたげる",
+    "meanings": [
+      "hinder",
+      "disturb"
+    ],
+    "koreanMeanings": [
+      "방해하다"
+    ],
+    "ruby": "{妨|さまた}げる",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "嘆く",
+    "word": "嘆く",
+    "reading": "なげく",
+    "meanings": [
+      "lament",
+      "grieve"
+    ],
+    "koreanMeanings": [
+      "한탄하다",
+      "슬퍼하다"
+    ],
+    "ruby": "{嘆|なげ}く",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "塊",
+    "word": "塊",
+    "reading": "かたまり",
+    "meanings": [
+      "lump",
+      "chunk"
+    ],
+    "koreanMeanings": [
+      "덩어리"
+    ],
+    "ruby": "{塊|かたまり}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "修繕",
+    "word": "修繕",
+    "reading": "しゅうぜん",
+    "meanings": [
+      "repair",
+      "mending"
+    ],
+    "koreanMeanings": [
+      "수선",
+      "보수"
+    ],
+    "ruby": "{修繕|しゅうぜん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貯蓄",
+    "word": "貯蓄",
+    "reading": "ちょちく",
+    "meanings": [
+      "savings"
+    ],
+    "koreanMeanings": [
+      "저축"
+    ],
+    "ruby": "{貯蓄|ちょちく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "推薦",
+    "word": "推薦",
+    "reading": "すいせん",
+    "meanings": [
+      "recommendation"
+    ],
+    "koreanMeanings": [
+      "추천"
+    ],
+    "ruby": "{推薦|すいせん}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "葬式",
+    "word": "葬式",
+    "reading": "そうしき",
+    "meanings": [
+      "funeral"
+    ],
+    "koreanMeanings": [
+      "장례식"
+    ],
+    "ruby": "{葬式|そうしき}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "虐待",
+    "word": "虐待",
+    "reading": "ぎゃくたい",
+    "meanings": [
+      "abuse",
+      "mistreatment"
+    ],
+    "koreanMeanings": [
+      "학대"
+    ],
+    "ruby": "{虐待|ぎゃくたい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "衰える",
+    "word": "衰える",
+    "reading": "おとろえる",
+    "meanings": [
+      "weaken",
+      "decline"
+    ],
+    "koreanMeanings": [
+      "쇠약해지다",
+      "약해지다"
+    ],
+    "ruby": "{衰|おとろ}える",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "覆う",
+    "word": "覆う",
+    "reading": "おおう",
+    "meanings": [
+      "cover",
+      "hide"
+    ],
+    "koreanMeanings": [
+      "덮다",
+      "가리다"
+    ],
+    "ruby": "{覆|おお}う",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貫く",
+    "word": "貫く",
+    "reading": "つらぬく",
+    "meanings": [
+      "stick to",
+      "pierce"
+    ],
+    "koreanMeanings": [
+      "관철하다",
+      "꿰뚫다"
+    ],
+    "ruby": "{貫|つらぬ}く",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "賄う",
+    "word": "賄う",
+    "reading": "まかなう",
+    "meanings": [
+      "cover expenses",
+      "provide"
+    ],
+    "koreanMeanings": [
+      "충당하다",
+      "꾸려 나가다"
+    ],
+    "ruby": "{賄|まかな}う",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "単身赴任",
+    "word": "単身赴任",
+    "reading": "たんしんふにん",
+    "meanings": [
+      "living apart from family for work"
+    ],
+    "koreanMeanings": [
+      "단신 부임",
+      "혼자 지방 근무"
+    ],
+    "ruby": "{単身赴任|たんしんふにん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "迅速",
+    "word": "迅速",
+    "reading": "じんそく",
+    "meanings": [
+      "quick",
+      "prompt"
+    ],
+    "koreanMeanings": [
+      "신속함"
+    ],
+    "ruby": "{迅速|じんそく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "成し遂げる",
+    "word": "成し遂げる",
+    "reading": "なしとげる",
+    "meanings": [
+      "accomplish",
+      "achieve"
+    ],
+    "koreanMeanings": [
+      "이루어 내다",
+      "완수하다"
+    ],
+    "ruby": "{成|な}し{遂|と}げる",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "還暦",
+    "word": "還暦",
+    "reading": "かんれき",
+    "meanings": [
+      "60th birthday"
+    ],
+    "koreanMeanings": [
+      "환갑"
+    ],
+    "ruby": "{還暦|かんれき}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "残酷",
+    "word": "残酷",
+    "reading": "ざんこく",
+    "meanings": [
+      "cruel",
+      "brutal"
+    ],
+    "koreanMeanings": [
+      "잔혹함",
+      "잔인함"
+    ],
+    "ruby": "{残酷|ざんこく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "鍛える",
+    "word": "鍛える",
+    "reading": "きたえる",
+    "meanings": [
+      "train",
+      "strengthen"
+    ],
+    "koreanMeanings": [
+      "단련하다"
+    ],
+    "ruby": "{鍛|きた}える",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "欠陥",
+    "word": "欠陥",
+    "reading": "けっかん",
+    "meanings": [
+      "defect",
+      "flaw"
+    ],
+    "koreanMeanings": [
+      "결함"
+    ],
+    "ruby": "{欠陥|けっかん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "誘拐",
+    "word": "誘拐",
+    "reading": "ゆうかい",
+    "meanings": [
+      "kidnapping"
+    ],
+    "koreanMeanings": [
+      "유괴"
+    ],
+    "ruby": "{誘拐|ゆうかい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "こだわる",
+    "word": "こだわる",
+    "reading": "こだわる",
+    "meanings": [
+      "be particular about",
+      "fuss over"
+    ],
+    "koreanMeanings": [
+      "고집하다",
+      "신경 쓰다"
+    ],
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "挫折",
+    "word": "挫折",
+    "reading": "ざせつ",
+    "meanings": [
+      "setback",
+      "failure"
+    ],
+    "koreanMeanings": [
+      "좌절"
+    ],
+    "ruby": "{挫折|ざせつ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "捉える",
+    "word": "捉える",
+    "reading": "とらえる",
+    "meanings": [
+      "capture",
+      "grasp"
+    ],
+    "koreanMeanings": [
+      "포착하다",
+      "파악하다"
+    ],
+    "ruby": "{捉|とら}える",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "繁殖",
+    "word": "繁殖",
+    "reading": "はんしょく",
+    "meanings": [
+      "breeding",
+      "propagation"
+    ],
+    "koreanMeanings": [
+      "번식"
+    ],
+    "ruby": "{繁殖|はんしょく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "滅多に",
+    "word": "滅多に",
+    "reading": "めったに",
+    "meanings": [
+      "rarely",
+      "seldom"
+    ],
+    "koreanMeanings": [
+      "좀처럼",
+      "거의"
+    ],
+    "ruby": "{滅多|めった}に",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "潜る",
+    "word": "潜る",
+    "reading": "もぐる",
+    "meanings": [
+      "dive",
+      "go under"
+    ],
+    "koreanMeanings": [
+      "잠수하다",
+      "파고들다"
+    ],
+    "ruby": "{潜|もぐ}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "免疫",
+    "word": "免疫",
+    "reading": "めんえき",
+    "meanings": [
+      "immunity"
+    ],
+    "koreanMeanings": [
+      "면역"
+    ],
+    "ruby": "{免疫|めんえき}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "脅す",
+    "word": "脅す",
+    "reading": "おどす",
+    "meanings": [
+      "threaten"
+    ],
+    "koreanMeanings": [
+      "협박하다",
+      "위협하다"
+    ],
+    "ruby": "{脅|おど}す",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "相撲",
+    "word": "相撲",
+    "reading": "すもう",
+    "meanings": [
+      "sumo wrestling"
+    ],
+    "koreanMeanings": [
+      "스모"
+    ],
+    "ruby": "{相撲|すもう}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "洪水",
+    "word": "洪水",
+    "reading": "こうずい",
+    "meanings": [
+      "flood"
+    ],
+    "koreanMeanings": [
+      "홍수"
+    ],
+    "ruby": "{洪水|こうずい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "刃物",
+    "word": "刃物",
+    "reading": "はもの",
+    "meanings": [
+      "blade",
+      "knife"
+    ],
+    "koreanMeanings": [
+      "칼붙이",
+      "날붙이"
+    ],
+    "ruby": "{刃物|はもの}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "堤防",
+    "word": "堤防",
+    "reading": "ていぼう",
+    "meanings": [
+      "embankment",
+      "levee"
+    ],
+    "koreanMeanings": [
+      "제방",
+      "둑"
+    ],
+    "ruby": "{堤防|ていぼう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

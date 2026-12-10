@@ -1,0 +1,657 @@
+[
+  {
+    "id": "甲高い",
+    "word": "甲高い",
+    "reading": "かんだかい",
+    "meanings": [
+      "high-pitched",
+      "shrill"
+    ],
+    "koreanMeanings": [
+      "새되다",
+      "높고 날카롭다"
+    ],
+    "ruby": "{甲|かん}{高|だか}い",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "恐竜",
+    "word": "恐竜",
+    "reading": "きょうりゅう",
+    "meanings": [
+      "dinosaur"
+    ],
+    "koreanMeanings": [
+      "공룡"
+    ],
+    "ruby": "{恐竜|きょうりゅう}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "仰向け",
+    "word": "仰向け",
+    "reading": "あおむけ",
+    "meanings": [
+      "lying on one's back",
+      "face up"
+    ],
+    "koreanMeanings": [
+      "반듯이 누움",
+      "위를 향함"
+    ],
+    "ruby": "{仰|あお}{向|む}け",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "伏せる",
+    "word": "伏せる",
+    "reading": "ふせる",
+    "meanings": [
+      "to turn upside down",
+      "to lay face down",
+      "to cast down"
+    ],
+    "koreanMeanings": [
+      "엎어 놓다",
+      "엎드리다",
+      "숙이다"
+    ],
+    "ruby": "{伏|ふ}せる",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "倫理",
+    "word": "倫理",
+    "reading": "りんり",
+    "meanings": [
+      "ethics",
+      "morals"
+    ],
+    "koreanMeanings": [
+      "윤리"
+    ],
+    "ruby": "{倫理|りんり}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "克服",
+    "word": "克服",
+    "reading": "こくふく",
+    "meanings": [
+      "overcoming",
+      "conquest"
+    ],
+    "koreanMeanings": [
+      "극복"
+    ],
+    "ruby": "{克服|こくふく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "凝る",
+    "word": "凝る",
+    "reading": "こる",
+    "meanings": [
+      "to get stiff",
+      "to be absorbed in",
+      "to be elaborate"
+    ],
+    "koreanMeanings": [
+      "뻐근하다",
+      "결리다",
+      "열중하다"
+    ],
+    "ruby": "{凝|こ}る",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "巨匠",
+    "word": "巨匠",
+    "reading": "きょしょう",
+    "meanings": [
+      "master",
+      "maestro"
+    ],
+    "koreanMeanings": [
+      "거장"
+    ],
+    "ruby": "{巨匠|きょしょう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "墜落",
+    "word": "墜落",
+    "reading": "ついらく",
+    "meanings": [
+      "crash",
+      "fall"
+    ],
+    "koreanMeanings": [
+      "추락"
+    ],
+    "ruby": "{墜落|ついらく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "媒体",
+    "word": "媒体",
+    "reading": "ばいたい",
+    "meanings": [
+      "medium",
+      "media"
+    ],
+    "koreanMeanings": [
+      "매체"
+    ],
+    "ruby": "{媒体|ばいたい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "幽霊",
+    "word": "幽霊",
+    "reading": "ゆうれい",
+    "meanings": [
+      "ghost"
+    ],
+    "koreanMeanings": [
+      "유령"
+    ],
+    "ruby": "{幽霊|ゆうれい}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "遠征",
+    "word": "遠征",
+    "reading": "えんせい",
+    "meanings": [
+      "expedition",
+      "away game"
+    ],
+    "koreanMeanings": [
+      "원정"
+    ],
+    "ruby": "{遠征|えんせい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "忌引き",
+    "word": "忌引き",
+    "reading": "きびき",
+    "meanings": [
+      "bereavement leave"
+    ],
+    "koreanMeanings": [
+      "상중 휴가",
+      "경조 휴가"
+    ],
+    "ruby": "{忌|き}{引|び}き",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "悠長",
+    "word": "悠長",
+    "reading": "ゆうちょう",
+    "meanings": [
+      "leisurely",
+      "easygoing"
+    ],
+    "koreanMeanings": [
+      "느긋함",
+      "태평함"
+    ],
+    "ruby": "{悠長|ゆうちょう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "愚か",
+    "word": "愚か",
+    "reading": "おろか",
+    "meanings": [
+      "foolish",
+      "stupid"
+    ],
+    "koreanMeanings": [
+      "어리석음"
+    ],
+    "ruby": "{愚|おろ}か",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "慕う",
+    "word": "慕う",
+    "reading": "したう",
+    "meanings": [
+      "to adore",
+      "to look up to"
+    ],
+    "koreanMeanings": [
+      "따르다",
+      "사모하다"
+    ],
+    "ruby": "{慕|した}う",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "遺憾",
+    "word": "遺憾",
+    "reading": "いかん",
+    "meanings": [
+      "regret",
+      "regrettable"
+    ],
+    "koreanMeanings": [
+      "유감"
+    ],
+    "ruby": "{遺憾|いかん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "懇親会",
+    "word": "懇親会",
+    "reading": "こんしんかい",
+    "meanings": [
+      "social gathering",
+      "get-together"
+    ],
+    "koreanMeanings": [
+      "친목회",
+      "간친회"
+    ],
+    "ruby": "{懇親会|こんしんかい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "摂取",
+    "word": "摂取",
+    "reading": "せっしゅ",
+    "meanings": [
+      "intake",
+      "ingestion"
+    ],
+    "koreanMeanings": [
+      "섭취"
+    ],
+    "ruby": "{摂取|せっしゅ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貝殻",
+    "word": "貝殻",
+    "reading": "かいがら",
+    "meanings": [
+      "seashell"
+    ],
+    "koreanMeanings": [
+      "조개껍데기"
+    ],
+    "ruby": "{貝殻|かいがら}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "渦",
+    "word": "渦",
+    "reading": "うず",
+    "meanings": [
+      "whirlpool",
+      "swirl"
+    ],
+    "koreanMeanings": [
+      "소용돌이"
+    ],
+    "ruby": "{渦|うず}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "猛烈",
+    "word": "猛烈",
+    "reading": "もうれつ",
+    "meanings": [
+      "fierce",
+      "violent",
+      "intense"
+    ],
+    "koreanMeanings": [
+      "맹렬함"
+    ],
+    "ruby": "{猛烈|もうれつ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "猶予",
+    "word": "猶予",
+    "reading": "ゆうよ",
+    "meanings": [
+      "postponement",
+      "grace period"
+    ],
+    "koreanMeanings": [
+      "유예"
+    ],
+    "ruby": "{猶予|ゆうよ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "琴",
+    "word": "琴",
+    "reading": "こと",
+    "meanings": [
+      "koto",
+      "Japanese harp"
+    ],
+    "koreanMeanings": [
+      "고토",
+      "일본 거문고"
+    ],
+    "ruby": "{琴|こと}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "甚大",
+    "word": "甚大",
+    "reading": "じんだい",
+    "meanings": [
+      "immense",
+      "serious"
+    ],
+    "koreanMeanings": [
+      "막대함",
+      "심대함"
+    ],
+    "ruby": "{甚大|じんだい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "不祥事",
+    "word": "不祥事",
+    "reading": "ふしょうじ",
+    "meanings": [
+      "scandal",
+      "disgraceful affair"
+    ],
+    "koreanMeanings": [
+      "불상사",
+      "추문"
+    ],
+    "ruby": "{不祥事|ふしょうじ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "経緯",
+    "word": "経緯",
+    "reading": "けいい",
+    "meanings": [
+      "details",
+      "circumstances",
+      "how something came about"
+    ],
+    "koreanMeanings": [
+      "경위"
+    ],
+    "ruby": "{経緯|けいい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "冗談",
+    "word": "冗談",
+    "reading": "じょうだん",
+    "meanings": [
+      "joke"
+    ],
+    "koreanMeanings": [
+      "농담"
+    ],
+    "ruby": "{冗談|じょうだん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "肯定",
+    "word": "肯定",
+    "reading": "こうてい",
+    "meanings": [
+      "affirmation",
+      "acknowledgment"
+    ],
+    "koreanMeanings": [
+      "긍정"
+    ],
+    "ruby": "{肯定|こうてい}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "芳香剤",
+    "word": "芳香剤",
+    "reading": "ほうこうざい",
+    "meanings": [
+      "air freshener"
+    ],
+    "koreanMeanings": [
+      "방향제"
+    ],
+    "ruby": "{芳香剤|ほうこうざい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "模擬試験",
+    "word": "模擬試験",
+    "reading": "もぎしけん",
+    "meanings": [
+      "mock exam",
+      "practice test"
+    ],
+    "koreanMeanings": [
+      "모의고사",
+      "모의시험"
+    ],
+    "ruby": "{模擬試験|もぎしけん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "屈辱",
+    "word": "屈辱",
+    "reading": "くつじょく",
+    "meanings": [
+      "humiliation"
+    ],
+    "koreanMeanings": [
+      "굴욕"
+    ],
+    "ruby": "{屈辱|くつじょく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "閑散",
+    "word": "閑散",
+    "reading": "かんさん",
+    "meanings": [
+      "quiet",
+      "deserted"
+    ],
+    "koreanMeanings": [
+      "한산함"
+    ],
+    "ruby": "{閑散|かんさん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "優雅",
+    "word": "優雅",
+    "reading": "ゆうが",
+    "meanings": [
+      "elegant",
+      "graceful"
+    ],
+    "koreanMeanings": [
+      "우아함"
+    ],
+    "ruby": "{優雅|ゆうが}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "顕著",
+    "word": "顕著",
+    "reading": "けんちょ",
+    "meanings": [
+      "remarkable",
+      "noticeable"
+    ],
+    "koreanMeanings": [
+      "현저함",
+      "뚜렷함"
+    ],
+    "ruby": "{顕著|けんちょ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "騎手",
+    "word": "騎手",
+    "reading": "きしゅ",
+    "meanings": [
+      "jockey",
+      "rider"
+    ],
+    "koreanMeanings": [
+      "기수"
+    ],
+    "ruby": "{騎手|きしゅ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "鐘",
+    "word": "鐘",
+    "reading": "かね",
+    "meanings": [
+      "bell",
+      "temple bell"
+    ],
+    "koreanMeanings": [
+      "종"
+    ],
+    "ruby": "{鐘|かね}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "報酬",
+    "word": "報酬",
+    "reading": "ほうしゅう",
+    "meanings": [
+      "reward",
+      "pay",
+      "fee"
+    ],
+    "koreanMeanings": [
+      "보수",
+      "보상"
+    ],
+    "ruby": "{報酬|ほうしゅう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "均衡",
+    "word": "均衡",
+    "reading": "きんこう",
+    "meanings": [
+      "balance",
+      "equilibrium"
+    ],
+    "koreanMeanings": [
+      "균형"
+    ],
+    "ruby": "{均衡|きんこう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "是正",
+    "word": "是正",
+    "reading": "ぜせい",
+    "meanings": [
+      "correction",
+      "rectification"
+    ],
+    "koreanMeanings": [
+      "시정",
+      "바로잡음"
+    ],
+    "ruby": "{是正|ぜせい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
