@@ -174,9 +174,9 @@
     "blank": "現在",
     "blankRuby": "{現在|げんざい}",
     "distractors": [
-      "故郷",
-      "主人",
-      "熊"
+      "現金",
+      "表現",
+      "主人"
     ],
     "translation": "현재 시각은 오후 3시입니다.",
     "jlptLevel": 3
@@ -230,9 +230,9 @@
     "blank": "程度",
     "blankRuby": "{程度|ていど}",
     "distractors": [
-      "現在",
-      "直接",
-      "入学"
+      "温度",
+      "態度",
+      "直接"
     ],
     "translation": "30분 정도면 끝날 것 같습니다.",
     "jlptLevel": 3

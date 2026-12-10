@@ -1142,3 +1142,51 @@ UPDATE sentence_cards
 UPDATE sentence_cards
   SET distractors = JSON_ARRAY('訪ねました', '配りました', '掃きました')
   WHERE id = 's710';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('燃やします', '溶けます', '沈みます')
+  WHERE id = 's1015';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('混雑', '複雑', '穴')
+  WHERE id = 's1018';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('差し上げました', '召し上がりました', '申しました')
+  WHERE id = 's1020';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('生活', '一生', '誕生日')
+  WHERE id = 's1022';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('快速', '基本', '秘密')
+  WHERE id = 's1027';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('検討', '提出', '通訳')
+  WHERE id = 's1029';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('成長', '成功', '態度')
+  WHERE id = 's1037';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('破れる', '割る', '沈む')
+  WHERE id = 's1041';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('着ました', '履きました', '破りました')
+  WHERE id = 's1045';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('中', '側', '犯罪')
+  WHERE id = 's1052';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('現金', '表現', '主人')
+  WHERE id = 's1073';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('温度', '態度', '直接')
+  WHERE id = 's1077';
