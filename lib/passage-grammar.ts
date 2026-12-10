@@ -88,6 +88,11 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd88: ["pattern-kurai-extent", "pattern-adv-zutto", "pattern-no-wa-da", "pattern-ni-taishite"],
   rd89: ["pattern-te-morau", "pattern-ato-de", "pattern-owaru"],
   rd90: ["pattern-shieki", "pattern-you-ni-iu", "pattern-te-miru", "pattern-you-to-omou"],
+  rd91: ["pattern-ippou-da", "pattern-ta-tokoro", "pattern-ta-mono-da", "pattern-koto-da"],
+  rd92: ["pattern-furi-o-suru", "pattern-ni-shite-mo", "pattern-te-kara-de-nai-to"],
+  rd93: ["pattern-muki", "pattern-ni-tsurete", "pattern-nai-kagiri", "pattern-shidai"],
+  rd94: ["pattern-koto-ni-natte-iru", "pattern-casual-nanka", "pattern-kara-ni-wa", "pattern-tara-ii-noni"],
+  rd95: ["pattern-dokoro-ka", "pattern-casual-tatte", "pattern-kurai-nara", "pattern-to-shitara"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */

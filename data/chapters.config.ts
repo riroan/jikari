@@ -523,6 +523,9 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-koto-ga-aru-sometimes", "pattern-baai-wa", "pattern-wake-ni-wa-ikanai", "pattern-nai-koto-wa-nai", "pattern-beki", "pattern-you-ga-nai",
         "pattern-tara-ii", "pattern-naku-naru", "pattern-to-wa-kagiranai", "pattern-ki-ga-suru", "pattern-ni-kurabete", "pattern-kurai-extent",
         "pattern-ue-ni", "pattern-hazu-datta", "pattern-zu-ni-sumu", "pattern-noni-purpose", "pattern-hodo-extent",
+        "pattern-ippou-da", "pattern-ta-tokoro", "pattern-ta-mono-da", "pattern-koto-da", "pattern-furi-o-suru", "pattern-te-kara-de-nai-to",
+        "pattern-ni-tsurete", "pattern-muki", "pattern-shidai", "pattern-ni-shite-mo", "pattern-nai-kagiri",
+        "pattern-to-shitara", "pattern-koto-ni-natte-iru", "pattern-tara-ii-noni", "pattern-kurai-nara", "pattern-kara-ni-wa", "pattern-dokoro-ka",
       ],
     },
   },
@@ -536,6 +539,8 @@ export const CHAPTERS: ChapterDef[] = [
     match: {
       grammarIds: [
         "pattern-casual-teru",
+        "pattern-casual-tatte",
+        "pattern-casual-nanka",
         "pattern-casual-chau",
         "pattern-casual-nakya",
         "pattern-casual-toku",
