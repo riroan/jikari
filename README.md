@@ -141,12 +141,12 @@ bun run e2e         # playwright 스모크 (개발 서버를 3333 포트로 띄�
 
 - 이미지 이름은 워크플로 `IMAGE`(`registry.gitlab.com/riroan/riroan/jikari`)와 배포 매니페스트의 `image`가 같아야 합니다. 매니페스트는 이 저장소 밖에 있으니 직접 확인합니다.
 - `git pull` 후에는 `bun run db:migrate`를 실행합니다. 최근 마이그레이션: `0013_daily_goal`(`app_settings.daily_goal`), `A_0012_kanji_joyo_readings`, `A_0013_content_audit_fixes`, `A_0014_grammar_choice_tells`, `A_0015_sentence_length_tells`, `A_0016_content_review_fixes`, `A_0017_grammar_quiz_review`, `A_0018_n4_batch4_distractors`, `A_0019_main_distractor_variety`, `A_0020_situation_length_tells`, `A_0021_quiz_second_correct_review`, `A_0022_sentence_second_correct_review`, `A_0023_kanji_ketsu_hanja`, `A_0024_sentence_distractor_hardening`, `A_0025_early_sentence_distractors`, `A_0026_grammar_batch21_review`. 새 시드(단어·예문·문법 카드)는 `bun run db:import`로 넣습니다.
-- 새 이미지를 롤아웃한 뒤에는 클러스터에서 마이그레이션을 한 번 실행합니다.
+- 새 이미지를 롤아웃하면 `deploy` 잡이 클러스터에서 마이그레이션을 한 번 실행합니다. 손으로 돌릴 때는:
 
   ```bash
   kubectl exec -n jikari deploy/jikari-web -- bun scripts/migrate.ts
   ```
 
-- 콘텐츠 import는 시드가 이미지에 없으므로 노트북에서 원격 DB로 실행합니다: `JIKARI_DB=remote bun run db:import` (마이그레이션 먼저).
+- 콘텐츠 import도 `deploy` 잡이 마이그레이션 다음에 클러스터에서 실행합니다(`kubectl exec ... -- bun scripts/import-all.ts`). 이미지에 `data/`와 `lib/`, 그리고 import에 필요한 `zod`·`wanakana`가 들어 있습니다. 이미 있는 id는 건너뛰므로 여러 번 돌려도 안전하고, import가 실패해도 앱은 롤백하지 않고 잡만 실패로 표시됩니다. 손으로 돌릴 때는 `JIKARI_DB=remote bun run db:import` (마이그레이션 먼저).
 
 서비스 워커는 프로덕션 빌드에서만 등록됩니다. 캐시가 꼬였으면 아무 URL에 `?nosw=1`을 붙여 여세요. 서비스 워커를 해제하고 캐시를 지운 뒤 꺼진 상태를 기억합니다. `?nosw=0`으로 다시 켭니다.
