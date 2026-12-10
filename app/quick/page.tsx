@@ -33,10 +33,13 @@ const isSurvival = (id: string) => id.startsWith("sv") || SURVIVAL_EXISTING.has(
  */
 const STAFF_LINES = new Set([
   "e013", "e083", "e084", "e085", "e086", "e087", "e088", "e089", "e090",
-  "e091", "e092", "e093", "e094", "e095", "e096", "e097", "e098", "e247",
+  "e091", "e092", "e093", "e094", "e095", "e096", "e097", "e098", "e247", "e338",
 ]);
 
-type DeckKind = "survival" | "all" | "words";
+/** 「가게·식당」 묶음: 상황 설명에 가게·식당 장면 말이 들어간 표현 (점원 말은 위에서 뺀다). */
+const SHOP_SCENE = /가게|식당|편의점|점원|주문|계산|메뉴|카페|술집|약국|마트|영수증|봉투/;
+
+type DeckKind = "survival" | "shop" | "all" | "words";
 
 /** 단어 말하기: 뜻을 보고 단어 하나를 꺼내는 데는 표현보다 짧은 시간. */
 const WORD_SECONDS = 5;
@@ -51,7 +54,7 @@ export default function QuickPage() {
 
 function KindSwitch() {
   const set = useSearchParams().get("set");
-  const kind: DeckKind = set === "all" ? "all" : set === "words" ? "words" : "survival";
+  const kind: DeckKind = set === "all" || set === "shop" || set === "words" ? set : "survival";
   if (kind === "words") return <QuickWords />;
   return <Quick key={kind} kind={kind} />;
 }
@@ -132,6 +135,7 @@ function Quick({ kind }: { kind: DeckKind }) {
       if (kind === "survival" && !isSurvival(id)) return false;
       if (STAFF_LINES.has(id)) return false;
       const c = expressionById.get(id);
+      if (kind === "shop" && !(c && SHOP_SCENE.test(c.situation_ko))) return false;
       const r = c && dictationReading(c.ruby ?? c.expression_jp);
       return !!r && r.length <= MAX_READING;
     });
@@ -177,6 +181,7 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
           {(
             [
               ["survival", "/quick", "생존 표현"],
+              ["shop", "/quick?set=shop", "가게·식당"],
               ["all", "/quick?set=all", "전체 표현"],
               ["words", "/quick?set=words", "단어"],
             ] as const
