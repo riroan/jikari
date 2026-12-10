@@ -11,7 +11,7 @@ import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
 import type { ExpressionCard } from "@/lib/types";
 
 /* 최소한의 Web Speech 인식 타입 (lib.dom에 없음). */
-interface Recognition {
+export interface Recognition {
   lang: string;
   interimResults: boolean;
   maxAlternatives: number;
@@ -23,13 +23,13 @@ interface Recognition {
 }
 type RecognitionCtor = new () => Recognition;
 
-function getCtor(): RecognitionCtor | null {
+export function getCtor(): RecognitionCtor | null {
   if (typeof window === "undefined") return null;
   const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-const ERRORS: Record<string, string> = {
+export const ERRORS: Record<string, string> = {
   "not-allowed": "마이크나 음성 인식 권한이 꺼져 있어요. 설정에서 허용하거나 아래로 직접 확인할 수 있어요.",
   "service-not-allowed": "마이크나 음성 인식 권한이 꺼져 있어요. 설정에서 허용하거나 아래로 직접 확인할 수 있어요.",
   "no-speech": "목소리가 들리지 않았어요.",
