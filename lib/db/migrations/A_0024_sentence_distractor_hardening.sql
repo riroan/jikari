@@ -978,3 +978,167 @@ UPDATE sentence_cards
 UPDATE sentence_cards
   SET distractors = JSON_ARRAY('階段', 'ベッド', 'チケット')
   WHERE id = 's406';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('褒めました', '喜びました', '驚きました')
+  WHERE id = 's468';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('怒りました', '悲しみました', '逃げました')
+  WHERE id = 's469';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('吹いて', '打って', '踊って')
+  WHERE id = 's470';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('落として', '捨てて', '弾いて')
+  WHERE id = 's472';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('届けて', '渡して', '比べて')
+  WHERE id = 's478';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('消して', '光って', '逃げて')
+  WHERE id = 's479';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('洗いました', '植えました', '比べました')
+  WHERE id = 's480';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('怒りました', '喜びました', '比べました')
+  WHERE id = 's482';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('咲く', '散る', '逃げる')
+  WHERE id = 's485';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('遅れます', '着きます', '取り替えます')
+  WHERE id = 's487';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('渡って', '曲がって', '光って')
+  WHERE id = 's488';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('冷めて', '増やして', '曲げて')
+  WHERE id = 's491';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('増える', '冷ます', '曲げる')
+  WHERE id = 's492';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('曲がる', '冷ます', '増やす')
+  WHERE id = 's493';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('取り替えます', '着きます', '寄ります')
+  WHERE id = 's494';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('渡って', '寄って', '曲がって')
+  WHERE id = 's496';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('重い', '深い', '怖い')
+  WHERE id = 's508';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('浅い', '薄い', '厚い')
+  WHERE id = 's510';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('長く', '厚く', '深く')
+  WHERE id = 's512';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('奥', '突き当たり', '中心')
+  WHERE id = 's664';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('向かい', '中心', '突き当たり')
+  WHERE id = 's665';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('期間', '日付', '料金')
+  WHERE id = 's670';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('時刻', '窓口', '料金')
+  WHERE id = 's671';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('無料', '送料', '料金')
+  WHERE id = 's677';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('有料', '送料', '定食')
+  WHERE id = 's678';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('観光客', '駅員', '店長')
+  WHERE id = 's680';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('切手', '住所', '名刺')
+  WHERE id = 's684';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('封筒', '切手', '住所')
+  WHERE id = 's685';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('塩', '酢', 'しょうゆ')
+  WHERE id = 's688';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('豆腐', '白菜', 'にんじん')
+  WHERE id = 's689';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('白菜', '小麦粉', '米')
+  WHERE id = 's690';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('豆腐', '卵', '米')
+  WHERE id = 's691';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('恋人', '売り切れ', '部屋番号')
+  WHERE id = 's692';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('住所', '名字', '場合')
+  WHERE id = 's695';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('性格', '文化', '名字')
+  WHERE id = 's696';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('洗濯機', '冷蔵庫', '電子レンジ')
+  WHERE id = 's697';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('夫', '妻', '名字')
+  WHERE id = 's699';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('郊外', '現金', '期待')
+  WHERE id = 's700';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('期待', '予約', '心配')
+  WHERE id = 's702';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('拭いて', '磨いて', '配って')
+  WHERE id = 's709';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('訪ねました', '配りました', '掃きました')
+  WHERE id = 's710';
