@@ -168,7 +168,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
 
       {others.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className="text-tiny text-[color:var(--fg-faint)] tracking-[0.18em] font-medium">
+          <span className="text-tiny text-[color:var(--fg-faint)] tracking-label font-medium">
             이렇게 말해도 돼요
           </span>
           {others.map((e) => (
