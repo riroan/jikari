@@ -1,0 +1,576 @@
+[
+  {
+    "id": "sn3y01",
+    "sentence": "子供の＿＿＿は本当に早い。",
+    "sentenceRuby": "{子供|こども}の＿＿＿は{本当|ほんとう}に{早|はや}い。",
+    "blank": "成長",
+    "blankRuby": "{成長|せいちょう}",
+    "distractors": [
+      "景色",
+      "料金",
+      "習慣"
+    ],
+    "translation": "아이의 성장은 정말 빠르다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y02",
+    "sentence": "旅行中、猫の＿＿＿を友達に頼んだ。",
+    "sentenceRuby": "{旅行中|りょこうちゅう}、{猫|ねこ}の＿＿＿を{友達|ともだち}に{頼|たの}んだ。",
+    "blank": "世話",
+    "blankRuby": "{世話|せわ}",
+    "distractors": [
+      "予報",
+      "拍手",
+      "被害"
+    ],
+    "translation": "여행 중에 고양이 돌보기를 친구에게 부탁했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y03",
+    "sentence": "話す＿＿＿がいなくて、さびしい。",
+    "sentenceRuby": "{話|はな}す＿＿＿がいなくて、さびしい。",
+    "blank": "相手",
+    "blankRuby": "{相手|あいて}",
+    "distractors": [
+      "方法",
+      "内容",
+      "予報"
+    ],
+    "translation": "이야기할 상대가 없어서 외롭다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y04",
+    "sentence": "料理教室で、すし作りを＿＿＿した。",
+    "sentenceRuby": "{料理|りょうり}{教室|きょうしつ}で、すし{作|づく}りを＿＿＿した。",
+    "blank": "体験",
+    "blankRuby": "{体験|たいけん}",
+    "distractors": [
+      "到着",
+      "拍手",
+      "油断"
+    ],
+    "translation": "요리 교실에서 초밥 만들기를 체험했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y05",
+    "sentence": "困ったときは、お＿＿＿に助け合おう。",
+    "sentenceRuby": "{困|こま}ったときは、お＿＿＿に{助|たす}け{合|あ}おう。",
+    "blank": "互い",
+    "blankRuby": "{互|たが}い",
+    "distractors": [
+      "違い",
+      "例",
+      "様子"
+    ],
+    "translation": "어려울 때는 서로 도와요",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y06",
+    "sentence": "祖父は病気と＿＿＿いる。",
+    "sentenceRuby": "{祖父|そふ}は{病気|びょうき}と＿＿＿いる。",
+    "blank": "戦って",
+    "blankRuby": "{戦|たたか}って",
+    "distractors": [
+      "踊って",
+      "泳いで",
+      "祝って"
+    ],
+    "translation": "할아버지는 병과 싸우고 계신다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y07",
+    "sentence": "久しぶりの旅行を家族で＿＿＿。",
+    "sentenceRuby": "{久|ひさ}しぶりの{旅行|りょこう}を{家族|かぞく}で＿＿＿。",
+    "blank": "楽しんだ",
+    "blankRuby": "{楽|たの}しんだ",
+    "distractors": [
+      "盗んだ",
+      "刻んだ",
+      "踏んだ"
+    ],
+    "translation": "오랜만의 여행을 가족과 함께 즐겼다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y08",
+    "sentence": "毎日、英語の＿＿＿を十個覚える。",
+    "sentenceRuby": "{毎日|まいにち}、{英語|えいご}の＿＿＿を{十個|じゅっこ}{覚|おぼ}える。",
+    "blank": "単語",
+    "blankRuby": "{単語|たんご}",
+    "distractors": [
+      "荷物",
+      "地震",
+      "拍手"
+    ],
+    "translation": "매일 영어 단어를 열 개 외운다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y09",
+    "sentence": "二つの言葉の＿＿＿が分からない。",
+    "sentenceRuby": "{二|ふた}つの{言葉|ことば}の＿＿＿が{分|わ}からない。",
+    "blank": "違い",
+    "blankRuby": "{違|ちが}い",
+    "distractors": [
+      "若者",
+      "予報",
+      "油断"
+    ],
+    "translation": "두 단어의 차이를 모르겠다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y10",
+    "sentence": "台風が＿＿＿いるので、早く帰ろう。",
+    "sentenceRuby": "{台風|たいふう}が＿＿＿いるので、{早|はや}く{帰|かえ}ろう。",
+    "blank": "近づいて",
+    "blankRuby": "{近|ちか}づいて",
+    "distractors": [
+      "咲いて",
+      "磨いて",
+      "履いて"
+    ],
+    "translation": "태풍이 다가오고 있으니 빨리 돌아가자",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y11",
+    "sentence": "自転車を盗んだ犯人が＿＿＿。",
+    "sentenceRuby": "{自転車|じてんしゃ}を{盗|ぬす}んだ{犯人|はんにん}が＿＿＿。",
+    "blank": "捕まった",
+    "blankRuby": "{捕|つか}まった",
+    "distractors": [
+      "凍った",
+      "貼った",
+      "余った"
+    ],
+    "translation": "자전거를 훔친 범인이 잡혔다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y12",
+    "sentence": "今日あった＿＿＿を日記に書いた。",
+    "sentenceRuby": "{今日|きょう}あった＿＿＿を{日記|にっき}に{書|か}いた。",
+    "blank": "出来事",
+    "blankRuby": "{出来事|できごと}",
+    "distractors": [
+      "料金",
+      "規則",
+      "拍手"
+    ],
+    "translation": "오늘 있었던 일을 일기에 썼다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y13",
+    "sentence": "引っ越しの＿＿＿に友達が来てくれた。",
+    "sentenceRuby": "{引|ひ}っ{越|こ}しの＿＿＿に{友達|ともだち}が{来|き}てくれた。",
+    "blank": "手伝い",
+    "blankRuby": "{手伝|てつだ}い",
+    "distractors": [
+      "被害",
+      "喜び",
+      "違い"
+    ],
+    "translation": "이사를 도와주러 친구가 와 주었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y14",
+    "sentence": "約束を守るのは＿＿＿のことだ。",
+    "sentenceRuby": "{約束|やくそく}を{守|まも}るのは＿＿＿のことだ。",
+    "blank": "当然",
+    "blankRuby": "{当然|とうぜん}",
+    "distractors": [
+      "派手",
+      "有名",
+      "便利"
+    ],
+    "translation": "약속을 지키는 건 당연한 일이다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y15",
+    "sentence": "飛行機は予定より早く＿＿＿した。",
+    "sentenceRuby": "{飛行機|ひこうき}は{予定|よてい}より{早|はや}く＿＿＿した。",
+    "blank": "到着",
+    "blankRuby": "{到着|とうちゃく}",
+    "distractors": [
+      "配達",
+      "結婚",
+      "整理"
+    ],
+    "translation": "비행기는 예정보다 일찍 도착했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y16",
+    "sentence": "この町の＿＿＿は、古い家が多いことだ。",
+    "sentenceRuby": "この{町|まち}の＿＿＿は、{古|ふる}い{家|いえ}が{多|おお}いことだ。",
+    "blank": "特徴",
+    "blankRuby": "{特徴|とくちょう}",
+    "distractors": [
+      "被害",
+      "予報",
+      "世話"
+    ],
+    "translation": "이 동네의 특징은 오래된 집이 많다는 것이다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y17",
+    "sentence": "会議の＿＿＿をメモしておいた。",
+    "sentenceRuby": "{会議|かいぎ}の＿＿＿をメモしておいた。",
+    "blank": "内容",
+    "blankRuby": "{内容|ないよう}",
+    "distractors": [
+      "予報",
+      "拍手",
+      "若者"
+    ],
+    "translation": "회의 내용을 메모해 두었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y18",
+    "sentence": "サッカーチームの＿＿＿と旅行に行った。",
+    "sentenceRuby": "サッカーチームの＿＿＿と{旅行|りょこう}に{行|い}った。",
+    "blank": "仲間",
+    "blankRuby": "{仲間|なかま}",
+    "distractors": [
+      "方法",
+      "予報",
+      "被害"
+    ],
+    "translation": "축구팀 동료들과 여행을 갔다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y19",
+    "sentence": "両親は私の幸せを＿＿＿いる。",
+    "sentenceRuby": "{両親|りょうしん}は{私|わたし}の{幸|しあわ}せを＿＿＿いる。",
+    "blank": "望んで",
+    "blankRuby": "{望|のぞ}んで",
+    "distractors": [
+      "刻んで",
+      "踏んで",
+      "編んで"
+    ],
+    "translation": "부모님은 내 행복을 바라고 계신다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y20",
+    "sentence": "新聞を＿＿＿するアルバイトをしている。",
+    "sentenceRuby": "{新聞|しんぶん}を＿＿＿するアルバイトをしている。",
+    "blank": "配達",
+    "blankRuby": "{配達|はいたつ}",
+    "distractors": [
+      "到着",
+      "拍手",
+      "成長"
+    ],
+    "translation": "신문을 배달하는 아르바이트를 하고 있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y21",
+    "sentence": "コンサートが終わると、大きな＿＿＿が起きた。",
+    "sentenceRuby": "コンサートが{終|お}わると、{大|おお}きな＿＿＿が{起|お}きた。",
+    "blank": "拍手",
+    "blankRuby": "{拍手|はくしゅ}",
+    "distractors": [
+      "予報",
+      "単語",
+      "例"
+    ],
+    "translation": "콘서트가 끝나자 큰 박수가 터졌다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y22",
+    "sentence": "台風で町に大きな＿＿＿が出た。",
+    "sentenceRuby": "{台風|たいふう}で{町|まち}に{大|おお}きな＿＿＿が{出|で}た。",
+    "blank": "被害",
+    "blankRuby": "{被害|ひがい}",
+    "distractors": [
+      "拍手",
+      "特徴",
+      "単語"
+    ],
+    "translation": "태풍으로 마을에 큰 피해가 났다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y23",
+    "sentence": "先輩に頼まれた仕事を＿＿＿。",
+    "sentenceRuby": "{先輩|せんぱい}に{頼|たの}まれた{仕事|しごと}を＿＿＿。",
+    "blank": "引き受けた",
+    "blankRuby": "{引|ひ}き{受|う}けた",
+    "distractors": [
+      "浴びた",
+      "植えた",
+      "揚げた"
+    ],
+    "translation": "선배에게 부탁받은 일을 맡았다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y24",
+    "sentence": "電車に間に合うように、＿＿＿で走った。",
+    "sentenceRuby": "{電車|でんしゃ}に{間|ま}に{合|あ}うように、＿＿＿で{走|はし}った。",
+    "blank": "必死",
+    "blankRuby": "{必死|ひっし}",
+    "distractors": [
+      "退屈",
+      "貧乏",
+      "清潔"
+    ],
+    "translation": "전철 시간에 맞추려고 필사적으로 달렸다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y25",
+    "sentence": "うわさがクラス中に＿＿＿。",
+    "sentenceRuby": "うわさがクラス{中|じゅう}に＿＿＿。",
+    "blank": "広がった",
+    "blankRuby": "{広|ひろ}がった",
+    "distractors": [
+      "腐った",
+      "割った",
+      "撮った"
+    ],
+    "translation": "소문이 반 전체에 퍼졌다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y26",
+    "sentence": "この喫茶店は静かで、＿＿＿がいい。",
+    "sentenceRuby": "この{喫茶店|きっさてん}は{静|しず}かで、＿＿＿がいい。",
+    "blank": "雰囲気",
+    "blankRuby": "{雰囲気|ふんいき}",
+    "distractors": [
+      "違い",
+      "例",
+      "単語"
+    ],
+    "translation": "이 찻집은 조용하고 분위기가 좋다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y27",
+    "sentence": "日本語を覚えるいい＿＿＿を教えてください。",
+    "sentenceRuby": "{日本語|にほんご}を{覚|おぼ}えるいい＿＿＿を{教|おし}えてください。",
+    "blank": "方法",
+    "blankRuby": "{方法|ほうほう}",
+    "distractors": [
+      "被害",
+      "拍手",
+      "若者"
+    ],
+    "translation": "일본어를 외우는 좋은 방법을 알려 주세요",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y28",
+    "sentence": "駅で、昔の友達を＿＿＿。",
+    "sentenceRuby": "{駅|えき}で、{昔|むかし}の{友達|ともだち}を＿＿＿。",
+    "blank": "見かけた",
+    "blankRuby": "{見|み}かけた",
+    "distractors": [
+      "溶けた",
+      "冷えた",
+      "晴れた"
+    ],
+    "translation": "역에서 옛 친구를 우연히 봤다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y29",
+    "sentence": "彼は自分の間違いを＿＿＿。",
+    "sentenceRuby": "{彼|かれ}は{自分|じぶん}の{間違|まちが}いを＿＿＿。",
+    "blank": "認めた",
+    "blankRuby": "{認|みと}めた",
+    "distractors": [
+      "漬けた",
+      "煮た",
+      "浴びた"
+    ],
+    "translation": "그는 자기 잘못을 인정했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y30",
+    "sentence": "名前を呼ばれて、後ろを＿＿＿。",
+    "sentenceRuby": "{名前|なまえ}を{呼|よ}ばれて、{後|うし}ろを＿＿＿。",
+    "blank": "向いた",
+    "blankRuby": "{向|む}いた",
+    "distractors": [
+      "炊いた",
+      "巻いた",
+      "弾いた"
+    ],
+    "translation": "이름이 불려서 뒤를 돌아봤다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y31",
+    "sentence": "兄は医者を＿＿＿、毎日勉強している。",
+    "sentenceRuby": "{兄|あに}は{医者|いしゃ}を＿＿＿、{毎日|まいにち}{勉強|べんきょう}している。",
+    "blank": "目指して",
+    "blankRuby": "{目指|めざ}して",
+    "distractors": [
+      "干して",
+      "汚して",
+      "下ろして"
+    ],
+    "translation": "형은 의사를 목표로 매일 공부하고 있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y32",
+    "sentence": "赤い服は人の中でよく＿＿＿。",
+    "sentenceRuby": "{赤|あか}い{服|ふく}は{人|ひと}の{中|なか}でよく＿＿＿。",
+    "blank": "目立つ",
+    "blankRuby": "{目立|めだ}つ",
+    "distractors": [
+      "打つ",
+      "沸く",
+      "腐る"
+    ],
+    "translation": "빨간 옷은 사람들 속에서 잘 눈에 띈다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y33",
+    "sentence": "店が忙しくなったので、アルバイトを二人＿＿＿。",
+    "sentenceRuby": "{店|みせ}が{忙|いそが}しくなったので、アルバイトを{二人|ふたり}＿＿＿。",
+    "blank": "雇った",
+    "blankRuby": "{雇|やと}った",
+    "distractors": [
+      "縫った",
+      "吸った",
+      "塗った"
+    ],
+    "translation": "가게가 바빠져서 아르바이트를 두 명 고용했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y34",
+    "sentence": "簡単な試合だと思って＿＿＿したら、負けてしまった。",
+    "sentenceRuby": "{簡単|かんたん}な{試合|しあい}だと{思|おも}って＿＿＿したら、{負|ま}けてしまった。",
+    "blank": "油断",
+    "blankRuby": "{油断|ゆだん}",
+    "distractors": [
+      "到着",
+      "配達",
+      "予約"
+    ],
+    "translation": "쉬운 경기라고 생각하고 방심했더니 지고 말았다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y35",
+    "sentence": "母は心配そうな＿＿＿で電話を待っていた。",
+    "sentenceRuby": "{母|はは}は{心配|しんぱい}そうな＿＿＿で{電話|でんわ}を{待|ま}っていた。",
+    "blank": "様子",
+    "blankRuby": "{様子|ようす}",
+    "distractors": [
+      "方法",
+      "単語",
+      "被害"
+    ],
+    "translation": "엄마는 걱정스러운 모습으로 전화를 기다리고 있었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y36",
+    "sentence": "天気＿＿＿では、明日は雨だそうだ。",
+    "sentenceRuby": "{天気|てんき}＿＿＿では、{明日|あした}は{雨|あめ}だそうだ。",
+    "blank": "予報",
+    "blankRuby": "{予報|よほう}",
+    "distractors": [
+      "世話",
+      "拍手",
+      "若者"
+    ],
+    "translation": "일기 예보에 따르면 내일은 비가 온다고 한다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y37",
+    "sentence": "試験に合格して、＿＿＿でいっぱいだ。",
+    "sentenceRuby": "{試験|しけん}に{合格|ごうかく}して、＿＿＿でいっぱいだ。",
+    "blank": "喜び",
+    "blankRuby": "{喜|よろこ}び",
+    "distractors": [
+      "違い",
+      "特徴",
+      "方法"
+    ],
+    "translation": "시험에 합격해서 기쁨으로 가득하다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y38",
+    "sentence": "先生の説明は分かりやすくて、すぐ＿＿＿できた。",
+    "sentenceRuby": "{先生|せんせい}の{説明|せつめい}は{分|わ}かりやすくて、すぐ＿＿＿できた。",
+    "blank": "理解",
+    "blankRuby": "{理解|りかい}",
+    "distractors": [
+      "成長",
+      "配達",
+      "拍手"
+    ],
+    "translation": "선생님 설명이 알기 쉬워서 바로 이해할 수 있었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y39",
+    "sentence": "分かりにくいので、＿＿＿を一つ見せてください。",
+    "sentenceRuby": "{分|わ}かりにくいので、＿＿＿を{一|ひと}つ{見|み}せてください。",
+    "blank": "例",
+    "blankRuby": "{例|れい}",
+    "distractors": [
+      "被害",
+      "拍手",
+      "喜び"
+    ],
+    "translation": "이해하기 어려우니 예를 하나 보여 주세요",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y40",
+    "sentence": "この店は、＿＿＿に人気がある。",
+    "sentenceRuby": "この{店|みせ}は、＿＿＿に{人気|にんき}がある。",
+    "blank": "若者",
+    "blankRuby": "{若者|わかもの}",
+    "distractors": [
+      "予報",
+      "被害",
+      "方法"
+    ],
+    "translation": "이 가게는 젊은이들에게 인기가 있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "sn3y41",
+    "sentence": "ケーキを四つに＿＿＿、みんなで食べた。",
+    "sentenceRuby": "ケーキを{四|よっ}つに＿＿＿、みんなで{食|た}べた。",
+    "blank": "分けて",
+    "blankRuby": "{分|わ}けて",
+    "distractors": [
+      "植えて",
+      "投げて",
+      "染めて"
+    ],
+    "translation": "케이크를 네 개로 나눠서 다 같이 먹었다",
+    "jlptLevel": 4
+  }
+]

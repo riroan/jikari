@@ -1,0 +1,672 @@
+[
+  {
+    "id": "成長",
+    "word": "成長",
+    "reading": "せいちょう",
+    "meanings": [
+      "growth"
+    ],
+    "koreanMeanings": [
+      "성장"
+    ],
+    "ruby": "{成長|せいちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "世話",
+    "word": "世話",
+    "reading": "せわ",
+    "meanings": [
+      "care",
+      "looking after"
+    ],
+    "koreanMeanings": [
+      "돌봄",
+      "보살핌"
+    ],
+    "ruby": "{世話|せわ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "相手",
+    "word": "相手",
+    "reading": "あいて",
+    "meanings": [
+      "the other person",
+      "partner",
+      "opponent"
+    ],
+    "koreanMeanings": [
+      "상대"
+    ],
+    "ruby": "{相手|あいて}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "体験",
+    "word": "体験",
+    "reading": "たいけん",
+    "meanings": [
+      "hands-on experience"
+    ],
+    "koreanMeanings": [
+      "체험"
+    ],
+    "ruby": "{体験|たいけん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "互い",
+    "word": "互い",
+    "reading": "たがい",
+    "meanings": [
+      "each other",
+      "mutual"
+    ],
+    "koreanMeanings": [
+      "서로",
+      "상호"
+    ],
+    "ruby": "{互|たが}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "戦う",
+    "word": "戦う",
+    "reading": "たたかう",
+    "meanings": [
+      "fight",
+      "battle"
+    ],
+    "koreanMeanings": [
+      "싸우다"
+    ],
+    "ruby": "{戦|たたか}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "楽しむ",
+    "word": "楽しむ",
+    "reading": "たのしむ",
+    "meanings": [
+      "enjoy"
+    ],
+    "koreanMeanings": [
+      "즐기다"
+    ],
+    "ruby": "{楽|たの}しむ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "単語",
+    "word": "単語",
+    "reading": "たんご",
+    "meanings": [
+      "word",
+      "vocabulary"
+    ],
+    "koreanMeanings": [
+      "단어"
+    ],
+    "ruby": "{単語|たんご}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "違い",
+    "word": "違い",
+    "reading": "ちがい",
+    "meanings": [
+      "difference"
+    ],
+    "koreanMeanings": [
+      "차이"
+    ],
+    "ruby": "{違|ちが}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "近づく",
+    "word": "近づく",
+    "reading": "ちかづく",
+    "meanings": [
+      "approach",
+      "draw near"
+    ],
+    "koreanMeanings": [
+      "다가가다",
+      "가까워지다"
+    ],
+    "ruby": "{近|ちか}づく",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "捕まる",
+    "word": "捕まる",
+    "reading": "つかまる",
+    "meanings": [
+      "be caught",
+      "be arrested"
+    ],
+    "koreanMeanings": [
+      "잡히다",
+      "붙잡히다"
+    ],
+    "ruby": "{捕|つか}まる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "出来事",
+    "word": "出来事",
+    "reading": "できごと",
+    "meanings": [
+      "event",
+      "happening"
+    ],
+    "koreanMeanings": [
+      "사건",
+      "일어난 일"
+    ],
+    "ruby": "{出来事|できごと}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "手伝い",
+    "word": "手伝い",
+    "reading": "てつだい",
+    "meanings": [
+      "help",
+      "helper"
+    ],
+    "koreanMeanings": [
+      "도움",
+      "거들기"
+    ],
+    "ruby": "{手伝|てつだ}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "当然",
+    "word": "当然",
+    "reading": "とうぜん",
+    "meanings": [
+      "natural",
+      "of course"
+    ],
+    "koreanMeanings": [
+      "당연",
+      "당연함"
+    ],
+    "ruby": "{当然|とうぜん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "特徴",
+    "word": "特徴",
+    "reading": "とくちょう",
+    "meanings": [
+      "feature",
+      "characteristic"
+    ],
+    "koreanMeanings": [
+      "특징"
+    ],
+    "ruby": "{特徴|とくちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "内容",
+    "word": "内容",
+    "reading": "ないよう",
+    "meanings": [
+      "content",
+      "contents"
+    ],
+    "koreanMeanings": [
+      "내용"
+    ],
+    "ruby": "{内容|ないよう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "仲間",
+    "word": "仲間",
+    "reading": "なかま",
+    "meanings": [
+      "companion",
+      "fellow",
+      "friends"
+    ],
+    "koreanMeanings": [
+      "동료",
+      "동아리 친구"
+    ],
+    "ruby": "{仲間|なかま}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "望む",
+    "word": "望む",
+    "reading": "のぞむ",
+    "meanings": [
+      "wish for",
+      "hope for"
+    ],
+    "koreanMeanings": [
+      "바라다",
+      "원하다"
+    ],
+    "ruby": "{望|のぞ}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "配達",
+    "word": "配達",
+    "reading": "はいたつ",
+    "meanings": [
+      "delivery"
+    ],
+    "koreanMeanings": [
+      "배달"
+    ],
+    "ruby": "{配達|はいたつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "拍手",
+    "word": "拍手",
+    "reading": "はくしゅ",
+    "meanings": [
+      "applause",
+      "clapping"
+    ],
+    "koreanMeanings": [
+      "박수"
+    ],
+    "ruby": "{拍手|はくしゅ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "被害",
+    "word": "被害",
+    "reading": "ひがい",
+    "meanings": [
+      "damage",
+      "harm"
+    ],
+    "koreanMeanings": [
+      "피해"
+    ],
+    "ruby": "{被害|ひがい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "引き受ける",
+    "word": "引き受ける",
+    "reading": "ひきうける",
+    "meanings": [
+      "take on",
+      "undertake"
+    ],
+    "koreanMeanings": [
+      "떠맡다",
+      "맡다"
+    ],
+    "ruby": "{引|ひ}き{受|う}ける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "必死",
+    "word": "必死",
+    "reading": "ひっし",
+    "meanings": [
+      "desperate",
+      "frantic"
+    ],
+    "koreanMeanings": [
+      "필사적",
+      "필사"
+    ],
+    "ruby": "{必死|ひっし}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "広がる",
+    "word": "広がる",
+    "reading": "ひろがる",
+    "meanings": [
+      "spread",
+      "widen"
+    ],
+    "koreanMeanings": [
+      "퍼지다",
+      "넓어지다"
+    ],
+    "ruby": "{広|ひろ}がる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "雰囲気",
+    "word": "雰囲気",
+    "reading": "ふんいき",
+    "meanings": [
+      "atmosphere",
+      "mood"
+    ],
+    "koreanMeanings": [
+      "분위기"
+    ],
+    "ruby": "{雰囲気|ふんいき}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "方法",
+    "word": "方法",
+    "reading": "ほうほう",
+    "meanings": [
+      "method",
+      "way"
+    ],
+    "koreanMeanings": [
+      "방법"
+    ],
+    "ruby": "{方法|ほうほう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "見かける",
+    "word": "見かける",
+    "reading": "みかける",
+    "meanings": [
+      "happen to see",
+      "come across"
+    ],
+    "koreanMeanings": [
+      "보게 되다",
+      "마주치다"
+    ],
+    "ruby": "{見|み}かける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "認める",
+    "word": "認める",
+    "reading": "みとめる",
+    "meanings": [
+      "admit",
+      "recognize"
+    ],
+    "koreanMeanings": [
+      "인정하다"
+    ],
+    "ruby": "{認|みと}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "向く",
+    "word": "向く",
+    "reading": "むく",
+    "meanings": [
+      "face",
+      "turn toward",
+      "be suited"
+    ],
+    "koreanMeanings": [
+      "향하다",
+      "돌아보다"
+    ],
+    "ruby": "{向|む}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目指す",
+    "word": "目指す",
+    "reading": "めざす",
+    "meanings": [
+      "aim for"
+    ],
+    "koreanMeanings": [
+      "목표로 하다",
+      "지향하다"
+    ],
+    "ruby": "{目指|めざ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目立つ",
+    "word": "目立つ",
+    "reading": "めだつ",
+    "meanings": [
+      "stand out",
+      "be conspicuous"
+    ],
+    "koreanMeanings": [
+      "눈에 띄다"
+    ],
+    "ruby": "{目立|めだ}つ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "雇う",
+    "word": "雇う",
+    "reading": "やとう",
+    "meanings": [
+      "hire",
+      "employ"
+    ],
+    "koreanMeanings": [
+      "고용하다"
+    ],
+    "ruby": "{雇|やと}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "油断",
+    "word": "油断",
+    "reading": "ゆだん",
+    "meanings": [
+      "carelessness",
+      "letting one's guard down"
+    ],
+    "koreanMeanings": [
+      "방심"
+    ],
+    "ruby": "{油断|ゆだん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "様子",
+    "word": "様子",
+    "reading": "ようす",
+    "meanings": [
+      "state",
+      "appearance",
+      "situation"
+    ],
+    "koreanMeanings": [
+      "모습",
+      "상태"
+    ],
+    "ruby": "{様子|ようす}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "予報",
+    "word": "予報",
+    "reading": "よほう",
+    "meanings": [
+      "forecast"
+    ],
+    "koreanMeanings": [
+      "예보"
+    ],
+    "ruby": "{予報|よほう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "喜び",
+    "word": "喜び",
+    "reading": "よろこび",
+    "meanings": [
+      "joy",
+      "delight"
+    ],
+    "koreanMeanings": [
+      "기쁨"
+    ],
+    "ruby": "{喜|よろこ}び",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "理解",
+    "word": "理解",
+    "reading": "りかい",
+    "meanings": [
+      "understanding",
+      "comprehension"
+    ],
+    "koreanMeanings": [
+      "이해"
+    ],
+    "ruby": "{理解|りかい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "例",
+    "word": "例",
+    "reading": "れい",
+    "meanings": [
+      "example"
+    ],
+    "koreanMeanings": [
+      "예",
+      "보기"
+    ],
+    "ruby": "{例|れい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "若者",
+    "word": "若者",
+    "reading": "わかもの",
+    "meanings": [
+      "young people",
+      "youth"
+    ],
+    "koreanMeanings": [
+      "젊은이"
+    ],
+    "ruby": "{若者|わかもの}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "分ける",
+    "word": "分ける",
+    "reading": "わける",
+    "meanings": [
+      "divide",
+      "split",
+      "share"
+    ],
+    "koreanMeanings": [
+      "나누다",
+      "가르다"
+    ],
+    "ruby": "{分|わ}ける",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "到着",
+    "word": "到着",
+    "reading": "とうちゃく",
+    "meanings": [
+      "arrival"
+    ],
+    "koreanMeanings": [
+      "도착"
+    ],
+    "ruby": "{到着|とうちゃく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
