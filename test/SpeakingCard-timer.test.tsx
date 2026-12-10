@@ -40,3 +40,49 @@ describe("SpeakingCard — 제한 시간", () => {
     expect(screen.queryByRole("button", { name: "다음 문제" })).toBeNull();
   });
 });
+
+describe("SpeakingCard — 같은 상황에 통하는 다른 표현", () => {
+  class FakeRec {
+    static last: FakeRec | null = null;
+    lang = "";
+    interimResults = false;
+    maxAlternatives = 1;
+    onresult: ((e: { results: { transcript: string }[][] }) => void) | null = null;
+    onerror = null;
+    onend = null;
+    start() {
+      FakeRec.last = this;
+    }
+    abort() {}
+  }
+
+  it("묶음의 다른 표현을 정확히 말하면 정답으로 받는다", async () => {
+    const { useCardsStore } = await import("@/lib/cards-store");
+    const sv001: ExpressionCard = {
+      id: "sv001",
+      situation_ko: "소리가 잘 안 들렸다고 말할 때",
+      expression_jp: "すみません、聞き取れませんでした。",
+      ruby: "すみません、{聞|き}き{取|と}れませんでした。",
+      register: "polite",
+      translation_ko: "죄송해요, 못 알아들었어요",
+    };
+    const e032: ExpressionCard = {
+      id: "e032",
+      situation_ko: "잘 못 들었을 때",
+      expression_jp: "もう一度お願いします。",
+      ruby: "もう{一度|いちど}お{願|ねが}いします。",
+      register: "polite",
+      translation_ko: "한 번 더 부탁해요",
+    };
+    useCardsStore.setState({ expressions: [sv001, e032], expressionById: new Map([["sv001", sv001], ["e032", e032]]) });
+    (window as unknown as { SpeechRecognition: unknown }).SpeechRecognition = FakeRec;
+    const onResolved = vi.fn();
+    render(<SpeakingCard card={sv001} reading="すみませんききとれませんでした" onResolved={onResolved} />);
+    fireEvent.click(screen.getByRole("button", { name: "말하기" }));
+    act(() => FakeRec.last!.onresult!({ results: [[{ transcript: "もう一度お願いします" }]] }));
+    expect(screen.getByText("그 말도 통해요")).toBeDefined();
+    fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
+    expect(onResolved).toHaveBeenCalledWith(true);
+    delete (window as unknown as { SpeechRecognition?: unknown }).SpeechRecognition;
+  });
+});

@@ -1,7 +1,10 @@
 "use client";
 
 import { stopSpeaking } from "@/lib/tts";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useCardsStore } from "@/lib/cards-store";
+import { dictationReading } from "@/lib/dictation";
+import { interchangeableWith } from "@/lib/expression-interchangeable";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
@@ -64,6 +67,18 @@ export function SpeakingCard({
   const nextRef = useRef<HTMLButtonElement>(null);
   const [ctor] = useState(getCtor);
   const text = card.expression_jp;
+  // 같은 상황에 그대로 통하는 다른 표현(원어민 검수 묶음)으로 말해도 정답.
+  const [altHit, setAltHit] = useState<string | null>(null);
+  const expressionById = useCardsStore((s) => s.expressionById);
+  const others = useMemo(
+    () =>
+      interchangeableWith(card.id).flatMap((id) => {
+        const c = expressionById.get(id);
+        const r = c && dictationReading(c.ruby ?? c.expression_jp);
+        return c && r ? [{ text: c.expression_jp, reading: r }] : [];
+      }),
+    [card.id, expressionById],
+  );
 
   // abort()가 onend를 불러 상태를 덮어쓰지 않도록 핸들러를 먼저 뗀다.
   const kill = () => {
@@ -104,7 +119,10 @@ export function SpeakingCard({
     rec.onresult = (e) => {
       gotRef.current = true;
       const alts = Array.from(e.results[0] ?? [], (a) => a.transcript);
-      const j = judgeSpeech(alts, reading, text);
+      let j = judgeSpeech(alts, reading, text);
+      const hit = j.tier === "exact" ? undefined : others.find((o) => judgeSpeech(alts, o.reading, o.text).tier === "exact");
+      if (hit) j = judgeSpeech(alts, hit.reading, hit.text);
+      setAltHit(hit?.text ?? null);
       setJudge(j);
       setNotice(null);
       if (j.tier === "exact") {
@@ -153,7 +171,9 @@ export function SpeakingCard({
           ? "거의 맞아요"
           : "다시 말해 볼까요?"
         : phase === "revealed" && judge?.tier === "exact"
-          ? "정확해요"
+          ? altHit
+            ? "그 말도 통해요"
+            : "정확해요"
           : phase === "revealed" && !!timeLimit && left === 0
             ? "시간 초과"
             : (notice ?? "");
@@ -266,6 +286,14 @@ export function SpeakingCard({
           >
             <RubyText text={card.ruby ?? card.expression_jp} />
           </div>
+          {altHit && (
+            <div className="text-caption text-[color:var(--fg-faint)]">
+              말한 표현:{" "}
+              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                {altHit}
+              </span>
+            </div>
+          )}
           {judge && judge.tier !== "exact" && judge.heard && (
             <div className="text-caption text-[color:var(--fg-faint)]">
               들린 말:{" "}

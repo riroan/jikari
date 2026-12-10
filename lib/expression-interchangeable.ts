@@ -165,6 +165,11 @@ for (const group of INTERCHANGEABLE_EXPRESSIONS) {
   }
 }
 
+/** id의 상황에 그대로 답이 되는 다른 표현 카드 id들. */
+export function interchangeableWith(id: string): string[] {
+  return [...(partners.get(id) ?? [])];
+}
+
 /** a의 상황에 b의 표현도 (또는 그 반대로) 맞는가. */
 export function areInterchangeable(a: string, b: string): boolean {
   return partners.get(a)?.has(b) ?? false;
