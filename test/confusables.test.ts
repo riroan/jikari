@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync } from "node:fs";
 import { CONFUSABLES, confusableFor } from "@/lib/confusables";
+import { VOCAB_NUANCES } from "@/lib/vocab-nuance";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 
 const grammarIds = new Set<string>(
@@ -54,5 +55,35 @@ describe("CONFUSABLES", () => {
   it("confusableFor orients own side first and returns null when absent", () => {
     expect(confusableFor("grammar", "pattern-youni")?.self.ref).toBe("pattern-youni");
     expect(confusableFor("grammar", "pattern-nope")).toBeNull();
+  });
+});
+
+describe("VOCAB_NUANCES", () => {
+  const vocabWords = new Set<string>(
+    readdirSync("data/seeds")
+      .filter((f) => f.startsWith("vocab-") && f.endsWith(".json"))
+      .flatMap((f) => (JSON.parse(readFileSync(`data/seeds/${f}`, "utf8")) as { word: string }[]).map((c) => c.word)),
+  );
+
+  it("refs are vocab words, each word in one pair only, examples mark the word", () => {
+    const seen = new Set<string>();
+    for (const { kind, a, b } of VOCAB_NUANCES) {
+      expect(kind).toBe("vocab");
+      for (const s of [a, b]) {
+        expect(vocabWords.has(s.ref), s.ref).toBe(true);
+        expect(seen.has(s.ref), `${s.ref} twice`).toBe(false);
+        seen.add(s.ref);
+        expect(s.jp).toMatch(/\[\[.+\]\]/);
+        for (const v of [s.diff, s.ko]) expect(v.trim()).not.toBe("");
+        for (const ch of (s.jp + s.label).match(KANJI) ?? []) expect(allowedKanji.has(ch), `${ch} in ${s.jp}`).toBe(true);
+      }
+    }
+  });
+
+  it("confusableFor finds the vocab partner", () => {
+    expect(confusableFor("vocab", "借りる")?.other.ref).toBe("貸す");
+    expect(confusableFor("vocab", "貸す")?.other.ref).toBe("借りる");
+    expect(confusableFor("vocab", "借りる")).not.toBeNull();
+    expect(confusableFor("grammar", "借りる")).toBeNull();
   });
 });

@@ -8,7 +8,9 @@
  * nuance deserves a second look from a native/advanced reader.
  */
 
-export type ConfusableKind = "grammar" | "particle";
+import { VOCAB_NUANCES } from "./vocab-nuance";
+
+export type ConfusableKind = "grammar" | "particle" | "vocab";
 
 export interface ConfusableSide {
   /** grammar card id, or the particle character */
@@ -210,7 +212,7 @@ export interface ConfusableView {
 
 /** First pair containing `ref`, oriented so the card's own side comes first. */
 export function confusableFor(kind: ConfusableKind, ref: string): ConfusableView | null {
-  for (const pair of CONFUSABLES) {
+  for (const pair of kind === "vocab" ? VOCAB_NUANCES : CONFUSABLES) {
     if (pair.kind !== kind) continue;
     if (pair.a.ref === ref) return { self: pair.a, other: pair.b };
     if (pair.b.ref === ref) return { self: pair.b, other: pair.a };

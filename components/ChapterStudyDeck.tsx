@@ -8,6 +8,7 @@ import { ExpressionBack } from "@/components/ExpressionParts";
 import { SpeakButton } from "@/components/SpeakButton";
 import { CompoundLine } from "@/components/CompoundLine";
 import { WordInPassages } from "@/components/WordInPassages";
+import { ConfusableNote } from "@/components/ConfusableNote";
 import { useCardsStore } from "@/lib/cards-store";
 import { findExamples, getExampleIndex } from "@/lib/examples";
 import { fitFontSize } from "@/lib/fit-text";
@@ -202,6 +203,7 @@ function VocabBody({ card }: { card: VocabCard }) {
         </div>
         <CompoundLine card={card} />
         <WordInPassages card={card} />
+        <ConfusableNote kind="vocab" refId={card.word} />
       </div>
       {examples.length > 0 && (
         <ul className="border-t border-[color:var(--line)]">
