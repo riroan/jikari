@@ -95,8 +95,8 @@ describe("SpeakingCard — 대안 표현 안내", () => {
     useCardsStore.setState({ expressionById: new Map([["sv001", sv001], ["e032", e032]]) });
     render(<SpeakingCard card={sv001} reading="すみませんききとれませんでした" onResolved={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: "건너뛰기" }));
-    expect(screen.getByText(/이렇게 말해도 돼요/)).toBeDefined();
-    expect(screen.getByText("もう一度お願いします。")).toBeDefined();
+    // 후리가나(ruby)가 섞여 textContent는 「もう一度いちどお願ねがいします。」 꼴
+    expect(screen.getByText(/이렇게 말해도 돼요/).textContent).toMatch(/もう一度.*いします。/);
   });
 });
 

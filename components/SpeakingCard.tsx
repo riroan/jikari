@@ -78,7 +78,7 @@ export function SpeakingCard({
       interchangeableWith(card.id).flatMap((id) => {
         const c = expressionById.get(id);
         const r = c && dictationReading(c.ruby ?? c.expression_jp);
-        return c && r ? [{ text: c.expression_jp, reading: r, forms: acceptableForms(c.ruby ?? c.expression_jp) }] : [];
+        return c && r ? [{ text: c.expression_jp, markup: c.ruby ?? c.expression_jp, reading: r, forms: acceptableForms(c.ruby ?? c.expression_jp) }] : [];
       }),
     [card.id, expressionById],
   );
@@ -297,10 +297,18 @@ export function SpeakingCard({
             </p>
           )}
           {others.some((o) => o.text !== altHit) && (
-            <div className="text-caption text-[color:var(--fg-faint)]">
+            <div className="text-caption leading-loose text-[color:var(--fg-faint)]">
               이렇게 말해도 돼요:{" "}
               <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {others.filter((o) => o.text !== altHit).slice(0, 3).map((o) => o.text).join(" / ")}
+                {others
+                  .filter((o) => o.text !== altHit)
+                  .slice(0, 3)
+                  .map((o, i) => (
+                    <span key={o.text}>
+                      {i > 0 && " / "}
+                      <RubyText text={o.markup} />
+                    </span>
+                  ))}
               </span>
             </div>
           )}
