@@ -88,6 +88,9 @@ export const EARN = {
   typed: 2,
   /** 소리 내어 말한 답이 음성 인식으로 확인되면 typed에 더 얹는다 — 회화에 가장 가까운 연습. */
   spoken: 1,
+  /** 오늘의 말하기 미션: 음성으로 확인된 정답 이만큼이면 하루 한 번 speakBonus. */
+  speakGoal: 10,
+  speakBonus: 15,
   mastered: 5,
   dailyGoal: 20,
   week: 50,
@@ -124,6 +127,19 @@ export interface AnswerContext {
   now: number;
 }
 
+const SPOKEN_TODAY = "__spoken";
+const SPEAK_BONUS_TODAY = "__speakBonus";
+
+/** 오늘의 말하기 미션 진행 (음성으로 확인된 정답 수, 보너스를 받았는지). */
+export function speakMission(p: Progression, now: number): { done: number; goal: number; claimed: boolean } {
+  const today = p.day === toLocalDateKey(now);
+  return {
+    done: today ? Math.min(EARN.speakGoal, p.dayCounts[SPOKEN_TODAY] ?? 0) : 0,
+    goal: EARN.speakGoal,
+    claimed: today && !!p.dayCounts[SPEAK_BONUS_TODAY],
+  };
+}
+
 export function earn(p: Progression, c: AnswerContext): Progression {
   const day = toLocalDateKey(c.now);
   const dayCounts = p.day === day ? { ...p.dayCounts } : {};
@@ -135,6 +151,15 @@ export function earn(p: Progression, c: AnswerContext): Progression {
     if (n < EARN.perCardPerDay) {
       gained += (c.typed ? EARN.typed : EARN.choice) + (c.spoken ? EARN.spoken : 0) + difficultyBonus(c.difficulty);
       if (c.mastered) gained += EARN.mastered;
+      if (c.spoken) {
+        // 오늘의 말하기 미션 — 카드 키와 겹치지 않는 특수 키로 같은 하루 카운터에 센다 (스키마 그대로).
+        const spoken = (dayCounts[SPOKEN_TODAY] ?? 0) + 1;
+        dayCounts[SPOKEN_TODAY] = spoken;
+        if (spoken >= EARN.speakGoal && !dayCounts[SPEAK_BONUS_TODAY]) {
+          gained += EARN.speakBonus;
+          dayCounts[SPEAK_BONUS_TODAY] = 1;
+        }
+      }
     }
   }
   // 목표·연속 보너스는 정답 여부와 무관 — 목표 번째 답이 오답이어도 받는다.

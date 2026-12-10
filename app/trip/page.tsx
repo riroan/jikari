@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo } from "react";
 import { ModePageShell } from "@/components/ModePageShell";
+import { SpeakMission } from "@/components/SpeakMission";
 import { useCardsStore } from "@/lib/cards-store";
 import { useStore } from "@/lib/store";
 import { cardKey } from "@/lib/srs";
@@ -80,6 +81,7 @@ function Trip() {
               ? `하루 ${Math.max(1, Math.ceil((total - learned) / left))}개씩 익히면 출국 전에 아래 장면의 표현을 다 익힐 수 있어요.`
               : "현지에서는 막힌 장면을 바로 연습해 보세요."}
         </p>
+        <SpeakMission />
       </section>
 
       <section className="flex flex-col gap-3" aria-label="장면별 준비">

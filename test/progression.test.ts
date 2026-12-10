@@ -223,3 +223,31 @@ describe("말하기 가산", () => {
     expect(spoken.xp).toBe(EARN.typed + EARN.spoken);
   });
 });
+
+describe("오늘의 말하기 미션", () => {
+  it("음성으로 확인된 정답 10개째에 하루 한 번 보너스", async () => {
+    const { earn, EARN, DEFAULT_PROGRESSION, speakMission } = await import("@/lib/progression");
+    const now = new Date(2027, 0, 5, 12).getTime();
+    let p = DEFAULT_PROGRESSION;
+    const at = (i: number) => ({ key: `expression:e${i}`, correct: true, typed: true, spoken: true, mastered: false, todayCount: 0, dailyGoal: 20, streak: 0, now });
+    for (let i = 0; i < EARN.speakGoal - 1; i++) p = earn(p, at(i));
+    expect(speakMission(p, now)).toEqual({ done: EARN.speakGoal - 1, goal: EARN.speakGoal, claimed: false });
+    const before = p.xp;
+    p = earn(p, at(99));
+    expect(p.xp - before).toBe(EARN.typed + EARN.spoken + EARN.speakBonus);
+    expect(speakMission(p, now).claimed).toBe(true);
+    const again = earn(p, at(100));
+    expect(again.xp - p.xp).toBe(EARN.typed + EARN.spoken); // 보너스는 하루 한 번
+    // 다음 날은 새로
+    expect(speakMission(again, now + 86_400_000)).toEqual({ done: 0, goal: EARN.speakGoal, claimed: false });
+  });
+
+  it("같은 카드를 하루 두 번 넘게 맞혀도 미션 수에 안 들어간다", async () => {
+    const { earn, DEFAULT_PROGRESSION, speakMission } = await import("@/lib/progression");
+    const now = new Date(2027, 0, 5, 12).getTime();
+    let p = DEFAULT_PROGRESSION;
+    for (let i = 0; i < 5; i++)
+      p = earn(p, { key: "expression:e1", correct: true, typed: true, spoken: true, mastered: false, todayCount: 0, dailyGoal: 20, streak: 0, now });
+    expect(speakMission(p, now).done).toBe(2);
+  });
+});

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { ReplyCard } from "@/components/ReplyCard";
+import { SpeakMission } from "@/components/SpeakMission";
 import { SpeakingCard } from "@/components/SpeakingCard";
 import { SessionSummary } from "@/components/SessionSummary";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
@@ -221,31 +222,34 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
     <ModePageShell
       title="瞬発"
       afterHeader={
-        <div role="tablist" aria-label="표현 묶음" className="flex gap-4 min-[380px]:gap-5 mb-8 border-b border-[color:var(--line)]">
-          {(
-            [
-              ["survival", "/quick", "생존 표현"],
-              ["shop", "/quick?set=shop", "가게·식당"],
-              ["reply", "/quick?set=reply", "대답"],
-              ["all", "/quick?set=all", "전체 표현"],
-              ["words", "/quick?set=words", "단어"],
-            ] as const
-          ).map(([kind, href, label]) => (
-            <Link
-              key={kind}
-              role="tab"
-              aria-selected={active === kind}
-              href={href}
-              className={`inline-flex items-center min-h-[44px] py-2 -mb-px border-b-2 text-small tracking-wide ${
-                active === kind
-                  ? "text-[color:var(--fg)] border-[color:var(--accent-korean)]"
-                  : "text-[color:var(--fg-faint)] border-transparent hover:text-[color:var(--fg-soft)]"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
+        <>
+          <div role="tablist" aria-label="표현 묶음" className="flex gap-4 min-[380px]:gap-5 mb-8 border-b border-[color:var(--line)]">
+            {(
+              [
+                ["survival", "/quick", "생존 표현"],
+                ["shop", "/quick?set=shop", "가게·식당"],
+                ["reply", "/quick?set=reply", "대답"],
+                ["all", "/quick?set=all", "전체 표현"],
+                ["words", "/quick?set=words", "단어"],
+              ] as const
+            ).map(([kind, href, label]) => (
+              <Link
+                key={kind}
+                role="tab"
+                aria-selected={active === kind}
+                href={href}
+                className={`inline-flex items-center min-h-[44px] py-2 -mb-px border-b-2 text-small tracking-wide ${
+                  active === kind
+                    ? "text-[color:var(--fg)] border-[color:var(--accent-korean)]"
+                    : "text-[color:var(--fg-faint)] border-transparent hover:text-[color:var(--fg-soft)]"
+                }`}
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
+          <SpeakMission className="-mt-5 mb-8" />
+        </>
       }
     >
       {children}
