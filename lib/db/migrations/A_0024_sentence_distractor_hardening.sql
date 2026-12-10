@@ -1,0 +1,540 @@
+-- 예문 빈칸 오답 강화 (2026-12-10): 보기만 보고 지울 수 있던 오답을 모양이 닮은 말·같은 짝 동사·
+-- 학습자가 자주 헷갈리는 말로 교체. 문맥상 정답은 하나로 유지.
+-- 데이터 전용: id는 그대로 (learning_states 유지).
+
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('出発', '運転', '通勤')
+  WHERE id = 's932';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('拍手', '参加', '期待')
+  WHERE id = 's933';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('性格', '種類', '割合')
+  WHERE id = 's934';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('有名', '便利', '特別')
+  WHERE id = 's935';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('修理', '計算', '延期')
+  WHERE id = 's936';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('価格', '制服', '校長')
+  WHERE id = 's937';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('手術', '芸術', '習慣')
+  WHERE id = 's938';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('中止', '開始', '目的')
+  WHERE id = 's939';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('注意', '誤解', '名刺')
+  WHERE id = 's940';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('趣味', '効果', '人気')
+  WHERE id = 's941';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('先週', '先月', '去年')
+  WHERE id = 's943';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('松', '竹', '芽')
+  WHERE id = 's944';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('尊敬', '心配', '招待')
+  WHERE id = 's945';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('想像', '予約', '延期')
+  WHERE id = 's946';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('予定', '予約', '性格')
+  WHERE id = 's947';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('給料', '原因', '期限')
+  WHERE id = 's948';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('授業', '卒業', '営業')
+  WHERE id = 's949';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('価格', '資格', '規則')
+  WHERE id = 's950';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('政府', '政党', '内閣')
+  WHERE id = 's951';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('権利', '自由', '希望')
+  WHERE id = 's952';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('特別', '確か', '適当')
+  WHERE id = 's953';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('製造', '社員', '規則')
+  WHERE id = 's955';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('正直', '熱心', '親切')
+  WHERE id = 's956';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('夫婦', '結婚', '老人')
+  WHERE id = 's957';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('努力', '協力', '疑問')
+  WHERE id = 's958';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('相談', '遠慮', '延期')
+  WHERE id = 's959';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('犯罪', '事故', '被害')
+  WHERE id = 's960';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('具合', '仲', '頭')
+  WHERE id = 's961';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('輸出', '貿易', '販売')
+  WHERE id = 's963';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('灰色', '茶色', '緑')
+  WHERE id = 's967';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('先週', '先月', '資料')
+  WHERE id = 's968';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('溶けて', '沸いて', '燃えて')
+  WHERE id = 's970';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('中止', '予約', '録音')
+  WHERE id = 's972';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('紫', '茶色', '緑')
+  WHERE id = 's973';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('患者', '漁師', '老人')
+  WHERE id = 's974';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('腕', '腰', '胃')
+  WHERE id = 's976';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('骨', '牛肉', '肺')
+  WHERE id = 's977';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('感謝', '感動', '安心')
+  WHERE id = 's978';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('理解', '尊敬', '招待')
+  WHERE id = 's979';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('筋肉', '肌', '血')
+  WHERE id = 's980';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('汗', '熱', '腸')
+  WHERE id = 's982';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('鉛筆', '箸', '刀')
+  WHERE id = 's983';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('歯', '耳', '針')
+  WHERE id = 's984';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('生活', '成績', '門')
+  WHERE id = 's985';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('本当', '当然', '予定')
+  WHERE id = 's986';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('平日', '毎日', '再来週')
+  WHERE id = 's988';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('全然', '決して', '絶対')
+  WHERE id = 's990';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('録音', '発表', '輸入')
+  WHERE id = 's991';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('迷惑', '反対', '誤解')
+  WHERE id = 's992';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('遅刻', '欠席', '注意')
+  WHERE id = 's993';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('経験', '歴史', '生活')
+  WHERE id = 's994';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('料金', '送料', '費用')
+  WHERE id = 's996';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('柿', '竹', '松')
+  WHERE id = 's997';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('卒業', '入学', '退院')
+  WHERE id = 's998';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('文法', '方法', '料金')
+  WHERE id = 's999';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('目印', '費用', '期間')
+  WHERE id = 's1000';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('衣類', '番組', '中央')
+  WHERE id = 's1002';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('戦争', '協力', '運動')
+  WHERE id = 's1003';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('手術', '武士', '電車')
+  WHERE id = 's1005';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('空', '森', '墓')
+  WHERE id = 's1006';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('送料', '給料', '期間')
+  WHERE id = 's1008';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('発音', '演奏', '延期')
+  WHERE id = 's1011';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('歯', '胃', '鼻水')
+  WHERE id = 's1013';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('一度', '一生', '一部')
+  WHERE id = 's1123';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('冷蔵庫', '財布', '北極')
+  WHERE id = 's1124';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('童話', '老人', '大陸')
+  WHERE id = 's1125';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('交通', '同じ', '国境')
+  WHERE id = 's1126';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('苦手', '卒業', '完成')
+  WHERE id = 's1127';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('社会', '会話', '会議')
+  WHERE id = 's1128';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('欠席', '卒業', '早退')
+  WHERE id = 's1129';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('成功', '成長', '反省')
+  WHERE id = 's1133';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('天井', '屋根', '芽')
+  WHERE id = 's1134';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('枝', '草', '芽')
+  WHERE id = 's1137';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('有名', '名詞', '名刺')
+  WHERE id = 's1141';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('国境', '国語', '国際')
+  WHERE id = 's1142';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('救いました', '守りました', '染めました')
+  WHERE id = 's1143';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('落ち込んで', '疲れて', '染めて')
+  WHERE id = 's1145';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('感謝', '感動', '安心')
+  WHERE id = 's1146';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('積みました', '並びました', '囲みました')
+  WHERE id = 's1147';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('世界', '時代', '国境')
+  WHERE id = 's1148';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('空気', '空席', '永遠')
+  WHERE id = 's1150';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('草', '芋', '底')
+  WHERE id = 's1151';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('親指', '指導', '国境')
+  WHERE id = 's1152';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('島', '大学', '社会')
+  WHERE id = 's1153';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('血液型', '血', '法律')
+  WHERE id = 's1154';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('出発', '出張', '演奏')
+  WHERE id = 's1157';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('朝食', '朝寝坊', '家族')
+  WHERE id = 's1158';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('国民', '国際', '玄関')
+  WHERE id = 's1159';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('安全', '栄養', '健康')
+  WHERE id = 's1161';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('計算', '反省', '興奮')
+  WHERE id = 's1163';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('出発', '出演', '出張')
+  WHERE id = 's1166';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('丁寧', '静か', '単純')
+  WHERE id = 's1168';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('肺', '腸', '心配')
+  WHERE id = 's1171';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('岩', '電池', '金属')
+  WHERE id = 's1172';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('複雑', '面倒', '乱暴')
+  WHERE id = 's1173';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('腸', '骨', '潮')
+  WHERE id = 's1176';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('会議', '会計', '消防署')
+  WHERE id = 's1177';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('緊張', '反省', '心配')
+  WHERE id = 's1178';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('時期', '時刻', '種類')
+  WHERE id = 's1180';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('守って', '縮んで', '異なって')
+  WHERE id = 's1183';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('減らして', '失って', '染めて')
+  WHERE id = 's1186';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('湖', '池', '芽')
+  WHERE id = 's1189';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('利用', '権利', '視力')
+  WHERE id = 's1192';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('巣', '声', '卵')
+  WHERE id = 's1194';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('植えて', '掃いて', '述べて')
+  WHERE id = 's1195';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('印象', '視力', '金属')
+  WHERE id = 's1197';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('試合', '都合', '具合')
+  WHERE id = 's1202';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('綿', '絹', '革')
+  WHERE id = 's1204';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('指輪', '迷惑', '直径')
+  WHERE id = 's1205';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('道路', '水道', '歩道')
+  WHERE id = 's1207';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('金属', '木', '紙')
+  WHERE id = 's1210';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('確認', '正確', '視力')
+  WHERE id = 's1211';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('追加', '演奏', '拡大')
+  WHERE id = 's1212';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('指輪', '指定', '直径')
+  WHERE id = 's1218';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('工場', '市場', '駐車場')
+  WHERE id = 's1220';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('文法', '方法', '視力')
+  WHERE id = 's1221';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('利益', '利用', '直径')
+  WHERE id = 's1222';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('金属', '紙', '革')
+  WHERE id = 's1223';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('資料', '資格', '直径')
+  WHERE id = 's1224';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('果物', '動物', '金属')
+  WHERE id = 's1225';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('評判', '劇場', '県庁')
+  WHERE id = 's1226';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('反対', '被害', '予報')
+  WHERE id = 's1227';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('努力', '協力', '穀物')
+  WHERE id = 's1228';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('料理', '修理', '演奏')
+  WHERE id = 's1231';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('失礼', '否定', '省略')
+  WHERE id = 's1232';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('修理', '演奏', '製造')
+  WHERE id = 's1234';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('出演', '修理', '処理')
+  WHERE id = 's1235';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('高校', '最高', '恩')
+  WHERE id = 's1236';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('医者', '患者', '若者')
+  WHERE id = 's1237';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('政府', '政治', '恩')
+  WHERE id = 's1239';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('予定', '指定', '演奏')
+  WHERE id = 's1242';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('豊か', '盛ん', '貴重')
+  WHERE id = 's1244';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('群れ', '声', '絹')
+  WHERE id = 's1249';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('直接', '正直', '韓国')
+  WHERE id = 's1251';
