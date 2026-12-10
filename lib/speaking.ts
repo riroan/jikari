@@ -45,11 +45,17 @@ export function similarity(a: string, b: string): number {
  * 인식 결과(상위 n개)를 정답 읽기(가나)·표기(한자 포함 가능)와 비교.
  * 인식기는 한자 섞인 표기로 돌려주기도 하므로, 한자가 있는 후보는 text와도 비교한다.
  */
-export function judgeSpeech(alternatives: string[], reading: string, text: string): SpeechJudgement {
+export function judgeSpeech(
+  alternatives: string[],
+  reading: string,
+  text: string,
+  /** 한자/가나를 섞어 쓴 허용 표기 (write-grade의 acceptableForms) — 인식기가 「えきに行きます」처럼 돌려줘도 맞게. */
+  forms: readonly string[] = [],
+): SpeechJudgement {
   let best = { score: 0, heard: "", dist: Infinity, targetLen: 0 };
   for (const alt of alternatives) {
     if (!clean(alt)) continue;
-    const targets = KANJI.test(alt) ? [reading, text] : [reading];
+    const targets = KANJI.test(alt) ? [reading, text, ...forms] : [reading];
     for (const t of targets) {
       const e = editInfo(alt, t);
       if (e.score > best.score) best = { ...e, heard: alt };

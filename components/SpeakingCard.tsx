@@ -9,6 +9,7 @@ import { RubyText } from "./Furigana";
 import { JpNote } from "./JpNote";
 import { SpeakButton } from "./SpeakButton";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
+import { acceptableForms } from "@/lib/write-grade";
 import type { ExpressionCard } from "@/lib/types";
 
 /* 최소한의 Web Speech 인식 타입 (lib.dom에 없음). */
@@ -68,6 +69,7 @@ export function SpeakingCard({
   const nextRef = useRef<HTMLButtonElement>(null);
   const [ctor] = useState(getCtor);
   const text = card.expression_jp;
+  const forms = useMemo(() => acceptableForms(card.ruby ?? card.expression_jp), [card.ruby, card.expression_jp]);
   // 같은 상황에 그대로 통하는 다른 표현(원어민 검수 묶음)으로 말해도 정답.
   const [altHit, setAltHit] = useState<string | null>(null);
   const expressionById = useCardsStore((s) => s.expressionById);
@@ -76,7 +78,7 @@ export function SpeakingCard({
       interchangeableWith(card.id).flatMap((id) => {
         const c = expressionById.get(id);
         const r = c && dictationReading(c.ruby ?? c.expression_jp);
-        return c && r ? [{ text: c.expression_jp, reading: r }] : [];
+        return c && r ? [{ text: c.expression_jp, reading: r, forms: acceptableForms(c.ruby ?? c.expression_jp) }] : [];
       }),
     [card.id, expressionById],
   );
@@ -120,9 +122,9 @@ export function SpeakingCard({
     rec.onresult = (e) => {
       gotRef.current = true;
       const alts = Array.from(e.results[0] ?? [], (a) => a.transcript);
-      let j = judgeSpeech(alts, reading, text);
-      const hit = j.tier === "exact" ? undefined : others.find((o) => judgeSpeech(alts, o.reading, o.text).tier === "exact");
-      if (hit) j = judgeSpeech(alts, hit.reading, hit.text);
+      let j = judgeSpeech(alts, reading, text, forms);
+      const hit = j.tier === "exact" ? undefined : others.find((o) => judgeSpeech(alts, o.reading, o.text, o.forms).tier === "exact");
+      if (hit) j = judgeSpeech(alts, hit.reading, hit.text, hit.forms);
       setAltHit(hit?.text ?? null);
       setJudge(j);
       setNotice(null);

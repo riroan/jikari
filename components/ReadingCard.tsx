@@ -7,6 +7,7 @@ import { ERRORS, getCtor, type Recognition } from "@/components/SpeakingCard";
 import { parseMarkup, type Segment } from "@/lib/jp-markup";
 import type { ReadingItem } from "@/lib/reading";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
+import { acceptableForms } from "@/lib/write-grade";
 import { stopSpeaking } from "@/lib/tts";
 
 const btn =
@@ -66,7 +67,7 @@ export function ReadingCard({
     let got = false;
     rec.onresult = (e) => {
       got = true;
-      const j = judgeSpeech(Array.from(e.results[0] ?? [], (a) => a.transcript), kanaText, plainText);
+      const j = judgeSpeech(Array.from(e.results[0] ?? [], (a) => a.transcript), kanaText, plainText, acceptableForms(item.markup));
       setJudge(j);
       setNotice(null);
       setListening(false);

@@ -42,3 +42,12 @@ describe("judgeSpeech", () => {
     expect(similarity("お疲れ様でした", T)).toBe(1);
   });
 });
+
+describe("judgeSpeech — 섞어 쓴 표기", () => {
+  it("인식 결과가 한자·가나를 섞어 써도 허용 표기면 exact", async () => {
+    const { acceptableForms } = await import("@/lib/write-grade");
+    const markup = "{駅|えき}に{行|い}きます。";
+    expect(judgeSpeech(["えきに行きます"], "えきにいきます", "駅に行きます。").tier).not.toBe("exact");
+    expect(judgeSpeech(["えきに行きます"], "えきにいきます", "駅に行きます。", acceptableForms(markup)).tier).toBe("exact");
+  });
+});
