@@ -1,0 +1,138 @@
+[
+  {
+    "id": "潰",
+    "kanji": "潰",
+    "onReadings": [
+      "かい"
+    ],
+    "kunReadings": [
+      "つぶす",
+      "つぶれる"
+    ],
+    "meanings": [
+      "crush"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "潰",
+    "koreanSound": [
+      "궤"
+    ],
+    "koreanMeaning": "무너질"
+  },
+  {
+    "id": "稼",
+    "kanji": "稼",
+    "onReadings": [
+      "か"
+    ],
+    "kunReadings": [
+      "かせぐ"
+    ],
+    "meanings": [
+      "earn"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "稼",
+    "koreanSound": [
+      "가"
+    ],
+    "koreanMeaning": "심을"
+  },
+  {
+    "id": "縛",
+    "kanji": "縛",
+    "onReadings": [
+      "ばく"
+    ],
+    "kunReadings": [
+      "しばる"
+    ],
+    "meanings": [
+      "bind",
+      "tie"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "縛",
+    "koreanSound": [
+      "박"
+    ],
+    "koreanMeaning": "얽을"
+  },
+  {
+    "id": "繰",
+    "kanji": "繰",
+    "onReadings": [],
+    "kunReadings": [
+      "くる"
+    ],
+    "meanings": [
+      "reel",
+      "repeat"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "繰",
+    "koreanSound": [
+      "조"
+    ],
+    "koreanMeaning": "고치 켤"
+  },
+  {
+    "id": "蹴",
+    "kanji": "蹴",
+    "onReadings": [
+      "しゅう"
+    ],
+    "kunReadings": [
+      "ける"
+    ],
+    "meanings": [
+      "kick"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "蹴",
+    "koreanSound": [
+      "축"
+    ],
+    "koreanMeaning": "찰"
+  },
+  {
+    "id": "離",
+    "kanji": "離",
+    "onReadings": [
+      "り"
+    ],
+    "kunReadings": [
+      "はなれる",
+      "はなす"
+    ],
+    "meanings": [
+      "separate",
+      "leave"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "離",
+    "koreanSound": [
+      "리"
+    ],
+    "koreanMeaning": "떠날"
+  },
+  {
+    "id": "黙",
+    "kanji": "黙",
+    "onReadings": [
+      "もく"
+    ],
+    "kunReadings": [
+      "だまる"
+    ],
+    "meanings": [
+      "silent"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "默",
+    "koreanSound": [
+      "묵"
+    ],
+    "koreanMeaning": "잠잠할"
+  }
+]
