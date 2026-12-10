@@ -13,6 +13,10 @@ UPDATE sentence_cards
   WHERE id = 's706';
 
 UPDATE sentence_cards
+  SET sentence_ruby = '{約束|やくそく}の{時間|じかん}をもう{十分|じゅっぷん}＿＿＿います。'
+  WHERE id = 's486';
+
+UPDATE sentence_cards
   SET sentence = '四百円のパンを二つ買って、全部で＿＿＿でした。',
       sentence_ruby = '{四百円|よんひゃくえん}のパンを{二|ふた}つ{買|か}って、{全部|ぜんぶ}で＿＿＿でした。',
       translation = '400엔짜리 빵을 두 개 사서 모두 800엔이었습니다.'
