@@ -2,6 +2,7 @@ import type { VocabCard } from "@/lib/types";
 import type { VocabDirection } from "@/lib/data";
 import { normalizeJapanese } from "@/lib/normalize";
 import { particleFrame, verbPairsOf } from "@/lib/verb-pairs";
+import { confusableFor } from "@/lib/confusables";
 
 /**
  * 틀린 선지가 실제로 어떤 단어인지: 뜻 선지면 그 뜻의 단어, 단어 선지면 그 단어의 뜻,
@@ -37,7 +38,16 @@ export function explainVocabChoice(
           </span>
         )}
       </span>
+    ) : (
+      nuance(v)
+    );
+  // 헷갈리는 단어 쌍(借りる를 물었는데 貸す)이면 그 단어 쪽의 차이 한 줄
+  const nuance = (v: VocabCard) => {
+    const view = confusableFor("vocab", card.word);
+    return view && view.other.ref === v.word ? (
+      <span className="text-[color:var(--fg-faint)]"> · 헷갈리는 짝 — {view.other.diff}</span>
     ) : null;
+  };
   if (direction === "recognition") {
     const v = vocab.find((x) => x.id !== card.id && x.koreanMeanings.includes(choice));
     return v ? <>{choice} → {jp(v)}{partner(v)}</> : null;

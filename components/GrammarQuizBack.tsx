@@ -2,6 +2,7 @@
 
 import { JpNote } from "@/components/JpNote";
 import { RubyText } from "@/components/Furigana";
+import { GrammarConnection } from "./GrammarConnection";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 import type { GrammarCard } from "@/lib/types";
@@ -39,6 +40,9 @@ export function GrammarQuizBack({
             {card.pattern}
           </span>
           <span>{card.koreanStructure}</span>
+          <span className="basis-full">
+            <GrammarConnection id={card.id} />
+          </span>
         </div>
       )}
       {card.type === "pattern" && (

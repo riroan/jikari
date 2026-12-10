@@ -8,6 +8,8 @@ import { ExpressionBack } from "@/components/ExpressionParts";
 import { SpeakButton } from "@/components/SpeakButton";
 import { CompoundLine } from "@/components/CompoundLine";
 import { WordInPassages } from "@/components/WordInPassages";
+import { ConfusableNote } from "@/components/ConfusableNote";
+import { GrammarConnection } from "@/components/GrammarConnection";
 import { useCardsStore } from "@/lib/cards-store";
 import { findExamples, getExampleIndex } from "@/lib/examples";
 import { fitFontSize } from "@/lib/fit-text";
@@ -144,6 +146,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
           <div className="text-body text-[color:var(--accent-korean)] font-medium leading-relaxed">
             {isPattern ? g.koreanStructure : g.rule}
           </div>
+          {isPattern && <GrammarConnection id={g.id} />}
           {isPattern && (
             <div className="text-meta text-[color:var(--fg-soft)]"><JpNote text={g.meaningKo} /></div>
           )}
@@ -202,6 +205,7 @@ function VocabBody({ card }: { card: VocabCard }) {
         </div>
         <CompoundLine card={card} />
         <WordInPassages card={card} />
+        <ConfusableNote kind="vocab" refId={card.word} />
       </div>
       {examples.length > 0 && (
         <ul className="border-t border-[color:var(--line)]">

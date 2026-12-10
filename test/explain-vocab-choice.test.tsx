@@ -40,3 +40,14 @@ describe("explainVocabChoice", () => {
     expect(text(explainVocabChoice(vocab, vocab[2], "recall", "{見|み}る"))).not.toContain("같은 소리");
   });
 });
+
+describe("헷갈리는 단어 쌍", () => {
+  it("借りる를 물었는데 貸す를 고르면 차이를 짚는다", () => {
+    const mk = (word: string, ko: string): VocabCard => ({ id: word, word, reading: word, meanings: [], koreanMeanings: [ko], jlptLevel: 5, verbGroup: "godan", adjGroup: "not_adj" });
+    const borrow = mk("借りる", "빌리다");
+    const lend = mk("貸す", "빌려주다");
+    const { container } = render(<>{explainVocabChoice([borrow, lend], borrow, "recall", "貸す")}</>);
+    expect(container.textContent).toContain("헷갈리는 짝");
+    expect(container.textContent).toContain("내 것을 빌려줌");
+  });
+});

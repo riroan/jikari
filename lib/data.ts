@@ -21,6 +21,7 @@ import { inflectedRuby } from "./inflected-ruby";
 import { baseWordOf } from "./base-word";
 import { counterReading } from "./counter-reading";
 import { areInterchangeable } from "./expression-interchangeable";
+import { confusableFor } from "./confusables";
 
 export type QuizDirection = "recall" | "recognition";
 /** 단어 퀴즈 전용: 한자만 보고 가나 읽기를 고르는 형식이 하나 더 있다. */
@@ -488,17 +489,29 @@ export function generateVocabChoices(
     hasKanji(card.word) &&
     v.word !== card.word &&
     !v.koreanMeanings.some((m) => card.koreanMeanings.some((c) => c.includes(m) || m.includes(c)));
+  // 헷갈리는 단어 쌍(借りる ↔ 貸す, 上手 ↔ 得意)도 짝처럼 남기고 하나는 꼭 넣는다 — 한국어 뜻이
+  // 겹치거나 한쪽이 다른 쪽에 들어 있으면(생각하다 / 곰곰이 생각하다) 둘 다 맞으니 뺀다.
+  const nuance = confusableFor("vocab", card.word)?.other.ref;
+  const nuanceOk = (v: VocabCard) =>
+    v.word === nuance &&
+    !v.koreanMeanings.some((m) => card.koreanMeanings.some((c) => c.includes(m) || m.includes(c)));
   const others = all.filter(
     (v) =>
       v.id !== card.id &&
       (v.reading !== card.reading || sameSound(v)) &&
       !v.koreanMeanings.some((m) => meanings.has(m)) &&
-      (partnerIds.has(v.id) || sameSound(v) || !englishKeys(v).some((k) => english.has(k))),
+      (partnerIds.has(v.id) || sameSound(v) || nuanceOk(v) || !englishKeys(v).some((k) => english.has(k))),
   );
+  const nuancePartners = others.filter(nuanceOk);
 
   if (direction === "recall") {
     const homophones = others.filter((v) => v.reading === card.reading && vocabPos(v) === vocabPos(card));
-    prefer = [...prefer, ...partners.map((v) => v.ruby ?? v.word), ...homophones.map((v) => v.ruby ?? v.word)];
+    prefer = [
+      ...prefer,
+      ...partners.map((v) => v.ruby ?? v.word),
+      ...nuancePartners.map((v) => v.ruby ?? v.word),
+      ...homophones.map((v) => v.ruby ?? v.word),
+    ];
     const correct = card.ruby ?? card.word;
     // 표시 문자열 → 카드. 점수는 카드(품사)로 매기고 선지는 문자열로 낸다.
     const byLabel = new Map<string, VocabCard>();
@@ -531,7 +544,7 @@ export function generateVocabChoices(
     return { correct, choices: shuffle([correct, ...shown], seed + 1) };
   }
 
-  prefer = [...prefer, ...partners.map((v) => v.koreanMeanings[0])];
+  prefer = [...prefer, ...partners.map((v) => v.koreanMeanings[0]), ...nuancePartners.map((v) => v.koreanMeanings[0])];
   // 뜻 선지도 같은 품사에서 뽑는다. 무작위로 뽑으면 "저것 / 닫다 / 끝나다 /
   // 책"처럼 뜻을 몰라도 품사만 보고 3개가 지워진다.
   const correct = card.koreanMeanings[0];

@@ -19,6 +19,7 @@ import {
   generateGrammarQuizChoices,
   getGrammar,
 } from "@/lib/data";
+import { GrammarConnection } from "@/components/GrammarConnection";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { compoundWordsFor } from "@/lib/compound-verbs";
 import { useCardsStore } from "@/lib/cards-store";
@@ -323,6 +324,8 @@ function PatternStudyBody({
           {card.koreanStructure}
         </div>
       </div>
+
+      <GrammarConnection id={card.id} labeled />
 
       <div className="flex flex-col gap-1">
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
