@@ -6,9 +6,9 @@
     "blank": "段々",
     "blankRuby": "{段々|だんだん}",
     "distractors": [
-      "真ん中",
-      "両方",
-      "別"
+      "全然",
+      "決して",
+      "階段"
     ],
     "translation": "봄이 되어 점점 따뜻해졌다",
     "jlptLevel": 4
@@ -20,9 +20,9 @@
     "blank": "地理",
     "blankRuby": "{地理|ちり}",
     "distractors": [
-      "輸出",
-      "床屋",
-      "港"
+      "地下鉄",
+      "地域",
+      "理由"
     ],
     "translation": "나는 역사보다 지리 수업이 좋다",
     "jlptLevel": 4
@@ -34,9 +34,9 @@
     "blank": "捕まえた",
     "blankRuby": "{捕|つか}まえた",
     "distractors": [
+      "捕まった",
       "釣った",
-      "踏んだ",
-      "連れた"
+      "助けた"
     ],
     "translation": "경찰이 도둑을 잡았다",
     "jlptLevel": 4
@@ -49,8 +49,8 @@
     "blankRuby": "{都合|つごう}",
     "distractors": [
       "割合",
-      "発音",
-      "途中"
+      "試合",
+      "場合"
     ],
     "translation": "내일은 사정이 안 좋아서 다음 주로 해 주실 수 있어요?",
     "jlptLevel": 4
@@ -62,7 +62,7 @@
     "blank": "釣った",
     "blankRuby": "{釣|つ}った",
     "distractors": [
-      "踏んだ",
+      "飼った",
       "鳴った",
       "止んだ"
     ],
@@ -77,8 +77,8 @@
     "blankRuby": "{連|つ}れて",
     "distractors": [
       "捕まえて",
-      "踏んで",
-      "立てて"
+      "別れて",
+      "離れて"
     ],
     "translation": "주말에는 아이를 동물원에 데리고 갔다",
     "jlptLevel": 4
@@ -90,9 +90,9 @@
     "blank": "手袋",
     "blankRuby": "{手袋|てぶくろ}",
     "distractors": [
-      "人形",
-      "漫画",
-      "光"
+      "手帳",
+      "手術",
+      "袋"
     ],
     "translation": "추워서 장갑을 끼고 나갔다",
     "jlptLevel": 4
@@ -104,9 +104,9 @@
     "blank": "寺",
     "blankRuby": "{寺|てら}",
     "distractors": [
-      "港",
-      "床屋",
-      "線"
+      "時",
+      "若者",
+      "未来"
     ],
     "translation": "교토에는 오래된 절이 많이 있다",
     "jlptLevel": 4
@@ -118,9 +118,9 @@
     "blank": "点",
     "blankRuby": "{点|てん}",
     "distractors": [
+      "倍",
       "線",
-      "隅",
-      "光"
+      "億"
     ],
     "translation": "오늘 시험은 80점이었다",
     "jlptLevel": 4
@@ -132,9 +132,9 @@
     "blank": "床屋",
     "blankRuby": "{床屋|とこや}",
     "distractors": [
-      "寺",
-      "港",
-      "途中"
+      "八百屋",
+      "本屋",
+      "居酒屋"
     ],
     "translation": "머리가 자라서 이발소에 갔다",
     "jlptLevel": 4
@@ -146,9 +146,9 @@
     "blank": "途中",
     "blankRuby": "{途中|とちゅう}",
     "distractors": [
-      "真ん中",
-      "隅",
-      "割合"
+      "夢中",
+      "中止",
+      "中心"
     ],
     "translation": "학교 가는 도중에 선생님을 만났다",
     "jlptLevel": 4
@@ -160,9 +160,9 @@
     "blank": "鳴った",
     "blankRuby": "{鳴|な}った",
     "distractors": [
-      "踏んだ",
-      "釣った",
-      "立てた"
+      "鳴いた",
+      "光った",
+      "吹いた"
     ],
     "translation": "수업 시작 종이 울렸다",
     "jlptLevel": 4
@@ -174,9 +174,9 @@
     "blank": "人形",
     "blankRuby": "{人形|にんぎょう}",
     "distractors": [
-      "手袋",
-      "光",
-      "漫画"
+      "人口",
+      "形",
+      "人気"
     ],
     "translation": "여동생은 매일 밤 인형과 함께 자고 있다",
     "jlptLevel": 4
@@ -188,9 +188,9 @@
     "blank": "寝坊",
     "blankRuby": "{寝坊|ねぼう}",
     "distractors": [
-      "復習",
-      "予習",
-      "翻訳"
+      "昼寝",
+      "安心",
+      "感謝"
     ],
     "translation": "오늘 아침은 늦잠을 자서 아침밥을 못 먹었다",
     "jlptLevel": 4
@@ -202,9 +202,9 @@
     "blank": "乗り物",
     "blankRuby": "{乗|の}り{物|もの}",
     "distractors": [
-      "人形",
-      "手袋",
-      "漫画"
+      "乗り場",
+      "乗り換え",
+      "食べ物"
     ],
     "translation": "아이는 전철이나 버스 같은 탈것을 아주 좋아한다",
     "jlptLevel": 4
@@ -216,9 +216,9 @@
     "blank": "発音",
     "blankRuby": "{発音|はつおん}",
     "distractors": [
-      "輸出",
-      "割合",
-      "都合"
+      "発見",
+      "出発",
+      "録音"
     ],
     "translation": "일본어 발음은 한국인에게 어렵지 않다",
     "jlptLevel": 4
@@ -230,9 +230,9 @@
     "blank": "光",
     "blankRuby": "{光|ひかり}",
     "distractors": [
-      "線",
-      "点",
-      "隅"
+      "夕日",
+      "星",
+      "虹"
     ],
     "translation": "창문으로 아침 햇빛이 들어온다",
     "jlptLevel": 4
@@ -244,9 +244,9 @@
     "blank": "非常に",
     "blankRuby": "{非常|ひじょう}に",
     "distractors": [
-      "段々",
-      "両方",
-      "別"
+      "非常口",
+      "全然",
+      "必ず"
     ],
     "translation": "올해 여름은 몹시 더웠다",
     "jlptLevel": 4
@@ -258,9 +258,9 @@
     "blank": "復習",
     "blankRuby": "{復習|ふくしゅう}",
     "distractors": [
-      "寝坊",
-      "翻訳",
-      "輸出"
+      "予習",
+      "往復",
+      "予約"
     ],
     "translation": "수업 후에는 그날 안에 복습하는 게 좋다",
     "jlptLevel": 4
@@ -272,9 +272,9 @@
     "blank": "踏んで",
     "blankRuby": "{踏|ふ}んで",
     "distractors": [
-      "釣って",
-      "連れて",
-      "捕まえて"
+      "踊って",
+      "跳んで",
+      "洗って"
     ],
     "translation": "전철에서 옆 사람 발을 밟아 버렸다",
     "jlptLevel": 4
@@ -286,9 +286,9 @@
     "blank": "文法",
     "blankRuby": "{文法|ぶんぽう}",
     "distractors": [
-      "地理",
-      "輸出",
-      "割合"
+      "文句",
+      "方法",
+      "文化"
     ],
     "translation": "일본어 문법은 한국어와 비슷하다",
     "jlptLevel": 4
@@ -300,9 +300,9 @@
     "blank": "別",
     "blankRuby": "{別|べつ}",
     "distractors": [
+      "特別",
       "両方",
-      "隅",
-      "光"
+      "半分"
     ],
     "translation": "이 이야기와 아까 이야기는 별개 문제다",
     "jlptLevel": 4
@@ -314,9 +314,9 @@
     "blank": "翻訳",
     "blankRuby": "{翻訳|ほんやく}",
     "distractors": [
-      "復習",
+      "通訳",
       "輸出",
-      "予習"
+      "説明"
     ],
     "translation": "이 소설을 한국어로 번역했다",
     "jlptLevel": 4
@@ -328,9 +328,9 @@
     "blank": "漫画",
     "blankRuby": "{漫画|まんが}",
     "distractors": [
-      "人形",
-      "手袋",
-      "光"
+      "映画",
+      "絵",
+      "番組"
     ],
     "translation": "형은 만화를 읽으면서 웃고 있다",
     "jlptLevel": 4
@@ -342,9 +342,9 @@
     "blank": "真ん中",
     "blankRuby": "{真|ま}ん{中|なか}",
     "distractors": [
-      "途中",
-      "割合",
-      "都合"
+      "真っ白",
+      "真っ赤",
+      "途中"
     ],
     "translation": "방 한가운데에 큰 테이블이 있다",
     "jlptLevel": 4
@@ -356,9 +356,9 @@
     "blank": "見える",
     "blankRuby": "{見|み}える",
     "distractors": [
-      "鳴る",
-      "止む",
-      "立てる"
+      "見る",
+      "見せる",
+      "聞こえる"
     ],
     "translation": "맑은 날에는 여기서 후지산이 보인다",
     "jlptLevel": 4
@@ -370,9 +370,9 @@
     "blank": "港",
     "blankRuby": "{港|みなと}",
     "distractors": [
-      "寺",
-      "床屋",
-      "隅"
+      "空港",
+      "駅",
+      "駐車場"
     ],
     "translation": "배가 항구에 도착했다",
     "jlptLevel": 4
@@ -384,9 +384,9 @@
     "blank": "止む",
     "blankRuby": "{止|や}む",
     "distractors": [
-      "鳴る",
-      "踏む",
-      "釣る"
+      "止まる",
+      "止める",
+      "晴れる"
     ],
     "translation": "비가 그칠 때까지 카페에서 기다리자",
     "jlptLevel": 4
@@ -398,9 +398,9 @@
     "blank": "輸出",
     "blankRuby": "{輸出|ゆしゅつ}",
     "distractors": [
+      "運転",
       "翻訳",
-      "復習",
-      "発音"
+      "貯金"
     ],
     "translation": "이 나라는 자동차를 많이 수출하고 있다",
     "jlptLevel": 4
@@ -412,9 +412,9 @@
     "blank": "用意",
     "blankRuby": "{用意|ようい}",
     "distractors": [
-      "都合",
-      "割合",
-      "発音"
+      "用事",
+      "利用",
+      "費用"
     ],
     "translation": "저녁 준비가 다 됐어요",
     "jlptLevel": 4
@@ -426,9 +426,9 @@
     "blank": "予習",
     "blankRuby": "{予習|よしゅう}",
     "distractors": [
+      "予報",
       "寝坊",
-      "輸出",
-      "都合"
+      "留守"
     ],
     "translation": "내일 수업을 위해 예습을 해 두자",
     "jlptLevel": 4
@@ -440,9 +440,9 @@
     "blank": "両方",
     "blankRuby": "{両方|りょうほう}",
     "distractors": [
-      "段々",
-      "別",
-      "非常に"
+      "両親",
+      "両替",
+      "片方"
     ],
     "translation": "고기도 생선도 좋아하니까 둘 다 주문하자",
     "jlptLevel": 4
@@ -454,9 +454,9 @@
     "blank": "連絡",
     "blankRuby": "{連絡|れんらく}",
     "distractors": [
-      "寝坊",
-      "翻訳",
-      "輸出"
+      "連休",
+      "心配",
+      "遠慮"
     ],
     "translation": "도착하면 연락해",
     "jlptLevel": 4
@@ -468,9 +468,9 @@
     "blank": "別れて",
     "blankRuby": "{別|わか}れて",
     "distractors": [
+      "分けて",
       "連れて",
-      "捕まえて",
-      "立てて"
+      "忘れて"
     ],
     "translation": "역에서 친구와 헤어져서 혼자 집에 돌아왔다",
     "jlptLevel": 4
@@ -482,9 +482,9 @@
     "blank": "訳",
     "blankRuby": "{訳|わけ}",
     "distractors": [
-      "都合",
-      "割合",
-      "点"
+      "通訳",
+      "翻訳",
+      "割合"
     ],
     "translation": "늦은 이유를 설명해 주세요",
     "jlptLevel": 4
@@ -496,9 +496,9 @@
     "blank": "割合",
     "blankRuby": "{割合|わりあい}",
     "distractors": [
+      "割引",
       "都合",
-      "発音",
-      "途中"
+      "具合"
     ],
     "translation": "이 반은 여학생 비율이 높다",
     "jlptLevel": 3
@@ -510,9 +510,9 @@
     "blank": "隅",
     "blankRuby": "{隅|すみ}",
     "distractors": [
+      "隣",
       "光",
-      "線",
-      "点"
+      "声"
     ],
     "translation": "방 구석에 먼지가 쌓여 있다",
     "jlptLevel": 3
@@ -524,9 +524,9 @@
     "blank": "線",
     "blankRuby": "{線|せん}",
     "distractors": [
-      "点",
-      "隅",
-      "光"
+      "風邪",
+      "辞書",
+      "点"
     ],
     "translation": "중요한 곳에 빨간 선을 그었다",
     "jlptLevel": 4
@@ -538,9 +538,9 @@
     "blank": "立てた",
     "blankRuby": "{立|た}てた",
     "distractors": [
-      "連れた",
-      "捕まえた",
-      "踏んだ"
+      "立った",
+      "建てた",
+      "育てた"
     ],
     "translation": "여름방학 계획을 세웠다",
     "jlptLevel": 4
@@ -552,8 +552,8 @@
     "blank": "すごい",
     "distractors": [
       "ひどい",
-      "さびしい",
-      "つめたい"
+      "遅い",
+      "弱い"
     ],
     "translation": "하루 만에 전부 외웠어? 대단하다!",
     "jlptLevel": 4
@@ -565,8 +565,8 @@
     "blank": "ひどい",
     "distractors": [
       "すごい",
-      "うれしい",
-      "やさしい"
+      "偉い",
+      "優しい"
     ],
     "translation": "약속을 잊다니 너무해",
     "jlptLevel": 4
@@ -577,9 +577,9 @@
     "sentenceRuby": "{昨日|きのう}、{兄|あに}と＿＿＿をして、まだ{話|はな}していない。",
     "blank": "けんか",
     "distractors": [
-      "寝坊",
-      "用意",
-      "連絡"
+      "約束",
+      "相談",
+      "散歩"
     ],
     "translation": "어제 형이랑 싸워서 아직 말을 안 하고 있다",
     "jlptLevel": 4

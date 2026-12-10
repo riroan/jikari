@@ -6,9 +6,9 @@
     "blank": "一緒",
     "blankRuby": "{一緒|いっしょ}",
     "distractors": [
-      "本当",
-      "背",
-      "物"
+      "一度",
+      "一生",
+      "一人"
     ],
     "translation": "다음에 같이 영화 보러 가지 않을래요?",
     "jlptLevel": 5
@@ -20,9 +20,9 @@
     "blank": "上着",
     "blankRuby": "{上着|うわぎ}",
     "distractors": [
-      "花瓶",
-      "葉書",
-      "本棚"
+      "靴下",
+      "帽子",
+      "手袋"
     ],
     "translation": "추우니까 겉옷을 입고 가렴",
     "jlptLevel": 5
@@ -34,9 +34,9 @@
     "blank": "英語",
     "blankRuby": "{英語|えいご}",
     "distractors": [
-      "茶色",
-      "洗濯",
-      "風呂"
+      "英会話",
+      "国語",
+      "漢字"
     ],
     "translation": "나는 매일 아침 영어 뉴스를 듣고 있다",
     "jlptLevel": 5
@@ -48,9 +48,9 @@
     "blank": "奥さん",
     "blankRuby": "{奥|おく}さん",
     "distractors": [
-      "警官",
-      "大使館",
-      "上着"
+      "奥",
+      "台所",
+      "食堂"
     ],
     "translation": "다나카 씨 부인은 요리를 아주 잘해요",
     "jlptLevel": 5
@@ -62,9 +62,9 @@
     "blank": "花瓶",
     "blankRuby": "{花瓶|かびん}",
     "distractors": [
-      "本棚",
-      "葉書",
-      "風呂"
+      "花見",
+      "鏡",
+      "時計"
     ],
     "translation": "테이블 위 꽃병에 꽃을 꽂았다",
     "jlptLevel": 5
@@ -76,9 +76,9 @@
     "blank": "警官",
     "blankRuby": "{警官|けいかん}",
     "distractors": [
-      "奥さん",
-      "大使館",
-      "英語"
+      "犯人",
+      "泥棒",
+      "信号"
     ],
     "translation": "길을 몰라서 파출소 경찰관에게 물었다",
     "jlptLevel": 5
@@ -90,9 +90,9 @@
     "blank": "先",
     "blankRuby": "{先|さき}",
     "distractors": [
-      "背",
-      "所",
-      "物"
+      "後",
+      "隣",
+      "前"
     ],
     "translation": "오늘은 볼일이 있어서 먼저 실례하겠습니다",
     "jlptLevel": 5
@@ -104,9 +104,9 @@
     "blank": "差した",
     "blankRuby": "{差|さ}した",
     "distractors": [
-      "洗った",
-      "置いた",
-      "消した"
+      "閉じた",
+      "掛けた",
+      "干した"
     ],
     "translation": "비가 와서 우산을 썼다",
     "jlptLevel": 5
@@ -118,9 +118,9 @@
     "blank": "背",
     "blankRuby": "{背|せ}",
     "distractors": [
-      "先",
-      "所",
-      "物"
+      "背中",
+      "腕",
+      "指"
     ],
     "translation": "남동생은 나보다 키가 크다",
     "jlptLevel": 5
@@ -132,9 +132,9 @@
     "blank": "洗濯",
     "blankRuby": "{洗濯|せんたく}",
     "distractors": [
-      "英語",
-      "茶色",
-      "大使館"
+      "洗剤",
+      "洗面所",
+      "洗濯機"
     ],
     "translation": "날씨가 좋으니까 빨래를 하자",
     "jlptLevel": 5
@@ -146,9 +146,9 @@
     "blank": "大使館",
     "blankRuby": "{大使館|たいしかん}",
     "distractors": [
-      "花瓶",
-      "本棚",
-      "風呂"
+      "美術館",
+      "映画館",
+      "図書館"
     ],
     "translation": "비자를 받으려고 대사관에 갔다",
     "jlptLevel": 5
@@ -160,9 +160,9 @@
     "blank": "茶色",
     "blankRuby": "{茶色|ちゃいろ}",
     "distractors": [
-      "英語",
-      "洗濯",
-      "上着"
+      "緑",
+      "灰色",
+      "真っ白"
     ],
     "translation": "가을이 되어 나뭇잎이 갈색이 되었다",
     "jlptLevel": 5
@@ -173,8 +173,8 @@
     "sentenceRuby": "この{映画|えいが}は＿＿＿から、{途中|とちゅう}で{寝|ね}てしまった。",
     "blank": "つまらない",
     "distractors": [
-      "まずい",
-      "ぬるい",
+      "面白い",
+      "怖い",
       "うるさい"
     ],
     "translation": "이 영화는 재미없어서 도중에 자 버렸다",
@@ -187,9 +187,9 @@
     "blank": "所",
     "blankRuby": "{所|ところ}",
     "distractors": [
+      "時",
       "物",
-      "背",
-      "先"
+      "人"
     ],
     "translation": "조용한 곳에서 책을 읽고 싶다",
     "jlptLevel": 5
@@ -200,9 +200,9 @@
     "sentenceRuby": "お{風呂|ふろ}のお{湯|ゆ}が＿＿＿。",
     "blank": "ぬるい",
     "distractors": [
-      "まずい",
-      "つまらない",
-      "うるさい"
+      "寒い",
+      "暑い",
+      "甘い"
     ],
     "translation": "목욕물이 미지근하다",
     "jlptLevel": 4
@@ -214,9 +214,9 @@
     "blank": "葉書",
     "blankRuby": "{葉書|はがき}",
     "distractors": [
-      "花瓶",
-      "上着",
-      "本棚"
+      "切手",
+      "葉",
+      "名刺"
     ],
     "translation": "여행지에서 친구에게 엽서를 보냈다",
     "jlptLevel": 5
@@ -228,9 +228,9 @@
     "blank": "昼",
     "blankRuby": "{昼|ひる}",
     "distractors": [
-      "背",
-      "先",
-      "所"
+      "昼寝",
+      "天気",
+      "宿題"
     ],
     "translation": "오늘 점심은 뭘 먹을까",
     "jlptLevel": 5
@@ -242,9 +242,9 @@
     "blank": "風呂",
     "blankRuby": "{風呂|ふろ}",
     "distractors": [
-      "花瓶",
-      "本棚",
-      "上着"
+      "水",
+      "酒",
+      "皿"
     ],
     "translation": "피곤해서 빨리 목욕하고 싶다",
     "jlptLevel": 5
@@ -256,9 +256,9 @@
     "blank": "本棚",
     "blankRuby": "{本棚|ほんだな}",
     "distractors": [
-      "花瓶",
-      "葉書",
-      "風呂"
+      "本物",
+      "本番",
+      "屋根"
     ],
     "translation": "다 읽은 책을 책장에 돌려놓는다",
     "jlptLevel": 5
@@ -270,9 +270,9 @@
     "blank": "本当",
     "blankRuby": "{本当|ほんとう}",
     "distractors": [
-      "一緒",
-      "先",
-      "昼"
+      "本物",
+      "本人",
+      "一緒"
     ],
     "translation": "\"내일 쉰대.\" \"어, 정말?\"",
     "jlptLevel": 5
@@ -283,9 +283,9 @@
     "sentenceRuby": "この{店|みせ}のラーメンは{高|たか}いのに＿＿＿。",
     "blank": "まずい",
     "distractors": [
-      "せまい",
-      "うるさい",
-      "つまらない"
+      "安い",
+      "おいしい",
+      "新しい"
     ],
     "translation": "이 가게 라면은 비싼데 맛없다",
     "jlptLevel": 5
@@ -297,9 +297,9 @@
     "blank": "皆",
     "blankRuby": "{皆|みんな}",
     "distractors": [
+      "全部",
       "物",
-      "所",
-      "背"
+      "毎日"
     ],
     "translation": "오늘은 다 같이 카레를 만들어요",
     "jlptLevel": 5
@@ -312,8 +312,8 @@
     "blankRuby": "{物|もの}",
     "distractors": [
       "所",
-      "背",
-      "先"
+      "人",
+      "時間"
     ],
     "translation": "필요 없는 물건은 버려 주세요",
     "jlptLevel": 5
@@ -325,9 +325,9 @@
     "blank": "夕べ",
     "blankRuby": "{夕|ゆう}べ",
     "distractors": [
-      "再来年",
-      "昼",
-      "先"
+      "明日",
+      "来週",
+      "再来年"
     ],
     "translation": "어젯밤에는 늦게까지 텔레비전을 봤다",
     "jlptLevel": 5
@@ -339,9 +339,9 @@
     "blank": "再来年",
     "blankRuby": "{再来年|さらいねん}",
     "distractors": [
-      "夕べ",
-      "昼",
-      "先"
+      "去年",
+      "先週",
+      "夕べ"
     ],
     "translation": "형은 내후년에 대학을 졸업한다",
     "jlptLevel": 5

@@ -6,9 +6,9 @@
     "blank": "案内",
     "blankRuby": "{案内|あんない}",
     "distractors": [
-      "関係",
-      "教育",
-      "交通"
+      "案内所",
+      "紹介",
+      "招待"
     ],
     "translation": "역에서 행사장까지 제가 안내하겠습니다",
     "jlptLevel": 4
@@ -20,9 +20,9 @@
     "blank": "一生懸命",
     "blankRuby": "{一生懸命|いっしょうけんめい}",
     "distractors": [
-      "自由",
-      "具合",
-      "楽しみ"
+      "一生",
+      "一緒",
+      "自由"
     ],
     "translation": "합격하기 위해 열심히 공부했다",
     "jlptLevel": 4
@@ -34,9 +34,9 @@
     "blank": "移る",
     "blankRuby": "{移|うつ}る",
     "distractors": [
-      "飾る",
-      "構う",
-      "足す"
+      "写す",
+      "映す",
+      "飾る"
     ],
     "translation": "내년에 도쿄 본사로 옮기게 됐다",
     "jlptLevel": 4
@@ -47,9 +47,9 @@
     "sentenceRuby": "このパン、{少|すこ}し{味|あじ}が＿＿＿。{古|ふる}いのかな。",
     "blank": "おかしい",
     "distractors": [
-      "さびしい",
-      "やさしい",
-      "うれしい"
+      "甘い",
+      "優しい",
+      "楽しい"
     ],
     "translation": "이 빵 맛이 좀 이상해. 오래된 건가",
     "jlptLevel": 4
@@ -61,9 +61,9 @@
     "blank": "贈り物",
     "blankRuby": "{贈|おく}り{物|もの}",
     "distractors": [
-      "押し入れ",
-      "下着",
-      "消しゴム"
+      "乗り物",
+      "忘れ物",
+      "落とし物"
     ],
     "translation": "생일 선물로 꽃을 받았다",
     "jlptLevel": 4
@@ -75,9 +75,9 @@
     "blank": "押し入れ",
     "blankRuby": "{押|お}し{入|い}れ",
     "distractors": [
-      "贈り物",
-      "会場",
-      "親指"
+      "引き出し",
+      "冷蔵庫",
+      "本棚"
     ],
     "translation": "이불을 벽장에 넣는다",
     "jlptLevel": 4
@@ -89,9 +89,9 @@
     "blank": "表",
     "blankRuby": "{表|おもて}",
     "distractors": [
+      "表現",
       "席",
-      "砂",
-      "代わり"
+      "味"
     ],
     "translation": "종이 앞면에 이름을 써 주세요",
     "jlptLevel": 4
@@ -103,9 +103,9 @@
     "blank": "親指",
     "blankRuby": "{親指|おやゆび}",
     "distractors": [
-      "小鳥",
-      "下着",
-      "砂"
+      "指定",
+      "指導",
+      "親"
     ],
     "translation": "문에 엄지손가락이 끼어서 너무 아팠다",
     "jlptLevel": 4
@@ -117,9 +117,9 @@
     "blank": "下ろして",
     "blankRuby": "{下|お}ろして",
     "distractors": [
-      "飾って",
-      "構って",
-      "足して"
+      "降りて",
+      "下がって",
+      "上がって"
     ],
     "translation": "선반 위 상자를 내려 주세요",
     "jlptLevel": 4
@@ -131,9 +131,9 @@
     "blank": "終わり",
     "blankRuby": "{終|お}わり",
     "distractors": [
-      "代わり",
-      "考え",
-      "具合"
+      "終点",
+      "終電",
+      "代わり"
     ],
     "translation": "여름방학도 이제 끝이다",
     "jlptLevel": 4
@@ -145,9 +145,9 @@
     "blank": "飾った",
     "blankRuby": "{飾|かざ}った",
     "distractors": [
-      "移った",
-      "構った",
-      "足した"
+      "飼った",
+      "咲いた",
+      "散った"
     ],
     "translation": "현관에 꽃을 장식했다",
     "jlptLevel": 4
@@ -159,9 +159,9 @@
     "blank": "悲しんだ",
     "blankRuby": "{悲|かな}しんだ",
     "distractors": [
-      "飾った",
-      "足した",
-      "下ろした"
+      "楽しんだ",
+      "喜んだ",
+      "笑った"
     ],
     "translation": "개가 죽어서 가족 모두가 슬퍼했다",
     "jlptLevel": 3
@@ -174,7 +174,7 @@
     "blankRuby": "{構|かま}って",
     "distractors": [
       "飾って",
-      "移って",
+      "渡して",
       "足して"
     ],
     "translation": "내가 말을 걸어도 남동생은 상대해 주지 않았다",
@@ -188,8 +188,8 @@
     "blankRuby": "{代|か}わり",
     "distractors": [
       "終わり",
-      "考え",
-      "関係"
+      "違い",
+      "係"
     ],
     "translation": "오늘은 아빠 대신 내가 요리를 했다",
     "jlptLevel": 4
@@ -201,8 +201,8 @@
     "blank": "考え",
     "blankRuby": "{考|かんが}え",
     "distractors": [
-      "代わり",
-      "終わり",
+      "喜び",
+      "違い",
       "押し入れ"
     ],
     "translation": "그거 좋은 생각이네요",
@@ -216,7 +216,7 @@
     "blankRuby": "{関係|かんけい}",
     "distractors": [
       "交通",
-      "教育",
+      "間",
       "案内"
     ],
     "translation": "두 사람은 어떤 관계예요?",
@@ -229,9 +229,9 @@
     "blank": "聞こえる",
     "blankRuby": "{聞|き}こえる",
     "distractors": [
-      "知らせる",
-      "足りる",
-      "移る"
+      "聞く",
+      "見える",
+      "伝える"
     ],
     "translation": "옆방에서 음악이 들린다",
     "jlptLevel": 4
@@ -244,8 +244,8 @@
     "blankRuby": "{着物|きもの}",
     "distractors": [
       "下着",
-      "贈り物",
-      "消しゴム"
+      "荷物",
+      "品物"
     ],
     "translation": "성인식에 기모노를 입고 사진을 찍었다",
     "jlptLevel": 4
@@ -257,9 +257,9 @@
     "blank": "教育",
     "blankRuby": "{教育|きょういく}",
     "distractors": [
-      "交通",
-      "案内",
-      "人口"
+      "教会",
+      "人口",
+      "機会"
     ],
     "translation": "아이 교육에는 돈이 든다",
     "jlptLevel": 4
@@ -271,9 +271,9 @@
     "blank": "具合",
     "blankRuby": "{具合|ぐあい}",
     "distractors": [
-      "関係",
-      "代わり",
-      "仕方"
+      "都合",
+      "試合",
+      "場合"
     ],
     "translation": "몸 상태는 어떠세요?",
     "jlptLevel": 4
@@ -285,9 +285,9 @@
     "blank": "消しゴム",
     "blankRuby": "{消|け}しゴム",
     "distractors": [
-      "贈り物",
-      "親指",
-      "押し入れ"
+      "消防車",
+      "鉛筆",
+      "石けん"
     ],
     "translation": "글자를 틀려서 지우개로 지웠다",
     "jlptLevel": 4
@@ -299,9 +299,9 @@
     "blank": "郊外",
     "blankRuby": "{郊外|こうがい}",
     "distractors": [
-      "交通",
-      "会場",
-      "西洋"
+      "以外",
+      "外国",
+      "外食"
     ],
     "translation": "나는 도쿄 교외에 살고 있다",
     "jlptLevel": 4
@@ -313,7 +313,7 @@
     "blank": "交通",
     "blankRuby": "{交通|こうつう}",
     "distractors": [
-      "教育",
+      "交換",
       "人口",
       "関係"
     ],
@@ -327,9 +327,9 @@
     "blank": "公務員",
     "blankRuby": "{公務員|こうむいん}",
     "distractors": [
-      "市民",
-      "女性",
-      "西洋"
+      "会社員",
+      "店員",
+      "駅員"
     ],
     "translation": "형은 시청에서 일하는 공무원이다",
     "jlptLevel": 4
@@ -341,9 +341,9 @@
     "blank": "小鳥",
     "blankRuby": "{小鳥|ことり}",
     "distractors": [
-      "砂",
-      "親指",
-      "席"
+      "小包",
+      "小銭",
+      "亀"
     ],
     "translation": "아침에 마당에서 작은 새가 울고 있다",
     "jlptLevel": 4
@@ -355,9 +355,9 @@
     "blank": "試合",
     "blankRuby": "{試合|しあい}",
     "distractors": [
-      "水泳",
-      "柔道",
-      "教育"
+      "試着",
+      "具合",
+      "柔道"
     ],
     "translation": "내일은 축구 시합이 있다",
     "jlptLevel": 4
@@ -369,9 +369,9 @@
     "blank": "仕方",
     "blankRuby": "{仕方|しかた}",
     "distractors": [
-      "具合",
-      "代わり",
-      "考え"
+      "使い方",
+      "考え方",
+      "味方"
     ],
     "translation": "비 오니까 어쩔 수 없지. 집에서 놀자",
     "jlptLevel": 4
@@ -383,9 +383,9 @@
     "blank": "下着",
     "blankRuby": "{下着|したぎ}",
     "distractors": [
-      "着物",
-      "贈り物",
-      "押し入れ"
+      "靴下",
+      "帽子",
+      "かばん"
     ],
     "translation": "여행을 가니까 속옷을 세 장 샀다",
     "jlptLevel": 4
@@ -397,9 +397,9 @@
     "blank": "支度",
     "blankRuby": "{支度|したく}",
     "distractors": [
-      "自由",
-      "具合",
-      "関係"
+      "支払い",
+      "寝坊",
+      "心配"
     ],
     "translation": "빨리 준비 안 하면 지각해",
     "jlptLevel": 4
@@ -411,9 +411,9 @@
     "blank": "市民",
     "blankRuby": "{市民|しみん}",
     "distractors": [
-      "公務員",
-      "西洋",
-      "人口"
+      "市役所",
+      "市場",
+      "都会"
     ],
     "translation": "새 도서관은 시민이라면 누구나 쓸 수 있다",
     "jlptLevel": 4
@@ -425,9 +425,9 @@
     "blank": "自由",
     "blankRuby": "{自由|じゆう}",
     "distractors": [
-      "一生懸命",
-      "具合",
-      "関係"
+      "不便",
+      "自信",
+      "退屈"
     ],
     "translation": "쉬는 날은 자유롭게 지내고 싶다",
     "jlptLevel": 4
@@ -439,9 +439,9 @@
     "blank": "柔道",
     "blankRuby": "{柔道|じゅうどう}",
     "distractors": [
-      "郊外",
-      "西洋",
-      "交通"
+      "道路",
+      "水道",
+      "歩道"
     ],
     "translation": "남동생은 초등학생 때부터 유도를 배우고 있다",
     "jlptLevel": 4
@@ -453,9 +453,9 @@
     "blank": "女性",
     "blankRuby": "{女性|じょせい}",
     "distractors": [
-      "市民",
+      "性格",
       "人口",
-      "西洋"
+      "平均"
     ],
     "translation": "이 회사는 여성 사원이 많다",
     "jlptLevel": 4
@@ -467,9 +467,9 @@
     "blank": "知らせて",
     "blankRuby": "{知|し}らせて",
     "distractors": [
+      "知って",
       "聞こえて",
-      "足りて",
-      "移って"
+      "任せて"
     ],
     "translation": "결과가 나오면 바로 알려 주세요",
     "jlptLevel": 4
@@ -481,9 +481,9 @@
     "blank": "人口",
     "blankRuby": "{人口|じんこう}",
     "distractors": [
-      "交通",
-      "教育",
-      "市民"
+      "入口",
+      "出口",
+      "一人"
     ],
     "translation": "이 동네 인구는 해마다 줄고 있다",
     "jlptLevel": 4
@@ -495,9 +495,9 @@
     "blank": "水泳",
     "blankRuby": "{水泳|すいえい}",
     "distractors": [
+      "水道",
       "柔道",
-      "数学",
-      "試合"
+      "洗濯"
     ],
     "translation": "여름에는 매일 아침 수영장에서 수영을 하고 있다",
     "jlptLevel": 4
@@ -509,9 +509,9 @@
     "blank": "数学",
     "blankRuby": "{数学|すうがく}",
     "distractors": [
-      "人口",
-      "柔道",
-      "交通"
+      "見学",
+      "留守",
+      "自信"
     ],
     "translation": "수학 시험에서 백 점을 받았다",
     "jlptLevel": 4
@@ -523,9 +523,9 @@
     "blank": "砂",
     "blankRuby": "{砂|すな}",
     "distractors": [
-      "小鳥",
-      "席",
-      "表"
+      "岩",
+      "浜",
+      "島"
     ],
     "translation": "바다에서 놀았더니 신발에 모래가 들어갔다",
     "jlptLevel": 4
@@ -537,9 +537,9 @@
     "blank": "西洋",
     "blankRuby": "{西洋|せいよう}",
     "distractors": [
-      "郊外",
-      "人口",
-      "女性"
+      "和食",
+      "洋服",
+      "郊外"
     ],
     "translation": "일본 집에도 서양식 방이 늘었다",
     "jlptLevel": 4
@@ -551,9 +551,9 @@
     "blank": "席",
     "blankRuby": "{席|せき}",
     "distractors": [
-      "砂",
-      "表",
-      "代わり"
+      "欠席",
+      "代わり",
+      "表"
     ],
     "translation": "전철에서 어르신께 자리를 양보했다",
     "jlptLevel": 4
@@ -565,9 +565,9 @@
     "blank": "足す",
     "blankRuby": "{足|た}す",
     "distractors": [
-      "飾る",
-      "移る",
-      "構う"
+      "足りる",
+      "掛ける",
+      "引く"
     ],
     "translation": "3에 5를 더하면 8이 된다",
     "jlptLevel": 4
@@ -579,9 +579,9 @@
     "blank": "楽しみ",
     "blankRuby": "{楽|たの}しみ",
     "distractors": [
-      "仕方",
-      "具合",
-      "考え"
+      "苦手",
+      "得意",
+      "仕方"
     ],
     "translation": "다음 주 여행이 기대된다",
     "jlptLevel": 4
@@ -593,9 +593,9 @@
     "blank": "足りる",
     "blankRuby": "{足|た}りる",
     "distractors": [
-      "聞こえる",
-      "知らせる",
-      "飾る"
+      "足す",
+      "困る",
+      "借りる"
     ],
     "translation": "만 엔 있으면 충분하다",
     "jlptLevel": 4
