@@ -1,0 +1,521 @@
+[
+  {
+    "id": "剝がす",
+    "word": "剝がす",
+    "reading": "はがす",
+    "meanings": [
+      "to peel off",
+      "to tear off"
+    ],
+    "koreanMeanings": [
+      "벗기다",
+      "떼어 내다"
+    ],
+    "ruby": "{剝|は}がす",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "哺乳類",
+    "word": "哺乳類",
+    "reading": "ほにゅうるい",
+    "meanings": [
+      "mammal"
+    ],
+    "koreanMeanings": [
+      "포유류"
+    ],
+    "ruby": "{哺乳類|ほにゅうるい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "語彙",
+    "word": "語彙",
+    "reading": "ごい",
+    "meanings": [
+      "vocabulary"
+    ],
+    "koreanMeanings": [
+      "어휘"
+    ],
+    "ruby": "{語彙|ごい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "親戚",
+    "word": "親戚",
+    "reading": "しんせき",
+    "meanings": [
+      "relative",
+      "relatives"
+    ],
+    "koreanMeanings": [
+      "친척"
+    ],
+    "ruby": "{親戚|しんせき}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "書斎",
+    "word": "書斎",
+    "reading": "しょさい",
+    "meanings": [
+      "study",
+      "home office"
+    ],
+    "koreanMeanings": [
+      "서재"
+    ],
+    "ruby": "{書斎|しょさい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "旺盛",
+    "word": "旺盛",
+    "reading": "おうせい",
+    "meanings": [
+      "vigorous",
+      "lively",
+      "healthy appetite"
+    ],
+    "koreanMeanings": [
+      "왕성함"
+    ],
+    "ruby": "{旺盛|おうせい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "栓抜き",
+    "word": "栓抜き",
+    "reading": "せんぬき",
+    "meanings": [
+      "bottle opener"
+    ],
+    "koreanMeanings": [
+      "병따개"
+    ],
+    "ruby": "{栓抜|せんぬ}き",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "臆病",
+    "word": "臆病",
+    "reading": "おくびょう",
+    "meanings": [
+      "cowardly",
+      "timid"
+    ],
+    "koreanMeanings": [
+      "겁이 많음",
+      "소심함"
+    ],
+    "ruby": "{臆病|おくびょう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "軽蔑",
+    "word": "軽蔑",
+    "reading": "けいべつ",
+    "meanings": [
+      "contempt",
+      "scorn"
+    ],
+    "koreanMeanings": [
+      "경멸"
+    ],
+    "ruby": "{軽蔑|けいべつ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "海藻",
+    "word": "海藻",
+    "reading": "かいそう",
+    "meanings": [
+      "seaweed"
+    ],
+    "koreanMeanings": [
+      "해조류",
+      "해초"
+    ],
+    "ruby": "{海藻|かいそう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "童謡",
+    "word": "童謡",
+    "reading": "どうよう",
+    "meanings": [
+      "children's song",
+      "nursery rhyme"
+    ],
+    "koreanMeanings": [
+      "동요"
+    ],
+    "ruby": "{童謡|どうよう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "来賓",
+    "word": "来賓",
+    "reading": "らいひん",
+    "meanings": [
+      "guest of honor",
+      "visitor"
+    ],
+    "koreanMeanings": [
+      "내빈"
+    ],
+    "ruby": "{来賓|らいひん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "遡る",
+    "word": "遡る",
+    "reading": "さかのぼる",
+    "meanings": [
+      "to go back to",
+      "to date back",
+      "to go upstream"
+    ],
+    "koreanMeanings": [
+      "거슬러 올라가다"
+    ],
+    "ruby": "{遡|さかのぼ}る",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "酪農",
+    "word": "酪農",
+    "reading": "らくのう",
+    "meanings": [
+      "dairy farming"
+    ],
+    "koreanMeanings": [
+      "낙농"
+    ],
+    "ruby": "{酪農|らくのう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "派閥",
+    "word": "派閥",
+    "reading": "はばつ",
+    "meanings": [
+      "faction",
+      "clique"
+    ],
+    "koreanMeanings": [
+      "파벌"
+    ],
+    "ruby": "{派閥|はばつ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "顎",
+    "word": "顎",
+    "reading": "あご",
+    "meanings": [
+      "jaw",
+      "chin"
+    ],
+    "koreanMeanings": [
+      "턱"
+    ],
+    "ruby": "{顎|あご}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "駒",
+    "word": "駒",
+    "reading": "こま",
+    "meanings": [
+      "game piece",
+      "shogi piece"
+    ],
+    "koreanMeanings": [
+      "말",
+      "장기짝"
+    ],
+    "ruby": "{駒|こま}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "料亭",
+    "word": "料亭",
+    "reading": "りょうてい",
+    "meanings": [
+      "traditional Japanese restaurant"
+    ],
+    "koreanMeanings": [
+      "요정",
+      "고급 일식당"
+    ],
+    "ruby": "{料亭|りょうてい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "亜熱帯",
+    "word": "亜熱帯",
+    "reading": "あねったい",
+    "meanings": [
+      "subtropics",
+      "subtropical"
+    ],
+    "koreanMeanings": [
+      "아열대"
+    ],
+    "ruby": "{亜熱帯|あねったい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "奔放",
+    "word": "奔放",
+    "reading": "ほんぽう",
+    "meanings": [
+      "uninhibited",
+      "free-spirited"
+    ],
+    "koreanMeanings": [
+      "분방함"
+    ],
+    "ruby": "{奔放|ほんぽう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "紡ぐ",
+    "word": "紡ぐ",
+    "reading": "つむぐ",
+    "meanings": [
+      "to spin yarn",
+      "to weave a story"
+    ],
+    "koreanMeanings": [
+      "잣다",
+      "실을 뽑다"
+    ],
+    "ruby": "{紡|つむ}ぐ",
+    "jlptLevel": 1,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "大股",
+    "word": "大股",
+    "reading": "おおまた",
+    "meanings": [
+      "long strides"
+    ],
+    "koreanMeanings": [
+      "큰 걸음",
+      "성큼성큼"
+    ],
+    "ruby": "{大股|おおまた}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お膳",
+    "word": "お膳",
+    "reading": "おぜん",
+    "meanings": [
+      "meal tray",
+      "small dining table"
+    ],
+    "koreanMeanings": [
+      "밥상",
+      "상차림"
+    ],
+    "ruby": "お{膳|ぜん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "萎える",
+    "word": "萎える",
+    "reading": "なえる",
+    "meanings": [
+      "to lose heart",
+      "to wilt",
+      "to feel deflated"
+    ],
+    "koreanMeanings": [
+      "기운이 빠지다",
+      "시들다"
+    ],
+    "ruby": "{萎|な}える",
+    "jlptLevel": 1,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "教諭",
+    "word": "教諭",
+    "reading": "きょうゆ",
+    "meanings": [
+      "schoolteacher",
+      "licensed teacher"
+    ],
+    "koreanMeanings": [
+      "교사",
+      "교원"
+    ],
+    "ruby": "{教諭|きょうゆ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "貪欲",
+    "word": "貪欲",
+    "reading": "どんよく",
+    "meanings": [
+      "greedy",
+      "avid",
+      "eager"
+    ],
+    "koreanMeanings": [
+      "탐욕스러움",
+      "왕성함"
+    ],
+    "ruby": "{貪欲|どんよく}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "韻",
+    "word": "韻",
+    "reading": "いん",
+    "meanings": [
+      "rhyme"
+    ],
+    "koreanMeanings": [
+      "운",
+      "각운"
+    ],
+    "ruby": "{韻|いん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "野蛮",
+    "word": "野蛮",
+    "reading": "やばん",
+    "meanings": [
+      "barbaric",
+      "uncivilized"
+    ],
+    "koreanMeanings": [
+      "야만스러움"
+    ],
+    "ruby": "{野蛮|やばん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "葛藤",
+    "word": "葛藤",
+    "reading": "かっとう",
+    "meanings": [
+      "inner conflict",
+      "struggle"
+    ],
+    "koreanMeanings": [
+      "갈등"
+    ],
+    "ruby": "{葛藤|かっとう}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "曽祖父",
+    "word": "曽祖父",
+    "reading": "そうそふ",
+    "meanings": [
+      "great-grandfather"
+    ],
+    "koreanMeanings": [
+      "증조할아버지",
+      "증조부"
+    ],
+    "ruby": "{曽祖父|そうそふ}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "一斤",
+    "word": "一斤",
+    "reading": "いっきん",
+    "meanings": [
+      "one loaf of bread"
+    ],
+    "koreanMeanings": [
+      "식빵 한 덩어리",
+      "한 근"
+    ],
+    "ruby": "{一斤|いっきん}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "一塁",
+    "word": "一塁",
+    "reading": "いちるい",
+    "meanings": [
+      "first base"
+    ],
+    "koreanMeanings": [
+      "1루"
+    ],
+    "ruby": "{一塁|いちるい}",
+    "jlptLevel": 1,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]
