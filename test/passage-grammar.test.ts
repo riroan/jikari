@@ -20,6 +20,11 @@ describe("PASSAGE_GRAMMAR", () => {
       for (const id of ids) expect(patterns.has(id), `${pid}: ${id}`).toBe(true);
     }
   });
+
+  it("gives every pattern card at least one passage (문법 카드의 「글에서 보기」)", () => {
+    const used = new Set(Object.values(PASSAGE_GRAMMAR).flat());
+    expect([...patterns].filter((id) => !used.has(id))).toEqual([]);
+  });
 });
 
 describe("passagesUsing", () => {
