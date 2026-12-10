@@ -549,6 +549,8 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-ni-kimatte-iru", "pattern-te-shou-ga-nai", "pattern-koso",
         "pattern-rashii-typical", "pattern-wa-mochiron", "pattern-to-iu-koto-da",
         "pattern-ku-mieru", "pattern-te-irai", "pattern-te-miseru", "pattern-sasete-morau", "pattern-te-hajimete", "pattern-koto-wa-kedo", "pattern-ni-chigai-nai",
+        "pattern-to-ieba", "pattern-to-iu-yori", "pattern-kara-to-itte", "pattern-osore-ga-aru", "pattern-mono-dakara",
+        "pattern-mono-no", "pattern-dokoro-ja-nai", "pattern-kkonai", "pattern-ni-kagiru", "pattern-zu-ni-wa-irarenai",
       ],
     },
   },
