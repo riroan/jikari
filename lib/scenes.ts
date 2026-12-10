@@ -2,7 +2,7 @@ import type { ExpressionCard } from "./types";
 
 /**
  * 일본 생활 장면 — 일상표현 카드를 상황 설명(situation_ko)으로 묶는다.
- * 1달살기 준비(/trip)의 장면별 준비도와 순발력 말하기(/quick?set=scene:<id>)가 함께 쓴다.
+ * 장면별 회화(/scenes)의 익힘 현황과 순발력 말하기(/quick?set=scene:<id>)가 함께 쓴다.
  * 한 카드가 여러 장면에 들어가도 된다.
  */
 
@@ -12,7 +12,7 @@ export const isSurvival = (id: string) => id.startsWith("sv") || SURVIVAL_EXISTI
 
 /**
  * 점원·직원이 하는 말(温めますか·いらっしゃいませ·満席です…) — 알아들을 말이지 내가 할 말이 아니라
- * 말하기·준비도에서 뺀다. 듣기·표현 퀴즈에는 그대로 나온다.
+ * 말하기·장면별 익힘에서 뺀다. 듣기·표현 퀴즈에는 그대로 나온다.
  */
 export const STAFF_LINES = new Set([
   "e013", "e083", "e084", "e085", "e086", "e087", "e088", "e089", "e090",
@@ -22,7 +22,7 @@ export const STAFF_LINES = new Set([
 /** 순발력 말하기 「가게·식당」 탭. */
 export const SHOP_SCENE = /가게|식당|편의점|점원|주문|계산|메뉴|카페|술집|약국|마트|영수증|봉투/;
 
-export interface TripScene {
+export interface Scene {
   id: string;
   ko: string;
   jp: string;
@@ -31,7 +31,7 @@ export interface TripScene {
 
 const bySituation = (re: RegExp) => (c: ExpressionCard) => re.test(c.situation_ko);
 
-export const TRIP_SCENES: readonly TripScene[] = [
+export const SCENES: readonly Scene[] = [
   { id: "repair", ko: "되묻기·버티기", jp: "聞き返す", test: (c) => isSurvival(c.id) },
   { id: "shop", ko: "편의점·가게", jp: "買い物", test: bySituation(/가게|편의점|계산|영수증|봉투|마트|옷가게|가격|사이즈|색상|포인트 카드|교환|포장|입어/) },
   { id: "food", ko: "식당·술집", jp: "食事", test: bySituation(/식당|주문|메뉴|술집|카페|술자리|음식|맛있|물을 달라|리필|곱빼기/) },
@@ -42,9 +42,9 @@ export const TRIP_SCENES: readonly TripScene[] = [
   { id: "emergency", ko: "긴급·분실", jp: "緊急", test: bySituation(/잃어버|분실|도와|급한|경찰|지진|위험|길을 잃/) },
 ];
 
-export const sceneById = (id: string) => TRIP_SCENES.find((s) => s.id === id);
+export const sceneById = (id: string) => SCENES.find((s) => s.id === id);
 
 /** 장면의 내가 말할 표현 (점원 말 제외). */
-export function sceneCards(scene: TripScene, cards: readonly ExpressionCard[]): ExpressionCard[] {
+export function sceneCards(scene: Scene, cards: readonly ExpressionCard[]): ExpressionCard[] {
   return cards.filter((c) => !STAFF_LINES.has(c.id) && scene.test(c));
 }

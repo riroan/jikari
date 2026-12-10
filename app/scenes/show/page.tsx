@@ -12,8 +12,8 @@ import { useLocalPref } from "@/lib/use-local-pref";
  * 주소·알레르기는 사용자가 넣는 칸 (이 기기에만 저장, 서버로 보내지 않는다).
  * 문장은 아직 원어민 검수 전.
  */
-const ADDRESS_KEY = "jikari-trip-address";
-const ALLERGY_KEY = "jikari-trip-allergy";
+const ADDRESS_KEY = "jikari-show-address";
+const ALLERGY_KEY = "jikari-show-allergy";
 const anyText = (raw: string): raw is string => raw.length <= 200;
 
 interface ShowCard {
@@ -40,7 +40,7 @@ const CARDS: readonly ShowCard[] = [
 export default function ShowPage() {
   const mounted = useIsClient();
   return (
-    <ModePageShell title="見せる" backHref="/trip" backLabel="← 準備">
+    <ModePageShell title="見せる" backHref="/scenes" backLabel="← 場面">
       {mounted ? <Show /> : null}
     </ModePageShell>
   );

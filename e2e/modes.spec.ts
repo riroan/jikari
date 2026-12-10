@@ -7,7 +7,7 @@ import { test, expect } from "@playwright/test";
  * verifies the shell (header, HOME link) renders on each route.
  */
 const routes = [
-  { path: "/trip", jp: "準備" },
+  { path: "/scenes", jp: "場面" },
   { path: "/kanji", jp: "漢字" },
   { path: "/kanji?mode=study", jp: "漢字" },
   { path: "/vocab", jp: "単語" },

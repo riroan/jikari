@@ -14,7 +14,7 @@ import { useStore } from "@/lib/store";
 import { weightedShuffleIds } from "@/lib/deck";
 import { dictationReading } from "@/lib/dictation";
 import { REPLY_PAIRS } from "@/lib/reply-pairs";
-import { SHOP_SCENE, STAFF_LINES, isSurvival, sceneById, type TripScene } from "@/lib/trip-scenes";
+import { SHOP_SCENE, STAFF_LINES, isSurvival, sceneById, type Scene } from "@/lib/scenes";
 import { cardKey, takeSlow } from "@/lib/srs";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -152,7 +152,7 @@ function QuickWords() {
   );
 }
 
-function Quick({ kind, scene }: { kind: DeckKind; scene?: TripScene }) {
+function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
   const mounted = useIsClient();
   const expressionIds = useCardsStore((s) => s.expressionIds);
   const expressionById = useCardsStore((s) => s.expressionById);
@@ -177,10 +177,10 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: TripScene }) {
   const shell = (children?: React.ReactNode) => (
     <Shell active={kind}>
       {scene && (
-        // 1달살기 준비에서 장면을 골라 들어온 덱
+        // 장면별 회화에서 장면을 골라 들어온 덱
         <p className="-mt-4 mb-6 text-caption text-[color:var(--fg-faint)]">
-          <Link href="/trip" className="underline underline-offset-4">
-            準備
+          <Link href="/scenes" className="underline underline-offset-4">
+            場面
           </Link>{" "}
           · {scene.ko}
         </p>
