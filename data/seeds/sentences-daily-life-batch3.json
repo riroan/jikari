@@ -34,9 +34,9 @@
   "blank": "挟む",
   "blankRuby": "{挟|はさ}む",
   "distractors": [
-   "走る",
-   "死ぬ",
-   "住む"
+   "塗る",
+   "漬ける",
+   "注ぐ"
   ],
   "translation": "빵에 햄을 끼운다.",
   "jlptLevel": 3
@@ -62,9 +62,9 @@
   "blank": "振った",
   "blankRuby": "{振|ふ}った",
   "distractors": [
-   "降りた",
+   "降った",
    "登った",
-   "座った"
+   "払った"
   ],
   "translation": "역에서 친구에게 손을 흔들었다.",
   "jlptLevel": 3
@@ -160,9 +160,9 @@
   "blank": "漬ける",
   "blankRuby": "{漬|つ}ける",
   "distractors": [
-   "飛ぶ",
-   "眠る",
-   "歩く"
+   "塗る",
+   "焼く",
+   "煮る"
   ],
   "translation": "채소를 소금에 절인다.",
   "jlptLevel": 3
@@ -174,9 +174,9 @@
   "blank": "溶けて",
   "blankRuby": "{溶|と}けて",
   "distractors": [
-   "並んで",
-   "呼んで",
-   "遊んで"
+   "焦げて",
+   "揺れて",
+   "晴れて"
   ],
   "translation": "더워서 아이스크림이 녹아 버렸다.",
   "jlptLevel": 3

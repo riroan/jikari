@@ -6,9 +6,9 @@
   "blank": "汗",
   "blankRuby": "{汗|あせ}",
   "distractors": [
-   "水",
-   "声",
-   "風"
+   "涙",
+   "血",
+   "水"
   ],
   "translation": "더워서 땀을 많이 흘렸다.",
   "jlptLevel": 3
