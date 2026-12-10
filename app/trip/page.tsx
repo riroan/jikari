@@ -130,6 +130,7 @@ function Trip() {
         <h2 className="text-tiny tracking-[0.18em] text-[color:var(--fg-faint)] font-medium">가기 전에 해 둘 것</h2>
         <ul className="flex flex-col gap-px bg-[color:var(--line)] border border-[color:var(--line)] rounded-sm overflow-hidden">
           {[
+            { href: "/trip/show", ko: "보여 주는 카드", note: "말이 막힐 때 화면째 보여 주기 · 주소·알레르기" },
             { href: "/quick?set=reply", ko: "점원 말 듣고 대답하기", note: "계산대·식당에서 되풀이되는 질문" },
             { href: "/listening?kind=number", ko: "가격·시간 숫자 듣기", note: "「千二百円」을 바로 알아듣게" },
             { href: "/quick?set=words", ko: "단어 바로 꺼내기", note: "공부한 단어를 5초 안에 말로" },
