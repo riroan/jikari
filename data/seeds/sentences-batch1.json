@@ -6,9 +6,9 @@
     "blank": "乗る",
     "blankRuby": "{乗|の}る",
     "distractors": [
-      "飲む",
-      "書く",
-      "泳ぐ"
+      "乗せる",
+      "降りる",
+      "通う"
     ],
     "translation": "전철을 탄다.",
     "jlptLevel": 5
@@ -202,9 +202,9 @@
     "blank": "見る",
     "blankRuby": "{見|み}る",
     "distractors": [
-      "書く",
-      "歩く",
-      "泳ぐ"
+      "見せる",
+      "見える",
+      "読む"
     ],
     "translation": "TV를 본다.",
     "jlptLevel": 5
