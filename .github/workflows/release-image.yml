@@ -2,7 +2,8 @@ name: Release image
 
 # Pushing a vX.Y.Z tag builds the Docker image and pushes it to the GitLab
 # container registry as registry.gitlab.com/riroan/riroan/jikari:vX.Y.Z,
-# then rolls the cluster deployment to that tag and runs DB migrations.
+# then rolls the cluster deployment to that tag, runs DB migrations and
+# imports new seed content (cards, chapters).
 on:
   push:
     tags:
@@ -76,3 +77,10 @@ jobs:
       - name: Roll back on failure
         if: failure()
         run: kubectl -n "$K8S_NAMESPACE" rollout undo "deployment/$K8S_DEPLOYMENT" || true
+
+      # Seed import only adds ids that are not in the DB yet, then syncs
+      # chapters, so re-running it is safe. It runs after the rollback step on
+      # purpose: a content problem fails the job without rolling the app back.
+      - name: Import seed content
+        run: |
+          kubectl -n "$K8S_NAMESPACE" exec "deploy/$K8S_DEPLOYMENT" -- bun scripts/import-all.ts
