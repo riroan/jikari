@@ -4,6 +4,13 @@
  * 문법 카드 id → 한 줄. DB 스키마를 건드리지 않으려고 코드에 둔다.
  */
 export const GRAMMAR_CONNECTION: Record<string, string | null> = {
+  "pattern-casual-to-ii": "동사·い형용사 사전형 + といい (な형용사·명사는 だといい)",
+  "pattern-casual-ou": "동사 1그룹 お단 + う (行こう) / 2그룹 어간 + よう (食べよう) / する → しよう, 来る → こよう",
+  "pattern-casual-te-kurenai": "동사 て형 + くれない? / くれる? / もらえる?",
+  "pattern-casual-ba-suggest": "동사 ば형 + ? (行けば·寝れば·すれば)",
+  "pattern-casual-mon": "보통형 + もん (명사·な형용사는 だもん)",
+  "pattern-de-ii": "명사 + でいい / がいい",
+  "pattern-ku-suru": "い형용사 어간 + くする / な형용사·명사 + にする",
   "pattern-casual-teru": "동사 て형 + る (〜ている의 い 생략: 読んでる)",
   "pattern-casual-chau": "동사 て형의 て → ちゃう / で → じゃう (忘れちゃう·飲んじゃう)",
   "pattern-casual-nakya": "동사 ない형 어간 + なきゃ / なくちゃ (行かなきゃ)",
