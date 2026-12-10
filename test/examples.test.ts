@@ -40,6 +40,11 @@ describe("findExamples", () => {
     expect(w("そこ")).toEqual(["そこにありますよ。"]);
     expect(w("米")).toEqual(["毎日米を炊きます。"]);
   });
+  it("kana-only godan verbs match their ます form (いたします, おります)", () => {
+    const ix = buildExampleIndex([s("ご案内いたします。", "x"), s("父は家におります。", "x")], []);
+    expect(findExamples({ word: "いたす", verbGroup: "godan" }, ix).map((e) => e.plain)).toEqual(["ご案内いたします。"]);
+    expect(findExamples({ word: "おる", verbGroup: "godan" }, ix).map((e) => e.plain)).toEqual(["父は家におります。"]);
+  });
   it("no match -> empty; searches expressions; caps at 2", () => {
     expect(w("猫")).toEqual([]);
     expect(w("お疲れ様")).toEqual(["お疲れ様でした"]);
