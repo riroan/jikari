@@ -27,6 +27,15 @@ const MAX_READING = 24;
 const SURVIVAL_EXISTING = new Set(["e014", "e032", "e033", "e034", "e035", "e048", "e078", "e079", "e080"]);
 const isSurvival = (id: string) => id.startsWith("sv") || SURVIVAL_EXISTING.has(id);
 
+/**
+ * 점원·직원이 하는 말(温めますか·いらっしゃいませ·満席です…) — 알아들을 말이지 내가 할 말이 아니라
+ * 말하기에서만 뺀다. 듣기·표현 퀴즈에는 그대로 나온다.
+ */
+const STAFF_LINES = new Set([
+  "e013", "e083", "e084", "e085", "e086", "e087", "e088", "e089", "e090",
+  "e091", "e092", "e093", "e094", "e095", "e096", "e097", "e098", "e247",
+]);
+
 type DeckKind = "survival" | "all" | "words";
 
 /** 단어 말하기: 뜻을 보고 단어 하나를 꺼내는 데는 표현보다 짧은 시간. */
@@ -121,6 +130,7 @@ function Quick({ kind }: { kind: DeckKind }) {
   const deck = useMemo(() => {
     const ids = expressionIds.filter((id) => {
       if (kind === "survival" && !isSurvival(id)) return false;
+      if (STAFF_LINES.has(id)) return false;
       const c = expressionById.get(id);
       const r = c && dictationReading(c.ruby ?? c.expression_jp);
       return !!r && r.length <= MAX_READING;
