@@ -38,6 +38,7 @@ export const COSMETICS: readonly Cosmetic[] = [
   { id: "pack:kotowaza", slot: "pack", jp: "ことわざ", ko: "속담", cost: 3000 },
   { id: "pack:yoji", slot: "pack", jp: "四字熟語", ko: "사자성어", cost: 3000 },
   { id: "pack:kisetsu", slot: "pack", jp: "季節の言葉", ko: "계절 인사", cost: 3000 },
+  { id: "pack:kansai", slot: "pack", jp: "関西弁", ko: "관서 사투리", cost: 3000 },
 ];
 
 export const cosmeticById = new Map(COSMETICS.map((c) => [c.id, c]));
