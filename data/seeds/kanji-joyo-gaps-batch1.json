@@ -1,0 +1,1254 @@
+[
+  {
+    "id": "購",
+    "kanji": "購",
+    "onReadings": [
+      "こう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "purchase",
+      "buy"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "購",
+    "koreanSound": [
+      "구"
+    ],
+    "koreanMeaning": "살"
+  },
+  {
+    "id": "索",
+    "kanji": "索",
+    "onReadings": [
+      "さく"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "search",
+      "rope"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "索",
+    "koreanSound": [
+      "색"
+    ],
+    "koreanMeaning": "찾을"
+  },
+  {
+    "id": "継",
+    "kanji": "継",
+    "onReadings": [
+      "けい"
+    ],
+    "kunReadings": [
+      "つぐ"
+    ],
+    "meanings": [
+      "inherit",
+      "continue",
+      "succeed"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "繼",
+    "koreanSound": [
+      "계"
+    ],
+    "koreanMeaning": "이을"
+  },
+  {
+    "id": "請",
+    "kanji": "請",
+    "onReadings": [
+      "せい"
+    ],
+    "kunReadings": [
+      "うける",
+      "こう"
+    ],
+    "meanings": [
+      "request",
+      "ask for"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "請",
+    "koreanSound": [
+      "청"
+    ],
+    "koreanMeaning": "청할"
+  },
+  {
+    "id": "舗",
+    "kanji": "舗",
+    "onReadings": [
+      "ほ"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "shop",
+      "pavement"
+    ],
+    "jlptLevel": 1,
+    "koreanHanja": "鋪",
+    "koreanSound": [
+      "포"
+    ],
+    "koreanMeaning": "가게"
+  },
+  {
+    "id": "訂",
+    "kanji": "訂",
+    "onReadings": [
+      "てい"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "revise",
+      "correct"
+    ],
+    "jlptLevel": 1,
+    "koreanHanja": "訂",
+    "koreanSound": [
+      "정"
+    ],
+    "koreanMeaning": "바로잡을"
+  },
+  {
+    "id": "籍",
+    "kanji": "籍",
+    "onReadings": [
+      "せき"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "register",
+      "family record"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "籍",
+    "koreanSound": [
+      "적"
+    ],
+    "koreanMeaning": "문서"
+  },
+  {
+    "id": "齢",
+    "kanji": "齢",
+    "onReadings": [
+      "れい"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "age"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "齡",
+    "koreanSound": [
+      "령"
+    ],
+    "koreanMeaning": "나이"
+  },
+  {
+    "id": "項",
+    "kanji": "項",
+    "onReadings": [
+      "こう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "item",
+      "clause"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "項",
+    "koreanSound": [
+      "항"
+    ],
+    "koreanMeaning": "항목"
+  },
+  {
+    "id": "掲",
+    "kanji": "掲",
+    "onReadings": [
+      "けい"
+    ],
+    "kunReadings": [
+      "かかげる"
+    ],
+    "meanings": [
+      "post (a notice)",
+      "put up"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "揭",
+    "koreanSound": [
+      "게"
+    ],
+    "koreanMeaning": "걸"
+  },
+  {
+    "id": "搭",
+    "kanji": "搭",
+    "onReadings": [
+      "とう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "board",
+      "load"
+    ],
+    "jlptLevel": 1,
+    "koreanHanja": "搭",
+    "koreanSound": [
+      "탑"
+    ],
+    "koreanMeaning": "탈"
+  },
+  {
+    "id": "椅",
+    "kanji": "椅",
+    "onReadings": [
+      "い"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "chair"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "椅",
+    "koreanSound": [
+      "의"
+    ],
+    "koreanMeaning": "의자"
+  },
+  {
+    "id": "酎",
+    "kanji": "酎",
+    "onReadings": [
+      "ちゅう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "distilled liquor (shochu)"
+    ],
+    "jlptLevel": 1,
+    "koreanHanja": "酎",
+    "koreanSound": [
+      "주"
+    ],
+    "koreanMeaning": "진한 술"
+  },
+  {
+    "id": "丼",
+    "kanji": "丼",
+    "onReadings": [],
+    "kunReadings": [
+      "どんぶり",
+      "どん"
+    ],
+    "meanings": [
+      "bowl",
+      "rice bowl dish"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "丼",
+    "koreanSound": [
+      "정"
+    ],
+    "koreanMeaning": "우물"
+  },
+  {
+    "id": "煎",
+    "kanji": "煎",
+    "onReadings": [
+      "せん"
+    ],
+    "kunReadings": [
+      "いる"
+    ],
+    "meanings": [
+      "roast",
+      "brew"
+    ],
+    "jlptLevel": 1,
+    "koreanHanja": "煎",
+    "koreanSound": [
+      "전"
+    ],
+    "koreanMeaning": "달일"
+  },
+  {
+    "id": "粧",
+    "kanji": "粧",
+    "onReadings": [
+      "しょう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "makeup",
+      "adorn"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "粧",
+    "koreanSound": [
+      "장"
+    ],
+    "koreanMeaning": "단장할"
+  },
+  {
+    "id": "塾",
+    "kanji": "塾",
+    "onReadings": [
+      "じゅく"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "cram school",
+      "private school"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "塾",
+    "koreanSound": [
+      "숙"
+    ],
+    "koreanMeaning": "글방"
+  },
+  {
+    "id": "抽",
+    "kanji": "抽",
+    "onReadings": [
+      "ちゅう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "extract",
+      "draw (lots)"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "抽",
+    "koreanSound": [
+      "추"
+    ],
+    "koreanMeaning": "뽑을"
+  },
+  {
+    "id": "距",
+    "kanji": "距",
+    "onReadings": [
+      "きょ"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "distance"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "距",
+    "koreanSound": [
+      "거"
+    ],
+    "koreanMeaning": "떨어질"
+  },
+  {
+    "id": "偶",
+    "kanji": "偶",
+    "onReadings": [
+      "ぐう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "by chance",
+      "even number",
+      "pair"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "偶",
+    "koreanSound": [
+      "우"
+    ],
+    "koreanMeaning": "짝"
+  },
+  {
+    "id": "含",
+    "kanji": "含",
+    "onReadings": [
+      "がん"
+    ],
+    "kunReadings": [
+      "ふくむ",
+      "ふくめる"
+    ],
+    "meanings": [
+      "include",
+      "contain"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "含",
+    "koreanSound": [
+      "함"
+    ],
+    "koreanMeaning": "머금을"
+  },
+  {
+    "id": "埋",
+    "kanji": "埋",
+    "onReadings": [
+      "まい"
+    ],
+    "kunReadings": [
+      "うめる",
+      "うまる",
+      "うもれる"
+    ],
+    "meanings": [
+      "bury",
+      "fill in"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "埋",
+    "koreanSound": [
+      "매"
+    ],
+    "koreanMeaning": "묻을"
+  },
+  {
+    "id": "占",
+    "kanji": "占",
+    "onReadings": [
+      "せん"
+    ],
+    "kunReadings": [
+      "しめる",
+      "うらなう"
+    ],
+    "meanings": [
+      "occupy",
+      "tell fortunes"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "占",
+    "koreanSound": [
+      "점"
+    ],
+    "koreanMeaning": "점칠"
+  },
+  {
+    "id": "頃",
+    "kanji": "頃",
+    "onReadings": [],
+    "kunReadings": [
+      "ころ"
+    ],
+    "meanings": [
+      "time",
+      "about (when)"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "頃",
+    "koreanSound": [
+      "경"
+    ],
+    "koreanMeaning": "잠깐"
+  },
+  {
+    "id": "超",
+    "kanji": "超",
+    "onReadings": [
+      "ちょう"
+    ],
+    "kunReadings": [
+      "こえる",
+      "こす"
+    ],
+    "meanings": [
+      "exceed",
+      "super"
+    ],
+    "jlptLevel": 3,
+    "koreanHanja": "超",
+    "koreanSound": [
+      "초"
+    ],
+    "koreanMeaning": "뛰어넘을"
+  },
+  {
+    "id": "既",
+    "kanji": "既",
+    "onReadings": [
+      "き"
+    ],
+    "kunReadings": [
+      "すでに"
+    ],
+    "meanings": [
+      "already"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "旣",
+    "koreanSound": [
+      "기"
+    ],
+    "koreanMeaning": "이미"
+  },
+  {
+    "id": "瞬",
+    "kanji": "瞬",
+    "onReadings": [
+      "しゅん"
+    ],
+    "kunReadings": [
+      "またたく"
+    ],
+    "meanings": [
+      "blink",
+      "moment"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "瞬",
+    "koreanSound": [
+      "순"
+    ],
+    "koreanMeaning": "깜짝일"
+  },
+  {
+    "id": "端",
+    "kanji": "端",
+    "onReadings": [
+      "たん"
+    ],
+    "kunReadings": [
+      "はし",
+      "はた"
+    ],
+    "meanings": [
+      "edge",
+      "end"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "端",
+    "koreanSound": [
+      "단"
+    ],
+    "koreanMeaning": "끝"
+  },
+  {
+    "id": "況",
+    "kanji": "況",
+    "onReadings": [
+      "きょう"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "situation",
+      "condition"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "況",
+    "koreanSound": [
+      "황"
+    ],
+    "koreanMeaning": "상황"
+  },
+  {
+    "id": "環",
+    "kanji": "環",
+    "onReadings": [
+      "かん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "ring",
+      "surroundings"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "環",
+    "koreanSound": [
+      "환"
+    ],
+    "koreanMeaning": "고리"
+  },
+  {
+    "id": "傾",
+    "kanji": "傾",
+    "onReadings": [
+      "けい"
+    ],
+    "kunReadings": [
+      "かたむく",
+      "かたむける"
+    ],
+    "meanings": [
+      "lean",
+      "tilt",
+      "tendency"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "傾",
+    "koreanSound": [
+      "경"
+    ],
+    "koreanMeaning": "기울"
+  },
+  {
+    "id": "催",
+    "kanji": "催",
+    "onReadings": [
+      "さい"
+    ],
+    "kunReadings": [
+      "もよおす"
+    ],
+    "meanings": [
+      "hold (an event)",
+      "sponsor"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "催",
+    "koreanSound": [
+      "최"
+    ],
+    "koreanMeaning": "재촉할"
+  },
+  {
+    "id": "免",
+    "kanji": "免",
+    "onReadings": [
+      "めん"
+    ],
+    "kunReadings": [
+      "まぬかれる"
+    ],
+    "meanings": [
+      "excuse",
+      "exemption",
+      "license"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "免",
+    "koreanSound": [
+      "면"
+    ],
+    "koreanMeaning": "면할"
+  },
+  {
+    "id": "兼",
+    "kanji": "兼",
+    "onReadings": [
+      "けん"
+    ],
+    "kunReadings": [
+      "かねる"
+    ],
+    "meanings": [
+      "combine",
+      "concurrently"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "兼",
+    "koreanSound": [
+      "겸"
+    ],
+    "koreanMeaning": "겸할"
+  },
+  {
+    "id": "冒",
+    "kanji": "冒",
+    "onReadings": [
+      "ぼう"
+    ],
+    "kunReadings": [
+      "おかす"
+    ],
+    "meanings": [
+      "risk",
+      "brave",
+      "defy"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "冒",
+    "koreanSound": [
+      "모"
+    ],
+    "koreanMeaning": "무릅쓸"
+  },
+  {
+    "id": "憶",
+    "kanji": "憶",
+    "onReadings": [
+      "おく"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "memory",
+      "recollection"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "憶",
+    "koreanSound": [
+      "억"
+    ],
+    "koreanMeaning": "생각할"
+  },
+  {
+    "id": "歓",
+    "kanji": "歓",
+    "onReadings": [
+      "かん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "joy",
+      "welcome"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "歡",
+    "koreanSound": [
+      "환"
+    ],
+    "koreanMeaning": "기쁠"
+  },
+  {
+    "id": "柄",
+    "kanji": "柄",
+    "onReadings": [
+      "へい"
+    ],
+    "kunReadings": [
+      "がら",
+      "え"
+    ],
+    "meanings": [
+      "pattern",
+      "handle",
+      "personality"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "柄",
+    "koreanSound": [
+      "병"
+    ],
+    "koreanMeaning": "자루"
+  },
+  {
+    "id": "鈴",
+    "kanji": "鈴",
+    "onReadings": [
+      "れい",
+      "りん"
+    ],
+    "kunReadings": [
+      "すず"
+    ],
+    "meanings": [
+      "bell"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "鈴",
+    "koreanSound": [
+      "령"
+    ],
+    "koreanMeaning": "방울"
+  },
+  {
+    "id": "透",
+    "kanji": "透",
+    "onReadings": [
+      "とう"
+    ],
+    "kunReadings": [
+      "すく",
+      "すかす",
+      "すける"
+    ],
+    "meanings": [
+      "transparent",
+      "see through"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "透",
+    "koreanSound": [
+      "투"
+    ],
+    "koreanMeaning": "통할"
+  },
+  {
+    "id": "遭",
+    "kanji": "遭",
+    "onReadings": [
+      "そう"
+    ],
+    "kunReadings": [
+      "あう"
+    ],
+    "meanings": [
+      "encounter",
+      "meet with (trouble)"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "遭",
+    "koreanSound": [
+      "조"
+    ],
+    "koreanMeaning": "만날"
+  },
+  {
+    "id": "頻",
+    "kanji": "頻",
+    "onReadings": [
+      "ひん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "frequent",
+      "repeatedly"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "頻",
+    "koreanSound": [
+      "빈"
+    ],
+    "koreanMeaning": "자주"
+  },
+  {
+    "id": "繁",
+    "kanji": "繁",
+    "onReadings": [
+      "はん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "busy",
+      "prosperous",
+      "luxuriant"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "繁",
+    "koreanSound": [
+      "번"
+    ],
+    "koreanMeaning": "번성할"
+  },
+  {
+    "id": "尽",
+    "kanji": "尽",
+    "onReadings": [
+      "じん"
+    ],
+    "kunReadings": [
+      "つくす",
+      "つきる",
+      "つかす"
+    ],
+    "meanings": [
+      "exhaust",
+      "use up",
+      "devote"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "盡",
+    "koreanSound": [
+      "진"
+    ],
+    "koreanMeaning": "다할"
+  },
+  {
+    "id": "巡",
+    "kanji": "巡",
+    "onReadings": [
+      "じゅん"
+    ],
+    "kunReadings": [
+      "めぐる"
+    ],
+    "meanings": [
+      "patrol",
+      "go around"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "巡",
+    "koreanSound": [
+      "순"
+    ],
+    "koreanMeaning": "돌"
+  },
+  {
+    "id": "拒",
+    "kanji": "拒",
+    "onReadings": [
+      "きょ"
+    ],
+    "kunReadings": [
+      "こばむ"
+    ],
+    "meanings": [
+      "refuse",
+      "reject"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "拒",
+    "koreanSound": [
+      "거"
+    ],
+    "koreanMeaning": "막을"
+  },
+  {
+    "id": "抵",
+    "kanji": "抵",
+    "onReadings": [
+      "てい"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "resist",
+      "reach"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "抵",
+    "koreanSound": [
+      "저"
+    ],
+    "koreanMeaning": "막을"
+  },
+  {
+    "id": "爆",
+    "kanji": "爆",
+    "onReadings": [
+      "ばく"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "explode",
+      "burst"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "爆",
+    "koreanSound": [
+      "폭"
+    ],
+    "koreanMeaning": "터질"
+  },
+  {
+    "id": "炎",
+    "kanji": "炎",
+    "onReadings": [
+      "えん"
+    ],
+    "kunReadings": [
+      "ほのお"
+    ],
+    "meanings": [
+      "flame",
+      "inflammation"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "炎",
+    "koreanSound": [
+      "염"
+    ],
+    "koreanMeaning": "불꽃"
+  },
+  {
+    "id": "脂",
+    "kanji": "脂",
+    "onReadings": [
+      "し"
+    ],
+    "kunReadings": [
+      "あぶら"
+    ],
+    "meanings": [
+      "fat",
+      "grease"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "脂",
+    "koreanSound": [
+      "지"
+    ],
+    "koreanMeaning": "기름"
+  },
+  {
+    "id": "菌",
+    "kanji": "菌",
+    "onReadings": [
+      "きん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "germ",
+      "bacteria",
+      "fungus"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "菌",
+    "koreanSound": [
+      "균"
+    ],
+    "koreanMeaning": "버섯"
+  },
+  {
+    "id": "尾",
+    "kanji": "尾",
+    "onReadings": [
+      "び"
+    ],
+    "kunReadings": [
+      "お"
+    ],
+    "meanings": [
+      "tail",
+      "end"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "尾",
+    "koreanSound": [
+      "미"
+    ],
+    "koreanMeaning": "꼬리"
+  },
+  {
+    "id": "惜",
+    "kanji": "惜",
+    "onReadings": [
+      "せき"
+    ],
+    "kunReadings": [
+      "おしい",
+      "おしむ"
+    ],
+    "meanings": [
+      "regrettable",
+      "spare"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "惜",
+    "koreanSound": [
+      "석"
+    ],
+    "koreanMeaning": "아낄"
+  },
+  {
+    "id": "隔",
+    "kanji": "隔",
+    "onReadings": [
+      "かく"
+    ],
+    "kunReadings": [
+      "へだてる",
+      "へだたる"
+    ],
+    "meanings": [
+      "separate",
+      "interval"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "隔",
+    "koreanSound": [
+      "격"
+    ],
+    "koreanMeaning": "사이 뜰"
+  },
+  {
+    "id": "零",
+    "kanji": "零",
+    "onReadings": [
+      "れい"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "zero",
+      "spill"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "零",
+    "koreanSound": [
+      "령"
+    ],
+    "koreanMeaning": "떨어질"
+  },
+  {
+    "id": "露",
+    "kanji": "露",
+    "onReadings": [
+      "ろ",
+      "ろう"
+    ],
+    "kunReadings": [
+      "つゆ"
+    ],
+    "meanings": [
+      "dew",
+      "expose",
+      "open air"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "露",
+    "koreanSound": [
+      "로"
+    ],
+    "koreanMeaning": "이슬"
+  },
+  {
+    "id": "範",
+    "kanji": "範",
+    "onReadings": [
+      "はん"
+    ],
+    "kunReadings": [],
+    "meanings": [
+      "model",
+      "range",
+      "limit"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "範",
+    "koreanSound": [
+      "범"
+    ],
+    "koreanMeaning": "법"
+  },
+  {
+    "id": "躍",
+    "kanji": "躍",
+    "onReadings": [
+      "やく"
+    ],
+    "kunReadings": [
+      "おどる"
+    ],
+    "meanings": [
+      "leap",
+      "jump"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "躍",
+    "koreanSound": [
+      "약"
+    ],
+    "koreanMeaning": "뛸"
+  },
+  {
+    "id": "輝",
+    "kanji": "輝",
+    "onReadings": [
+      "き"
+    ],
+    "kunReadings": [
+      "かがやく"
+    ],
+    "meanings": [
+      "shine",
+      "sparkle"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "輝",
+    "koreanSound": [
+      "휘"
+    ],
+    "koreanMeaning": "빛날"
+  },
+  {
+    "id": "迫",
+    "kanji": "迫",
+    "onReadings": [
+      "はく"
+    ],
+    "kunReadings": [
+      "せまる"
+    ],
+    "meanings": [
+      "press",
+      "approach",
+      "urge"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "迫",
+    "koreanSound": [
+      "박"
+    ],
+    "koreanMeaning": "핍박할"
+  },
+  {
+    "id": "跡",
+    "kanji": "跡",
+    "onReadings": [
+      "せき"
+    ],
+    "kunReadings": [
+      "あと"
+    ],
+    "meanings": [
+      "trace",
+      "ruins",
+      "mark"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "跡",
+    "koreanSound": [
+      "적"
+    ],
+    "koreanMeaning": "발자취"
+  },
+  {
+    "id": "駆",
+    "kanji": "駆",
+    "onReadings": [
+      "く"
+    ],
+    "kunReadings": [
+      "かける",
+      "かる"
+    ],
+    "meanings": [
+      "drive",
+      "gallop",
+      "run"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "驅",
+    "koreanSound": [
+      "구"
+    ],
+    "koreanMeaning": "몰"
+  },
+  {
+    "id": "脚",
+    "kanji": "脚",
+    "onReadings": [
+      "きゃく"
+    ],
+    "kunReadings": [
+      "あし"
+    ],
+    "meanings": [
+      "leg",
+      "foot (of furniture)"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "脚",
+    "koreanSound": [
+      "각"
+    ],
+    "koreanMeaning": "다리"
+  },
+  {
+    "id": "御",
+    "kanji": "御",
+    "onReadings": [
+      "ぎょ",
+      "ご"
+    ],
+    "kunReadings": [
+      "おん"
+    ],
+    "meanings": [
+      "honorable",
+      "control"
+    ],
+    "jlptLevel": 2,
+    "koreanHanja": "御",
+    "koreanSound": [
+      "어"
+    ],
+    "koreanMeaning": "거느릴"
+  }
+]
