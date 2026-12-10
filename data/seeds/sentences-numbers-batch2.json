@@ -127,8 +127,8 @@
   },
   {
     "id": "snum10",
-    "sentence": "これは＿＿＿ですか。",
-    "sentenceRuby": "これは＿＿＿ですか。",
+    "sentence": "この自販機は＿＿＿玉が使えますか。",
+    "sentenceRuby": "この{自販機|じはんき}は＿＿＿{玉|だま}が{使|つか}えますか。",
     "blank": "何円",
     "blankRuby": "{何円|なんえん}",
     "distractors": [
@@ -136,7 +136,7 @@
       "何歳",
       "何階"
     ],
-    "translation": "이건 몇 엔이에요?",
+    "translation": "이 자판기는 몇 엔짜리 동전을 쓸 수 있어요?",
     "jlptLevel": 5
   },
   {
@@ -469,8 +469,8 @@
     "blankRuby": "{一歳|いっさい}",
     "distractors": [
       "一階",
-      "一個",
-      "一冊"
+      "一冊",
+      "一枚"
     ],
     "translation": "남동생은 저보다 한 살 아래입니다",
     "jlptLevel": 5
