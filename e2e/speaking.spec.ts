@@ -1,14 +1,13 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { test, expect, type Page } from "@playwright/test";
 
 test.use({ viewport: { width: 393, height: 852 } });
 
 type Exp = { expression_jp: string; translation_ko: string };
-const exps: Exp[] = [
-  "expressions-batch1",
-  "expressions-batch2",
-  "expressions-numbers-batch1",
-].flatMap((f) => JSON.parse(readFileSync(`data/seeds/${f}.json`, "utf8")) as Exp[]);
+// 화면에 나오는 카드는 DB의 모든 표현 중 하나 — 표현 시드 파일을 전부 읽는다
+const exps: Exp[] = readdirSync("data/seeds")
+  .filter((f) => f.startsWith("expressions") && f.endsWith(".json"))
+  .flatMap((f) => JSON.parse(readFileSync(`data/seeds/${f}`, "utf8")) as Exp[]);
 
 /** 가짜 인식기: start() 후 window.__sr 시나리오대로 이벤트를 쏜다. */
 async function fakeRecognition(page: Page) {
