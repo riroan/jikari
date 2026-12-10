@@ -49,3 +49,13 @@ describe("ReadingCard — 마이크로 읽고 확인", () => {
     expect(screen.queryByRole("button", { name: "읽고 확인" })).toBeNull();
   });
 });
+
+describe("ReadingCard — 후리가나에서 빠진 가나", () => {
+  it("「{お疲|つか}れ」 꼴도 온전한 읽기로 판정한다", () => {
+    (window as unknown as { SpeechRecognition: unknown }).SpeechRecognition = FakeRec;
+    render(<ReadingCard item={{ id: "s2", markup: "{お疲|つか}れさまでした。", ko: "수고하셨습니다." }} onResolved={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: "읽고 확인" }));
+    act(() => FakeRec.last!.onresult!({ results: [[{ transcript: "おつかれさまでした" }]] }));
+    expect(screen.getByText("정확하게 읽었어요")).toBeDefined();
+  });
+});

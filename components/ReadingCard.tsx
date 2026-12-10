@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
 import { ERRORS, getCtor, type Recognition } from "@/components/SpeakingCard";
+import { dictationReading } from "@/lib/dictation";
 import { parseMarkup, type Segment } from "@/lib/jp-markup";
 import type { ReadingItem } from "@/lib/reading";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
@@ -35,7 +36,10 @@ export function ReadingCard({
   const nextRef = useRef<HTMLButtonElement>(null);
   const missed = peeked.size > 0;
   const plainText = segs.map((s) => (s.kind === "ruby" ? s.base : s.kind === "text" ? s.text : "")).join("");
-  const kanaText = segs.map((s) => (s.kind === "ruby" ? s.furigana : s.kind === "text" ? s.text : "")).join("");
+  // 「{お疲|つか}れ」처럼 후리가나에서 빠진 앞뒤 가나는 dictationReading이 채운다.
+  const kanaText =
+    dictationReading(item.markup) ??
+    segs.map((s) => (s.kind === "ruby" ? s.furigana : s.kind === "text" ? s.text : "")).join("");
 
   // 마이크로 읽고 확인 — 음성 인식이 읽기와 똑같이 들으면 바로 정답을 연다. 채점은 그대로 스스로.
   const [ctor] = useState(getCtor);
