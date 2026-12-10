@@ -1,0 +1,197 @@
+[
+  {
+    "id": "了解",
+    "word": "了解",
+    "reading": "りょうかい",
+    "meanings": [
+      "understood",
+      "roger"
+    ],
+    "koreanMeanings": [
+      "알겠음",
+      "잘 알았음"
+    ],
+    "ruby": "{了解|りょうかい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "我慢",
+    "word": "我慢",
+    "reading": "がまん",
+    "meanings": [
+      "endurance",
+      "putting up with"
+    ],
+    "koreanMeanings": [
+      "참음",
+      "인내"
+    ],
+    "ruby": "{我慢|がまん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "詐欺",
+    "word": "詐欺",
+    "reading": "さぎ",
+    "meanings": [
+      "fraud",
+      "scam"
+    ],
+    "koreanMeanings": [
+      "사기"
+    ],
+    "ruby": "{詐欺|さぎ}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "添付",
+    "word": "添付",
+    "reading": "てんぷ",
+    "meanings": [
+      "attachment (file)"
+    ],
+    "koreanMeanings": [
+      "첨부"
+    ],
+    "ruby": "{添付|てんぷ}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "荒い",
+    "word": "荒い",
+    "reading": "あらい",
+    "meanings": [
+      "rough",
+      "violent"
+    ],
+    "koreanMeanings": [
+      "거칠다",
+      "험하다"
+    ],
+    "ruby": "{荒|あら}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "荒れる",
+    "word": "荒れる",
+    "reading": "あれる",
+    "meanings": [
+      "be rough",
+      "be stormy"
+    ],
+    "koreanMeanings": [
+      "거칠어지다",
+      "날씨나 바다가 사나워지다"
+    ],
+    "ruby": "{荒|あ}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "理系",
+    "word": "理系",
+    "reading": "りけい",
+    "meanings": [
+      "science (field)"
+    ],
+    "koreanMeanings": [
+      "이과"
+    ],
+    "ruby": "{理系|りけい}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "文系",
+    "word": "文系",
+    "reading": "ぶんけい",
+    "meanings": [
+      "humanities (field)"
+    ],
+    "koreanMeanings": [
+      "문과"
+    ],
+    "ruby": "{文系|ぶんけい}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "至急",
+    "word": "至急",
+    "reading": "しきゅう",
+    "meanings": [
+      "urgently"
+    ],
+    "koreanMeanings": [
+      "급히",
+      "시급히"
+    ],
+    "ruby": "{至急|しきゅう}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "公衆",
+    "word": "公衆",
+    "reading": "こうしゅう",
+    "meanings": [
+      "the public"
+    ],
+    "koreanMeanings": [
+      "공중",
+      "대중"
+    ],
+    "ruby": "{公衆|こうしゅう}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "推す",
+    "word": "推す",
+    "reading": "おす",
+    "meanings": [
+      "recommend",
+      "support (a favorite)"
+    ],
+    "koreanMeanings": [
+      "추천하다",
+      "밀어주다"
+    ],
+    "ruby": "{推|お}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "垂れる",
+    "word": "垂れる",
+    "reading": "たれる",
+    "meanings": [
+      "drip",
+      "hang down"
+    ],
+    "koreanMeanings": [
+      "늘어지다",
+      "물방울이 떨어지다"
+    ],
+    "ruby": "{垂|た}れる",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  }
+]
