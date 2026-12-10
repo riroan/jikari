@@ -49,7 +49,7 @@ function KindSwitch() {
 
 /**
  * 단어 말하기 — 한국어 뜻을 보고 제한 시간 안에 일본어 단어를 말한다.
- * 알아보는 단어를 입으로 꺼내는 연습이라 한 번이라도 공부한 N5·N4 단어만, 단어 SRS(mode "vocab")에 쌓는다.
+ * 알아보는 단어를 입으로 꺼내는 연습이라 한 번이라도 공부한 단어만, 단어 SRS(mode "vocab")에 쌓는다.
  */
 function QuickWords() {
   const mounted = useIsClient();
@@ -67,7 +67,7 @@ function QuickWords() {
     const seen = new Set(seenKey.split("\n"));
     const ids = vocabIds.filter((id) => {
       const v = vocabById.get(id);
-      return seen.has(id) && !!v && v.jlptLevel >= 4 && v.reading.length <= MAX_READING;
+      return seen.has(id) && !!v && v.reading.length <= MAX_READING;
     });
     return weightedShuffleIds(ids, (id) => getBox("vocab", id), seed);
   }, [vocabIds, vocabById, seenKey, seed, getBox]);
