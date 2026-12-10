@@ -14,6 +14,12 @@ import { useCardsStore } from "./cards-store";
 import { seededShuffle } from "./prng";
 import { partsOf } from "./kanji-parts";
 import { normalizeKorean } from "./normalize";
+import { dictionaryFormOf, inflectionsOf } from "./inflect";
+import { pairedSurface, verbPairsOf } from "./verb-pairs";
+import { parseMarkup, stripMarkup } from "./jp-markup";
+import { inflectedRuby } from "./inflected-ruby";
+import { baseWordOf } from "./base-word";
+import { counterReading } from "./counter-reading";
 
 export type QuizDirection = "recall" | "recognition";
 /** 단어 퀴즈 전용: 한자만 보고 가나 읽기를 고르는 형식이 하나 더 있다. */
@@ -56,6 +62,19 @@ function wordToRuby(word: string): string {
   const direct = byWord.get(word);
   if (direct?.ruby) return direct.ruby;
   if (direct) return word;
+
+  // 三冊 · 九百円 · 七時半
+  const counted = counterReading(word);
+  if (counted) return `{${word}|${counted}}`;
+
+  // 활용형 (止めます, 開いて), 어간만 남은 꼴 (切り, 泳が), 명사 + 가나 (辞書のため) — 원형 카드의 한자 루비를 쓴다
+  const base = baseWordOf(word, cards().vocab, byWord);
+  if (base?.tail !== undefined) {
+    if (base.card.ruby?.includes("{")) return base.card.ruby + base.tail;
+  } else if (base) {
+    const ruby = inflectedRuby(base.card, word);
+    if (ruby) return ruby;
+  }
 
   const conjugations: Array<[RegExp, string]> = [
     [/んだ$/, "む"],
@@ -454,14 +473,31 @@ export function generateVocabChoices(
   // 한국어 표기가 달라도 영어 뜻이 겹치면 유의어다 ("알다"/"이해하다" 대신
   // understand/know처럼). 한국어 필터가 못 잡는 쌍을 영어 뜻으로 한 번 더 거른다.
   const english = new Set(englishKeys(card));
+  // 자·타동사 짝(止まる ↔ 止める)은 한국어 뜻이 달라(멈추다/세우다) 오답이 되지만 가장 헷갈린다 —
+  // 영어 뜻(stop)이 겹쳐도 남기고, 하나는 꼭 넣는다
+  const partners = verbPairsOf(card, all);
+  const partnerIds = new Set(partners.map((v) => v.id));
+  // 읽기가 같은 말(鼻·花 はな)은 뜻 고르기에서 뺀다 — 듣기에선 소리만 들으니 "코"와 "꽃"이 둘 다
+  // 정답이다. 뜻을 보고 단어를 고를 때(recall)는 반대로 가장 좋은 오답이다 — 덥다를 보고
+  // 暑い·熱い·厚い 중 한자로 골라야 한다. 뜻이 겹치거나(울다: 泣く·鳴く) 한쪽 뜻이 다른 쪽에
+  // 들어 있으면(빠르다 ⊂ 속도가 빠르다) 둘 다 맞으니 뺀다.
+  const sameSound = (v: VocabCard) =>
+    direction === "recall" &&
+    hasKanji(v.word) &&
+    hasKanji(card.word) &&
+    v.word !== card.word &&
+    !v.koreanMeanings.some((m) => card.koreanMeanings.some((c) => c.includes(m) || m.includes(c)));
   const others = all.filter(
     (v) =>
       v.id !== card.id &&
+      (v.reading !== card.reading || sameSound(v)) &&
       !v.koreanMeanings.some((m) => meanings.has(m)) &&
-      !englishKeys(v).some((k) => english.has(k)),
+      (partnerIds.has(v.id) || sameSound(v) || !englishKeys(v).some((k) => english.has(k))),
   );
 
   if (direction === "recall") {
+    const homophones = others.filter((v) => v.reading === card.reading && vocabPos(v) === vocabPos(card));
+    prefer = [...prefer, ...partners.map((v) => v.ruby ?? v.word), ...homophones.map((v) => v.ruby ?? v.word)];
     const correct = card.ruby ?? card.word;
     // 표시 문자열 → 카드. 점수는 카드(품사)로 매기고 선지는 문자열로 낸다.
     const byLabel = new Map<string, VocabCard>();
@@ -469,6 +505,9 @@ export function generateVocabChoices(
       const label = v.ruby ?? v.word;
       if (label !== correct && !byLabel.has(label)) byLabel.set(label, v);
     }
+    // 가나로 보여 준 오답(아래)을 골랐던 기록도 그 단어로 되돌려 다시 올린다
+    const byReading = new Map([...byLabel].map(([label, v]) => [v.reading, label]));
+    prefer = prefer.map((p) => (byLabel.has(p) ? p : (byReading.get(p) ?? p)));
     const distractors = samePosDistractors(
       byLabel,
       vocabPos(card),
@@ -481,9 +520,17 @@ export function generateVocabChoices(
       windowForExpected(expected),
       prefer,
     );
-    return { correct, choices: shuffle([correct, ...distractors], seed + 1) };
+    // 가나만인 정답(なくす) 옆에 한자 오답(貸す·出す)만 서면 모양으로 고른다 — 오답도 가나로 (문장 빈칸과 같은 규칙)
+    const shown = hasKanji(card.word)
+      ? distractors
+      : distractors.map((label) => {
+          const v = byLabel.get(label);
+          return v && hasKanji(v.word) ? v.reading : label;
+        });
+    return { correct, choices: shuffle([correct, ...shown], seed + 1) };
   }
 
+  prefer = [...prefer, ...partners.map((v) => v.koreanMeanings[0])];
   // 뜻 선지도 같은 품사에서 뽑는다. 무작위로 뽑으면 "저것 / 닫다 / 끝나다 /
   // 책"처럼 뜻을 몰라도 품사만 보고 3개가 지워진다.
   const correct = card.koreanMeanings[0];
@@ -526,6 +573,18 @@ export function generateSentenceChoices(
 ): { correct: string; choices: string[] } {
   const correct = card.blankRuby ?? wordToRuby(card.blank);
   const distractorsRuby = card.distractors.map(wordToRuby);
+  // 빈칸이 자·타동사 짝의 한쪽이면 다른 쪽(같은 꼴)을 오답 하나로 — 止まった vs 止めた를 문맥으로 가른다.
+  if (card.category !== "particle") {
+    const { vocab, vocabByWord } = cards();
+    const pair = pairedSurface(card.blank, vocab, vocabByWord, dictionaryFormOf, inflectionsOf);
+    if (pair && pair.surface !== card.blank && !card.distractors.includes(pair.surface)) {
+      distractorsRuby[0] = pair.ruby;
+    }
+  }
+  // 정답이 가나로만 쓰였는데 오답만 한자면 (いい · 長い · 細い · 高い) 표기만 보고 고른다 — 오답도 읽기로
+  if (!/[一-鿿]/.test(correct)) {
+    return generateChoices(correct, distractorsRuby.map((r) => r.replace(/\{[^|}]+\|([^}]*)\}/g, "$1")), seed);
+  }
   return generateChoices(correct, distractorsRuby, seed);
 }
 
@@ -602,12 +661,18 @@ export function generateExpressionChoices(
     const label = recall ? (e.ruby ?? e.expression_jp) : e.translation_ko;
     if (label !== correct && !byLabel.has(label)) byLabel.set(label, e);
   }
+  // 길이·한자 유무는 루비 표기({願|ねが})가 아니라 보이는 글자로 잰다. 한자 없는 표현 옆에
+  // 한자 표현만 서면(혹은 그 반대) 읽지 않고 모양으로 고른다.
+  const shown = (s: string) => (recall ? stripMarkup(parseMarkup(s)) : s);
+  const correctShown = shown(correct);
   const distractors = sampleScored(
     [...byLabel.keys()],
     3,
     seed,
     (label) =>
-      (byLabel.get(label)!.register === card.register ? 3 : 0) + shapeScore(correct, label),
+      (byLabel.get(label)!.register === card.register ? 3 : 0) +
+      shapeScore(correctShown, shown(label)) +
+      (recall && hasKanji(correctShown) === hasKanji(shown(label)) ? 2 : 0),
     windowForExpected(expected),
   );
   return { correct, choices: shuffle([correct, ...distractors], seed + 1) };

@@ -240,6 +240,7 @@ export default function Home() {
               ? [{ href: "/mistakes", ko: "오답 노트", jp: "誤答", trail: `${missCount}장 →` }]
               : []),
             { href: "/reading", ko: "문장 읽기", jp: "音読" },
+            { href: "/passages", ko: "짧은 글 읽기", jp: "読解" },
           ].map((e) => (
             <EntryRow key={e.href} {...e} />
           ))}

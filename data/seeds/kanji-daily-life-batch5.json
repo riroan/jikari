@@ -1,0 +1,199 @@
+[
+ {
+  "id": "渋",
+  "kanji": "渋",
+  "onReadings": [
+   "じゅう"
+  ],
+  "kunReadings": [
+   "しぶ",
+   "しぶい",
+   "しぶる"
+  ],
+  "meanings": [
+   "astringent",
+   "reluctant"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "澁",
+  "koreanSound": [
+   "삽"
+  ],
+  "koreanMeaning": "떫을"
+ },
+ {
+  "id": "滞",
+  "kanji": "滞",
+  "onReadings": [
+   "たい"
+  ],
+  "kunReadings": [
+   "とどこおる"
+  ],
+  "meanings": [
+   "stagnate",
+   "stay"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "滯",
+  "koreanSound": [
+   "체"
+  ],
+  "koreanMeaning": "막힐"
+ },
+ {
+  "id": "扇",
+  "kanji": "扇",
+  "onReadings": [
+   "せん"
+  ],
+  "kunReadings": [
+   "おうぎ"
+  ],
+  "meanings": [
+   "fan"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "扇",
+  "koreanSound": [
+   "선"
+  ],
+  "koreanMeaning": "부채"
+ },
+ {
+  "id": "膚",
+  "kanji": "膚",
+  "onReadings": [
+   "ふ"
+  ],
+  "kunReadings": [],
+  "meanings": [
+   "skin"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "膚",
+  "koreanSound": [
+   "부"
+  ],
+  "koreanMeaning": "살갗"
+ },
+ {
+  "id": "鑑",
+  "kanji": "鑑",
+  "onReadings": [
+   "かん"
+  ],
+  "kunReadings": [
+   "かんがみる"
+  ],
+  "meanings": [
+   "mirror",
+   "model"
+  ],
+  "jlptLevel": 1,
+  "koreanHanja": "鑑",
+  "koreanSound": [
+   "감"
+  ],
+  "koreanMeaning": "거울"
+ },
+ {
+  "id": "譲",
+  "kanji": "譲",
+  "onReadings": [
+   "じょう"
+  ],
+  "kunReadings": [
+   "ゆずる"
+  ],
+  "meanings": [
+   "yield",
+   "hand over"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "讓",
+  "koreanSound": [
+   "양"
+  ],
+  "koreanMeaning": "사양할"
+ },
+ {
+  "id": "腫",
+  "kanji": "腫",
+  "onReadings": [
+   "しゅ"
+  ],
+  "kunReadings": [
+   "はれる",
+   "はらす"
+  ],
+  "meanings": [
+   "swelling"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "腫",
+  "koreanSound": [
+   "종"
+  ],
+  "koreanMeaning": "종기"
+ },
+ {
+  "id": "肌",
+  "kanji": "肌",
+  "onReadings": [],
+  "kunReadings": [
+   "はだ"
+  ],
+  "meanings": [
+   "skin"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "肌",
+  "koreanSound": [
+   "기"
+  ],
+  "koreanMeaning": "살가죽"
+ },
+ {
+  "id": "賢",
+  "kanji": "賢",
+  "onReadings": [
+   "けん"
+  ],
+  "kunReadings": [
+   "かしこい"
+  ],
+  "meanings": [
+   "wise"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "賢",
+  "koreanSound": [
+   "현"
+  ],
+  "koreanMeaning": "어질"
+ },
+ {
+  "id": "緩",
+  "kanji": "緩",
+  "onReadings": [
+   "かん"
+  ],
+  "kunReadings": [
+   "ゆるい",
+   "ゆるやか",
+   "ゆるむ",
+   "ゆるめる"
+  ],
+  "meanings": [
+   "loose",
+   "slow"
+  ],
+  "jlptLevel": 2,
+  "koreanHanja": "緩",
+  "koreanSound": [
+   "완"
+  ],
+  "koreanMeaning": "느릴"
+ }
+]

@@ -1,5 +1,5 @@
 import type { ConjugationForm, VerbGroup } from "./types";
-import { BASIC_FORMS } from "./types";
+import { ALL_CONJUGATION_FORMS, BASIC_FORMS } from "./types";
 
 /**
  * Japanese verb conjugation rule engine.
@@ -41,6 +41,12 @@ const VERB_EXCEPTIONS: Record<
   // 問う — u-verb where て/た keep う instead of 促音便.
   "問う": { te: "問うて", ta: "問うた" },
   "とう": { te: "とうて", ta: "とうた" },
+  // 존경 동사 5개는 ます형·명령형에서 り가 い로 바뀐다 (いらっしゃります ✗ → いらっしゃいます).
+  "いらっしゃる": { masu: "いらっしゃいます", imperative: "いらっしゃい" },
+  "おっしゃる": { masu: "おっしゃいます", imperative: "おっしゃい" },
+  "なさる": { masu: "なさいます", imperative: "なさい" },
+  "くださる": { masu: "くださいます", imperative: "ください" },
+  "下さる": { masu: "下さいます", imperative: "下さい" },
 };
 
 // ---------- godan rules -----------------------------------------------------
@@ -290,6 +296,22 @@ export function conjugateAll(
   if (form === "potential" && group !== "godan")
     for (const x of [...out]) if (x.endsWith("られる")) out.push(x.slice(0, -3) + "れる");
   return out;
+}
+
+// ---------- keigo verbs ------------------------------------------------------
+
+/**
+ * 존경·겸양 동사: ます·て·た·ない는 실제로 쓰지만 가능·사역·수동·명령·의지형(ご覧にならせる,
+ * 申し上げられる)은 거의 안 쓰거나 어색하다. 활용 연습에서는 기본 4형만 묻는다.
+ */
+export const KEIGO_VERBS: ReadonlySet<string> = new Set([
+  "いらっしゃる", "おっしゃる", "なさる", "くださる", "下さる", "召し上がる", "ご覧になる",
+  "申す", "参る", "伺う", "拝見する", "いたす", "おる", "申し上げる", "差し上げる", "存じる", "お目にかかる", "頂く",
+]);
+
+/** 이 동사로 물을 활용형 — 경어 동사는 기본 4형만. */
+export function formsFor(word: string): readonly ConjugationForm[] {
+  return KEIGO_VERBS.has(word) ? BASIC_FORMS : ALL_CONJUGATION_FORMS;
 }
 
 // ---------- human-readable labels ------------------------------------------

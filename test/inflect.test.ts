@@ -36,3 +36,14 @@ describe("inflect", () => {
     expect(inflectionsOf(vocab[2])).toEqual([]);
   });
 });
+
+describe("dictionaryFormOf — words that are dictionary forms themselves", () => {
+  it("does not read 開ける as the potential form of 開く when 開ける is a word", async () => {
+    const { dictionaryFormOf } = await import("@/lib/inflect");
+    const w = (id: string, word: string, reading: string, verbGroup: string) =>
+      ({ id, word, reading, koreanMeanings: [id], jlptLevel: 5, partOfSpeech: "verb", verbGroup }) as never;
+    const vocab = [w("aku", "開く", "あく", "godan"), w("akeru", "開ける", "あける", "ichidan")];
+    expect(dictionaryFormOf("開ける", vocab)).toBeNull();
+    expect(dictionaryFormOf("開けて", vocab)?.card).toMatchObject({ id: "akeru" });
+  });
+});

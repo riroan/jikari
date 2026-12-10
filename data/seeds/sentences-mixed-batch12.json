@@ -1,0 +1,352 @@
+[
+  {
+    "id": "s1098",
+    "sentence": "あの男の人は＿＿＿ですか。",
+    "sentenceRuby": "あの{男|おとこ}の{人|ひと}は＿＿＿ですか。",
+    "blank": "誰",
+    "blankRuby": "{誰|だれ}",
+    "distractors": [
+      "箱",
+      "机",
+      "窓"
+    ],
+    "translation": "저 남자는 누구입니까?",
+    "jlptLevel": 5
+  },
+  {
+    "id": "s1099",
+    "sentence": "昔の武士は＿＿＿で戦いました。",
+    "sentenceRuby": "{昔|むかし}の{武士|ぶし}は＿＿＿で{戦|たたか}いました。",
+    "blank": "刀",
+    "blankRuby": "{刀|かたな}",
+    "distractors": [
+      "詩",
+      "炭",
+      "柱"
+    ],
+    "translation": "옛날 무사는 칼로 싸웠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1100",
+    "sentence": "＿＿＿で矢を遠くまで飛ばしました。",
+    "sentenceRuby": "＿＿＿で{矢|や}を{遠|とお}くまで{飛|と}ばしました。",
+    "blank": "弓",
+    "blankRuby": "{弓|ゆみ}",
+    "distractors": [
+      "笛",
+      "詩",
+      "炭"
+    ],
+    "translation": "활로 화살을 멀리까지 날렸습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1101",
+    "sentence": "昔は＿＿＿で東京まで行きました。",
+    "sentenceRuby": "{昔|むかし}は＿＿＿で{東京|とうきょう}まで{行|い}きました。",
+    "blank": "汽車",
+    "blankRuby": "{汽車|きしゃ}",
+    "distractors": [
+      "王宮",
+      "童話",
+      "委員"
+    ],
+    "translation": "옛날에는 기차로 도쿄까지 갔습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1102",
+    "sentence": "＿＿＿の方へ進んでください。",
+    "sentenceRuby": "＿＿＿の{方|ほう}へ{進|すす}んでください。",
+    "blank": "矢印",
+    "blankRuby": "{矢印|やじるし}",
+    "distractors": [
+      "童話",
+      "委員",
+      "幸福"
+    ],
+    "translation": "화살표 쪽으로 가 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1103",
+    "sentence": "夏休みに、娘が孫を連れて＿＿＿してきました。",
+    "sentenceRuby": "{夏休|なつやす}みに、{娘|むすめ}が{孫|まご}を{連|つ}れて＿＿＿してきました。",
+    "blank": "里帰り",
+    "blankRuby": "{里帰|さとがえ}り",
+    "distractors": [
+      "区役所",
+      "委員",
+      "童話"
+    ],
+    "translation": "여름방학에 딸이 손주를 데리고 친정에 왔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1104",
+    "sentence": "引っ越したので、＿＿＿で住所を変えました。",
+    "sentenceRuby": "{引|ひ}っ{越|こ}したので、＿＿＿で{住所|じゅうしょ}を{変|か}えました。",
+    "blank": "区役所",
+    "blankRuby": "{区役所|くやくしょ}",
+    "distractors": [
+      "王宮",
+      "汽車",
+      "笛"
+    ],
+    "translation": "이사해서 구청에서 주소를 바꿨습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1105",
+    "sentence": "彼女はクラスの＿＿＿に選ばれました。",
+    "sentenceRuby": "{彼女|かのじょ}はクラスの＿＿＿に{選|えら}ばれました。",
+    "blank": "委員",
+    "blankRuby": "{委員|いいん}",
+    "distractors": [
+      "炭",
+      "弓",
+      "刀"
+    ],
+    "translation": "그녀는 반 위원으로 뽑혔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1106",
+    "sentence": "王様は大きな＿＿＿に住んでいます。",
+    "sentenceRuby": "{王様|おうさま}は{大|おお}きな＿＿＿に{住|す}んでいます。",
+    "blank": "王宮",
+    "blankRuby": "{王宮|おうきゅう}",
+    "distractors": [
+      "矢印",
+      "冷房",
+      "農業"
+    ],
+    "translation": "임금님은 큰 왕궁에 살고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1107",
+    "sentence": "福岡は＿＿＿にあります。",
+    "sentenceRuby": "{福岡|ふくおか}は＿＿＿にあります。",
+    "blank": "九州",
+    "blankRuby": "{九州|きゅうしゅう}",
+    "distractors": [
+      "埼玉",
+      "栃木",
+      "岐阜"
+    ],
+    "translation": "후쿠오카는 규슈에 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1108",
+    "sentence": "祖父は＿＿＿の生まれです。",
+    "sentenceRuby": "{祖父|そふ}は＿＿＿の{生|う}まれです。",
+    "blank": "昭和",
+    "blankRuby": "{昭和|しょうわ}",
+    "distractors": [
+      "他",
+      "男の子",
+      "矢印"
+    ],
+    "translation": "할아버지는 쇼와 시대에 태어났습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1109",
+    "sentence": "この家は太い＿＿＿で支えられています。",
+    "sentenceRuby": "この{家|いえ}は{太|ふと}い＿＿＿で{支|ささ}えられています。",
+    "blank": "柱",
+    "blankRuby": "{柱|はしら}",
+    "distractors": [
+      "笛",
+      "詩",
+      "県"
+    ],
+    "translation": "이 집은 굵은 기둥으로 받쳐져 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1110",
+    "sentence": "＿＿＿で肉を焼くとおいしいです。",
+    "sentenceRuby": "＿＿＿で{肉|にく}を{焼|や}くとおいしいです。",
+    "blank": "炭",
+    "blankRuby": "{炭|すみ}",
+    "distractors": [
+      "電気",
+      "旅館",
+      "弓"
+    ],
+    "translation": "숯으로 고기를 구우면 맛있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1111",
+    "sentence": "家族みんなの＿＿＿を願っています。",
+    "sentenceRuby": "{家族|かぞく}みんなの＿＿＿を{願|ねが}っています。",
+    "blank": "幸福",
+    "blankRuby": "{幸福|こうふく}",
+    "distractors": [
+      "高級",
+      "真面目",
+      "不思議"
+    ],
+    "translation": "가족 모두의 행복을 바라고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1112",
+    "sentence": "寝る前に、子どもに＿＿＿を読んであげます。",
+    "sentenceRuby": "{寝|ね}る{前|まえ}に、{子|こ}どもに＿＿＿を{読|よ}んであげます。",
+    "blank": "童話",
+    "blankRuby": "{童話|どうわ}",
+    "distractors": [
+      "製品",
+      "矢印",
+      "区役所"
+    ],
+    "translation": "자기 전에 아이에게 동화를 읽어 줍니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1113",
+    "sentence": "音楽の時間に＿＿＿の練習をしました。",
+    "sentenceRuby": "{音楽|おんがく}の{時間|じかん}に＿＿＿の{練習|れんしゅう}をしました。",
+    "blank": "笛",
+    "blankRuby": "{笛|ふえ}",
+    "distractors": [
+      "弓",
+      "月",
+      "刀"
+    ],
+    "translation": "음악 시간에 피리 연습을 했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1114",
+    "sentence": "何よりも健康が＿＿＿です。",
+    "sentenceRuby": "{何|なに}よりも{健康|けんこう}が＿＿＿です。",
+    "blank": "第一",
+    "blankRuby": "{第一|だいいち}",
+    "distractors": [
+      "竹",
+      "昭和",
+      "彼"
+    ],
+    "translation": "무엇보다 건강이 제일입니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1115",
+    "sentence": "くじで＿＿＿が当たりました。",
+    "sentenceRuby": "くじで＿＿＿が{当|あ}たりました。",
+    "blank": "一等",
+    "blankRuby": "{一等|いっとう}",
+    "distractors": [
+      "第一",
+      "昭和",
+      "綿"
+    ],
+    "translation": "추첨에서 1등이 당첨됐습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1116",
+    "sentence": "誕生日に＿＿＿なレストランへ行きました。",
+    "sentenceRuby": "{誕生日|たんじょうび}に＿＿＿なレストランへ{行|い}きました。",
+    "blank": "高級",
+    "blankRuby": "{高級|こうきゅう}",
+    "distractors": [
+      "真面目",
+      "大丈夫",
+      "幸福"
+    ],
+    "translation": "생일에 고급 레스토랑에 갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1117",
+    "sentence": "彼は毎晩、ノートに＿＿＿を書いています。",
+    "sentenceRuby": "{彼|かれ}は{毎晩|まいばん}、ノートに＿＿＿を{書|か}いています。",
+    "blank": "詩",
+    "blankRuby": "{詩|し}",
+    "distractors": [
+      "両親",
+      "省略",
+      "親"
+    ],
+    "translation": "그는 매일 밤 노트에 시를 쓰고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1118",
+    "sentence": "兄は＿＿＿県の水戸に住んでいます。",
+    "sentenceRuby": "{兄|あに}は＿＿＿{県|けん}の{水戸|みと}に{住|す}んでいます。",
+    "blank": "茨城",
+    "blankRuby": "{茨城|いばらき}",
+    "distractors": [
+      "用事",
+      "文字",
+      "大陸"
+    ],
+    "translation": "형은 이바라키현 미토에 살고 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1119",
+    "sentence": "＿＿＿県はお茶で有名です。",
+    "sentenceRuby": "＿＿＿{県|けん}はお{茶|ちゃ}で{有名|ゆうめい}です。",
+    "blank": "静岡",
+    "blankRuby": "{静岡|しずおか}",
+    "distractors": [
+      "評判",
+      "王宮",
+      "部屋"
+    ],
+    "translation": "시즈오카현은 차로 유명합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1120",
+    "sentence": "＿＿＿県は東京の北にあります。",
+    "sentenceRuby": "＿＿＿{県|けん}は{東京|とうきょう}の{北|きた}にあります。",
+    "blank": "埼玉",
+    "blankRuby": "{埼玉|さいたま}",
+    "distractors": [
+      "昭和",
+      "親",
+      "お水"
+    ],
+    "translation": "사이타마현은 도쿄 북쪽에 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1121",
+    "sentence": "日光は＿＿＿県にあります。",
+    "sentenceRuby": "{日光|にっこう}は＿＿＿{県|けん}にあります。",
+    "blank": "栃木",
+    "blankRuby": "{栃木|とちぎ}",
+    "distractors": [
+      "中国",
+      "晩ご飯",
+      "毎月"
+    ],
+    "translation": "닛코는 도치기현에 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1122",
+    "sentence": "夏休みに＿＿＿県の山へ行きました。",
+    "sentenceRuby": "{夏休|なつやす}みに＿＿＿{県|けん}の{山|やま}へ{行|い}きました。",
+    "blank": "岐阜",
+    "blankRuby": "{岐阜|ぎふ}",
+    "distractors": [
+      "新聞",
+      "坂",
+      "質問"
+    ],
+    "translation": "여름방학에 기후현의 산에 갔습니다.",
+    "jlptLevel": 4
+  }
+]

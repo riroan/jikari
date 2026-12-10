@@ -1,6 +1,7 @@
 import type { VocabCard } from "@/lib/types";
 import type { VocabDirection } from "@/lib/data";
 import { normalizeJapanese } from "@/lib/normalize";
+import { particleFrame, verbPairsOf } from "@/lib/verb-pairs";
 
 /**
  * 틀린 선지가 실제로 어떤 단어인지: 뜻 선지면 그 뜻의 단어, 단어 선지면 그 단어의 뜻,
@@ -24,9 +25,22 @@ export function explainVocabChoice(
       )}
     </>
   );
+  // 고른 것이 이 동사의 자·타동사 짝이면 그렇다고 (止まる를 물었는데 止める) — 뜻 차이가 요점
+  const partner = (v: VocabCard) =>
+    verbPairsOf(card, vocab).some((p) => p.id === v.id) ? (
+      <span className="whitespace-nowrap text-[color:var(--fg-faint)]">
+        {" "}· 짝 동사
+        {particleFrame(v, card) && (
+          <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {" "}
+            {particleFrame(v, card)}
+          </span>
+        )}
+      </span>
+    ) : null;
   if (direction === "recognition") {
     const v = vocab.find((x) => x.id !== card.id && x.koreanMeanings.includes(choice));
-    return v ? <>{choice} → {jp(v)}</> : null;
+    return v ? <>{choice} → {jp(v)}{partner(v)}</> : null;
   }
   // 선지는 원문 그대로, 타이핑은 가나로 정규화해서 비교 (カタカナ로 쳐도 같은 단어).
   const kana = normalizeJapanese(choice);
@@ -37,6 +51,10 @@ export function explainVocabChoice(
   const v = vocab.find(
     (x) => x.id !== card.id && ((x.ruby ?? x.word) === choice || x.word === choice || normalizeJapanese(x.reading) === kana),
   );
-  return v ? <>{jp(v)} → {v.koreanMeanings[0]}</> : null;
+  // 같은 소리 다른 한자 (덥다를 물었는데 熱い) — 읽기로는 못 가르니 한자 뜻이 요점
+  const sameSound = v && v.reading === card.reading && v.word !== card.word && (
+    <span className="whitespace-nowrap text-[color:var(--fg-faint)]"> · 같은 소리</span>
+  );
+  return v ? <>{jp(v)} → {v.koreanMeanings[0]}{partner(v)}{sameSound}</> : null;
 }
 

@@ -5,6 +5,8 @@ export interface Example {
   ruby: string; // with furigana markup (or plain)
   ko: string;
   plain: string; // markup-stripped, used for matching + TTS
+  /** 문장 카드의 빈칸 정답 — 이 단어의 예문임이 확실하다 (そこ·米처럼 본문 검색으로는 못 찾는 말) */
+  blank?: string;
 }
 
 const KANJI = /[一-鿿々]/;
@@ -22,7 +24,7 @@ export function buildExampleIndex(
   const out: Example[] = [];
   for (const s of sentences) {
     const ruby = (s.sentenceRuby ?? s.sentence).replace(BLANK, s.blankRuby ?? s.blank);
-    out.push({ ruby, ko: s.translation, plain: plain(ruby) });
+    out.push({ ruby, ko: s.translation, plain: plain(ruby), blank: s.blank });
   }
   for (const e of expressions) {
     const ruby = e.ruby ?? e.expression_jp;
@@ -49,9 +51,12 @@ const GODAN_TE_TA: Record<string, [string, string]> = {
 /** Full te/ta forms of a godan verb. Needs a kanji stem: kana-only (ある→あった, いう→いって) is too ambiguous. */
 export function godanTeTaForms(word: string): string[] {
   const stem = word.slice(0, -1);
-  if (!KANJI.test(stem)) return [];
+  // 가나만인 짧은 동사 (ある·いう)는 다른 말 속에 너무 흔하다. なくす·もらう처럼 3자 이상만
+  if (!KANJI.test(stem) && word.length < 3) return [];
   if (word.endsWith("行く")) return [stem + "って", stem + "った"]; // 行く: irregular (not 行いて)
-  return (GODAN_TE_TA[word.slice(-1)] ?? []).map((e) => stem + e);
+  const forms = (GODAN_TE_TA[word.slice(-1)] ?? []).map((e) => stem + e);
+  // 가나만이면 〜かった는 い형용사 과거와 겹친다 (しかった ⊂ うれしかった)
+  return KANJI.test(stem) ? forms : forms.filter((f) => !f.endsWith("かった"));
 }
 
 /** Strings to look for: the word, plus the dictionary-form stem for verbs/i-adjectives. */
@@ -62,6 +67,11 @@ function needles(v: Pick<VocabCard, "word" | "verbGroup" | "adjGroup">): string[
     out.push(w.endsWith("する") ? w.slice(0, -2) : w.slice(0, -1));
     // te/ta forms (index >= 2) are full strings, not stems.
     if (v.verbGroup === "godan") out.push(...godanTeTaForms(w));
+    // 가나만인 2그룹 (つける): 어간 つけ는 짧아 못 찾으니 활용꼴 그대로
+    else if (v.verbGroup === "ichidan" && KANA_ONLY.test(w) && w.length >= 3) {
+      const stem = w.slice(0, -1);
+      out.push(...["て", "た", "ます", "ない"].map((e) => stem + e));
+    }
   } else if (v.adjGroup === "i_adj" && w.endsWith("い")) {
     out.push(w.slice(0, -1));
   }
@@ -93,7 +103,7 @@ export function findExamples(
   const ns = needles(vocab);
   const res: Example[] = [];
   for (const ex of index) {
-    if (ns.some((n, i) => found(ex.plain, n, i === 1, i > 1))) {
+    if (ex.blank === vocab.word || ns.some((n, i) => found(ex.plain, n, i === 1, i > 1))) {
       res.push(ex);
       if (res.length >= max) break;
     }

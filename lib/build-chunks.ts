@@ -24,6 +24,10 @@ const NUMERAL = /^[一二三四五六七八九十百千万何]+$/u;
 const rubyBase = (u: string) => (isRuby(u) ? u.slice(1, u.indexOf("|")) : "");
 // 앞 조사와 한 덩어리인 연어: 앞에서 자르지 않고 끝에서 자른다.
 const ATTACH = ["について", "として", "にとって", "によって"].map((w) => [...w]);
+// 문두·어절 첫머리 부사는 제 덩어리로 (この店は|とても|安いです). 긴 것부터 맞춘다
+const ADVERBS = ["もう少し", "とても", "少し", "あまり", "ゆっくり", "いつも", "ちょっと", "すぐに", "もう一度", "たくさん"]
+  .map((w) => [...w])
+  .sort((a, b) => b.length - a.length);
 const FIXED = ["ありがとう", "ございます", "よろしく", "すみません", "おはよう", "こんにちは", "こんばんは", "いただきます", "ごちそうさま"].map((w) => [...w]);
 
 /** 마크업 단위(루비 하나 또는 글자 하나) 사이 경계를 골라 청크로 자른다. 못 자르면 null. */
@@ -42,8 +46,9 @@ export function segmentSentence(markup: string, minChunks: number = MIN_CHUNKS):
     if (u && "、，,。！？".includes(u)) cut[i] = true;
     // て형 뒤에 한자로 다음 어절이 시작되면 자른다 (持って|学校に)
     else if (u === "て" && i > 0 && (isKanji(units[i + 1]) || isKata(units[i + 1]))) cut[i] = true;
-    else if (u && PARTICLES_AFTER_ANY.includes(u)) {
-      const afterKana = !!prev && !isKanji(prev) && !isKata(prev);
+    // 문장 첫 글자는 조사가 아니다 (もう·では·のど)
+    else if (u && i > 0 && PARTICLES_AFTER_ANY.includes(u)) {
+      const afterKana = /^[ぁ-ゟ]$/u.test(prev); // 영문·숫자 뒤(SNSに)도 단어 끝
       const toNo = "にでとへ".includes(u) && next === "の"; // での, への: の까지 한 덩어리
       if (!toNo && (!afterKana || PARTICLES_AFTER_KANA.includes(u))) cut[i] = true;
     }
@@ -72,6 +77,24 @@ export function segmentSentence(markup: string, minChunks: number = MIN_CHUNKS):
         for (let k = -1; k < w.length - 1; k++) cut[s + k] = false;
         cut[s + w.length - 1] = true;
       }
+  // て형 + ください·補助動詞 사이 (呼んで|ください, 忘れて|しまいました, 書いて|もらえますか)
+  const AUX = ["ください", "しま", "もら", "おき", "おい", "おく"];
+  for (let i = 1; i < n - 2; i++)
+    if (plainAt(i) && "てで".includes(plainAt(i)) && AUX.some((w) => [...w].every((c, k) => plainAt(i + 1 + k) === c))) cut[i] = true;
+  const baseAt = (i: number) => rubyBase(units[i]) || units[i];
+  for (let s = 0; s < n; s++) {
+    if (s > 0 && !cut[s - 1]) continue;
+    for (const w of ADVERBS) {
+      let k = 0;
+      let text = "";
+      while (s + k < n && text.length < w.length) text += baseAt(s + k++);
+      if (text === w.join("") && s + k < n) {
+        for (let j = s; j < s + k - 1; j++) cut[j] = false; // もう少し의 も는 조사가 아니다
+        cut[s + k - 1] = true;
+        break;
+      }
+    }
+  }
   cut[n - 1] = false;
   const safe = [...cut];
   for (const w of FIXED)
@@ -80,7 +103,7 @@ export function segmentSentence(markup: string, minChunks: number = MIN_CHUNKS):
   cut.splice(0, n, ...safe);
   // 문장 끝 기호·종조사 앞에서는 자르지 않는다 (뒤에서 앞으로 되돌림).
   for (let i = 0; i < n - 1; i++) {
-    if (cut[i] && "。！？!?…ー".includes(plainAt(i + 1)) && plainAt(i + 1) !== "") cut[i] = false;
+    if (cut[i] && "。！？!?…ー、，,".includes(plainAt(i + 1)) && plainAt(i + 1) !== "") cut[i] = false;
   }
 
   let chunks = joinByCuts(units, cut);

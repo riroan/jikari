@@ -1,5 +1,8 @@
 "use client";
 
+import { JpNote } from "@/components/JpNote";
+import { explainGrammarChoice } from "@/components/explain-grammar-choice";
+import { GrammarQuizBack } from "@/components/GrammarQuizBack";
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
@@ -17,9 +20,11 @@ import {
   getGrammar,
 } from "@/lib/data";
 import { ConfusableNote } from "@/components/ConfusableNote";
-import { PARTICLE_INFO } from "@/lib/particle-info";
+import { compoundWordsFor } from "@/lib/compound-verbs";
 import { useCardsStore } from "@/lib/cards-store";
-import { lookupPattern, patternIndexFor } from "@/lib/grammar-lookup";
+import { relatedPatterns } from "@/lib/grammar-lookup";
+import { passagesUsing } from "@/lib/passage-grammar";
+import { passageById } from "@/lib/passages";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { fitFontSize } from "@/lib/fit-text";
@@ -324,7 +329,7 @@ function PatternStudyBody({
           意味
         </div>
         <div data-answer className="text-meta text-[color:var(--fg-soft)]">
-          {card.meaningKo}
+          <JpNote text={card.meaningKo} />
         </div>
       </div>
 
@@ -350,7 +355,80 @@ function PatternStudyBody({
         ))}
       </div>
 
+      <RelatedPatterns card={card} onJump={onJump} />
       <ConfusableNote kind="grammar" refId={card.id} onJump={onJump} />
+      <InPassages card={card} />
+      <CompoundWords card={card} />
+    </div>
+  );
+}
+
+/** 이 문형이 쓰인 짧은 글 — 카드에서 배운 꼴을 이어진 글 속에서 다시 만난다. */
+function InPassages({ card }: { card: GrammarPatternCard }) {
+  const passages = passagesUsing(card.id).slice(0, 3).flatMap((id) => passageById.get(id) ?? []);
+  if (!passages.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3" data-testid="grammar-in-passages">
+      <div className="text-caption text-[color:var(--fg-faint)] tracking-label">글에서 보기</div>
+      {passages.map((p) => (
+        <Link
+          key={p.id}
+          href={`/passages?id=${p.id}`}
+          className="flex min-h-[44px] items-baseline gap-3 text-left"
+        >
+          <span className="text-meta text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4">{p.title}</span>
+          <span className="text-caption text-[color:var(--fg-faint)]">
+            {p.kind} · N{p.level}
+          </span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+/** 복합동사 문형 (〜合う) — 단어장에 있는 그 짜임의 단어 (話し合う · 助け合う …). */
+function CompoundWords({ card }: { card: GrammarPatternCard }) {
+  const vocab = useCardsStore((s) => s.vocab);
+  const words = useMemo(() => compoundWordsFor(card.id, vocab).slice(0, 6), [card.id, vocab]);
+  if (!words.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3" data-testid="grammar-compound-words">
+      <div className="text-caption text-[color:var(--fg-faint)] tracking-label">이 짜임의 단어</div>
+      {words.map((w) => (
+        <div key={w.id} className="flex min-h-[32px] items-baseline gap-3">
+          <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {w.word}
+          </span>
+          <span className="min-w-0 text-caption text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** 풀이가 짚는 다른 문형 (「〜ばよかった」) — 눌러서 그 카드로 간다. */
+function RelatedPatterns({ card, onJump }: { card: GrammarPatternCard; onJump?: (id: string) => void }) {
+  const all = useCardsStore((s) => s.grammar);
+  const related = relatedPatterns(all, card);
+  if (!related.length) return null;
+  return (
+    <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3">
+      <div className="text-caption text-[color:var(--fg-faint)] tracking-label">같이 보기</div>
+      {related.map((p) => (
+        <button
+          key={p.id}
+          type="button"
+          disabled={!onJump}
+          onClick={() => onJump?.(p.id)}
+          className="flex min-h-[44px] items-baseline gap-3 text-left"
+          aria-label={`${p.pattern} 카드로 이동`}
+        >
+          <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {p.pattern}
+          </span>
+          <span className="min-w-0 text-caption text-[color:var(--fg-soft)]">{p.koreanStructure}</span>
+        </button>
+      ))}
     </div>
   );
 }
@@ -374,7 +452,7 @@ function ParticleStudyBody({ card }: { card: ParticleContrastCard }) {
           規則
         </div>
         <div className="text-meta text-[color:var(--accent-korean)] leading-relaxed">
-          {card.rule}
+          <JpNote text={card.rule} />
         </div>
       </div>
 
@@ -432,6 +510,7 @@ function GrammarQuiz({
   const { correct, choices } = generateGrammarQuizChoices(quiz, seed);
 
   const allGrammar = useCardsStore((s) => s.grammar);
+  const allVocab = useCardsStore((s) => s.vocab);
   const sentenceSrc = quiz.sentenceRuby ?? quiz.sentence;
   const filledBack = sentenceSrc.replace("＿＿＿", `[[${correct}]]`);
 
@@ -463,59 +542,8 @@ function GrammarQuiz({
         correct,
         choiceFontFamily: "var(--font-jp-sans)",
       }}
-      explainChoice={(choice) => {
-        if (card.type === "particle_contrast") {
-          const gloss = PARTICLE_INFO[choice]?.gloss;
-          return gloss ? (
-            <>
-              <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{choice}</span>
-              {" "}· {gloss}
-            </>
-          ) : null;
-        }
-        const other = lookupPattern(patternIndexFor(allGrammar), choice);
-        return other && other.id !== card.id ? (
-          <>
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">{other.pattern}</span>
-            {" "}· {other.meaningKo}
-          </>
-        ) : null;
-      }}
-      back={
-        <div className="flex flex-col gap-3">
-          <div
-            className="text-[19px] leading-[1.85] font-medium"
-            style={{
-              fontFamily: "var(--font-jp-serif)",
-              color: "var(--fg)",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            <RubyText text={filledBack} />
-          </div>
-          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
-            {quiz.translation}
-          </div>
-          {card.type === "pattern" && (
-            <div className="mt-2 pt-3 border-t border-[color:var(--line)] text-caption text-[color:var(--accent-korean)]">
-              {card.koreanStructure}
-            </div>
-          )}
-          {card.type === "pattern" && (
-            <ConfusableNote kind="grammar" refId={card.id} defaultOpen />
-          )}
-          {card.type === "particle_contrast" && (
-            <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5 text-caption text-[color:var(--accent-korean)]">
-              <div className="text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {card.particles
-                  .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())
-                  .join("  ·  ")}
-              </div>
-              {card.rule}
-            </div>
-          )}
-        </div>
-      }
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab, correct)}
+      back={<GrammarQuizBack card={card} filledBack={filledBack} translation={quiz.translation} />}
       onResolved={onResolved}
       minQuestionHeight={180}
     />

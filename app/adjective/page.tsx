@@ -282,7 +282,7 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
               className="text-label text-[color:var(--fg-faint)] tracking-tab font-medium min-w-[72px]"
               style={{ fontFamily: "var(--font-kr-sans)" }}
             >
-              {ADJ_FORM_LABELS_KO[form]}
+              <MixedScript text={ADJ_FORM_LABELS_KO[form]} />
             </span>
             <span
               className="ml-auto text-em text-[color:var(--fg)] text-right whitespace-nowrap"

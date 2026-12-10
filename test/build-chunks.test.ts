@@ -64,6 +64,15 @@ describe("quality rules", () => {
     expect(segmentSentence("{日本|にほん}での{生活|せいかつ}は{楽|たの}しい。")).toBeNull();
     expect(plainOf(segmentSentence("{私|わたし}は{日本|にほん}について{先生|せんせい}と{話|はな}す。")!)).toContain("日本について");
   });
+  test("〜てください and leading adverbs are their own chunk", () => {
+    expect(plainOf(segmentSentence("タクシーを{呼|よ}んでください。")!)).toEqual(["タクシーを", "呼んで", "ください。"]);
+    expect(plainOf(segmentSentence("この{店|みせ}はとても{安|やす}いです。")!)).toEqual(["この店は", "とても", "安いです。"]);
+    expect(plainOf(segmentSentence("もう{少|すこ}しゆっくり{話|はな}してもらえますか。")!)[0]).toBe("もう少し");
+    expect(plainOf(segmentSentence("パスワードを{忘|わす}れてしまいました。")!)).toEqual(["パスワードを", "忘れて", "しまいました。"]);
+  });
+  test("a sentence-initial particle letter and a lone comma are not chunks", () => {
+    expect(segmentSentence("では、{始|はじ}めましょう。")).toBeNull();
+  });
   test("ありがとう is never cut", () => {
     expect(segmentSentence("ありがとう。{助|たす}かったよ。")).toBeNull();
   });
@@ -109,7 +118,7 @@ describe("all tracked seed cards", () => {
         expect(plain(it.markup), it.id).not.toContain(plain(x));
       }
     }
-  });
+  }, 30_000); // 전 카드 × 전 카드 훑기 — 콘텐츠가 늘면 기본 5초를 넘는다
 
   test("never throws on any card", () => {
     for (const c of [...sentences, ...expressions]) {

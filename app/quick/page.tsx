@@ -83,7 +83,7 @@ function Quick({ kind }: { kind: DeckKind }) {
           review("expression", card.id, ok, "typed");
           recordQuizResult("expression", ok);
         }
-        run.record(card.id, ok, card.expression_jp, card.translation_ko);
+        run.record(card.id, ok, card.expression_jp, card.translation_ko, card.expression_jp);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,

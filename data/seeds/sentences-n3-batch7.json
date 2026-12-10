@@ -1,0 +1,940 @@
+[
+  {
+    "id": "s1191",
+    "sentence": "天気予報は＿＿＿の写真を使っています。",
+    "sentenceRuby": "{天気予報|てんきよほう}は＿＿＿の{写真|しゃしん}を{使|つか}っています。",
+    "blank": "衛星",
+    "blankRuby": "{衛星|えいせい}",
+    "distractors": [
+      "道徳",
+      "憲法",
+      "宗教"
+    ],
+    "translation": "일기예보는 위성 사진을 사용합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1192",
+    "sentence": "この店は今年、大きな＿＿＿が出ました。",
+    "sentenceRuby": "この{店|みせ}は{今年|ことし}、{大|おお}きな＿＿＿が{出|で}ました。",
+    "blank": "利益",
+    "blankRuby": "{利益|りえき}",
+    "distractors": [
+      "視力",
+      "道徳",
+      "憲法"
+    ],
+    "translation": "이 가게는 올해 큰 이익이 났습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1193",
+    "sentence": "韓国では＿＿＿に家族が集まります。",
+    "sentenceRuby": "{韓国|かんこく}では＿＿＿に{家族|かぞく}が{集|あつ}まります。",
+    "blank": "旧正月",
+    "blankRuby": "{旧正月|きゅうしょうがつ}",
+    "distractors": [
+      "副作用",
+      "銅メダル",
+      "直径"
+    ],
+    "translation": "한국에서는 설날에 가족이 모입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1194",
+    "sentence": "空を鳥の＿＿＿が飛んでいます。",
+    "sentenceRuby": "{空|そら}を{鳥|とり}の＿＿＿が{飛|と}んでいます。",
+    "blank": "群れ",
+    "blankRuby": "{群|む}れ",
+    "distractors": [
+      "肺",
+      "恩",
+      "絹"
+    ],
+    "translation": "하늘에 새 무리가 날고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1195",
+    "sentence": "祖父は毎朝、畑を＿＿＿います。",
+    "sentenceRuby": "{祖父|そふ}は{毎朝|まいあさ}、{畑|はたけ}を＿＿＿います。",
+    "blank": "耕して",
+    "blankRuby": "{耕|たがや}して",
+    "distractors": [
+      "述べて",
+      "染めて",
+      "縮んで"
+    ],
+    "translation": "할아버지는 매일 아침 밭을 갑니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1196",
+    "sentence": "面接に合格して、会社に＿＿＿されました。",
+    "sentenceRuby": "{面接|めんせつ}に{合格|ごうかく}して、{会社|かいしゃ}に＿＿＿されました。",
+    "blank": "採用",
+    "blankRuby": "{採用|さいよう}",
+    "distractors": [
+      "演奏",
+      "拡大",
+      "省略"
+    ],
+    "translation": "면접에 합격해서 회사에 채용되었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1197",
+    "sentence": "第一＿＿＿の大学に合格しました。",
+    "sentenceRuby": "{第一|だいいち}＿＿＿の{大学|だいがく}に{合格|ごうかく}しました。",
+    "blank": "志望",
+    "blankRuby": "{志望|しぼう}",
+    "distractors": [
+      "視力",
+      "樹木",
+      "金属"
+    ],
+    "translation": "1지망 대학에 합격했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1198",
+    "sentence": "会議で自分の意見を＿＿＿。",
+    "sentenceRuby": "{会議|かいぎ}で{自分|じぶん}の{意見|いけん}を＿＿＿。",
+    "blank": "述べました",
+    "blankRuby": "{述|の}べました",
+    "distractors": [
+      "耕しました",
+      "縮みました",
+      "積もりました"
+    ],
+    "translation": "회의에서 자기 의견을 말했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1199",
+    "sentence": "＿＿＿よく並んでください。",
+    "sentenceRuby": "＿＿＿よく{並|なら}んでください。",
+    "blank": "順序",
+    "blankRuby": "{順序|じゅんじょ}",
+    "distractors": [
+      "視力",
+      "金属",
+      "樹木"
+    ],
+    "translation": "순서대로 줄을 서 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1200",
+    "sentence": "大きな＿＿＿で働くのは大変です。",
+    "sentenceRuby": "{大|おお}きな＿＿＿で{働|はたら}くのは{大変|たいへん}です。",
+    "blank": "組織",
+    "blankRuby": "{組織|そしき}",
+    "distractors": [
+      "視力",
+      "穀物",
+      "金属"
+    ],
+    "translation": "큰 조직에서 일하는 것은 힘듭니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1201",
+    "sentence": "最近、＿＿＿的に疲れています。",
+    "sentenceRuby": "{最近|さいきん}、＿＿＿{的|てき}に{疲|つか}れています。",
+    "blank": "精神",
+    "blankRuby": "{精神|せいしん}",
+    "distractors": [
+      "金属",
+      "穀物",
+      "樹木"
+    ],
+    "translation": "요즘 정신적으로 지쳐 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1202",
+    "sentence": "この病院は＿＿＿病院です。",
+    "sentenceRuby": "この{病院|びょういん}は＿＿＿{病院|びょういん}です。",
+    "blank": "総合",
+    "blankRuby": "{総合|そうごう}",
+    "distractors": [
+      "樹木",
+      "穀物",
+      "金属"
+    ],
+    "translation": "이 병원은 종합병원입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1203",
+    "sentence": "この工場では車を＿＿＿しています。",
+    "sentenceRuby": "この{工場|こうじょう}では{車|くるま}を＿＿＿しています。",
+    "blank": "製造",
+    "blankRuby": "{製造|せいぞう}",
+    "distractors": [
+      "否定",
+      "承知",
+      "省略"
+    ],
+    "translation": "이 공장에서는 자동차를 제조하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1204",
+    "sentence": "このスプーンは＿＿＿でできています。",
+    "sentenceRuby": "このスプーンは＿＿＿でできています。",
+    "blank": "金属",
+    "blankRuby": "{金属|きんぞく}",
+    "distractors": [
+      "道徳",
+      "憲法",
+      "宗教"
+    ],
+    "translation": "이 숟가락은 금속으로 되어 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1205",
+    "sentence": "先生の＿＿＿のおかげで合格しました。",
+    "sentenceRuby": "{先生|せんせい}の＿＿＿のおかげで{合格|ごうかく}しました。",
+    "blank": "指導",
+    "blankRuby": "{指導|しどう}",
+    "distractors": [
+      "穀物",
+      "樹木",
+      "直径"
+    ],
+    "translation": "선생님의 지도 덕분에 합격했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1206",
+    "sentence": "オリンピックで＿＿＿をとりました。",
+    "sentenceRuby": "オリンピックで＿＿＿をとりました。",
+    "blank": "銅メダル",
+    "blankRuby": "{銅|どう}メダル",
+    "distractors": [
+      "副作用",
+      "旧正月",
+      "世界遺産"
+    ],
+    "translation": "올림픽에서 동메달을 땄습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1207",
+    "sentence": "小学校で＿＿＿の授業があります。",
+    "sentenceRuby": "{小学校|しょうがっこう}で＿＿＿の{授業|じゅぎょう}があります。",
+    "blank": "道徳",
+    "blankRuby": "{道徳|どうとく}",
+    "distractors": [
+      "肺",
+      "巣",
+      "恩"
+    ],
+    "translation": "초등학교에서 도덕 수업이 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1208",
+    "sentence": "昔の日本には＿＿＿がいました。",
+    "sentenceRuby": "{昔|むかし}の{日本|にほん}には＿＿＿がいました。",
+    "blank": "武士",
+    "blankRuby": "{武士|ぶし}",
+    "distractors": [
+      "穀物",
+      "樹木",
+      "金属"
+    ],
+    "translation": "옛날 일본에는 무사가 있었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1209",
+    "sentence": "お寺で＿＿＿様に手を合わせました。",
+    "sentenceRuby": "お{寺|てら}で＿＿＿{様|さま}に{手|て}を{合|あ}わせました。",
+    "blank": "仏",
+    "blankRuby": "{仏|ほとけ}",
+    "distractors": [
+      "肺",
+      "巣",
+      "絹"
+    ],
+    "translation": "절에서 부처님께 손을 모았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1210",
+    "sentence": "このシャツは＿＿＿でできています。",
+    "sentenceRuby": "このシャツは＿＿＿でできています。",
+    "blank": "綿",
+    "blankRuby": "{綿|めん}",
+    "distractors": [
+      "肺",
+      "巣",
+      "恩"
+    ],
+    "translation": "이 셔츠는 면으로 되어 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1211",
+    "sentence": "明日雨が降る＿＿＿は五十パーセントです。",
+    "sentenceRuby": "{明日|あした}{雨|あめ}が{降|ふ}る＿＿＿は{五十|ごじゅう}パーセントです。",
+    "blank": "確率",
+    "blankRuby": "{確率|かくりつ}",
+    "distractors": [
+      "視力",
+      "直径",
+      "樹木"
+    ],
+    "translation": "내일 비가 올 확률은 50퍼센트입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1212",
+    "sentence": "時間がないので、説明は＿＿＿します。",
+    "sentenceRuby": "{時間|じかん}がないので、{説明|せつめい}は＿＿＿します。",
+    "blank": "省略",
+    "blankRuby": "{省略|しょうりゃく}",
+    "distractors": [
+      "製造",
+      "演奏",
+      "拡大"
+    ],
+    "translation": "시간이 없으니 설명은 생략하겠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1213",
+    "sentence": "子どもが紙に絵を＿＿＿います。",
+    "sentenceRuby": "{子|こ}どもが{紙|かみ}に{絵|え}を＿＿＿います。",
+    "blank": "描いて",
+    "blankRuby": "{描|か}いて",
+    "distractors": [
+      "耕して",
+      "述べて",
+      "縮んで"
+    ],
+    "translation": "아이가 종이에 그림을 그리고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1214",
+    "sentence": "京都の古いお寺は＿＿＿です。",
+    "sentenceRuby": "{京都|きょうと}の{古|ふる}いお{寺|てら}は＿＿＿です。",
+    "blank": "世界遺産",
+    "blankRuby": "{世界遺産|せかいいさん}",
+    "distractors": [
+      "副作用",
+      "旧正月",
+      "銅メダル"
+    ],
+    "translation": "교토의 오래된 절은 세계 유산입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1215",
+    "sentence": "先生の＿＿＿は忘れません。",
+    "sentenceRuby": "{先生|せんせい}の＿＿＿は{忘|わす}れません。",
+    "blank": "恩",
+    "blankRuby": "{恩|おん}",
+    "distractors": [
+      "肺",
+      "巣",
+      "絹"
+    ],
+    "translation": "선생님의 은혜는 잊지 않겠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1216",
+    "sentence": "字が小さいので、＿＿＿してコピーしました。",
+    "sentenceRuby": "{字|じ}が{小|ちい}さいので、＿＿＿してコピーしました。",
+    "blank": "拡大",
+    "blankRuby": "{拡大|かくだい}",
+    "distractors": [
+      "省略",
+      "否定",
+      "承知"
+    ],
+    "translation": "글자가 작아서 확대해서 복사했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1217",
+    "sentence": "父は会社の＿＿＿を買いました。",
+    "sentenceRuby": "{父|ちち}は{会社|かいしゃ}の＿＿＿を{買|か}いました。",
+    "blank": "株",
+    "blankRuby": "{株|かぶ}",
+    "distractors": [
+      "肺",
+      "巣",
+      "恩"
+    ],
+    "translation": "아버지는 회사 주식을 샀습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1218",
+    "sentence": "彼はオーケストラの＿＿＿をしています。",
+    "sentenceRuby": "{彼|かれ}はオーケストラの＿＿＿をしています。",
+    "blank": "指揮",
+    "blankRuby": "{指揮|しき}",
+    "distractors": [
+      "視力",
+      "直径",
+      "樹木"
+    ],
+    "translation": "그는 오케스트라 지휘를 하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1219",
+    "sentence": "留学は＿＿＿な経験でした。",
+    "sentenceRuby": "{留学|りゅうがく}は＿＿＿な{経験|けいけん}でした。",
+    "blank": "貴重",
+    "blankRuby": "{貴重|きちょう}",
+    "distractors": [
+      "乱暴",
+      "朗らか",
+      "誠実"
+    ],
+    "translation": "유학은 귀중한 경험이었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1220",
+    "sentence": "週末、＿＿＿でミュージカルを見ました。",
+    "sentenceRuby": "{週末|しゅうまつ}、＿＿＿でミュージカルを{見|み}ました。",
+    "blank": "劇場",
+    "blankRuby": "{劇場|げきじょう}",
+    "distractors": [
+      "直径",
+      "視力",
+      "穀物"
+    ],
+    "translation": "주말에 극장에서 뮤지컬을 봤습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1221",
+    "sentence": "五月三日は＿＿＿記念日です。",
+    "sentenceRuby": "{五月三日|ごがつみっか}は＿＿＿{記念日|きねんび}です。",
+    "blank": "憲法",
+    "blankRuby": "{憲法|けんぽう}",
+    "distractors": [
+      "直径",
+      "視力",
+      "穀物"
+    ],
+    "translation": "5월 3일은 헌법 기념일입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1222",
+    "sentence": "だれにでも教育を受ける＿＿＿があります。",
+    "sentenceRuby": "だれにでも{教育|きょういく}を{受|う}ける＿＿＿があります。",
+    "blank": "権利",
+    "blankRuby": "{権利|けんり}",
+    "distractors": [
+      "直径",
+      "同じ",
+      "昼ご飯"
+    ],
+    "translation": "누구에게나 교육을 받을 권리가 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1223",
+    "sentence": "この着物は＿＿＿でできています。",
+    "sentenceRuby": "この{着物|きもの}は＿＿＿でできています。",
+    "blank": "絹",
+    "blankRuby": "{絹|きぬ}",
+    "distractors": [
+      "肺",
+      "巣",
+      "恩"
+    ],
+    "translation": "이 기모노는 비단으로 되어 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1224",
+    "sentence": "日本は＿＿＿が少ない国です。",
+    "sentenceRuby": "{日本|にほん}は＿＿＿が{少|すく}ない{国|くに}です。",
+    "blank": "資源",
+    "blankRuby": "{資源|しげん}",
+    "distractors": [
+      "直径",
+      "仏",
+      "恩"
+    ],
+    "translation": "일본은 자원이 적은 나라입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1225",
+    "sentence": "米やとうもろこしは＿＿＿です。",
+    "sentenceRuby": "{米|こめ}やとうもろこしは＿＿＿です。",
+    "blank": "穀物",
+    "blankRuby": "{穀物|こくもつ}",
+    "distractors": [
+      "金属",
+      "憲法",
+      "政党"
+    ],
+    "translation": "쌀이나 옥수수는 곡물입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1226",
+    "sentence": "彼は＿＿＿で無罪になりました。",
+    "sentenceRuby": "{彼|かれ}は＿＿＿で{無罪|むざい}になりました。",
+    "blank": "裁判",
+    "blankRuby": "{裁判|さいばん}",
+    "distractors": [
+      "劇場",
+      "県庁",
+      "政党"
+    ],
+    "translation": "그는 재판에서 무죄가 되었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1227",
+    "sentence": "地震の＿＿＿をしっかりしておきましょう。",
+    "sentenceRuby": "{地震|じしん}の＿＿＿をしっかりしておきましょう。",
+    "blank": "対策",
+    "blankRuby": "{対策|たいさく}",
+    "distractors": [
+      "岸",
+      "参加",
+      "貿易"
+    ],
+    "translation": "지진 대책을 확실히 해 둡시다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1228",
+    "sentence": "スマホの見すぎで、＿＿＿が落ちました。",
+    "sentenceRuby": "スマホの{見|み}すぎで、＿＿＿が{落|お}ちました。",
+    "blank": "視力",
+    "blankRuby": "{視力|しりょく}",
+    "distractors": [
+      "県",
+      "最初",
+      "穀物"
+    ],
+    "translation": "스마트폰을 너무 봐서 시력이 떨어졌습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1229",
+    "sentence": "この公園には＿＿＿がたくさんあります。",
+    "sentenceRuby": "この{公園|こうえん}には＿＿＿がたくさんあります。",
+    "blank": "樹木",
+    "blankRuby": "{樹木|じゅもく}",
+    "distractors": [
+      "憲法",
+      "政党",
+      "道徳"
+    ],
+    "translation": "이 공원에는 나무가 많이 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1230",
+    "sentence": "お寺や教会は＿＿＿の建物です。",
+    "sentenceRuby": "お{寺|てら}や{教会|きょうかい}は＿＿＿の{建物|たてもの}です。",
+    "blank": "宗教",
+    "blankRuby": "{宗教|しゅうきょう}",
+    "distractors": [
+      "人",
+      "宣伝",
+      "出発"
+    ],
+    "translation": "절이나 교회는 종교 건물입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1231",
+    "sentence": "毎日たくさんのメールを＿＿＿しています。",
+    "sentenceRuby": "{毎日|まいにち}たくさんのメールを＿＿＿しています。",
+    "blank": "処理",
+    "blankRuby": "{処理|しょり}",
+    "distractors": [
+      "否定",
+      "演奏",
+      "製造"
+    ],
+    "translation": "매일 많은 메일을 처리하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1232",
+    "sentence": "「明日までにお願いします。」「＿＿＿しました。」",
+    "sentenceRuby": "「{明日|あした}までにお{願|ねが}いします。」「＿＿＿しました。」",
+    "blank": "承知",
+    "blankRuby": "{承知|しょうち}",
+    "distractors": [
+      "否定",
+      "拡大",
+      "省略"
+    ],
+    "translation": "\"내일까지 부탁합니다.\" \"알겠습니다.\"",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1233",
+    "sentence": "彼はうそをつかない＿＿＿な人です。",
+    "sentenceRuby": "{彼|かれ}はうそをつかない＿＿＿な{人|ひと}です。",
+    "blank": "誠実",
+    "blankRuby": "{誠実|せいじつ}",
+    "distractors": [
+      "乱暴",
+      "貴重",
+      "気の毒"
+    ],
+    "translation": "그는 거짓말을 하지 않는 성실한 사람입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1234",
+    "sentence": "生活習慣を＿＿＿しましょう。",
+    "sentenceRuby": "{生活|せいかつ}{習慣|しゅうかん}を＿＿＿しましょう。",
+    "blank": "改善",
+    "blankRuby": "{改善|かいぜん}",
+    "distractors": [
+      "演奏",
+      "製造",
+      "指揮"
+    ],
+    "translation": "생활 습관을 개선합시다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1235",
+    "sentence": "コンサートでピアノを＿＿＿しました。",
+    "sentenceRuby": "コンサートでピアノを＿＿＿しました。",
+    "blank": "演奏",
+    "blankRuby": "{演奏|えんそう}",
+    "distractors": [
+      "処理",
+      "否定",
+      "省略"
+    ],
+    "translation": "콘서트에서 피아노를 연주했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1236",
+    "sentence": "駅前に＿＿＿ビルが建ちました。",
+    "sentenceRuby": "{駅前|えきまえ}に＿＿＿ビルが{建|た}ちました。",
+    "blank": "高層",
+    "blankRuby": "{高層|こうそう}",
+    "distractors": [
+      "お願い",
+      "洋服",
+      "恩"
+    ],
+    "translation": "역 앞에 고층 빌딩이 세워졌습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1237",
+    "sentence": "この本の＿＿＿に会ったことがあります。",
+    "sentenceRuby": "この{本|ほん}の＿＿＿に{会|あ}ったことがあります。",
+    "blank": "著者",
+    "blankRuby": "{著者|ちょしゃ}",
+    "distractors": [
+      "冷房",
+      "先週",
+      "翌日"
+    ],
+    "translation": "이 책의 저자를 만난 적이 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1238",
+    "sentence": "＿＿＿で働いている友だちがいます。",
+    "sentenceRuby": "＿＿＿で{働|はたら}いている{友|とも}だちがいます。",
+    "blank": "県庁",
+    "blankRuby": "{県庁|けんちょう}",
+    "distractors": [
+      "午後",
+      "手前",
+      "予想"
+    ],
+    "translation": "도청에서 일하는 친구가 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1239",
+    "sentence": "選挙で、ある＿＿＿に投票しました。",
+    "sentenceRuby": "{選挙|せんきょ}で、ある＿＿＿に{投票|とうひょう}しました。",
+    "blank": "政党",
+    "blankRuby": "{政党|せいとう}",
+    "distractors": [
+      "肺",
+      "巣",
+      "恩"
+    ],
+    "translation": "선거에서 어떤 정당에 투표했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1240",
+    "sentence": "その案は、もう少し＿＿＿させてください。",
+    "sentenceRuby": "その{案|あん}は、もう{少|すこ}し＿＿＿させてください。",
+    "blank": "検討",
+    "blankRuby": "{検討|けんとう}",
+    "distractors": [
+      "演奏",
+      "製造",
+      "指揮"
+    ],
+    "translation": "그 안은 조금 더 검토하게 해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1241",
+    "sentence": "たばこは＿＿＿に悪いです。",
+    "sentenceRuby": "たばこは＿＿＿に{悪|わる}いです。",
+    "blank": "肺",
+    "blankRuby": "{肺|はい}",
+    "distractors": [
+      "巣",
+      "夜",
+      "絹"
+    ],
+    "translation": "담배는 폐에 나쁩니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1242",
+    "sentence": "彼はうわさを＿＿＿しました。",
+    "sentenceRuby": "{彼|かれ}はうわさを＿＿＿しました。",
+    "blank": "否定",
+    "blankRuby": "{否定|ひてい}",
+    "distractors": [
+      "演奏",
+      "製造",
+      "指揮"
+    ],
+    "translation": "그는 소문을 부정했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1243",
+    "sentence": "新しいルールは多くの人に＿＿＿されました。",
+    "sentenceRuby": "{新|あたら}しいルールは{多|おお}くの{人|ひと}に＿＿＿されました。",
+    "blank": "批判",
+    "blankRuby": "{批判|ひはん}",
+    "distractors": [
+      "演奏",
+      "製造",
+      "指揮"
+    ],
+    "translation": "새 규칙은 많은 사람에게 비판받았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1244",
+    "sentence": "母はいつも明るくて＿＿＿です。",
+    "sentenceRuby": "{母|はは}はいつも{明|あか}るくて＿＿＿です。",
+    "blank": "朗らか",
+    "blankRuby": "{朗|ほが}らか",
+    "distractors": [
+      "貴重",
+      "気の毒",
+      "高級"
+    ],
+    "translation": "어머니는 늘 밝고 명랑합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1245",
+    "sentence": "国の借金は＿＿＿円以上です。",
+    "sentenceRuby": "{国|くに}の{借金|しゃっきん}は＿＿＿{円|えん}{以上|いじょう}です。",
+    "blank": "一兆",
+    "blankRuby": "{一兆|いっちょう}",
+    "distractors": [
+      "権利",
+      "説明",
+      "象"
+    ],
+    "translation": "나라 빚은 1조 엔 이상입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1246",
+    "sentence": "＿＿＿が国を守っています。",
+    "sentenceRuby": "＿＿＿が{国|くに}を{守|まも}っています。",
+    "blank": "兵隊",
+    "blankRuby": "{兵隊|へいたい}",
+    "distractors": [
+      "谷",
+      "駅員",
+      "昔"
+    ],
+    "translation": "군인들이 나라를 지키고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1247",
+    "sentence": "この薬は＿＿＿が少ないです。",
+    "sentenceRuby": "この{薬|くすり}は＿＿＿が{少|すく}ないです。",
+    "blank": "副作用",
+    "blankRuby": "{副作用|ふくさよう}",
+    "distractors": [
+      "旧正月",
+      "銅メダル",
+      "世界遺産"
+    ],
+    "translation": "이 약은 부작용이 적습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1248",
+    "sentence": "部長に仕事の結果を＿＿＿しました。",
+    "sentenceRuby": "{部長|ぶちょう}に{仕事|しごと}の{結果|けっか}を＿＿＿しました。",
+    "blank": "報告",
+    "blankRuby": "{報告|ほうこく}",
+    "distractors": [
+      "演奏",
+      "製造",
+      "指揮"
+    ],
+    "translation": "부장님께 일의 결과를 보고했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1249",
+    "sentence": "木の上に鳥の＿＿＿があります。",
+    "sentenceRuby": "{木|き}の{上|うえ}に{鳥|とり}の＿＿＿があります。",
+    "blank": "巣",
+    "blankRuby": "{巣|す}",
+    "distractors": [
+      "受付",
+      "掃除",
+      "絹"
+    ],
+    "translation": "나무 위에 새 둥지가 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1250",
+    "sentence": "＿＿＿は新しい政策を発表しました。",
+    "sentenceRuby": "＿＿＿は{新|あたら}しい{政策|せいさく}を{発表|はっぴょう}しました。",
+    "blank": "政府",
+    "blankRuby": "{政府|せいふ}",
+    "distractors": [
+      "妹",
+      "基本",
+      "屋根"
+    ],
+    "translation": "정부는 새 정책을 발표했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1251",
+    "sentence": "この円の＿＿＿は十センチです。",
+    "sentenceRuby": "この{円|えん}の＿＿＿は{十|じゅっ}センチです。",
+    "blank": "直径",
+    "blankRuby": "{直径|ちょっけい}",
+    "distractors": [
+      "受付",
+      "韓国",
+      "鹿"
+    ],
+    "translation": "이 원의 지름은 10센티미터입니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s1252",
+    "sentence": "＿＿＿県はお米がおいしいです。",
+    "sentenceRuby": "＿＿＿{県|けん}はお{米|こめ}がおいしいです。",
+    "blank": "新潟",
+    "blankRuby": "{新潟|にいがた}",
+    "distractors": [
+      "予想",
+      "他",
+      "返事"
+    ],
+    "translation": "니가타현은 쌀이 맛있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1253",
+    "sentence": "＿＿＿は九州にあります。",
+    "sentenceRuby": "＿＿＿は{九州|きゅうしゅう}にあります。",
+    "blank": "長崎",
+    "blankRuby": "{長崎|ながさき}",
+    "distractors": [
+      "教会",
+      "緊張",
+      "お風呂"
+    ],
+    "translation": "나가사키는 규슈에 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1254",
+    "sentence": "＿＿＿には古いお寺がたくさんあります。",
+    "sentenceRuby": "＿＿＿には{古|ふる}いお{寺|てら}がたくさんあります。",
+    "blank": "奈良",
+    "blankRuby": "{奈良|なら}",
+    "distractors": [
+      "バス停",
+      "期待",
+      "声"
+    ],
+    "translation": "나라에는 오래된 절이 많이 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1255",
+    "sentence": "＿＿＿県には大きな湖があります。",
+    "sentenceRuby": "＿＿＿{県|けん}には{大|おお}きな{湖|みずうみ}があります。",
+    "blank": "滋賀",
+    "blankRuby": "{滋賀|しが}",
+    "distractors": [
+      "快適",
+      "秋",
+      "母"
+    ],
+    "translation": "시가현에는 큰 호수가 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1256",
+    "sentence": "九州の＿＿＿県へ旅行しました。",
+    "sentenceRuby": "{九州|きゅうしゅう}の＿＿＿{県|けん}へ{旅行|りょこう}しました。",
+    "blank": "佐賀",
+    "blankRuby": "{佐賀|さが}",
+    "distractors": [
+      "高校生",
+      "誕生日",
+      "大雨"
+    ],
+    "translation": "규슈의 사가현으로 여행했습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s1257",
+    "sentence": "＿＿＿県はみかんで有名です。",
+    "sentenceRuby": "＿＿＿{県|けん}はみかんで{有名|ゆうめい}です。",
+    "blank": "愛媛",
+    "blankRuby": "{愛媛|えひめ}",
+    "distractors": [
+      "小学生",
+      "結果",
+      "先輩"
+    ],
+    "translation": "에히메현은 귤로 유명합니다.",
+    "jlptLevel": 4
+  }
+]

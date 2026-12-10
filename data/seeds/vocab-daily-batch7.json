@@ -1,0 +1,33 @@
+[
+  {
+    "id": "後",
+    "word": "後",
+    "reading": "あと",
+    "meanings": [
+      "after; later"
+    ],
+    "koreanMeanings": [
+      "뒤",
+      "나중"
+    ],
+    "ruby": "{後|あと}",
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "場合",
+    "word": "場合",
+    "reading": "ばあい",
+    "meanings": [
+      "case; situation"
+    ],
+    "koreanMeanings": [
+      "경우"
+    ],
+    "ruby": "{場合|ばあい}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

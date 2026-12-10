@@ -53,32 +53,47 @@ export function inflectionsOf(c: VocabCard): Inflection[] {
   return out;
 }
 
-const cache = new WeakMap<readonly VocabCard[], Map<string, { card: VocabCard; label: string }>>();
+type Inflected = { card: VocabCard; label: string };
+const cache = new WeakMap<readonly VocabCard[], { one: Map<string, Inflected>; many: Map<string, Inflected[]> }>();
 
-/**
- * 활용된 꼴 → 원형 단어. 원형 그대로이거나, 모르는 꼴이거나, 여러 단어에서 나오는
- * 꼴(行った: 行く/行う)이면 null.
- */
-export function dictionaryFormOf(
-  surface: string,
-  vocab: readonly VocabCard[],
-): { card: VocabCard; label: string } | null {
-  let map = cache.get(vocab);
-  if (!map) {
-    map = new Map();
-    const ambiguous = new Set<string>();
+function indexFor(vocab: readonly VocabCard[]) {
+  let idx = cache.get(vocab);
+  if (!idx) {
+    const all = new Map<string, Inflected[]>();
     for (const c of vocab)
       for (const inf of inflectionsOf(c)) {
         // 명령형은 드물고 다른 말의 어간과 겹친다(入れ: 入る의 명령형? 入れる의 어간?)
         if (inf.label === FORM_LABELS_KO.imperative) continue;
-        const prev = map.get(inf.surface);
-        if (prev && prev.card.id !== c.id) ambiguous.add(inf.surface);
-        else if (!prev) map.set(inf.surface, { card: c, label: inf.label });
+        const list = all.get(inf.surface);
+        if (!list) all.set(inf.surface, [{ card: c, label: inf.label }]);
+        else if (!list.some((x) => x.card.id === c.id)) list.push({ card: c, label: inf.label });
       }
-    // 두 단어에서 같은 꼴이 나오면(行った: 行く/行う) 틀린 원형을 보여 주느니 안 보여 준다
-    for (const a of ambiguous) map.delete(a);
-    cache.set(vocab, map);
+    // 그 자체가 사전형 단어인 꼴은 활용형으로 보지 않는다 (開ける ≠ 開く의 가능형, 見せる ≠ 見る의 사역형 축약)
+    for (const c of vocab) {
+      all.delete(c.word);
+      all.delete(c.reading);
+    }
+    const one = new Map<string, Inflected>();
+    const many = new Map<string, Inflected[]>();
+    for (const [surface, list] of all) {
+      if (list.length === 1) one.set(surface, list[0]);
+      else many.set(surface, list);
+    }
+    idx = { one, many };
+    cache.set(vocab, idx);
   }
-  const hit = map.get(surface);
-  return hit && hit.card.word !== surface && hit.card.reading !== surface ? hit : null;
+  return idx;
+}
+
+/**
+ * 활용된 꼴 → 원형 단어. 원형 그대로이거나, 모르는 꼴이거나, 여러 단어에서 나오는
+ * 꼴(行った: 行く/行う)이면 null — 틀린 원형을 보여 주느니 안 보여 준다.
+ */
+export function dictionaryFormOf(surface: string, vocab: readonly VocabCard[]): Inflected | null {
+  return indexFor(vocab).one.get(surface) ?? null;
+}
+
+/** 여러 단어에서 나오는 꼴의 후보들 (通って → 通う·通る). 하나뿐이거나 모르면 []. */
+export function ambiguousFormsOf(surface: string, vocab: readonly VocabCard[]): Inflected[] {
+  return indexFor(vocab).many.get(surface) ?? [];
 }

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "sv35",
+    "sentence": "本を元の場所に＿＿＿ください。",
+    "sentenceRuby": "{本|ほん}を{元|もと}の{場所|ばしょ}に＿＿＿ください。",
+    "blank": "戻して",
+    "blankRuby": "{戻|もど}して",
+    "distractors": [
+      "戻って",
+      "直って",
+      "残って"
+    ],
+    "translation": "책을 원래 자리에 돌려놓아 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv36",
+    "sentence": "五時までに会社に＿＿＿。",
+    "sentenceRuby": "{五時|ごじ}までに{会社|かいしゃ}に＿＿＿。",
+    "blank": "戻ります",
+    "blankRuby": "{戻|もど}ります",
+    "distractors": [
+      "戻します",
+      "直します",
+      "残します"
+    ],
+    "translation": "5시까지 회사로 돌아갑니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv37",
+    "sentence": "壊れた時計を自分で＿＿＿。",
+    "sentenceRuby": "{壊|こわ}れた{時計|とけい}を{自分|じぶん}で＿＿＿。",
+    "blank": "直した",
+    "blankRuby": "{直|なお}した",
+    "distractors": [
+      "直った",
+      "戻った",
+      "残った"
+    ],
+    "translation": "고장 난 시계를 직접 고쳤다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv38",
+    "sentence": "薬を飲んだら、風邪がすぐ＿＿＿。",
+    "sentenceRuby": "{薬|くすり}を{飲|の}んだら、{風邪|かぜ}がすぐ＿＿＿。",
+    "blank": "治った",
+    "blankRuby": "{治|なお}った",
+    "distractors": [
+      "直した",
+      "戻した",
+      "残した"
+    ],
+    "translation": "약을 먹었더니 감기가 금방 나았다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv39",
+    "sentence": "ちょっと机を＿＿＿もいいですか。",
+    "sentenceRuby": "ちょっと{机|つくえ}を＿＿＿もいいですか。",
+    "blank": "動かして",
+    "blankRuby": "{動|うご}かして",
+    "distractors": [
+      "動いて",
+      "回って",
+      "通って"
+    ],
+    "translation": "잠깐 책상을 옮겨도 될까요?",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv40",
+    "sentence": "寒くて指が＿＿＿。",
+    "sentenceRuby": "{寒|さむ}くて{指|ゆび}が＿＿＿。",
+    "blank": "動かない",
+    "blankRuby": "{動|うご}かない",
+    "distractors": [
+      "動かさない",
+      "回さない",
+      "通さない"
+    ],
+    "translation": "추워서 손가락이 안 움직인다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv41",
+    "sentence": "雨で靴が＿＿＿しまった。",
+    "sentenceRuby": "{雨|あめ}で{靴|くつ}が＿＿＿しまった。",
+    "blank": "汚れて",
+    "blankRuby": "{汚|よご}れて",
+    "distractors": [
+      "汚して",
+      "割って",
+      "倒して"
+    ],
+    "translation": "비 때문에 신발이 더러워져 버렸다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv42",
+    "sentence": "子どもが服を＿＿＿。",
+    "sentenceRuby": "{子|こ}どもが{服|ふく}を＿＿＿。",
+    "blank": "汚した",
+    "blankRuby": "{汚|よご}した",
+    "distractors": [
+      "汚れた",
+      "割れた",
+      "倒れた"
+    ],
+    "translation": "아이가 옷을 더럽혔다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv43",
+    "sentence": "駅まで車に＿＿＿あげるよ。",
+    "sentenceRuby": "{駅|えき}まで{車|くるま}に＿＿＿あげるよ。",
+    "blank": "乗せて",
+    "blankRuby": "{乗|の}せて",
+    "distractors": [
+      "乗って",
+      "通って",
+      "戻って"
+    ],
+    "translation": "역까지 차로 태워 줄게.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv44",
+    "sentence": "お風呂に入って、体が＿＿＿。",
+    "sentenceRuby": "お{風呂|ふろ}に{入|はい}って、{体|からだ}が＿＿＿。",
+    "blank": "温まった",
+    "blankRuby": "{温|あたた}まった",
+    "distractors": [
+      "温めた",
+      "冷やした",
+      "冷ました"
+    ],
+    "translation": "목욕을 해서 몸이 따뜻해졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv45",
+    "sentence": "電子レンジでご飯を＿＿＿。",
+    "sentenceRuby": "{電子|でんし}レンジでご{飯|はん}を＿＿＿。",
+    "blank": "温める",
+    "blankRuby": "{温|あたた}める",
+    "distractors": [
+      "温まる",
+      "冷める",
+      "冷える"
+    ],
+    "translation": "전자레인지로 밥을 데운다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv46",
+    "sentence": "転んで足の骨が＿＿＿。",
+    "sentenceRuby": "{転|ころ}んで{足|あし}の{骨|ほね}が＿＿＿。",
+    "blank": "折れた",
+    "blankRuby": "{折|お}れた",
+    "distractors": [
+      "折った",
+      "割った",
+      "倒した"
+    ],
+    "translation": "넘어져서 다리뼈가 부러졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv47",
+    "sentence": "紙を半分に＿＿＿ください。",
+    "sentenceRuby": "{紙|かみ}を{半分|はんぶん}に＿＿＿ください。",
+    "blank": "折って",
+    "blankRuby": "{折|お}って",
+    "distractors": [
+      "折れて",
+      "割れて",
+      "倒れて"
+    ],
+    "translation": "종이를 반으로 접어 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv48",
+    "sentence": "携帯の電池が＿＿＿しまった。",
+    "sentenceRuby": "{携帯|けいたい}の{電池|でんち}が＿＿＿しまった。",
+    "blank": "切れて",
+    "blankRuby": "{切|き}れて",
+    "distractors": [
+      "切って",
+      "割って",
+      "折って"
+    ],
+    "translation": "휴대폰 배터리가 다 떨어져 버렸다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv49",
+    "sentence": "ハンドルを右に＿＿＿ください。",
+    "sentenceRuby": "ハンドルを{右|みぎ}に＿＿＿ください。",
+    "blank": "回して",
+    "blankRuby": "{回|まわ}して",
+    "distractors": [
+      "回って",
+      "曲がって",
+      "通って"
+    ],
+    "translation": "핸들을 오른쪽으로 돌려 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv50",
+    "sentence": "卵と砂糖をよく＿＿＿。",
+    "sentenceRuby": "{卵|たまご}と{砂糖|さとう}をよく＿＿＿。",
+    "blank": "混ぜます",
+    "blankRuby": "{混|ま}ぜます",
+    "distractors": [
+      "混ざります",
+      "流れます",
+      "冷えます"
+    ],
+    "translation": "달걀과 설탕을 잘 섞습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv51",
+    "sentence": "子どもがドアの後ろに＿＿＿います。",
+    "sentenceRuby": "{子|こ}どもがドアの{後|うし}ろに＿＿＿います。",
+    "blank": "隠れて",
+    "blankRuby": "{隠|かく}れて",
+    "distractors": [
+      "隠して",
+      "外して",
+      "当てて"
+    ],
+    "translation": "아이가 문 뒤에 숨어 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv52",
+    "sentence": "母にテストの点を＿＿＿。",
+    "sentenceRuby": "{母|はは}にテストの{点|てん}を＿＿＿。",
+    "blank": "隠した",
+    "blankRuby": "{隠|かく}した",
+    "distractors": [
+      "隠れた",
+      "外れた",
+      "当たった"
+    ],
+    "translation": "엄마에게 시험 점수를 숨겼다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv53",
+    "sentence": "シャツのボタンが＿＿＿いますよ。",
+    "sentenceRuby": "シャツのボタンが＿＿＿いますよ。",
+    "blank": "外れて",
+    "blankRuby": "{外|はず}れて",
+    "distractors": [
+      "外して",
+      "隠して",
+      "当てて"
+    ],
+    "translation": "셔츠 단추가 풀려 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv54",
+    "sentence": "部屋に入ったら、帽子を＿＿＿ください。",
+    "sentenceRuby": "{部屋|へや}に{入|はい}ったら、{帽子|ぼうし}を＿＿＿ください。",
+    "blank": "外して",
+    "blankRuby": "{外|はず}して",
+    "distractors": [
+      "外れて",
+      "隠れて",
+      "当たって"
+    ],
+    "translation": "방에 들어가면 모자를 벗어 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv55",
+    "sentence": "宝くじが＿＿＿！",
+    "sentenceRuby": "{宝|たから}くじが＿＿＿！",
+    "blank": "当たった",
+    "blankRuby": "{当|あ}たった",
+    "distractors": [
+      "当てた",
+      "外した",
+      "隠した"
+    ],
+    "translation": "복권에 당첨됐다!",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv56",
+    "sentence": "答えを＿＿＿みてください。",
+    "sentenceRuby": "{答|こた}えを＿＿＿みてください。",
+    "blank": "当てて",
+    "blankRuby": "{当|あ}てて",
+    "distractors": [
+      "当たって",
+      "外れて",
+      "隠れて"
+    ],
+    "translation": "답을 맞혀 보세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv57",
+    "sentence": "庭でトマトを＿＿＿います。",
+    "sentenceRuby": "{庭|にわ}でトマトを＿＿＿います。",
+    "blank": "育てて",
+    "blankRuby": "{育|そだ}てて",
+    "distractors": [
+      "育って",
+      "残って",
+      "焼けて"
+    ],
+    "translation": "마당에서 토마토를 키우고 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv58",
+    "sentence": "この子は東京で生まれて、大阪で＿＿＿。",
+    "sentenceRuby": "この{子|こ}は{東京|とうきょう}で{生|う}まれて、{大阪|おおさか}で＿＿＿。",
+    "blank": "育った",
+    "blankRuby": "{育|そだ}った",
+    "distractors": [
+      "育てた",
+      "残した",
+      "焼いた"
+    ],
+    "translation": "이 아이는 도쿄에서 태어나 오사카에서 자랐다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv59",
+    "sentence": "パンが上手に＿＿＿。",
+    "sentenceRuby": "パンが{上手|じょうず}に＿＿＿。",
+    "blank": "焼けた",
+    "blankRuby": "{焼|や}けた",
+    "distractors": [
+      "焼いた",
+      "育てた",
+      "沸かした"
+    ],
+    "translation": "빵이 잘 구워졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv60",
+    "sentence": "料理が多すぎて、少し＿＿＿しまった。",
+    "sentenceRuby": "{料理|りょうり}が{多|おお}すぎて、{少|すこ}し＿＿＿しまった。",
+    "blank": "残して",
+    "blankRuby": "{残|のこ}して",
+    "distractors": [
+      "残って",
+      "戻って",
+      "続いて"
+    ],
+    "translation": "요리가 너무 많아서 조금 남겨 버렸다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv61",
+    "sentence": "旅行の日にちがやっと＿＿＿。",
+    "sentenceRuby": "{旅行|りょこう}の{日|ひ}にちがやっと＿＿＿。",
+    "blank": "決まった",
+    "blankRuby": "{決|き}まった",
+    "distractors": [
+      "決めた",
+      "変えた",
+      "始めた"
+    ],
+    "translation": "여행 날짜가 드디어 정해졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "sv62",
+    "sentence": "車が家の前を＿＿＿。",
+    "sentenceRuby": "{車|くるま}が{家|いえ}の{前|まえ}を＿＿＿。",
+    "blank": "通った",
+    "blankRuby": "{通|とお}った",
+    "distractors": [
+      "通した",
+      "回した",
+      "動かした"
+    ],
+    "translation": "차가 집 앞을 지나갔다.",
+    "jlptLevel": 4
+  }
+]

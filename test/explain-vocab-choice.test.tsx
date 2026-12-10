@@ -25,4 +25,18 @@ describe("explainVocabChoice", () => {
   it("recognition: a Korean meaning maps to its word", () => {
     expect(text(explainVocabChoice(vocab, vocab[0], "recognition", "입다"))).toContain("着る");
   });
+
+  it("marks a pick that is the card's transitive/intransitive partner", () => {
+    const verbs = [
+      { ...v("tomaru", "止まる", "とまる", "멈추다", "{止|と}まる"), verbGroup: "godan" },
+      { ...v("tomeru", "止める", "とめる", "세우다", "{止|と}める"), verbGroup: "ichidan" },
+    ] as VocabCard[];
+    expect(text(explainVocabChoice(verbs, verbs[0], "recall", "{止|と}める"))).toBe("止めるとめる → 세우다 · 짝 동사 〜を");
+    expect(text(explainVocabChoice(verbs, verbs[0], "recognition", "세우다"))).toContain("짝 동사");
+  });
+
+  it("marks a recall pick that only shares the card's sound (着る ↔ 切る)", () => {
+    expect(text(explainVocabChoice(vocab, vocab[2], "recall", "{着|き}る"))).toBe("着るきる → 입다 · 같은 소리");
+    expect(text(explainVocabChoice(vocab, vocab[2], "recall", "{見|み}る"))).not.toContain("같은 소리");
+  });
 });

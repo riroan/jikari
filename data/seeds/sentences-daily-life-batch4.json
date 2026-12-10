@@ -1,0 +1,226 @@
+[
+ {
+  "id": "sg01",
+  "sentence": "駅で友達を＿＿＿。",
+  "sentenceRuby": "{駅|えき}で{友達|ともだち}を＿＿＿。",
+  "blank": "迎えた",
+  "blankRuby": "{迎|むか}えた",
+  "distractors": [
+   "晴れた",
+   "咲いた",
+   "泳いだ"
+  ],
+  "translation": "역에서 친구를 맞이했다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg02",
+  "sentence": "子どものころ、パイロットに＿＿＿いた。",
+  "sentenceRuby": "{子|こ}どものころ、パイロットに＿＿＿いた。",
+  "blank": "憧れて",
+  "blankRuby": "{憧|あこが}れて",
+  "distractors": [
+   "座って",
+   "曲がって",
+   "洗って"
+  ],
+  "translation": "어릴 때 파일럿을 동경했다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg03",
+  "sentence": "試合に負けて、とても＿＿＿。",
+  "sentenceRuby": "{試合|しあい}に{負|ま}けて、とても＿＿＿。",
+  "blank": "悔しい",
+  "blankRuby": "{悔|くや}しい",
+  "distractors": [
+   "明るい",
+   "丸い",
+   "古い"
+  ],
+  "translation": "시합에 져서 너무 분하다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg04",
+  "sentence": "寝坊して、＿＿＿家を出た。",
+  "sentenceRuby": "{寝坊|ねぼう}して、＿＿＿{家|いえ}を{出|で}た。",
+  "blank": "慌てて",
+  "blankRuby": "{慌|あわ}てて",
+  "distractors": [
+   "折って",
+   "似て",
+   "登って"
+  ],
+  "translation": "늦잠을 자서 허둥지둥 집을 나섰다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg05",
+  "sentence": "雪の日は＿＿＿に運転してください。",
+  "sentenceRuby": "{雪|ゆき}の{日|ひ}は＿＿＿に{運転|うんてん}してください。",
+  "blank": "慎重",
+  "blankRuby": "{慎重|しんちょう}",
+  "distractors": [
+   "有名",
+   "便利",
+   "必要"
+  ],
+  "translation": "눈 오는 날은 신중하게 운전해 주세요.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg06",
+  "sentence": "温泉にゆっくり＿＿＿。",
+  "sentenceRuby": "{温泉|おんせん}にゆっくり＿＿＿。",
+  "blank": "浸かった",
+  "blankRuby": "{浸|つ}かった",
+  "distractors": [
+   "勝った",
+   "飛んだ",
+   "光った"
+  ],
+  "translation": "온천에 느긋하게 몸을 담갔다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg07",
+  "sentence": "この仕事に＿＿＿を持っている。",
+  "sentenceRuby": "この{仕事|しごと}に＿＿＿を{持|も}っている。",
+  "blank": "誇り",
+  "blankRuby": "{誇|ほこ}り",
+  "distractors": [
+   "雲",
+   "島",
+   "机"
+  ],
+  "translation": "이 일에 자부심을 가지고 있다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg08",
+  "sentence": "歯が痛いので、歯医者で＿＿＿を受けた。",
+  "sentenceRuby": "{歯|は}が{痛|いた}いので、{歯医者|はいしゃ}で＿＿＿を{受|う}けた。",
+  "blank": "治療",
+  "blankRuby": "{治療|ちりょう}",
+  "distractors": [
+   "約束",
+   "返事",
+   "旅行"
+  ],
+  "translation": "이가 아파서 치과에서 치료를 받았다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg09",
+  "sentence": "病院の待合室は＿＿＿でいっぱいだった。",
+  "sentenceRuby": "{病院|びょういん}の{待合室|まちあいしつ}は＿＿＿でいっぱいだった。",
+  "blank": "患者",
+  "blankRuby": "{患者|かんじゃ}",
+  "distractors": [
+   "切手",
+   "料理",
+   "野菜"
+  ],
+  "translation": "병원 대기실은 환자로 가득했다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg10",
+  "sentence": "レポートの＿＿＿は明日の五時だ。",
+  "sentenceRuby": "レポートの＿＿＿は{明日|あした}の{五時|ごじ}だ。",
+  "blank": "締め切り",
+  "blankRuby": "{締|し}め{切|き}り",
+  "distractors": [
+   "誕生日",
+   "お土産",
+   "景色"
+  ],
+  "translation": "리포트 마감은 내일 5시다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg11",
+  "sentence": "試験の前の日に＿＿＿して勉強した。",
+  "sentenceRuby": "{試験|しけん}の{前|まえ}の{日|ひ}に＿＿＿して{勉強|べんきょう}した。",
+  "blank": "徹夜",
+  "blankRuby": "{徹夜|てつや}",
+  "distractors": [
+   "天気",
+   "昼ご飯",
+   "台所"
+  ],
+  "translation": "시험 전날 밤을 새워 공부했다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg12",
+  "sentence": "健康のために、＿＿＿をしっかりとる。",
+  "sentenceRuby": "{健康|けんこう}のために、＿＿＿をしっかりとる。",
+  "blank": "睡眠",
+  "blankRuby": "{睡眠|すいみん}",
+  "distractors": [
+   "電話",
+   "地図",
+   "窓"
+  ],
+  "translation": "건강을 위해 수면을 충분히 취한다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg13",
+  "sentence": "＿＿＿して会社に遅れた。",
+  "sentenceRuby": "＿＿＿して{会社|かいしゃ}に{遅|おく}れた。",
+  "blank": "朝寝坊",
+  "blankRuby": "{朝寝坊|あさねぼう}",
+  "distractors": [
+   "結婚",
+   "留学",
+   "卒業"
+  ],
+  "translation": "늦잠을 자서 회사에 늦었다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg14",
+  "sentence": "床に布団を＿＿＿。",
+  "sentenceRuby": "{床|ゆか}に{布団|ふとん}を＿＿＿。",
+  "blank": "敷く",
+  "blankRuby": "{敷|し}く",
+  "distractors": [
+   "降る",
+   "知る",
+   "乗る"
+  ],
+  "translation": "바닥에 이불을 깐다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg15",
+  "sentence": "夏休みに＿＿＿で泳いだ。",
+  "sentenceRuby": "{夏休|なつやす}みに＿＿＿で{泳|およ}いだ。",
+  "blank": "浜",
+  "blankRuby": "{浜|はま}",
+  "distractors": [
+   "教室",
+   "部屋",
+   "銀行"
+  ],
+  "translation": "여름방학에 바닷가에서 헤엄쳤다.",
+  "jlptLevel": 3
+ },
+ {
+  "id": "sg16",
+  "sentence": "友達の成功を＿＿＿。",
+  "sentenceRuby": "{友達|ともだち}の{成功|せいこう}を＿＿＿。",
+  "blank": "羨んだ",
+  "blankRuby": "{羨|うらや}んだ",
+  "distractors": [
+   "数えた",
+   "消した",
+   "磨いた"
+  ],
+  "translation": "친구의 성공을 부러워했다.",
+  "jlptLevel": 3
+ }
+]

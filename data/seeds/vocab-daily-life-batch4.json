@@ -1,0 +1,306 @@
+[
+  {
+    "id": "迎える",
+    "word": "迎える",
+    "reading": "むかえる",
+    "meanings": [
+      "welcome, meet"
+    ],
+    "koreanMeanings": [
+      "맞이하다",
+      "마중하다"
+    ],
+    "ruby": "{迎|むか}える",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "憧れる",
+    "word": "憧れる",
+    "reading": "あこがれる",
+    "meanings": [
+      "yearn for, admire"
+    ],
+    "koreanMeanings": [
+      "동경하다"
+    ],
+    "ruby": "{憧|あこが}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "憎い",
+    "word": "憎い",
+    "reading": "にくい",
+    "meanings": [
+      "hateful"
+    ],
+    "koreanMeanings": [
+      "밉다"
+    ],
+    "ruby": "{憎|にく}い",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "羨む",
+    "word": "羨む",
+    "reading": "うらやむ",
+    "meanings": [
+      "envy"
+    ],
+    "koreanMeanings": [
+      "부러워하다"
+    ],
+    "ruby": "{羨|うらや}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "悔しい",
+    "word": "悔しい",
+    "reading": "くやしい",
+    "meanings": [
+      "frustrating, vexing"
+    ],
+    "koreanMeanings": [
+      "분하다"
+    ],
+    "ruby": "{悔|くや}しい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "慌てる",
+    "word": "慌てる",
+    "reading": "あわてる",
+    "meanings": [
+      "be flustered"
+    ],
+    "koreanMeanings": [
+      "허둥대다"
+    ],
+    "ruby": "{慌|あわ}てる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "慎重",
+    "word": "慎重",
+    "reading": "しんちょう",
+    "meanings": [
+      "careful, cautious"
+    ],
+    "koreanMeanings": [
+      "신중하다"
+    ],
+    "ruby": "{慎重|しんちょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "浸かる",
+    "word": "浸かる",
+    "reading": "つかる",
+    "meanings": [
+      "soak (in a bath)"
+    ],
+    "koreanMeanings": [
+      "몸을 담그다"
+    ],
+    "ruby": "{浸|つ}かる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "誇り",
+    "word": "誇り",
+    "reading": "ほこり",
+    "meanings": [
+      "pride"
+    ],
+    "koreanMeanings": [
+      "긍지",
+      "자부심"
+    ],
+    "ruby": "{誇|ほこ}り",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "癒す",
+    "word": "癒す",
+    "reading": "いやす",
+    "meanings": [
+      "heal, soothe"
+    ],
+    "koreanMeanings": [
+      "치유하다",
+      "달래다"
+    ],
+    "ruby": "{癒|いや}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "治療",
+    "word": "治療",
+    "reading": "ちりょう",
+    "meanings": [
+      "medical treatment"
+    ],
+    "koreanMeanings": [
+      "치료"
+    ],
+    "ruby": "{治療|ちりょう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "診察",
+    "word": "診察",
+    "reading": "しんさつ",
+    "meanings": [
+      "medical examination"
+    ],
+    "koreanMeanings": [
+      "진찰"
+    ],
+    "ruby": "{診察|しんさつ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "患者",
+    "word": "患者",
+    "reading": "かんじゃ",
+    "meanings": [
+      "patient"
+    ],
+    "koreanMeanings": [
+      "환자"
+    ],
+    "ruby": "{患者|かんじゃ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "締め切り",
+    "word": "締め切り",
+    "reading": "しめきり",
+    "meanings": [
+      "deadline"
+    ],
+    "koreanMeanings": [
+      "마감"
+    ],
+    "ruby": "{締|し}め{切|き}り",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "徹夜",
+    "word": "徹夜",
+    "reading": "てつや",
+    "meanings": [
+      "staying up all night"
+    ],
+    "koreanMeanings": [
+      "밤샘"
+    ],
+    "ruby": "{徹夜|てつや}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "睡眠",
+    "word": "睡眠",
+    "reading": "すいみん",
+    "meanings": [
+      "sleep"
+    ],
+    "koreanMeanings": [
+      "수면"
+    ],
+    "ruby": "{睡眠|すいみん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "朝寝坊",
+    "word": "朝寝坊",
+    "reading": "あさねぼう",
+    "meanings": [
+      "oversleeping"
+    ],
+    "koreanMeanings": [
+      "늦잠"
+    ],
+    "ruby": "{朝寝坊|あさねぼう}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "敷く",
+    "word": "敷く",
+    "reading": "しく",
+    "meanings": [
+      "spread, lay out"
+    ],
+    "koreanMeanings": [
+      "깔다"
+    ],
+    "ruby": "{敷|し}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "鬼",
+    "word": "鬼",
+    "reading": "おに",
+    "meanings": [
+      "demon, ogre"
+    ],
+    "koreanMeanings": [
+      "도깨비"
+    ],
+    "ruby": "{鬼|おに}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "浜",
+    "word": "浜",
+    "reading": "はま",
+    "meanings": [
+      "beach"
+    ],
+    "koreanMeanings": [
+      "바닷가",
+      "해변"
+    ],
+    "ruby": "{浜|はま}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

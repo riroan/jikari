@@ -1,0 +1,205 @@
+[
+  {
+    "id": "合う",
+    "word": "合う",
+    "reading": "あう",
+    "meanings": [
+      "fit, match"
+    ],
+    "koreanMeanings": [
+      "맞다",
+      "어울리다"
+    ],
+    "ruby": "{合|あ}う",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "空く",
+    "word": "空く",
+    "reading": "あく",
+    "meanings": [
+      "become empty, be free"
+    ],
+    "koreanMeanings": [
+      "비다",
+      "자리가 나다"
+    ],
+    "ruby": "{空|あ}く",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "温かい",
+    "word": "温かい",
+    "reading": "あたたかい",
+    "meanings": [
+      "warm (food, heart)"
+    ],
+    "koreanMeanings": [
+      "따끈하다",
+      "따뜻하다"
+    ],
+    "ruby": "{温|あたた}かい",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "代わる",
+    "word": "代わる",
+    "reading": "かわる",
+    "meanings": [
+      "take the place of"
+    ],
+    "koreanMeanings": [
+      "대신하다",
+      "교대하다"
+    ],
+    "ruby": "{代|か}わる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "映す",
+    "word": "映す",
+    "reading": "うつす",
+    "meanings": [
+      "reflect, project"
+    ],
+    "koreanMeanings": [
+      "비추다",
+      "상영하다"
+    ],
+    "ruby": "{映|うつ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "付く",
+    "word": "付く",
+    "reading": "つく",
+    "meanings": [
+      "stick to, be attached"
+    ],
+    "koreanMeanings": [
+      "붙다",
+      "묻다"
+    ],
+    "ruby": "{付|つ}く",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "建つ",
+    "word": "建つ",
+    "reading": "たつ",
+    "meanings": [
+      "be built"
+    ],
+    "koreanMeanings": [
+      "세워지다",
+      "지어지다"
+    ],
+    "ruby": "{建|た}つ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "葉",
+    "word": "葉",
+    "reading": "は",
+    "meanings": [
+      "leaf"
+    ],
+    "koreanMeanings": [
+      "잎"
+    ],
+    "ruby": "{葉|は}",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "意外",
+    "word": "意外",
+    "reading": "いがい",
+    "meanings": [
+      "unexpected"
+    ],
+    "koreanMeanings": [
+      "의외",
+      "뜻밖"
+    ],
+    "ruby": "{意外|いがい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "機会",
+    "word": "機会",
+    "reading": "きかい",
+    "meanings": [
+      "opportunity"
+    ],
+    "koreanMeanings": [
+      "기회"
+    ],
+    "ruby": "{機会|きかい}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "正確",
+    "word": "正確",
+    "reading": "せいかく",
+    "meanings": [
+      "accurate"
+    ],
+    "koreanMeanings": [
+      "정확"
+    ],
+    "ruby": "{正確|せいかく}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "自信",
+    "word": "自信",
+    "reading": "じしん",
+    "meanings": [
+      "confidence"
+    ],
+    "koreanMeanings": [
+      "자신감"
+    ],
+    "ruby": "{自信|じしん}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "記者",
+    "word": "記者",
+    "reading": "きしゃ",
+    "meanings": [
+      "reporter"
+    ],
+    "koreanMeanings": [
+      "기자"
+    ],
+    "ruby": "{記者|きしゃ}",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

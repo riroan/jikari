@@ -1,0 +1,814 @@
+[
+  {
+    "id": "s874",
+    "sentence": "雨の＿＿＿は、家で映画を見ます。",
+    "sentenceRuby": "{雨|あめ}の＿＿＿は、{家|いえ}で{映画|えいが}を{見|み}ます。",
+    "blank": "場合",
+    "blankRuby": "{場合|ばあい}",
+    "distractors": [
+      "坂",
+      "門",
+      "秒"
+    ],
+    "translation": "비가 올 경우에는 집에서 영화를 봅니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s875",
+    "sentence": "重い荷物を運ぶには＿＿＿が要ります。",
+    "sentenceRuby": "{重|おも}い{荷物|にもつ}を{運|はこ}ぶには＿＿＿が{要|い}ります。",
+    "blank": "力",
+    "blankRuby": "{力|ちから}",
+    "distractors": [
+      "血",
+      "毛",
+      "糸"
+    ],
+    "translation": "무거운 짐을 옮기려면 힘이 필요합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s876",
+    "sentence": "祖父は山の中の小さな＿＿＿に住んでいます。",
+    "sentenceRuby": "{祖父|そふ}は{山|やま}の{中|なか}の{小|ちい}さな＿＿＿に{住|す}んでいます。",
+    "blank": "村",
+    "blankRuby": "{村|むら}",
+    "distractors": [
+      "血",
+      "秒",
+      "糸"
+    ],
+    "translation": "할아버지는 산속의 작은 마을에 살고 계십니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s877",
+    "sentence": "家の裏に小さな＿＿＿があって、鳥がたくさんいます。",
+    "sentenceRuby": "{家|いえ}の{裏|うら}に{小|ちい}さな＿＿＿があって、{鳥|とり}がたくさんいます。",
+    "blank": "林",
+    "blankRuby": "{林|はやし}",
+    "distractors": [
+      "秒",
+      "血",
+      "糸"
+    ],
+    "translation": "집 뒤에 작은 숲이 있어서 새가 많이 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s878",
+    "sentence": "深い＿＿＿の中で道に迷いました。",
+    "sentenceRuby": "{深|ふか}い＿＿＿の{中|なか}で{道|みち}に{迷|まよ}いました。",
+    "blank": "森",
+    "blankRuby": "{森|もり}",
+    "distractors": [
+      "秒",
+      "糸",
+      "血"
+    ],
+    "translation": "깊은 숲속에서 길을 잃었습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s879",
+    "sentence": "針に＿＿＿を通して、ボタンを付けました。",
+    "sentenceRuby": "{針|はり}に＿＿＿を{通|とお}して、ボタンを{付|つ}けました。",
+    "blank": "糸",
+    "blankRuby": "{糸|いと}",
+    "distractors": [
+      "血",
+      "毛",
+      "力"
+    ],
+    "translation": "바늘에 실을 꿰어서 단추를 달았습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s880",
+    "sentence": "このクッキーは星の＿＿＿をしています。",
+    "sentenceRuby": "このクッキーは{星|ほし}の＿＿＿をしています。",
+    "blank": "形",
+    "blankRuby": "{形|かたち}",
+    "distractors": [
+      "血",
+      "糸",
+      "力"
+    ],
+    "translation": "이 쿠키는 별 모양을 하고 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s881",
+    "sentence": "猫の＿＿＿が服にたくさん付いています。",
+    "sentenceRuby": "{猫|ねこ}の＿＿＿が{服|ふく}にたくさん{付|つ}いています。",
+    "blank": "毛",
+    "blankRuby": "{毛|け}",
+    "distractors": [
+      "糸",
+      "形",
+      "秒"
+    ],
+    "translation": "고양이 털이 옷에 잔뜩 붙어 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s882",
+    "sentence": "毎晩寝る前に＿＿＿を書いています。",
+    "sentenceRuby": "{毎晩|まいばん}{寝|ね}る{前|まえ}に＿＿＿を{書|か}いています。",
+    "blank": "日記",
+    "blankRuby": "{日記|にっき}",
+    "distractors": [
+      "放送",
+      "反対",
+      "和食"
+    ],
+    "translation": "매일 밤 자기 전에 일기를 쓰고 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s883",
+    "sentence": "学校の＿＿＿の前で友だちを待ちました。",
+    "sentenceRuby": "{学校|がっこう}の＿＿＿の{前|まえ}で{友|とも}だちを{待|ま}ちました。",
+    "blank": "門",
+    "blankRuby": "{門|もん}",
+    "distractors": [
+      "秒",
+      "欠席",
+      "保険"
+    ],
+    "translation": "학교 정문 앞에서 친구를 기다렸습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s884",
+    "sentence": "牧場で＿＿＿に乗りました。",
+    "sentenceRuby": "{牧場|ぼくじょう}で＿＿＿に{乗|の}りました。",
+    "blank": "馬",
+    "blankRuby": "{馬|うま}",
+    "distractors": [
+      "門",
+      "橋",
+      "湖"
+    ],
+    "translation": "목장에서 말을 탔습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s885",
+    "sentence": "昨日の試合は、私たちのチームが＿＿＿。",
+    "sentenceRuby": "{昨日|きのう}の{試合|しあい}は、{私|わたし}たちのチームが＿＿＿。",
+    "blank": "勝ちました",
+    "blankRuby": "{勝|か}ちました",
+    "distractors": [
+      "投げました",
+      "建てました",
+      "閉まりました"
+    ],
+    "translation": "어제 시합은 우리 팀이 이겼습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s886",
+    "sentence": "父は私の留学に＿＿＿しました。",
+    "sentenceRuby": "{父|ちち}は{私|わたし}の{留学|りゅうがく}に＿＿＿しました。",
+    "blank": "反対",
+    "blankRuby": "{反対|はんたい}",
+    "distractors": [
+      "放送",
+      "発表",
+      "整理"
+    ],
+    "translation": "아버지는 내 유학에 반대했습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s887",
+    "sentence": "「＿＿＿の名前は何？」と子どもに聞きました。",
+    "sentenceRuby": "「＿＿＿の{名前|なまえ}は{何|なに}？」と{子|こ}どもに{聞|き}きました。",
+    "blank": "君",
+    "blankRuby": "{君|きみ}",
+    "distractors": [
+      "秒",
+      "門",
+      "坂"
+    ],
+    "translation": "\"너 이름이 뭐니?\" 하고 아이에게 물었습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s888",
+    "sentence": "外国の友だちと＿＿＿のレストランに行きました。",
+    "sentenceRuby": "{外国|がいこく}の{友|とも}だちと＿＿＿のレストランに{行|い}きました。",
+    "blank": "和食",
+    "blankRuby": "{和食|わしょく}",
+    "distractors": [
+      "放送",
+      "日記",
+      "反対"
+    ],
+    "translation": "외국 친구와 일식 레스토랑에 갔습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s889",
+    "sentence": "駅まで長い＿＿＿を上らなければなりません。",
+    "sentenceRuby": "{駅|えき}まで{長|なが}い＿＿＿を{上|のぼ}らなければなりません。",
+    "blank": "坂",
+    "blankRuby": "{坂|さか}",
+    "distractors": [
+      "門",
+      "湖",
+      "電車"
+    ],
+    "translation": "역까지 긴 언덕길을 올라가야 합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s890",
+    "sentence": "＿＿＿、来月結婚することになりました。",
+    "sentenceRuby": "＿＿＿、{来月|らいげつ}{結婚|けっこん}することになりました。",
+    "blank": "実は",
+    "blankRuby": "{実|じつ}は",
+    "distractors": [
+      "大体",
+      "一生",
+      "何度"
+    ],
+    "translation": "사실은 다음 달에 결혼하게 되었습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s891",
+    "sentence": "姉の＿＿＿で、スピーチをしました。",
+    "sentenceRuby": "{姉|あね}の＿＿＿で、スピーチをしました。",
+    "blank": "結婚式",
+    "blankRuby": "{結婚式|けっこんしき}",
+    "distractors": [
+      "放送",
+      "日記",
+      "和食"
+    ],
+    "translation": "언니 결혼식에서 스피치를 했습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s892",
+    "sentence": "犬にボールを＿＿＿。",
+    "sentenceRuby": "{犬|いぬ}にボールを＿＿＿。",
+    "blank": "投げました",
+    "blankRuby": "{投|な}げました",
+    "distractors": [
+      "勝ちました",
+      "進みました",
+      "閉まりました"
+    ],
+    "translation": "개에게 공을 던졌습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s893",
+    "sentence": "この番組は毎週土曜日に＿＿＿されます。",
+    "sentenceRuby": "この{番組|ばんぐみ}は{毎週|まいしゅう}{土曜日|どようび}に＿＿＿されます。",
+    "blank": "放送",
+    "blankRuby": "{放送|ほうそう}",
+    "distractors": [
+      "反対",
+      "日記",
+      "整理"
+    ],
+    "translation": "이 프로그램은 매주 토요일에 방송됩니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s894",
+    "sentence": "＿＿＿がいらっしゃったら、お茶を出してください。",
+    "sentenceRuby": "＿＿＿がいらっしゃったら、お{茶|ちゃ}を{出|だ}してください。",
+    "blank": "お客様",
+    "blankRuby": "お{客様|きゃくさま}",
+    "distractors": [
+      "和食",
+      "結婚式",
+      "日記"
+    ],
+    "translation": "손님이 오시면 차를 내 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s895",
+    "sentence": "川に古い＿＿＿がかかっています。",
+    "sentenceRuby": "{川|かわ}に{古|ふる}い＿＿＿がかかっています。",
+    "blank": "橋",
+    "blankRuby": "{橋|はし}",
+    "distractors": [
+      "門",
+      "坂",
+      "湖"
+    ],
+    "translation": "강에 오래된 다리가 놓여 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s896",
+    "sentence": "＿＿＿のそばでキャンプをしました。",
+    "sentenceRuby": "＿＿＿のそばでキャンプをしました。",
+    "blank": "湖",
+    "blankRuby": "{湖|みずうみ}",
+    "distractors": [
+      "絶対",
+      "職業",
+      "君"
+    ],
+    "translation": "호숫가에서 캠핑을 했습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s897",
+    "sentence": "百メートルを十五＿＿＿で走りました。",
+    "sentenceRuby": "{百|ひゃく}メートルを{十五|じゅうご}＿＿＿で{走|はし}りました。",
+    "blank": "秒",
+    "blankRuby": "{秒|びょう}",
+    "distractors": [
+      "倍",
+      "坂",
+      "店員"
+    ],
+    "translation": "100미터를 15초에 달렸습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s898",
+    "sentence": "春になると、山の木が＿＿＿になります。",
+    "sentenceRuby": "{春|はる}になると、{山|やま}の{木|き}が＿＿＿になります。",
+    "blank": "緑",
+    "blankRuby": "{緑|みどり}",
+    "distractors": [
+      "航空",
+      "毛",
+      "太陽"
+    ],
+    "translation": "봄이 되면 산의 나무가 초록이 됩니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s899",
+    "sentence": "指を切って、＿＿＿が出ました。",
+    "sentenceRuby": "{指|ゆび}を{切|き}って、＿＿＿が{出|で}ました。",
+    "blank": "血",
+    "blankRuby": "{血|ち}",
+    "distractors": [
+      "毛",
+      "本屋",
+      "運河"
+    ],
+    "translation": "손가락을 베어서 피가 났습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s900",
+    "sentence": "この道をまっすぐ＿＿＿と、駅に着きます。",
+    "sentenceRuby": "この{道|みち}をまっすぐ＿＿＿と、{駅|えき}に{着|つ}きます。",
+    "blank": "進む",
+    "blankRuby": "{進|すす}む",
+    "distractors": [
+      "投げる",
+      "勝つ",
+      "打つ"
+    ],
+    "translation": "이 길을 곧장 가면 역에 도착합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s901",
+    "sentence": "庭に＿＿＿がたくさん植えてあります。",
+    "sentenceRuby": "{庭|にわ}に＿＿＿がたくさん{植|う}えてあります。",
+    "blank": "竹",
+    "blankRuby": "{竹|たけ}",
+    "distractors": [
+      "貝",
+      "羊",
+      "波"
+    ],
+    "translation": "마당에 대나무가 많이 심어져 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s902",
+    "sentence": "公園の＿＿＿の上に座って、お弁当を食べました。",
+    "sentenceRuby": "{公園|こうえん}の＿＿＿の{上|うえ}に{座|すわ}って、お{弁当|べんとう}を{食|た}べました。",
+    "blank": "草",
+    "blankRuby": "{草|くさ}",
+    "distractors": [
+      "波",
+      "羊",
+      "皮"
+    ],
+    "translation": "공원 풀밭에 앉아서 도시락을 먹었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s903",
+    "sentence": "海で、きれいな＿＿＿を拾いました。",
+    "sentenceRuby": "{海|うみ}で、きれいな＿＿＿を{拾|ひろ}いました。",
+    "blank": "貝",
+    "blankRuby": "{貝|かい}",
+    "distractors": [
+      "羊",
+      "畑",
+      "太陽"
+    ],
+    "translation": "바다에서 예쁜 조개를 주웠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s904",
+    "sentence": "大きな＿＿＿の上から海を見ました。",
+    "sentenceRuby": "{大|おお}きな＿＿＿の{上|うえ}から{海|うみ}を{見|み}ました。",
+    "blank": "岩",
+    "blankRuby": "{岩|いわ}",
+    "distractors": [
+      "貝",
+      "羊",
+      "皮"
+    ],
+    "translation": "큰 바위 위에서 바다를 봤습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s905",
+    "sentence": "今年の売り上げは去年の二＿＿＿になりました。",
+    "sentenceRuby": "{今年|ことし}の{売|う}り{上|あ}げは{去年|きょねん}の{二|に}＿＿＿になりました。",
+    "blank": "倍",
+    "blankRuby": "{倍|ばい}",
+    "distractors": [
+      "彼",
+      "岸",
+      "皮"
+    ],
+    "translation": "올해 매출은 작년의 두 배가 되었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s906",
+    "sentence": "医者は多くの人の＿＿＿を救っています。",
+    "sentenceRuby": "{医者|いしゃ}は{多|おお}くの{人|ひと}の＿＿＿を{救|すく}っています。",
+    "blank": "命",
+    "blankRuby": "{命|いのち}",
+    "distractors": [
+      "皮",
+      "岸",
+      "羊"
+    ],
+    "translation": "의사는 많은 사람의 목숨을 구하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s907",
+    "sentence": "駅の＿＿＿口で待ち合わせしましょう。",
+    "sentenceRuby": "{駅|えき}の＿＿＿{口|ぐち}で{待|ま}ち{合|あ}わせしましょう。",
+    "blank": "中央",
+    "blankRuby": "{中央|ちゅうおう}",
+    "distractors": [
+      "予想",
+      "整理",
+      "農業"
+    ],
+    "translation": "역 중앙 출구에서 만납시다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s908",
+    "sentence": "船が向こうの＿＿＿に着きました。",
+    "sentenceRuby": "{船|ふね}が{向|む}こうの＿＿＿に{着|つ}きました。",
+    "blank": "岸",
+    "blankRuby": "{岸|きし}",
+    "distractors": [
+      "皮",
+      "倍",
+      "命"
+    ],
+    "translation": "배가 건너편 기슭에 닿았습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s909",
+    "sentence": "予定はいつも＿＿＿に書いています。",
+    "sentenceRuby": "{予定|よてい}はいつも＿＿＿に{書|か}いています。",
+    "blank": "手帳",
+    "blankRuby": "{手帳|てちょう}",
+    "distractors": [
+      "予想",
+      "整理",
+      "太陽"
+    ],
+    "translation": "일정은 늘 수첩에 적고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s910",
+    "sentence": "試験は＿＿＿より簡単でした。",
+    "sentenceRuby": "{試験|しけん}は＿＿＿より{簡単|かんたん}でした。",
+    "blank": "予想",
+    "blankRuby": "{予想|よそう}",
+    "distractors": [
+      "整理",
+      "中央",
+      "農業"
+    ],
+    "translation": "시험은 예상보다 쉬웠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s911",
+    "sentence": "転んで、頭を＿＿＿しまいました。",
+    "sentenceRuby": "{転|ころ}んで、{頭|あたま}を＿＿＿しまいました。",
+    "blank": "打って",
+    "blankRuby": "{打|う}って",
+    "distractors": [
+      "投げて",
+      "勝って",
+      "進んで"
+    ],
+    "translation": "넘어져서 머리를 부딪쳤습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s912",
+    "sentence": "引っ越しの前に、部屋の物を＿＿＿しました。",
+    "sentenceRuby": "{引|ひ}っ{越|こ}しの{前|まえ}に、{部屋|へや}の{物|もの}を＿＿＿しました。",
+    "blank": "整理",
+    "blankRuby": "{整理|せいり}",
+    "distractors": [
+      "予想",
+      "中央",
+      "文章"
+    ],
+    "translation": "이사 전에 방 물건을 정리했습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s913",
+    "sentence": "祖母は家の裏の＿＿＿で野菜を作っています。",
+    "sentenceRuby": "{祖母|そぼ}は{家|いえ}の{裏|うら}の＿＿＿で{野菜|やさい}を{作|つく}っています。",
+    "blank": "畑",
+    "blankRuby": "{畑|はたけ}",
+    "distractors": [
+      "岸",
+      "波",
+      "皮"
+    ],
+    "translation": "할머니는 집 뒤 밭에서 채소를 기르고 계십니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s914",
+    "sentence": "りんごの＿＿＿をむいてください。",
+    "sentenceRuby": "りんごの＿＿＿をむいてください。",
+    "blank": "皮",
+    "blankRuby": "{皮|かわ}",
+    "distractors": [
+      "岸",
+      "波",
+      "倍"
+    ],
+    "translation": "사과 껍질을 깎아 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s915",
+    "sentence": "牧場で白い＿＿＿がたくさん草を食べています。",
+    "sentenceRuby": "{牧場|ぼくじょう}で{白|しろ}い＿＿＿がたくさん{草|くさ}を{食|た}べています。",
+    "blank": "羊",
+    "blankRuby": "{羊|ひつじ}",
+    "distractors": [
+      "貝",
+      "岩",
+      "波"
+    ],
+    "translation": "목장에서 하얀 양들이 풀을 먹고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s916",
+    "sentence": "この＿＿＿は短くて、読みやすいです。",
+    "sentenceRuby": "この＿＿＿は{短|みじか}くて、{読|よ}みやすいです。",
+    "blank": "文章",
+    "blankRuby": "{文章|ぶんしょう}",
+    "distractors": [
+      "農業",
+      "太陽",
+      "予想"
+    ],
+    "translation": "이 글은 짧아서 읽기 쉽습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s917",
+    "sentence": "この地方は昔から＿＿＿が盛んです。",
+    "sentenceRuby": "この{地方|ちほう}は{昔|むかし}から＿＿＿が{盛|さか}んです。",
+    "blank": "農業",
+    "blankRuby": "{農業|のうぎょう}",
+    "distractors": [
+      "文章",
+      "太陽",
+      "手帳"
+    ],
+    "translation": "이 지방은 옛날부터 농업이 활발합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s918",
+    "sentence": "＿＿＿が西に沈んで、空が赤くなりました。",
+    "sentenceRuby": "＿＿＿が{西|にし}に{沈|しず}んで、{空|そら}が{赤|あか}くなりました。",
+    "blank": "太陽",
+    "blankRuby": "{太陽|たいよう}",
+    "distractors": [
+      "農業",
+      "手帳",
+      "中央"
+    ],
+    "translation": "해가 서쪽으로 져서 하늘이 붉어졌습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s919",
+    "sentence": "この＿＿＿は難しくて、時間がかかりました。",
+    "sentenceRuby": "この＿＿＿は{難|むずか}しくて、{時間|じかん}がかかりました。",
+    "blank": "計算",
+    "blankRuby": "{計算|けいさん}",
+    "distractors": [
+      "原因",
+      "天才",
+      "列"
+    ],
+    "translation": "이 계산은 어려워서 시간이 걸렸습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s920",
+    "sentence": "千葉＿＿＿に住んでいます。",
+    "sentenceRuby": "{千葉|ちば}＿＿＿に{住|す}んでいます。",
+    "blank": "県",
+    "blankRuby": "{県|けん}",
+    "distractors": [
+      "谷",
+      "列",
+      "板"
+    ],
+    "translation": "지바현에 살고 있습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s921",
+    "sentence": "＿＿＿はたこ焼きが有名です。",
+    "sentenceRuby": "＿＿＿はたこ{焼|や}きが{有名|ゆうめい}です。",
+    "blank": "大阪",
+    "blankRuby": "{大阪|おおさか}",
+    "distractors": [
+      "市役所",
+      "原因",
+      "天才"
+    ],
+    "translation": "오사카는 다코야키가 유명합니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s922",
+    "sentence": "夏休みは＿＿＿の祖母の家で過ごしました。",
+    "sentenceRuby": "{夏休|なつやす}みは＿＿＿の{祖母|そぼ}の{家|いえ}で{過|す}ごしました。",
+    "blank": "田舎",
+    "blankRuby": "{田舎|いなか}",
+    "distractors": [
+      "市役所",
+      "原因",
+      "天才"
+    ],
+    "translation": "여름방학은 시골 할머니 댁에서 보냈습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s923",
+    "sentence": "事故の＿＿＿を調べています。",
+    "sentenceRuby": "{事故|じこ}の＿＿＿を{調|しら}べています。",
+    "blank": "原因",
+    "blankRuby": "{原因|げんいん}",
+    "distractors": [
+      "天才",
+      "列",
+      "洋服"
+    ],
+    "translation": "사고 원인을 조사하고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s924",
+    "sentence": "弟は数学の＿＿＿だと言われています。",
+    "sentenceRuby": "{弟|おとうと}は{数学|すうがく}の＿＿＿だと{言|い}われています。",
+    "blank": "天才",
+    "blankRuby": "{天才|てんさい}",
+    "distractors": [
+      "原因",
+      "列",
+      "板"
+    ],
+    "translation": "남동생은 수학 천재라는 말을 듣습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s925",
+    "sentence": "鳥が大きな＿＿＿を広げて飛んでいきました。",
+    "sentenceRuby": "{鳥|とり}が{大|おお}きな＿＿＿を{広|ひろ}げて{飛|と}んでいきました。",
+    "blank": "羽",
+    "blankRuby": "{羽|はね}",
+    "distractors": [
+      "谷",
+      "板",
+      "戸"
+    ],
+    "translation": "새가 큰 날개를 펴고 날아갔습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s926",
+    "sentence": "山と山の間の深い＿＿＿に川が流れています。",
+    "sentenceRuby": "{山|やま}と{山|やま}の{間|あいだ}の{深|ふか}い＿＿＿に{川|かわ}が{流|なが}れています。",
+    "blank": "谷",
+    "blankRuby": "{谷|たに}",
+    "distractors": [
+      "羽",
+      "戸",
+      "列"
+    ],
+    "translation": "산과 산 사이 깊은 골짜기에 강이 흐르고 있습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s927",
+    "sentence": "寒いので、＿＿＿を閉めてください。",
+    "sentenceRuby": "{寒|さむ}いので、＿＿＿を{閉|し}めてください。",
+    "blank": "戸",
+    "blankRuby": "{戸|と}",
+    "distractors": [
+      "羽",
+      "谷",
+      "列"
+    ],
+    "translation": "추우니까 문을 닫아 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s928",
+    "sentence": "引っ越したら、＿＿＿で住所の手続きをします。",
+    "sentenceRuby": "{引|ひ}っ{越|こ}したら、＿＿＿で{住所|じゅうしょ}の{手続|てつづ}きをします。",
+    "blank": "市役所",
+    "blankRuby": "{市役所|しやくしょ}",
+    "distractors": [
+      "原因",
+      "洋服",
+      "天才"
+    ],
+    "translation": "이사하면 시청에서 주소 절차를 밟습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s929",
+    "sentence": "デパートで新しい＿＿＿を買いました。",
+    "sentenceRuby": "デパートで{新|あたら}しい＿＿＿を{買|か}いました。",
+    "blank": "洋服",
+    "blankRuby": "{洋服|ようふく}",
+    "distractors": [
+      "原因",
+      "天才",
+      "天気"
+    ],
+    "translation": "백화점에서 새 옷을 샀습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "s930",
+    "sentence": "木の＿＿＿で小さな箱を作りました。",
+    "sentenceRuby": "{木|き}の＿＿＿で{小|ちい}さな{箱|はこ}を{作|つく}りました。",
+    "blank": "板",
+    "blankRuby": "{板|いた}",
+    "distractors": [
+      "羽",
+      "谷",
+      "近所"
+    ],
+    "translation": "나무판자로 작은 상자를 만들었습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "s931",
+    "sentence": "人気の店の前に長い＿＿＿ができています。",
+    "sentenceRuby": "{人気|にんき}の{店|みせ}の{前|まえ}に{長|なが}い＿＿＿ができています。",
+    "blank": "列",
+    "blankRuby": "{列|れつ}",
+    "distractors": [
+      "板",
+      "谷",
+      "羽"
+    ],
+    "translation": "인기 있는 가게 앞에 긴 줄이 생겨 있습니다.",
+    "jlptLevel": 3
+  }
+]

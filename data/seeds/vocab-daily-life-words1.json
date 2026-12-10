@@ -1,0 +1,376 @@
+[
+ {
+  "id": "歯磨き",
+  "word": "歯磨き",
+  "reading": "はみがき",
+  "meanings": [
+   "tooth brushing"
+  ],
+  "koreanMeanings": [
+   "양치질"
+  ],
+  "ruby": "{歯|は}{磨|みが}き",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "毛布",
+  "word": "毛布",
+  "reading": "もうふ",
+  "meanings": [
+   "blanket"
+  ],
+  "koreanMeanings": [
+   "담요"
+  ],
+  "ruby": "{毛布|もうふ}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "カーテン",
+  "word": "カーテン",
+  "reading": "カーテン",
+  "meanings": [
+   "curtain"
+  ],
+  "koreanMeanings": [
+   "커튼"
+  ],
+  "jlptLevel": 4,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "引き出し",
+  "word": "引き出し",
+  "reading": "ひきだし",
+  "meanings": [
+   "drawer"
+  ],
+  "koreanMeanings": [
+   "서랍"
+  ],
+  "ruby": "{引|ひ}き{出|だ}し",
+  "jlptLevel": 4,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "送料",
+  "word": "送料",
+  "reading": "そうりょう",
+  "meanings": [
+   "shipping fee"
+  ],
+  "koreanMeanings": [
+   "배송비"
+  ],
+  "ruby": "{送料|そうりょう}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "有給",
+  "word": "有給",
+  "reading": "ゆうきゅう",
+  "meanings": [
+   "paid leave"
+  ],
+  "koreanMeanings": [
+   "연차",
+   "유급 휴가"
+  ],
+  "ruby": "{有給|ゆうきゅう}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "光熱費",
+  "word": "光熱費",
+  "reading": "こうねつひ",
+  "meanings": [
+   "utility bills"
+  ],
+  "koreanMeanings": [
+   "공과금",
+   "전기·가스 요금"
+  ],
+  "ruby": "{光熱費|こうねつひ}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "ごみ袋",
+  "word": "ごみ袋",
+  "reading": "ごみぶくろ",
+  "meanings": [
+   "garbage bag"
+  ],
+  "koreanMeanings": [
+   "쓰레기봉투"
+  ],
+  "ruby": "ごみ{袋|ぶくろ}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "再配達",
+  "word": "再配達",
+  "reading": "さいはいたつ",
+  "meanings": [
+   "redelivery"
+  ],
+  "koreanMeanings": [
+   "재배달"
+  ],
+  "ruby": "{再配達|さいはいたつ}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "保険証",
+  "word": "保険証",
+  "reading": "ほけんしょう",
+  "meanings": [
+   "insurance card"
+  ],
+  "koreanMeanings": [
+   "건강보험증"
+  ],
+  "ruby": "{保険証|ほけんしょう}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "鼻水",
+  "word": "鼻水",
+  "reading": "はなみず",
+  "meanings": [
+   "runny nose"
+  ],
+  "koreanMeanings": [
+   "콧물"
+  ],
+  "ruby": "{鼻水|はなみず}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "くしゃみ",
+  "word": "くしゃみ",
+  "reading": "くしゃみ",
+  "meanings": [
+   "sneeze"
+  ],
+  "koreanMeanings": [
+   "재채기"
+  ],
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "目薬",
+  "word": "目薬",
+  "reading": "めぐすり",
+  "meanings": [
+   "eye drops"
+  ],
+  "koreanMeanings": [
+   "안약"
+  ],
+  "ruby": "{目薬|めぐすり}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "湿布",
+  "word": "湿布",
+  "reading": "しっぷ",
+  "meanings": [
+   "pain-relief patch"
+  ],
+  "koreanMeanings": [
+   "파스"
+  ],
+  "ruby": "{湿布|しっぷ}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "体温計",
+  "word": "体温計",
+  "reading": "たいおんけい",
+  "meanings": [
+   "thermometer"
+  ],
+  "koreanMeanings": [
+   "체온계"
+  ],
+  "ruby": "{体温計|たいおんけい}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "二日酔い",
+  "word": "二日酔い",
+  "reading": "ふつかよい",
+  "meanings": [
+   "hangover"
+  ],
+  "koreanMeanings": [
+   "숙취"
+  ],
+  "ruby": "{二日酔|ふつかよ}い",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "昼寝",
+  "word": "昼寝",
+  "reading": "ひるね",
+  "meanings": [
+   "nap"
+  ],
+  "koreanMeanings": [
+   "낮잠"
+  ],
+  "ruby": "{昼寝|ひるね}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "渋滞",
+  "word": "渋滞",
+  "reading": "じゅうたい",
+  "meanings": [
+   "traffic jam"
+  ],
+  "koreanMeanings": [
+   "교통 체증"
+  ],
+  "ruby": "{渋滞|じゅうたい}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "定期券",
+  "word": "定期券",
+  "reading": "ていきけん",
+  "meanings": [
+   "commuter pass"
+  ],
+  "koreanMeanings": [
+   "정기권"
+  ],
+  "ruby": "{定期券|ていきけん}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "満員電車",
+  "word": "満員電車",
+  "reading": "まんいんでんしゃ",
+  "meanings": [
+   "packed train"
+  ],
+  "koreanMeanings": [
+   "만원 전철"
+  ],
+  "ruby": "{満員|まんいん}{電車|でんしゃ}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "優先席",
+  "word": "優先席",
+  "reading": "ゆうせんせき",
+  "meanings": [
+   "priority seat"
+  ],
+  "koreanMeanings": [
+   "노약자석"
+  ],
+  "ruby": "{優先席|ゆうせんせき}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "自販機",
+  "word": "自販機",
+  "reading": "じはんき",
+  "meanings": [
+   "vending machine"
+  ],
+  "koreanMeanings": [
+   "자판기"
+  ],
+  "ruby": "{自販機|じはんき}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "おにぎり",
+  "word": "おにぎり",
+  "reading": "おにぎり",
+  "meanings": [
+   "rice ball"
+  ],
+  "koreanMeanings": [
+   "주먹밥"
+  ],
+  "jlptLevel": 4,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "割り箸",
+  "word": "割り箸",
+  "reading": "わりばし",
+  "meanings": [
+   "disposable chopsticks"
+  ],
+  "koreanMeanings": [
+   "나무젓가락"
+  ],
+  "ruby": "{割|わ}り{箸|ばし}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "遅延",
+  "word": "遅延",
+  "reading": "ちえん",
+  "meanings": [
+   "delay"
+  ],
+  "koreanMeanings": [
+   "지연"
+  ],
+  "ruby": "{遅延|ちえん}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ }
+]

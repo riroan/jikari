@@ -242,6 +242,28 @@ export const CHAPTERS: ChapterDef[] = [
   },
   // ─── B. 조사 (Particle) ───────────────────────────────────────────────
   {
+    id: "a16-situations3",
+    name: "상황별 회화 3 (병원·호텔·회사·전화·가게)",
+    intro:
+      "병원 접수와 약 먹는 법, 호텔 체크아웃·짐 맡기기, 회사에서 외근 인사와 전화 응대, 가게에서 포장·교환·따로 계산까지. 여행과 생활에서 바로 꺼내 쓰는 한마디 묶음이에요.",
+    sortOrder: 108,
+    match: {
+      expressionIds: Array.from({ length: 35 }, (_, i) => `e${208 + i}`),
+    },
+  },
+
+  {
+    id: "a17-daily-greetings",
+    name: "생활 인사·한마디",
+    intro:
+      "いってきます·お邪魔します 같은 집과 이웃의 인사, 배고프다·목마르다 같은 혼잣말, 역·가게에서 묻는 짧은 질문, 친구와 헤어질 때의 한마디. 하루에 몇 번씩 입에 오르는 말들이에요.",
+    sortOrder: 109,
+    match: {
+      expressionIds: Array.from({ length: 41 }, (_, i) => `e${167 + i}`),
+    },
+  },
+
+  {
     id: "b1-wa-ga",
     name: "は vs が (주제 vs 주어)",
     intro:
@@ -286,6 +308,55 @@ export const CHAPTERS: ChapterDef[] = [
     },
   },
 
+  {
+    id: "b5-verb-pairs",
+    name: "자동사·타동사 (〜が / 〜を)",
+    intro:
+      "窓が開く(창문이 열리다) / 窓を開ける(창문을 열다)처럼 한자가 같은 동사 짝. 한국어는 *열리다/열다*로 갈리지만 일본어는 오쿠리가나만 달라요. 〜を를 쓰는 쪽이 타동사, 〜が를 쓰는 쪽이 자동사 — 꼴로는 못 가리니(開ける는 타동사, 焼ける는 자동사) 짝으로 외우세요.",
+    sortOrder: 145,
+    match: {
+      vocabWords: [
+        "決める", "決まる", "変える", "変わる", "通す", "通る", "動かす", "動く", "止める", "止まる",
+        "戻す", "戻る", "直す", "直る", "汚す", "汚れる", "増やす", "増える", "減らす", "減る",
+        "乗せる", "乗る", "温める", "温まる", "曲げる", "曲がる", "折る", "折れる", "切る", "切れる",
+        "伝える", "伝わる", "助ける", "助かる", "乾かす", "乾く", "下げる", "下がる", "回す", "回る",
+        "割る", "割れる", "倒す", "倒れる", "冷ます", "冷める", "混ぜる", "混ざる", "流す", "流れる",
+        "隠す", "隠れる", "外す", "外れる", "当てる", "当たる", "育てる", "育つ", "沸かす", "沸く",
+        "焼く", "焼ける", "壊す", "壊れる", "見つける", "見つかる", "冷やす", "冷える", "届ける", "届く",
+        "残す", "残る", "続ける", "続く", "並べる", "並ぶ", "起こす", "起きる", "開ける", "開く",
+        "閉める", "閉まる", "始める", "始まる", "集める", "集まる", "落とす", "落ちる",
+      ],
+      sentenceIds: [
+        "sv01", "sv02", "sv03", "sv04", "sv05", "sv06", "sv07", "sv08", "sv09", "sv10", "sv11", "sv12",
+        "sv13", "sv14", "sv15", "sv16", "sv17", "sv18", "sv19", "sv20", "sv21", "sv22", "sv23", "sv24",
+        "sv25", "sv26", "sv27", "sv28", "sv29", "sv30", "sv31", "sv32", "sv33", "sv34", "sv35", "sv36",
+        "sv37", "sv38", "sv39", "sv40", "sv41", "sv42", "sv43", "sv44", "sv45", "sv46", "sv47", "sv48",
+        "sv49", "sv50", "sv51", "sv52", "sv53", "sv54", "sv55", "sv56", "sv57", "sv58", "sv59", "sv60",
+        "sv61", "sv62",
+      ],
+    },
+  },
+
+  {
+    id: "b6-homophones",
+    name: "같은 소리 다른 한자",
+    intro:
+      "あう는 会う(만나다)도 合う(맞다)도 되고, あつい는 暑い·熱い·厚い 셋이에요. 들어서는 똑같아서 한국어 화자가 쓸 때 가장 많이 틀리는 자리. 문장 속 뜻으로 한자를 고르는 연습이에요.",
+    sortOrder: 146,
+    match: {
+      vocabWords: [
+        "会う", "合う", "開く", "空く", "暑い", "熱い", "厚い", "暖かい", "温かい", "変わる", "代わる",
+        "写す", "映す", "着く", "付く", "立つ", "建つ", "花", "鼻", "葉", "歯", "箸", "橋", "髪", "紙",
+        "機会", "機械", "意外", "以外", "正確", "性格", "自信", "地震", "記者", "汽車",
+      ],
+      sentenceIds: [
+        "sh01", "sh02", "sh03", "sh04", "sh05", "sh06", "sh07", "sh08", "sh09", "sh10", "sh11", "sh12",
+        "sh13", "sh14", "sh15", "sh16", "sh17", "sh18", "sh19", "sh20", "sh21", "sh22", "sh23", "sh24",
+        "sh25", "sh26", "sh27", "sh28", "sh29", "sh30", "sh31", "sh32", "sh33", "sh34", "sh35", "sh36", "sh37", "sh38", "sh39",
+      ],
+    },
+  },
+
   // ─── C. 문법 패턴 (Grammar) ────────────────────────────────────────────
   {
     id: "c1-polite-want-request",
@@ -295,6 +366,7 @@ export const CHAPTERS: ChapterDef[] = [
     sortOrder: 210,
     match: {
       grammarIds: [
+        "pattern-ni-suru-choice", "pattern-nai-hou-ga-ii", "pattern-to-itte-ita",
         "pattern-tai",
         "pattern-mashou",
         "pattern-mashou-ka",
@@ -303,9 +375,15 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-kata",
         "pattern-te-iru",
         "pattern-to-omou",
+        "pattern-to-iu",
+        "pattern-masenka",
+        "pattern-ni-iku",
         "pattern-nakereba-naranai",
         "pattern-naide-kudasai",
         "pattern-hou-ga-ii",
+        "pattern-nasai",
+        "pattern-sasete-kudasai",
+        "pattern-te-itadakemasenka", "pattern-tara-dou",
       ],
     },
   },
@@ -326,6 +404,11 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-nagara",
         "pattern-te-kara",
         "pattern-toki",
+        "pattern-made-ni",
+        "pattern-hajimeru",
+        "pattern-naide-without",
+        "pattern-ba-yokatta",
+        "pattern-to-conditional",
       ],
     },
   },
@@ -337,6 +420,7 @@ export const CHAPTERS: ChapterDef[] = [
     sortOrder: 230,
     match: {
       grammarIds: [
+        "pattern-ga-suru-sense", "pattern-node", "pattern-no-wa-da",
         "pattern-tsumori",
         "pattern-yotei",
         "pattern-bakari",
@@ -356,6 +440,190 @@ export const CHAPTERS: ChapterDef[] = [
         "pattern-sugiru",
         "pattern-kamoshirenai",
         "pattern-te-oku",
+        "pattern-you-to-omou",
+        "pattern-mitai",
+        "pattern-you-da",
+        "pattern-shika-nai",
+        "pattern-dake",
+        "pattern-te-yokatta",
+        "pattern-owaru",
+        "pattern-no-ga-suki",
+        "pattern-zuni",
+        "pattern-ba-ii",
+        "pattern-you-ni-iu",
+        "pattern-ba-hodo",
+        "pattern-wake-dewa-nai",
+        "pattern-demo-suggest",
+        "pattern-buri",
+        "pattern-zutsu",
+      ],
+    },
+  },
+
+  {
+    id: "c4-keigo-basics",
+    name: "경어 기초",
+    intro:
+      "いらっしゃる·召し上がる(존경), 参る·伺う(겸양), お〜になる·お〜する, させていただく. 가게·회사·처음 만난 사람에게 실제로 듣고 쓰는 경어를 *누구를 높이는지* 기준으로 정리해요.",
+    sortOrder: 245,
+    match: {
+      grammarIds: [
+        "pattern-sonkeigo-verbs", "pattern-kenjougo-verbs", "pattern-o-ni-naru",
+        "pattern-o-suru", "pattern-sasete-itadaku",
+      ],
+      vocabWords: [
+        "いらっしゃる", "おっしゃる", "召し上がる", "なさる", "くださる", "ご覧になる",
+        "申す", "参る", "伺う", "拝見する", "頂く", "いたす", "おる", "申し上げる", "差し上げる", "存じる", "お目にかかる",
+      ],
+      sentenceIds: ["sk01", "sk02", "sk03", "sk04", "sk05", "sk06", "sk07", "sk08", "sk09", "sk10", "sk12", "sk13", "sk15", "sk16"],
+      expressionIds: ["e243", "e246", "e247", "e248", "e249", "e250"],
+    },
+  },
+
+  {
+    id: "c6-compound-verbs",
+    name: "복합동사",
+    intro:
+      "ます형 어간에 동사를 하나 더 붙여 뜻을 보태는 말. 〜かける(하다 만)·〜切る(끝까지)·〜直す(다시)·〜合う(서로)·〜出す(갑자기 시작)·〜続ける(계속). 뒤에 붙는 동사만 알면 처음 보는 복합동사도 뜻이 짐작돼요.",
+    sortOrder: 255,
+    match: {
+      grammarIds: [
+        "pattern-kakeru", "pattern-kiru", "pattern-naosu", "pattern-au", "pattern-dasu", "pattern-tsuzukeru",
+      ],
+      vocabWords: [
+        "話し合う", "書き直す", "やり直す", "読み切る", "使い切る", "助け合う", "泣き出す",
+        "言い出す", "思い出す", "話しかける", "付き合う", "似合う", "取り出す", "見直す", "降り出す",
+        "落ち込む", "飛び込む", "振り込む", "飛び出す", "呼び出す", "走り出す", "売り切れる", "乗り遅れる", "言い忘れる", "買い忘れる",
+      ],
+      sentenceIds: ["sc01", "sc02", "sc03", "sc04", "sc05", "sc06", "sc07", "sc08", "sc09", "sc10", "sc11", "sc12", "sc13", "sc14",
+        "sc15", "sc16", "sc17", "sc18", "sc19", "sc20", "sc21", "sc22", "sc23", "sc24"],
+    },
+  },
+
+  {
+    id: "c5-n3-nuance",
+    name: "N3 회화 문형",
+    intro:
+      "〜わけがない(그럴 리 없다)·〜ことはない(할 필요 없다)·〜くせに(~인 주제에)·〜わりに(~에 비해)처럼, 말하는 사람의 판단과 감정을 한 단어로 얹는 N3 문형. 일상 대화에서 자주 들리는 것만 골랐어요.",
+    sortOrder: 250,
+    match: {
+      grammarIds: [
+        "pattern-you-to-suru", "pattern-wake-ga-nai", "pattern-koto-wa-nai", "pattern-toori-ni",
+        "pattern-kuse-ni", "pattern-kawari-ni", "pattern-wari-ni", "pattern-saichuu-ni",
+        "pattern-ta-totan", "pattern-suru-shika-nai", "pattern-sae", "pattern-koto-ni-shite-iru",
+        "pattern-wake-da", "pattern-ni-taishite", "pattern-te-tamaranai", "pattern-hodo-nai",
+        "pattern-sase-rareru", "pattern-tokoro-datta", "pattern-temo-kamawanai",
+        "pattern-tate", "pattern-houdai", "pattern-gachi", "pattern-gimi", "pattern-ppanashi", "pattern-darake", "pattern-oki-ni", "pattern-ni-shite-wa",
+        "pattern-koto-ga-aru-sometimes", "pattern-baai-wa", "pattern-wake-ni-wa-ikanai", "pattern-nai-koto-wa-nai", "pattern-beki", "pattern-you-ga-nai",
+        "pattern-tara-ii", "pattern-naku-naru", "pattern-to-wa-kagiranai", "pattern-ki-ga-suru", "pattern-ni-kurabete", "pattern-kurai-extent",
+        "pattern-ue-ni", "pattern-hazu-datta", "pattern-zu-ni-sumu", "pattern-noni-purpose", "pattern-hodo-extent",
+      ],
+    },
+  },
+
+  {
+    id: "c4-casual-speech",
+    name: "반말·회화체",
+    intro:
+      "〜てる·〜ちゃう·〜じゃん·〜かも·〜でしょ 같은 줄임말과 말끝, 그리고 친구·가족에게 하는 반말 한마디. 교과서 존댓말을 실제 대화 속도로 바꾸는 묶음이에요.",
+    sortOrder: 240,
+    match: {
+      grammarIds: [
+        "pattern-casual-teru",
+        "pattern-casual-chau",
+        "pattern-casual-nakya",
+        "pattern-casual-toku",
+        "pattern-casual-chadame",
+        "pattern-casual-jan",
+        "pattern-casual-kke",
+        "pattern-casual-tte",
+        "pattern-casual-nda",
+        "pattern-casual-kana",
+        "pattern-casual-nai-invite",
+        "pattern-casual-shi",
+        "pattern-casual-kamo",
+        "pattern-casual-desho",
+        "pattern-casual-yone",
+        "pattern-casual-ppoi",
+        "pattern-casual-toka",
+        "pattern-casual-kedo",
+        "pattern-casual-njanai",
+        "pattern-casual-nante",
+        "pattern-naito",
+      ],
+      expressionIds: [
+        "e002",
+        "e019",
+        "e020",
+        "e021",
+        "e022",
+        "e023",
+        "e027",
+        "e028",
+        "e030",
+        "e035",
+        "e036",
+        "e037",
+        "e038",
+        "e039",
+        "e040",
+        "e041",
+        "e042",
+        "e101",
+        "e102",
+        "e110",
+        "e120",
+        "e123",
+        "e124",
+        "e125",
+        "e127",
+        "e128",
+        "e140",
+        "e141",
+        "e142",
+        "e150",
+        "e151",
+        "e152",
+        "e155",
+        "e167",
+        "e170",
+        "e175",
+        "e176",
+        "e177",
+        "e178",
+        "e179",
+        "e180",
+        "e181",
+        "e193",
+        "e194",
+        "e195",
+        "e198",
+        "e199",
+        "e200",
+        "e201",
+        "e202",
+        "en13",
+        "en14",
+        "e055",
+        "e056",
+        "e057",
+        "e061",
+        "e062",
+        "e063",
+        "e064",
+        "e076",
+        "e080",
+        "e081",
+        "e082",
+        "e228",
+        "e229",
+        "e230",
+        "e231",
+        "e232",
+        "e233",
+        "e234",
+        "e235",
+        "sv010",
       ],
     },
   },
@@ -449,6 +717,92 @@ export const CHAPTERS: ChapterDef[] = [
     sortOrder: 370,
     match: {
       kanji: ["一", "二", "三", "四", "五", "六", "七", "八", "九", "十", "百", "千", "万", "日", "月", "年", "時", "分", "今", "毎", "週", "曜", "前", "後", "午", "半"],
+    },
+  },
+  {
+    id: "e8-daily-life-kanji",
+    name: "생활 한자: 집·몸·물건",
+    intro:
+      "鍋·缶·瓶·棚·壁·床·畳·扉처럼 집 안에서 보는 물건, 汗·腰·膝·爪 같은 몸, 僕·俺·皆さん 같은 사람 부르는 말. 교과서 순서로는 늦게 나오지만 생활에서는 매일 보는 한자예요.",
+    sortOrder: 380,
+    match: {
+      kanji: ["僕", "俺", "皆", "鍋", "缶", "瓶", "汗", "腰", "爪", "膝", "湿", "悩", "麺", "畳", "扉", "床", "壁", "棚", "贈", "嫁"],
+      vocabWords: ["僕", "俺", "皆さん", "鍋", "缶", "瓶", "汗", "腰", "爪", "膝", "湿気", "悩む", "麺", "畳", "扉", "床", "壁", "棚", "贈る", "嫁"],
+      sentenceIds: ["sl01", "sl02", "sl03", "sl04", "sl05", "sl06", "sl07", "sl08", "sl09", "sl10", "sl11", "sl12"],
+    },
+  },
+  {
+    id: "e9-daily-actions-weather-kanji",
+    name: "생활 한자: 손동작·날씨",
+    intro:
+      "掛ける·塗る·縫う·握る·削る 같은 손동작, 吹く·雷·霧·嵐 같은 날씨, 袖·煙처럼 생활에서 바로 쓰는 한자. 동사는 빈칸 문장으로 쓰임까지 익혀요.",
+    sortOrder: 390,
+    match: {
+      kanji: ["煙", "揚", "掛", "貼", "塗", "伸", "嵐", "雷", "霧", "滝", "袖", "縫", "吹", "叫", "抱", "握", "跳", "恐", "削"],
+      vocabWords: ["煙", "揚げる", "掛ける", "貼る", "塗る", "伸びる", "嵐", "雷", "霧", "滝", "袖", "縫う", "吹く", "叫ぶ", "抱く", "握る", "跳ぶ", "恐ろしい", "削る"],
+      sentenceIds: ["ss01", "ss02", "ss03", "ss04", "ss05", "ss06", "ss07", "ss08", "ss09", "ss10", "ss11", "ss12", "ss13"],
+    },
+  },
+  {
+    id: "e10-food-animals-kanji",
+    name: "생활 한자: 음식·동물·부엌",
+    intro:
+      "柿·桃·芋·餅 같은 먹을거리, 蚊·蜂·猿·亀·蛇 같은 동물, 詰める·挟む·絞る·焦げる·溶ける처럼 부엌과 생활에서 쓰는 동작 한자. 모양이 복잡해도 매일 보는 글자예요.",
+    sortOrder: 400,
+    match: {
+      kanji: ["詰", "抜", "挟", "揺", "振", "絞", "蓋", "蛇", "蚊", "蜂", "亀", "猿", "柿", "桃", "芋", "餅", "粒", "焦", "漬", "溶"],
+      vocabWords: ["詰める", "抜く", "挟む", "揺れる", "振る", "絞る", "蓋", "蛇", "蚊", "蜂", "亀", "猿", "柿", "桃", "芋", "餅", "粒", "焦げる", "漬ける", "溶ける"],
+      sentenceIds: ["sf01", "sf02", "sf03", "sf04", "sf05", "sf06", "sf07", "sf08", "sf09", "sf10", "sf11", "sf12", "sf13", "sf14", "sf15"],
+    },
+  },
+  {
+    id: "e11-feelings-health-kanji",
+    name: "생활 한자: 감정·건강·하루",
+    intro:
+      "悔しい·羨む·憧れる·慌てる 같은 감정, 診察·治療·患者 같은 병원 말, 徹夜·睡眠·朝寝坊·締め切り처럼 하루를 말하는 한자. 일기와 대화에 자주 나와요.",
+    sortOrder: 410,
+    match: {
+      kanji: ["迎", "憧", "憎", "羨", "悔", "慌", "慎", "浸", "誇", "癒", "療", "診", "患", "締", "徹", "睡", "坊", "敷", "鬼", "浜"],
+      vocabWords: ["迎える", "憧れる", "憎い", "羨む", "悔しい", "慌てる", "慎重", "浸かる", "誇り", "癒す", "治療", "診察", "患者", "締め切り", "徹夜", "睡眠", "朝寝坊", "敷く", "鬼", "浜"],
+      sentenceIds: ["sg01", "sg02", "sg03", "sg04", "sg05", "sg06", "sg07", "sg08", "sg09", "sg10", "sg11", "sg12", "sg13", "sg14", "sg15", "sg16"],
+    },
+  },
+
+  {
+    id: "e12-daily-life-words",
+    name: "생활 어휘: 집·병원·교통",
+    intro:
+      "毛布·引き出し·光熱費 같은 집안 말, 鼻水·目薬·保険証 같은 병원·약국 말, 渋滞·定期券·優先席 같은 출퇴근 말. 교과서엔 잘 안 나오지만 일본에서 살면 매일 듣는 단어예요.",
+    sortOrder: 420,
+    match: {
+      kanji: ["渋", "滞", "扇", "膚", "鑑"],
+      vocabWords: ["歯磨き", "毛布", "カーテン", "引き出し", "送料", "有給", "光熱費", "ごみ袋", "再配達", "保険証", "鼻水", "くしゃみ", "目薬", "湿布", "体温計", "二日酔い", "昼寝", "渋滞", "定期券", "満員電車", "優先席", "自販機", "おにぎり", "割り箸", "遅延"],
+      sentenceIds: ["sw01", "sw02", "sw03", "sw04", "sw05", "sw06", "sw07", "sw08", "sw09", "sw10", "sw11", "sw12", "sw13", "sw14", "sw15", "sw16"],
+    },
+  },
+
+  {
+    id: "e13-daily-life-words-2",
+    name: "생활 어휘: 이사·진료·회사",
+    intro:
+      "引っ越し·電気代·不在票 같은 생활 행정, 耳鼻科·皮膚科·花粉症·虫歯 같은 진료 말, 通勤·遅刻·早退·印鑑 같은 회사 말. 일본 생활에서 서류와 대화에 자주 나오는 명사예요.",
+    sortOrder: 430,
+    match: {
+      vocabWords: ["引っ越し", "夜更かし", "快速", "運休", "レジ袋", "コインランドリー", "電気代", "水道代", "扇風機", "耳鼻科", "皮膚科", "眼科", "入院", "手術", "花粉症", "虫歯", "腰痛", "肩こり", "健康診断", "燃えるごみ", "不在票", "乗り場", "時刻表", "通勤", "遅刻", "早退", "印鑑"],
+      sentenceIds: ["sx01", "sx02", "sx03", "sx04", "sx05", "sx06", "sx07", "sx08", "sx09", "sx10", "sx11", "sx12", "sx13", "sx14", "sx15", "sx16", "sx17", "sx18", "sx19", "sx20", "sx21", "sx22", "sx23", "sx24"],
+    },
+  },
+
+  {
+    id: "e14-daily-verbs-adjectives",
+    name: "생활 동사·형용사",
+    intro:
+      "畳む·刻む·散らかす·譲る·転ぶ·腫れる 같은 집안일·몸의 동사와 肌寒い·面倒くさい·だるい·しょっぱい·図々しい 같은 기분·감각 형용사. 하루를 말할 때 자꾸 필요한 말이에요.",
+    sortOrder: 440,
+    match: {
+      kanji: ["譲", "腫", "肌", "賢", "緩"],
+      vocabWords: ["畳む", "刻む", "注ぐ", "散らかす", "結ぶ", "混む", "譲る", "転ぶ", "震える", "吐く", "腫れる", "肌寒い", "面倒くさい", "怪しい", "賢い", "緩い", "きつい", "だるい", "しょっぱい", "頼もしい", "図々しい"],
+      sentenceIds: ["sy01", "sy02", "sy03", "sy04", "sy05", "sy06", "sy07", "sy08", "sy09", "sy10", "sy11", "sy12", "sy13", "sy14", "sy15", "sy16", "sy17", "sy18", "sy19", "sy20", "sy21"],
     },
   },
 ];

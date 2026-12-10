@@ -70,7 +70,7 @@ export function MixRun({ entries, onExit }: { entries: MixEntry[]; onExit: () =>
   const e = (run.retryId ? entries.find((x) => x.key === run.retryId) : entries[index]) ?? entries[0];
   if (!e) return null;
 
-  const finish = (ok: boolean, front: string, back: string) => {
+  const finish = (ok: boolean, front: string, back: string, speak?: string) => {
     if (!run.retrying) {
       setStats((s) => (ok ? { ...s, correct: s.correct + 1 } : { ...s, wrong: s.wrong + 1 }));
       setTally((t) => {
@@ -79,7 +79,7 @@ export function MixRun({ entries, onExit }: { entries: MixEntry[]; onExit: () =>
       });
       setIndex((i) => i + 1);
     }
-    run.record(e.key, ok, front, back);
+    run.record(e.key, ok, front, back, speak);
   };
   const live = !run.retrying;
 
@@ -149,7 +149,8 @@ export function MixRun({ entries, onExit }: { entries: MixEntry[]; onExit: () =>
               recordQuizResult(e.subject as "kanji", ok);
             }
             const [f, b] = frontBack(e.card);
-            finish(ok, f, b);
+            const c = e.card;
+            finish(ok, f, b, "expression_jp" in c ? c.expression_jp : "word" in c ? c.reading : "blank" in c ? c.sentence.replace("＿＿＿", c.blank) : undefined);
           }}
         />
       )}

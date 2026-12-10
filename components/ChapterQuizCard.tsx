@@ -1,7 +1,11 @@
 "use client";
 
+import { GrammarQuizBack } from "@/components/GrammarQuizBack";
+import { KanjiBack } from "@/components/KanjiBack";
+import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
+import { explainGrammarChoice, explainParticleChoice } from "@/components/explain-grammar-choice";
 import { QuizCard } from "@/components/QuizCard";
-import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
+import { explainSentenceChoice } from "@/components/explain-sentence-choice";
 import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { useCardsStore } from "@/lib/cards-store";
 import { ExpressionQuiz } from "@/components/ExpressionParts";
@@ -126,21 +130,7 @@ function KanjiSlot({
     <QuizCard
       memoKey={`kanji:${card.id}`}
       missExample={missExample}
-      explainChoice={(choice) => {
-        // 고른 읽기는 어느 한자의 읽기인지 (최대 3자)
-        const owners = allKanji
-          .filter((k) => k.id !== card.id && (qType === "on" ? k.onReadings : k.kunReadings).includes(choice))
-          .slice(0, 3)
-          .map((k) => k.kanji);
-        return owners.length ? (
-          <>
-            {choice} →{" "}
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
-              {owners.join("・")}
-            </span>
-          </>
-        ) : null;
-      }}
+      explainChoice={(choice) => explainKanjiReadingChoice(allKanji, card, qType, choice)}
       question={
         <div
           className="text-hero leading-none font-semibold"
@@ -155,6 +145,7 @@ function KanjiSlot({
       }
       subtitle={qType === "on" ? "音読み" : "訓読み"}
       input={input}
+      back={<KanjiBack card={card} />}
       onResolved={(correct) => onResolved("kanji", card.id, correct, answerMode)}
     />
   );
@@ -231,21 +222,15 @@ function SentenceSlot({
   onResolved,
 }: Omit<ChapterQuizContext, "card" | "member"> & { card: SentenceCard }) {
   const vocabByWord = useCardsStore((st) => st.vocabByWord);
+  const vocab = useCardsStore((st) => st.vocab);
   const choices = generateSentenceChoices(card, seed);
   const isParticle = card.category === "particle";
   return (
     <QuizCard
       explainChoice={(choice) => {
-        // 고른 오답 단어의 읽기·뜻 (단어 카드에 있을 때)
-        const v = vocabByWord.get(stripMarkup(parseMarkup(choice)));
-        return v ? (
-          <>
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }} className="text-[color:var(--fg)]">
-              {v.word}
-            </span>{" "}
-            · {v.koreanMeanings[0]}
-          </>
-        ) : null;
+        // 조사 빈칸이면 고른 조사의 쓰임, 아니면 고른 오답 단어의 읽기·뜻 (단어 카드에 있을 때)
+        if (isParticle) return explainParticleChoice(choice);
+        return explainSentenceChoice(vocab, vocabByWord, choice, card.blank);
       }}
       memoKey={`sentence:${card.id}`}
       speak={card.sentence.replace("＿＿＿", card.blank)}
@@ -292,6 +277,8 @@ function GrammarSlot({
   seed,
   onResolved,
 }: Omit<ChapterQuizContext, "card" | "member"> & { card: GrammarCard }) {
+  const allGrammar = useCardsStore((st) => st.grammar);
+  const allVocab = useCardsStore((st) => st.vocab);
   const quizIndex = Math.abs(seed) % card.quizzes.length;
   const quiz = card.quizzes[quizIndex];
   const { correct, choices } = generateGrammarQuizChoices(quiz, seed);
@@ -302,6 +289,14 @@ function GrammarSlot({
   return (
     <QuizCard
       memoKey={`grammar:${subtypedId}`}
+      back={
+        <GrammarQuizBack
+          card={card}
+          filledBack={sentenceSrc.replace("＿＿＿", `[[${correct}]]`)}
+          translation={quiz.translation}
+        />
+      }
+      explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab, correct)}
       speak={sentenceSrc.replace("＿＿＿", `[[${correct}]]`)}
       question={
         <div>

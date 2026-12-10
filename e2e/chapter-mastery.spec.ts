@@ -85,7 +85,8 @@ test.describe("/chapters/[id] detail page", () => {
 
     // Header (← UNITS + 음식·식사 H1)
     await expect(page.getByRole("link", { name: "← UNITS" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "음식·식사", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "単元", level: 1 })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "음식·식사", level: 2 })).toBeVisible();
 
     // Overview sections
     await expect(page.getByText("MASTERY")).toBeVisible();

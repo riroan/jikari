@@ -1,5 +1,6 @@
 "use client";
 
+import { MixedScript } from "@/components/MixedScript";
 import { Suspense, use, useMemo } from "react";
 import { useIsClient, useClientNow } from "@/lib/use-is-client";
 import Link from "next/link";
@@ -138,12 +139,12 @@ function ChapterDetailInner({ id }: { id: string }) {
   }
 
   if (!mounted) {
-    return <Shell chapterId={id} title={chapter.name} />;
+    return <Shell chapterId={id} name={chapter.name} />;
   }
 
   if (mode === "quiz") {
     return (
-      <Shell chapterId={id} title={chapter.name}>
+      <Shell chapterId={id} name={chapter.name}>
         <ChapterQuizDeck chapterId={id} members={validMembers} />
       </Shell>
     );
@@ -151,14 +152,14 @@ function ChapterDetailInner({ id }: { id: string }) {
 
   if (mode === "study") {
     return (
-      <Shell chapterId={id} title={chapter.name}>
+      <Shell chapterId={id} name={chapter.name}>
         <ChapterStudyDeck members={validMembers} />
       </Shell>
     );
   }
 
   return (
-    <Shell chapterId={id} title={chapter.name}>
+    <Shell chapterId={id} name={chapter.name} large>
       <ChapterOverview
         chapter={chapter}
         members={validMembers}
@@ -195,19 +196,27 @@ function lookupCard(m: ChapterMember): AnyCard | undefined {
 // than carrying a private Shell here.
 function Shell({
   chapterId,
-  title,
+  name,
+  large = false,
   children,
 }: {
   chapterId: string;
-  title?: string;
+  /** 단원 이름은 길어서(「は vs が (주제 vs 주어)」) 헤더 대신 본문 첫 줄에 줄바꿈되게 둔다. */
+  name?: string;
+  large?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <ModePageShell
-      title={title ?? chapterId}
-      backHref="/chapters"
-      backLabel="← UNITS"
-    >
+    <ModePageShell title="単元" backHref="/chapters" backLabel="← UNITS">
+      <h2
+        className={
+          large
+            ? "-mt-2 mb-8 text-h2 leading-snug font-medium text-[color:var(--fg)] break-keep [text-wrap:pretty]"
+            : "-mt-4 mb-4 text-caption text-[color:var(--fg-faint)] break-keep"
+        }
+      >
+        <MixedScript text={name ?? chapterId} />
+      </h2>
       {children}
     </ModePageShell>
   );

@@ -310,7 +310,7 @@ export function QuizCard({
         const pick = selectedChoice ?? typedUserAnswer?.trim() ?? "";
         const note = pick ? explainChoice(pick) : null;
         return note ? (
-          <p data-testid="choice-explain" className="anim-fade-in -mt-3 text-caption text-[color:var(--fg-soft)]">
+          <p data-testid="choice-explain" className="anim-fade-in -mt-3 break-keep [overflow-wrap:anywhere] text-caption text-[color:var(--fg-soft)]">
             {selectedChoice !== null ? "고른 것" : "입력한 것"}: {note}
           </p>
         ) : null;

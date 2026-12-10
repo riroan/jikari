@@ -82,3 +82,37 @@ export const RADICAL_NAME_KO: Record<string, string> = {
   "戈": "창과",
   "頁": "머리혈",
 };
+
+/**
+ * 소리 부품 계열 (형성자): 같은 부품을 쓰면서 음독까지 같은 한자. 晴 → せい: 青·清·精·静.
+ * 부품을 알면 처음 보는 한자의 음을 짐작할 수 있다. 읽기별로 묶어 최대 limit자.
+ */
+export function soundSeries(
+  card: { kanji: string; onReadings: string[] },
+  byKanji: ReadonlyMap<string, { kanji: string; onReadings: string[] }>,
+  pool: readonly string[],
+  limit = 5,
+): { reading: string; kanji: string[] }[] {
+  // 흔한 부품(氵·木·日 같은 뜻 부수)은 소리를 나르지 않으니 뺀다 — 남는 게 소리 부품 후보.
+  const phonetic = new Set(partsOf(card.kanji).filter((p) => (FREQ.get(p) ?? 0) <= PHONETIC_MAX && !(p in RADICAL_NAME_KO)));
+  const ons = new Set(card.onReadings);
+  if (phonetic.size === 0 || ons.size === 0) return [];
+  const hits: { k: string; reading: string; self: boolean }[] = [];
+  for (const k of pool) {
+    if (k === card.kanji) continue;
+    const other = byKanji.get(k);
+    if (!other) continue;
+    // 소리 부품 자체이거나 (晴 ← 青) 같은 소리 부품을 쓰는 한자 (晴 · 清)
+    const self = phonetic.has(k);
+    if (!self && !partsOf(k).some((p) => phonetic.has(p))) continue;
+    const reading = other.onReadings.find((r) => ons.has(r));
+    if (reading) hits.push({ k, reading, self });
+  }
+  hits.sort((a, b) => Number(b.self) - Number(a.self));
+  const groups = new Map<string, string[]>();
+  for (const h of hits.slice(0, limit)) groups.set(h.reading, [...(groups.get(h.reading) ?? []), h.k]);
+  return [...groups].map(([reading, kanji]) => ({ reading, kanji }));
+}
+
+/** 이보다 많은 상용한자에 쓰이는 부품은 뜻 부수로 본다. */
+const PHONETIC_MAX = 20;

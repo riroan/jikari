@@ -174,7 +174,7 @@ function ExpressionsPageInner() {
             );
             recordQuizResult("expression", wasCorrect);
           }
-          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko);
+          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko, card.expression_jp);
           if (!run.retrying) advance();
         }}
       />
@@ -192,7 +192,7 @@ function Shell({ children }: { children?: React.ReactNode }) {
 
 type RegisterFilter = "all" | "casual" | "polite" | "humble";
 const REGISTER_FILTERS: readonly RegisterFilter[] = ["all", "casual", "polite", "humble"];
-const REGISTER_FILTER_LABEL: Record<RegisterFilter, string> = { all: "전체", casual: "반말", polite: "존댓말", humble: "겸양" };
+const REGISTER_FILTER_LABEL: Record<RegisterFilter, string> = { all: "전체", casual: "반말", polite: "존댓말", humble: "경어" };
 const isRegisterFilter = (raw: string | null): raw is RegisterFilter =>
   raw !== null && (REGISTER_FILTERS as readonly string[]).includes(raw);
 

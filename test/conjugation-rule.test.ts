@@ -24,3 +24,12 @@ describe("conjugation rules", () => {
     expect(adjRule("いい", "i_adj", "negative")).toContain("よい");
   });
 });
+
+describe("exception godan verbs", () => {
+  it("flags る verbs that look ichidan but are godan", () => {
+    expect(verbRule("帰る", "かえる", "godan", "masu")).toBe("예외 1그룹 (2그룹처럼 생김) · 어미를 い단으로 + ます");
+    expect(verbRule("走る", "はしる", "godan", "te")).toMatch(/^예외 1그룹/);
+    expect(verbRule("取る", "とる", "godan", "masu")).toBe("어미를 い단으로 + ます");
+    expect(verbRule("食べる", "たべる", "ichidan", "masu")).toBe("る를 떼고 + ます");
+  });
+});

@@ -1,0 +1,317 @@
+[
+ {
+  "id": "畳む",
+  "word": "畳む",
+  "reading": "たたむ",
+  "meanings": [
+   "fold"
+  ],
+  "koreanMeanings": [
+   "접어 개다"
+  ],
+  "ruby": "{畳|たた}む",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "刻む",
+  "word": "刻む",
+  "reading": "きざむ",
+  "meanings": [
+   "chop finely"
+  ],
+  "koreanMeanings": [
+   "잘게 썰다"
+  ],
+  "ruby": "{刻|きざ}む",
+  "jlptLevel": 2,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "注ぐ",
+  "word": "注ぐ",
+  "reading": "そそぐ",
+  "meanings": [
+   "pour"
+  ],
+  "koreanMeanings": [
+   "붓다"
+  ],
+  "ruby": "{注|そそ}ぐ",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "散らかす",
+  "word": "散らかす",
+  "reading": "ちらかす",
+  "meanings": [
+   "make a mess"
+  ],
+  "koreanMeanings": [
+   "어지르다"
+  ],
+  "ruby": "{散|ち}らかす",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "結ぶ",
+  "word": "結ぶ",
+  "reading": "むすぶ",
+  "meanings": [
+   "tie"
+  ],
+  "koreanMeanings": [
+   "매다"
+  ],
+  "ruby": "{結|むす}ぶ",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "混む",
+  "word": "混む",
+  "reading": "こむ",
+  "meanings": [
+   "be crowded"
+  ],
+  "koreanMeanings": [
+   "붐비다"
+  ],
+  "ruby": "{混|こ}む",
+  "jlptLevel": 4,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "譲る",
+  "word": "譲る",
+  "reading": "ゆずる",
+  "meanings": [
+   "give up (a seat), yield"
+  ],
+  "koreanMeanings": [
+   "양보하다"
+  ],
+  "ruby": "{譲|ゆず}る",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "転ぶ",
+  "word": "転ぶ",
+  "reading": "ころぶ",
+  "meanings": [
+   "fall down"
+  ],
+  "koreanMeanings": [
+   "넘어지다"
+  ],
+  "ruby": "{転|ころ}ぶ",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "震える",
+  "word": "震える",
+  "reading": "ふるえる",
+  "meanings": [
+   "shiver"
+  ],
+  "koreanMeanings": [
+   "떨리다",
+   "떨다"
+  ],
+  "ruby": "{震|ふる}える",
+  "jlptLevel": 3,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "吐く",
+  "word": "吐く",
+  "reading": "はく",
+  "meanings": [
+   "throw up"
+  ],
+  "koreanMeanings": [
+   "토하다"
+  ],
+  "ruby": "{吐|は}く",
+  "jlptLevel": 3,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "腫れる",
+  "word": "腫れる",
+  "reading": "はれる",
+  "meanings": [
+   "swell"
+  ],
+  "koreanMeanings": [
+   "부어오르다"
+  ],
+  "ruby": "{腫|は}れる",
+  "jlptLevel": 2,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "肌寒い",
+  "word": "肌寒い",
+  "reading": "はださむい",
+  "meanings": [
+   "chilly"
+  ],
+  "koreanMeanings": [
+   "쌀쌀하다"
+  ],
+  "ruby": "{肌寒|はださむ}い",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "面倒くさい",
+  "word": "面倒くさい",
+  "reading": "めんどうくさい",
+  "meanings": [
+   "bothersome"
+  ],
+  "koreanMeanings": [
+   "귀찮다"
+  ],
+  "ruby": "{面倒|めんどう}くさい",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "怪しい",
+  "word": "怪しい",
+  "reading": "あやしい",
+  "meanings": [
+   "suspicious"
+  ],
+  "koreanMeanings": [
+   "수상하다"
+  ],
+  "ruby": "{怪|あや}しい",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "賢い",
+  "word": "賢い",
+  "reading": "かしこい",
+  "meanings": [
+   "clever"
+  ],
+  "koreanMeanings": [
+   "똑똑하다",
+   "현명하다"
+  ],
+  "ruby": "{賢|かしこ}い",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "緩い",
+  "word": "緩い",
+  "reading": "ゆるい",
+  "meanings": [
+   "loose"
+  ],
+  "koreanMeanings": [
+   "헐렁하다",
+   "느슨하다"
+  ],
+  "ruby": "{緩|ゆる}い",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "きつい",
+  "word": "きつい",
+  "reading": "きつい",
+  "meanings": [
+   "tight"
+  ],
+  "koreanMeanings": [
+   "꽉 끼다"
+  ],
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "だるい",
+  "word": "だるい",
+  "reading": "だるい",
+  "meanings": [
+   "sluggish"
+  ],
+  "koreanMeanings": [
+   "나른하다"
+  ],
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "しょっぱい",
+  "word": "しょっぱい",
+  "reading": "しょっぱい",
+  "meanings": [
+   "salty"
+  ],
+  "koreanMeanings": [
+   "짜다"
+  ],
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "頼もしい",
+  "word": "頼もしい",
+  "reading": "たのもしい",
+  "meanings": [
+   "reliable"
+  ],
+  "koreanMeanings": [
+   "믿음직하다"
+  ],
+  "ruby": "{頼|たの}もしい",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ },
+ {
+  "id": "図々しい",
+  "word": "図々しい",
+  "reading": "ずうずうしい",
+  "meanings": [
+   "shameless"
+  ],
+  "koreanMeanings": [
+   "뻔뻔하다"
+  ],
+  "ruby": "{図々|ずうずう}しい",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "i_adj"
+ }
+]

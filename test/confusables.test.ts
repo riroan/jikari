@@ -1,24 +1,21 @@
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { CONFUSABLES, confusableFor } from "@/lib/confusables";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 
 const grammarIds = new Set<string>(
-  ["grammar-n5-n4", "grammar-daily-batch1", "grammar-seed-sample"].flatMap((f) =>
-    (JSON.parse(readFileSync(`data/${f}.json`, "utf8")) as { id: string }[]).map((c) => c.id),
-  ),
+  readdirSync("data")
+    .filter((f) => f.startsWith("grammar-") && f.endsWith(".json"))
+    .flatMap((f) => (JSON.parse(readFileSync(`data/${f}`, "utf8")) as { id: string }[]).map((c) => c.id)),
 );
-// Hand-checked 常用漢字 (no joyo table ships with the repo). Adding a kanji to an
-// example means confirming it is in the 2,136 list and adding it here.
-const allowedKanji = new Set(
-  "日本行金春花時間来駅着電話道近前歯後食薬子買物音楽歩見月国帰友会予定議三思雨田中店人気手伝休写真学校窓九五起入生公園犬天安事",
-);
+// 常用漢字 2,136 (data/joyo.json)
+const allowedKanji = new Set(Object.keys(JSON.parse(readFileSync("data/joyo.json", "utf8")) as object));
 const KANJI = /[一-鿿]/g;
 
 describe("CONFUSABLES", () => {
-  it("has 20-30 pairs", () => {
+  it("has 20-40 pairs", () => {
     expect(CONFUSABLES.length).toBeGreaterThanOrEqual(20);
-    expect(CONFUSABLES.length).toBeLessThanOrEqual(30);
+    expect(CONFUSABLES.length).toBeLessThanOrEqual(40);
   });
 
   it("refs exist, never self-pair, sides are non-empty", () => {

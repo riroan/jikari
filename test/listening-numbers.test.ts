@@ -60,6 +60,8 @@ describe("readShown", () => {
     expect(readShown("time", "7時10分")).toBe("しちじじゅっぷん");
     expect(readShown("date", "4月8日")).toBe("しがつようか");
     expect(readShown("counter", "3本")).toBe("さんぼん");
+    expect(readShown("counter", "8冊")).toBe("はっさつ");
+    expect(readShown("counter", "6個")).toBe("ろっこ");
   });
   it("every distractor of every kind is readable", () => {
     for (const kind of NUM_KINDS)

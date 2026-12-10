@@ -31,7 +31,13 @@ export function buildItems(
   return out;
 }
 
-const plain = (c: string) => stripMarkup(parseMarkup(c));
+// 함정 조각 고르기는 문장 전체의 청크를 훑는다 — 같은 청크를 매번 다시 파싱하지 않게 기억한다
+const plainCache = new Map<string, string>();
+const plain = (c: string) => {
+  let p = plainCache.get(c);
+  if (p === undefined) plainCache.set(c, (p = stripMarkup(parseMarkup(c))));
+  return p;
+};
 const PARTICLES = "はがをにでともへの";
 /** 청크 끝 조사 (뒤 읽점 제외). 조사로 안 끝나면 "". */
 const endParticle = (c: string) => {
@@ -45,8 +51,9 @@ const endParticle = (c: string) => {
  */
 export function pickDistractors(item: BuildItem, all: readonly BuildItem[], seed: number): string[] {
   const own = new Set(item.chunks.map(plain));
+  const whole = plain(item.markup);
   const pool = [...new Set(all.filter((o) => o.id !== item.id).flatMap((o) => o.chunks))]
-    .filter((c) => !own.has(plain(c)) && !plain(item.markup).includes(plain(c)))
+    .filter((c) => !own.has(plain(c)) && !whole.includes(plain(c)))
     .sort();
   const shuffled = shuffleIds(pool, seed);
   const want = item.chunks.length >= 5 ? 2 : 1;

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "いらっしゃる",
+    "word": "いらっしゃる",
+    "reading": "いらっしゃる",
+    "meanings": [
+      "be, come, go (honorific)"
+    ],
+    "koreanMeanings": [
+      "계시다",
+      "오시다",
+      "가시다"
+    ],
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "おっしゃる",
+    "word": "おっしゃる",
+    "reading": "おっしゃる",
+    "meanings": [
+      "say (honorific)"
+    ],
+    "koreanMeanings": [
+      "말씀하시다"
+    ],
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "なさる",
+    "word": "なさる",
+    "reading": "なさる",
+    "meanings": [
+      "do (honorific)"
+    ],
+    "koreanMeanings": [
+      "하시다"
+    ],
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "くださる",
+    "word": "くださる",
+    "reading": "くださる",
+    "meanings": [
+      "give me (honorific)"
+    ],
+    "koreanMeanings": [
+      "주시다"
+    ],
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "いかが",
+    "word": "いかが",
+    "reading": "いかが",
+    "meanings": [
+      "how"
+    ],
+    "koreanMeanings": [
+      "어떠세요"
+    ],
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "どなた",
+    "word": "どなた",
+    "reading": "どなた",
+    "meanings": [
+      "who (polite)"
+    ],
+    "koreanMeanings": [
+      "어느 분"
+    ],
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ぜひ",
+    "word": "ぜひ",
+    "reading": "ぜひ",
+    "meanings": [
+      "by all means"
+    ],
+    "koreanMeanings": [
+      "꼭"
+    ],
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ペン",
+    "word": "ペン",
+    "reading": "ペン",
+    "meanings": [
+      "pen"
+    ],
+    "koreanMeanings": [
+      "펜"
+    ],
+    "jlptLevel": 5,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ベンチ",
+    "word": "ベンチ",
+    "reading": "ベンチ",
+    "meanings": [
+      "bench"
+    ],
+    "koreanMeanings": [
+      "벤치"
+    ],
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ランニング",
+    "word": "ランニング",
+    "reading": "ランニング",
+    "meanings": [
+      "running"
+    ],
+    "koreanMeanings": [
+      "달리기"
+    ],
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ドライブ",
+    "word": "ドライブ",
+    "reading": "ドライブ",
+    "meanings": [
+      "drive"
+    ],
+    "koreanMeanings": [
+      "드라이브"
+    ],
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

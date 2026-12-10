@@ -1,5 +1,6 @@
 "use client";
 
+import { MixedScript } from "@/components/MixedScript";
 import { useMemo } from "react";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
@@ -164,7 +165,7 @@ export function ChapterMastery({
               >
                 <span className="flex-1 flex items-baseline gap-2 min-w-0">
                   <span className="text-small text-[color:var(--fg)] min-w-0 break-keep [text-wrap:pretty]">
-                    {chapter.name}
+                    <MixedScript text={chapter.name} />
                   </span>
                   {mastered && !showDue && (
                     <span

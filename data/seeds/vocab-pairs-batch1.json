@@ -1,0 +1,558 @@
+[
+  {
+    "id": "戻す",
+    "word": "戻す",
+    "reading": "もどす",
+    "meanings": [
+      "put back"
+    ],
+    "koreanMeanings": [
+      "되돌리다",
+      "돌려놓다"
+    ],
+    "ruby": "{戻|もど}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "直す",
+    "word": "直す",
+    "reading": "なおす",
+    "meanings": [
+      "fix, correct"
+    ],
+    "koreanMeanings": [
+      "고치다",
+      "바로잡다"
+    ],
+    "ruby": "{直|なお}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "動かす",
+    "word": "動かす",
+    "reading": "うごかす",
+    "meanings": [
+      "move (something)"
+    ],
+    "koreanMeanings": [
+      "움직이게 하다",
+      "옮기다"
+    ],
+    "ruby": "{動|うご}かす",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "汚す",
+    "word": "汚す",
+    "reading": "よごす",
+    "meanings": [
+      "make dirty"
+    ],
+    "koreanMeanings": [
+      "더럽히다"
+    ],
+    "ruby": "{汚|よご}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "増やす",
+    "word": "増やす",
+    "reading": "ふやす",
+    "meanings": [
+      "increase (something)"
+    ],
+    "koreanMeanings": [
+      "늘리다"
+    ],
+    "ruby": "{増|ふ}やす",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "減らす",
+    "word": "減らす",
+    "reading": "へらす",
+    "meanings": [
+      "reduce"
+    ],
+    "koreanMeanings": [
+      "줄이다"
+    ],
+    "ruby": "{減|へ}らす",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "乗せる",
+    "word": "乗せる",
+    "reading": "のせる",
+    "meanings": [
+      "give a ride"
+    ],
+    "koreanMeanings": [
+      "태우다"
+    ],
+    "ruby": "{乗|の}せる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "温まる",
+    "word": "温まる",
+    "reading": "あたたまる",
+    "meanings": [
+      "warm up"
+    ],
+    "koreanMeanings": [
+      "따뜻해지다",
+      "데워지다"
+    ],
+    "ruby": "{温|あたた}まる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "曲げる",
+    "word": "曲げる",
+    "reading": "まげる",
+    "meanings": [
+      "bend"
+    ],
+    "koreanMeanings": [
+      "구부리다"
+    ],
+    "ruby": "{曲|ま}げる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "折れる",
+    "word": "折れる",
+    "reading": "おれる",
+    "meanings": [
+      "break, snap"
+    ],
+    "koreanMeanings": [
+      "부러지다",
+      "접히다"
+    ],
+    "ruby": "{折|お}れる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "切れる",
+    "word": "切れる",
+    "reading": "きれる",
+    "meanings": [
+      "be cut, run out"
+    ],
+    "koreanMeanings": [
+      "끊어지다",
+      "다 떨어지다"
+    ],
+    "ruby": "{切|き}れる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "通す",
+    "word": "通す",
+    "reading": "とおす",
+    "meanings": [
+      "let through"
+    ],
+    "koreanMeanings": [
+      "통과시키다"
+    ],
+    "ruby": "{通|とお}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "伝わる",
+    "word": "伝わる",
+    "reading": "つたわる",
+    "meanings": [
+      "be conveyed"
+    ],
+    "koreanMeanings": [
+      "전해지다"
+    ],
+    "ruby": "{伝|つた}わる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "助かる",
+    "word": "助かる",
+    "reading": "たすかる",
+    "meanings": [
+      "be saved, be a help"
+    ],
+    "koreanMeanings": [
+      "살아나다",
+      "도움이 되다"
+    ],
+    "ruby": "{助|たす}かる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "乾かす",
+    "word": "乾かす",
+    "reading": "かわかす",
+    "meanings": [
+      "dry (something)"
+    ],
+    "koreanMeanings": [
+      "말리다"
+    ],
+    "ruby": "{乾|かわ}かす",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "下がる",
+    "word": "下がる",
+    "reading": "さがる",
+    "meanings": [
+      "go down"
+    ],
+    "koreanMeanings": [
+      "내려가다",
+      "떨어지다"
+    ],
+    "ruby": "{下|さ}がる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "回す",
+    "word": "回す",
+    "reading": "まわす",
+    "meanings": [
+      "turn (something)"
+    ],
+    "koreanMeanings": [
+      "돌리다"
+    ],
+    "ruby": "{回|まわ}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "割れる",
+    "word": "割れる",
+    "reading": "われる",
+    "meanings": [
+      "break, crack"
+    ],
+    "koreanMeanings": [
+      "깨지다"
+    ],
+    "ruby": "{割|わ}れる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "割る",
+    "word": "割る",
+    "reading": "わる",
+    "meanings": [
+      "break (something)"
+    ],
+    "koreanMeanings": [
+      "깨다",
+      "나누다"
+    ],
+    "ruby": "{割|わ}る",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "倒れる",
+    "word": "倒れる",
+    "reading": "たおれる",
+    "meanings": [
+      "fall over"
+    ],
+    "koreanMeanings": [
+      "쓰러지다"
+    ],
+    "ruby": "{倒|たお}れる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "倒す",
+    "word": "倒す",
+    "reading": "たおす",
+    "meanings": [
+      "knock down"
+    ],
+    "koreanMeanings": [
+      "쓰러뜨리다"
+    ],
+    "ruby": "{倒|たお}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "冷める",
+    "word": "冷める",
+    "reading": "さめる",
+    "meanings": [
+      "cool down"
+    ],
+    "koreanMeanings": [
+      "식다"
+    ],
+    "ruby": "{冷|さ}める",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "冷ます",
+    "word": "冷ます",
+    "reading": "さます",
+    "meanings": [
+      "let cool"
+    ],
+    "koreanMeanings": [
+      "식히다"
+    ],
+    "ruby": "{冷|さ}ます",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "混ぜる",
+    "word": "混ぜる",
+    "reading": "まぜる",
+    "meanings": [
+      "mix"
+    ],
+    "koreanMeanings": [
+      "섞다"
+    ],
+    "ruby": "{混|ま}ぜる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "混ざる",
+    "word": "混ざる",
+    "reading": "まざる",
+    "meanings": [
+      "be mixed"
+    ],
+    "koreanMeanings": [
+      "섞이다"
+    ],
+    "ruby": "{混|ま}ざる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "流れる",
+    "word": "流れる",
+    "reading": "ながれる",
+    "meanings": [
+      "flow"
+    ],
+    "koreanMeanings": [
+      "흐르다"
+    ],
+    "ruby": "{流|なが}れる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "流す",
+    "word": "流す",
+    "reading": "ながす",
+    "meanings": [
+      "let flow, flush"
+    ],
+    "koreanMeanings": [
+      "흘리다",
+      "물을 내리다"
+    ],
+    "ruby": "{流|なが}す",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "隠れる",
+    "word": "隠れる",
+    "reading": "かくれる",
+    "meanings": [
+      "hide (oneself)"
+    ],
+    "koreanMeanings": [
+      "숨다"
+    ],
+    "ruby": "{隠|かく}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "隠す",
+    "word": "隠す",
+    "reading": "かくす",
+    "meanings": [
+      "hide (something)"
+    ],
+    "koreanMeanings": [
+      "숨기다"
+    ],
+    "ruby": "{隠|かく}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "外れる",
+    "word": "外れる",
+    "reading": "はずれる",
+    "meanings": [
+      "come off, miss"
+    ],
+    "koreanMeanings": [
+      "빠지다",
+      "빗나가다"
+    ],
+    "ruby": "{外|はず}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "外す",
+    "word": "外す",
+    "reading": "はずす",
+    "meanings": [
+      "take off, remove"
+    ],
+    "koreanMeanings": [
+      "떼다",
+      "벗다"
+    ],
+    "ruby": "{外|はず}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "当たる",
+    "word": "当たる",
+    "reading": "あたる",
+    "meanings": [
+      "hit, win"
+    ],
+    "koreanMeanings": [
+      "맞다",
+      "당첨되다"
+    ],
+    "ruby": "{当|あ}たる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "当てる",
+    "word": "当てる",
+    "reading": "あてる",
+    "meanings": [
+      "hit (a target), guess"
+    ],
+    "koreanMeanings": [
+      "맞히다"
+    ],
+    "ruby": "{当|あ}てる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "上がる",
+    "word": "上がる",
+    "reading": "あがる",
+    "meanings": [
+      "go up"
+    ],
+    "koreanMeanings": [
+      "올라가다",
+      "오르다"
+    ],
+    "ruby": "{上|あ}がる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "下げる",
+    "word": "下げる",
+    "reading": "さげる",
+    "meanings": [
+      "lower"
+    ],
+    "koreanMeanings": [
+      "낮추다",
+      "내리다"
+    ],
+    "ruby": "{下|さ}げる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "回る",
+    "word": "回る",
+    "reading": "まわる",
+    "meanings": [
+      "turn, go around"
+    ],
+    "koreanMeanings": [
+      "회전하다",
+      "돌다"
+    ],
+    "ruby": "{回|まわ}る",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  }
+]

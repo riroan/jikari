@@ -150,7 +150,7 @@ export function TypedChallengeCard({
         className="text-label text-[color:var(--fg-faint)] tracking-caption font-medium"
         style={{ fontFamily: "var(--font-kr-sans)" }}
       >
-        {categoryLabel} · {formLabelKo}으로
+        {categoryLabel} · <MixedScript text={formLabelKo} />으로
       </div>
 
       <div className="text-center" style={{ containerType: "inline-size" }}>

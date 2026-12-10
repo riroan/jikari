@@ -221,6 +221,13 @@ describe("conjugate — VERB_EXCEPTIONS", () => {
   it("問う → ta = 問うた", () => {
     expect(conjugate("問う", "godan", "ta")).toBe("問うた");
   });
+  it("honorific -aru verbs: masu/imperative take い, other forms stay godan", () => {
+    expect(conjugate("いらっしゃる", "godan", "masu")).toBe("いらっしゃいます");
+    expect(conjugate("おっしゃる", "godan", "imperative")).toBe("おっしゃい");
+    expect(conjugate("くださる", "godan", "imperative")).toBe("ください");
+    expect(conjugate("なさる", "godan", "nai")).toBe("なさらない");
+    expect(conjugate("いらっしゃる", "godan", "te")).toBe("いらっしゃって");
+  });
 });
 
 describe("conjugate — kana stems (reading-form conjugation)", () => {

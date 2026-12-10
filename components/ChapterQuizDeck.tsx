@@ -194,7 +194,10 @@ export function ChapterQuizDeck({
                   : c.type === "pattern"
                     ? [c.pattern, c.meaningKo]
                     : [c.particles.join(" / "), c.rule];
-          run.record(currentKey, wasCorrect, front, back);
+          // 요약에서 들려줄 일본어: 단어는 읽기, 문장은 채운 문장, 표현은 그대로 (한자 한 글자·문형은 없음)
+          const speakText =
+            "expression_jp" in c ? c.expression_jp : "word" in c ? c.reading : "blank" in c ? c.sentence.replace("＿＿＿", c.blank) : undefined;
+          run.record(currentKey, wasCorrect, front, back, speakText);
           if (!run.retrying) advance();
         }}
       />

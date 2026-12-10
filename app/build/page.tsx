@@ -99,7 +99,7 @@ export default function BuildPage() {
     if (assisted) setAssists((a) => a + 1);
     // SRS는 안 건드리지만 포인트는 쌓는다 (작문 = 직접 입력, 조립 = 선택형).
     if (!run.retrying) earnPractice(`build:${item.id}`, ok && !assisted, style === "write");
-    run.record(item.id, ok, item.ko, stripMarkup(parseMarkup(item.markup)));
+    run.record(item.id, ok, item.ko, stripMarkup(parseMarkup(item.markup)), stripMarkup(parseMarkup(item.markup)));
     if (!run.retrying) setIndex((i) => i + 1);
   };
   const key = `${item.id}:${index}:${run.retrying}`;

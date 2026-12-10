@@ -1,0 +1,407 @@
+[
+ {
+  "id": "引っ越し",
+  "word": "引っ越し",
+  "reading": "ひっこし",
+  "meanings": [
+   "moving house"
+  ],
+  "koreanMeanings": [
+   "이사"
+  ],
+  "ruby": "{引|ひ}っ{越|こ}し",
+  "jlptLevel": 4,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "夜更かし",
+  "word": "夜更かし",
+  "reading": "よふかし",
+  "meanings": [
+   "staying up late"
+  ],
+  "koreanMeanings": [
+   "밤늦게까지 안 잠"
+  ],
+  "ruby": "{夜|よ}{更|ふ}かし",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "快速",
+  "word": "快速",
+  "reading": "かいそく",
+  "meanings": [
+   "rapid train"
+  ],
+  "koreanMeanings": [
+   "쾌속 열차"
+  ],
+  "ruby": "{快速|かいそく}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "運休",
+  "word": "運休",
+  "reading": "うんきゅう",
+  "meanings": [
+   "service suspension"
+  ],
+  "koreanMeanings": [
+   "운행 중지"
+  ],
+  "ruby": "{運休|うんきゅう}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "レジ袋",
+  "word": "レジ袋",
+  "reading": "レジぶくろ",
+  "meanings": [
+   "plastic shopping bag"
+  ],
+  "koreanMeanings": [
+   "비닐봉지"
+  ],
+  "ruby": "レジ{袋|ぶくろ}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "コインランドリー",
+  "word": "コインランドリー",
+  "reading": "コインランドリー",
+  "meanings": [
+   "laundromat"
+  ],
+  "koreanMeanings": [
+   "빨래방"
+  ],
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "電気代",
+  "word": "電気代",
+  "reading": "でんきだい",
+  "meanings": [
+   "electricity bill"
+  ],
+  "koreanMeanings": [
+   "전기 요금"
+  ],
+  "ruby": "{電気代|でんきだい}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "水道代",
+  "word": "水道代",
+  "reading": "すいどうだい",
+  "meanings": [
+   "water bill"
+  ],
+  "koreanMeanings": [
+   "수도 요금"
+  ],
+  "ruby": "{水道代|すいどうだい}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "扇風機",
+  "word": "扇風機",
+  "reading": "せんぷうき",
+  "meanings": [
+   "electric fan"
+  ],
+  "koreanMeanings": [
+   "선풍기"
+  ],
+  "ruby": "{扇風機|せんぷうき}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "耳鼻科",
+  "word": "耳鼻科",
+  "reading": "じびか",
+  "meanings": [
+   "ENT clinic"
+  ],
+  "koreanMeanings": [
+   "이비인후과"
+  ],
+  "ruby": "{耳鼻科|じびか}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "皮膚科",
+  "word": "皮膚科",
+  "reading": "ひふか",
+  "meanings": [
+   "dermatology"
+  ],
+  "koreanMeanings": [
+   "피부과"
+  ],
+  "ruby": "{皮膚科|ひふか}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "眼科",
+  "word": "眼科",
+  "reading": "がんか",
+  "meanings": [
+   "eye clinic"
+  ],
+  "koreanMeanings": [
+   "안과"
+  ],
+  "ruby": "{眼科|がんか}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "入院",
+  "word": "入院",
+  "reading": "にゅういん",
+  "meanings": [
+   "hospitalization"
+  ],
+  "koreanMeanings": [
+   "입원"
+  ],
+  "ruby": "{入院|にゅういん}",
+  "jlptLevel": 4,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "手術",
+  "word": "手術",
+  "reading": "しゅじゅつ",
+  "meanings": [
+   "surgery"
+  ],
+  "koreanMeanings": [
+   "수술"
+  ],
+  "ruby": "{手術|しゅじゅつ}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "花粉症",
+  "word": "花粉症",
+  "reading": "かふんしょう",
+  "meanings": [
+   "hay fever"
+  ],
+  "koreanMeanings": [
+   "꽃가루 알레르기"
+  ],
+  "ruby": "{花粉症|かふんしょう}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "虫歯",
+  "word": "虫歯",
+  "reading": "むしば",
+  "meanings": [
+   "cavity"
+  ],
+  "koreanMeanings": [
+   "충치"
+  ],
+  "ruby": "{虫歯|むしば}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "腰痛",
+  "word": "腰痛",
+  "reading": "ようつう",
+  "meanings": [
+   "back pain"
+  ],
+  "koreanMeanings": [
+   "요통",
+   "허리 통증"
+  ],
+  "ruby": "{腰痛|ようつう}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "肩こり",
+  "word": "肩こり",
+  "reading": "かたこり",
+  "meanings": [
+   "stiff shoulders"
+  ],
+  "koreanMeanings": [
+   "어깨 결림"
+  ],
+  "ruby": "{肩|かた}こり",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "健康診断",
+  "word": "健康診断",
+  "reading": "けんこうしんだん",
+  "meanings": [
+   "health checkup"
+  ],
+  "koreanMeanings": [
+   "건강검진"
+  ],
+  "ruby": "{健康|けんこう}{診断|しんだん}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "燃えるごみ",
+  "word": "燃えるごみ",
+  "reading": "もえるごみ",
+  "meanings": [
+   "burnable trash"
+  ],
+  "koreanMeanings": [
+   "가연성 쓰레기"
+  ],
+  "ruby": "{燃|も}えるごみ",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "不在票",
+  "word": "不在票",
+  "reading": "ふざいひょう",
+  "meanings": [
+   "missed-delivery slip"
+  ],
+  "koreanMeanings": [
+   "부재중 배달 안내문"
+  ],
+  "ruby": "{不在票|ふざいひょう}",
+  "jlptLevel": 2,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "乗り場",
+  "word": "乗り場",
+  "reading": "のりば",
+  "meanings": [
+   "boarding area"
+  ],
+  "koreanMeanings": [
+   "타는 곳"
+  ],
+  "ruby": "{乗|の}り{場|ば}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "時刻表",
+  "word": "時刻表",
+  "reading": "じこくひょう",
+  "meanings": [
+   "timetable"
+  ],
+  "koreanMeanings": [
+   "운행 시간표"
+  ],
+  "ruby": "{時刻表|じこくひょう}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "通勤",
+  "word": "通勤",
+  "reading": "つうきん",
+  "meanings": [
+   "commute"
+  ],
+  "koreanMeanings": [
+   "출퇴근"
+  ],
+  "ruby": "{通勤|つうきん}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "遅刻",
+  "word": "遅刻",
+  "reading": "ちこく",
+  "meanings": [
+   "being late"
+  ],
+  "koreanMeanings": [
+   "지각"
+  ],
+  "ruby": "{遅刻|ちこく}",
+  "jlptLevel": 4,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "早退",
+  "word": "早退",
+  "reading": "そうたい",
+  "meanings": [
+   "leaving early"
+  ],
+  "koreanMeanings": [
+   "조퇴"
+  ],
+  "ruby": "{早退|そうたい}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "印鑑",
+  "word": "印鑑",
+  "reading": "いんかん",
+  "meanings": [
+   "personal seal"
+  ],
+  "koreanMeanings": [
+   "도장"
+  ],
+  "ruby": "{印鑑|いんかん}",
+  "jlptLevel": 3,
+  "verbGroup": "not_verb",
+  "adjGroup": "not_adj"
+ }
+]

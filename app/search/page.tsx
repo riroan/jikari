@@ -63,6 +63,8 @@ function SearchPageInner() {
   const [query, setQuery] = useState(initialQ);
   const [limit, setLimit] = useState(PAGE);
   const [open, setOpen] = useState<string | null>(null);
+  // 한자 한 글자로 들어오면 (진도 격자·같은 부품 링크) 그 한자 줄을 펼친 채 보여 준다. 사용자가 접거나 다른 줄을 열면 끝.
+  const [autoKanji, setAutoKanji] = useState(() => /^\p{Script=Han}$/u.test(initialQ.trim()));
   // useLocalPref: 서버 렌더에선 빈 목록, 마운트 뒤 기기 값 (hydration 불일치 없음).
   const [recentRaw, setRecentRaw] = useLocalPref<string>(RECENT_KEY, "[]", isRecentJson);
   const recent = useMemo(() => parseRecent(recentRaw), [recentRaw]);
@@ -84,6 +86,10 @@ function SearchPageInner() {
   const { hits, total } = useMemo(() => search(index, query, limit), [index, query, limit]);
   const trimmed = query.trim();
 
+  const first = hits[0];
+  const shownOpen =
+    open ??
+    (autoKanji && query === initialQ && first?.subject === "kanji" && first.speak === initialQ.trim() ? first.key : null);
   return (
     <ModePageShell title="検索">
       <input
@@ -133,10 +139,11 @@ function SearchPageInner() {
           <Row
             key={h.key}
             e={h}
-            open={open === h.key}
+            open={shownOpen === h.key}
             onToggle={() => {
-              if (open !== h.key) remember(trimmed);
-              setOpen(open === h.key ? null : h.key);
+              if (shownOpen !== h.key) remember(trimmed);
+              setAutoKanji(false);
+              setOpen(shownOpen === h.key ? null : h.key);
             }}
           />
         ))}

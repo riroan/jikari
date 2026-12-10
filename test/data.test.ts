@@ -15,6 +15,7 @@ import {
   generateExpressionChoices,
   generateGrammarQuizChoices,
   generateKanjiChoices,
+  generateSentenceChoices,
   generateVocabChoices,
   hashSeed,
   kanaDistance,
@@ -26,6 +27,7 @@ import type {
   GrammarPatternQuiz,
   KanjiCard,
   ParticleContrastQuiz,
+  SentenceCard,
   VocabCard,
 } from "@/lib/types";
 import { useCardsStore } from "@/lib/cards-store";
@@ -488,6 +490,42 @@ describe("generateVocabChoices distractor quality", () => {
     }
   });
 
+  test("읽기가 같은 말은 선지로 나오지 않는다 (듣기에서 橋·箸 둘 다 정답)", () => {
+    seedDeck();
+    const bridge = { ...v("橋", "다리"), reading: "はし" };
+    const chopsticks = { ...v("箸", "젓가락"), reading: "はし" };
+    useCardsStore.setState({ vocab: [bridge, chopsticks, ...useCardsStore.getState().vocab] });
+    for (let seed = 0; seed < 40; seed++) {
+      expect(generateVocabChoices(bridge, "recognition", seed).choices).not.toContain("젓가락");
+    }
+  });
+
+  test("뜻 → 단어(recall)에서는 같은 소리 다른 한자가 꼭 오답에 선다 (다리 → 橋 / 箸)", () => {
+    seedDeck();
+    const bridge = { ...v("橋", "다리"), reading: "はし", ruby: undefined };
+    const chopsticks = { ...v("箸", "젓가락"), reading: "はし", ruby: undefined };
+    // 뜻이 겹치면(울다: 泣く·鳴く) 둘 다 맞으니 나오지 않는다
+    const cry = { ...v("泣く", "울다", "godan"), reading: "なく", ruby: undefined };
+    const chirp = { ...v("鳴く", "울다", "godan"), reading: "なく", ruby: undefined };
+    useCardsStore.setState({ vocab: [bridge, chopsticks, cry, chirp, ...useCardsStore.getState().vocab] });
+    for (let seed = 0; seed < 20; seed++) {
+      expect(generateVocabChoices(bridge, "recall", seed).choices).toContain("箸");
+      expect(generateVocabChoices(cry, "recall", seed).choices).not.toContain("鳴く");
+    }
+  });
+
+  test("가나만인 정답이면 한자 오답도 가나로 보인다 (모양으로 고르지 않게)", () => {
+    const k = (word: string, reading: string, ko: string): VocabCard => ({ ...v(word, ko, "godan"), reading, ruby: undefined });
+    useCardsStore.setState({ vocab: [k("なくす", "なくす", "잃다"), k("貸す", "かす", "빌려주다"), k("出す", "だす", "내다"), k("話す", "はなす", "말하다")] });
+    const { choices } = generateVocabChoices(k("なくす", "なくす", "잃다"), "recall", 1);
+    expect(choices.every((c) => !/[一-鿿]/.test(c))).toBe(true);
+    expect(choices).toContain("かす");
+    // 가나로 고른 기록(かす)도 다음 선지에 다시 오른다
+    useCardsStore.setState({ vocab: [...useCardsStore.getState().vocab, ...["干す", "押す", "移す", "直す"].map((w, i) => k(w, `x${i}す`, `뜻${i}`))] });
+    for (let seed = 0; seed < 10; seed++)
+      expect(generateVocabChoices(k("なくす", "なくす", "잃다"), "recall", seed, undefined, ["かす"]).choices).toContain("かす");
+  });
+
   test("얇은 덱에서도 선지가 굶지 않는다", () => {
     useCardsStore.setState({ vocab: [v("犬", "개"), v("猫", "고양이"), v("鳥", "새")] });
     const { correct, choices } = generateVocabChoices(v("犬", "개"), "recognition", 3);
@@ -629,6 +667,21 @@ describe("vocab seeds", () => {
     }
   });
 
+  // 뜻 여러 개는 배열로 나눈다 — "마당, 정원" 한 덩어리면 타이핑에서 "정원"이 오답이 된다
+  test("한국어 뜻 하나에 쉼표가 없다", () => {
+    const bad = cards.filter((c) => c.koreanMeanings.some((m) => /[,、]/.test(m))).map((c) => c.id);
+    expect(bad).toEqual([]);
+  });
+
+  // ruby가 없으면 선지·빈칸에 후리가나가 안 붙는다 (lib/data.ts rubyFor)
+  test("한자가 든 단어는 ruby가 있고, 벗기면 단어와 같다", () => {
+    const bad = cards
+      .filter((c) => /\p{Script=Han}/u.test(c.word))
+      .filter((c) => !c.ruby || c.ruby.replace(/\{([^|}]*)\|[^}]*\}/g, "$1") !== c.word)
+      .map((c) => c.id);
+    expect(bad).toEqual([]);
+  });
+
   // 그룹이 없으면 시드로 만든 DB에서 활용·형용사 퀴즈에 안 나온다 (백필을 따로 돌려야 했다).
   test("모든 단어에 verbGroup과 adjGroup이 있다", () => {
     const missing = cards.filter((c) => !c.verbGroup || !c.adjGroup).map((c) => c.id);
@@ -661,6 +714,22 @@ describe("sentence seeds", () => {
   type S = { id: string; sentence: string; sentenceRuby?: string; blank: string; blankRuby?: string; distractors: string[] };
   const load = (f: string) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as S[];
 
+  // 정답에만 후리가나가 달리면 읽지 않고도 정답이 보인다 — 한자 선지는 전부 루비가 있어야 한다.
+  test("선지의 한자는 모두 후리가나가 달린다", () => {
+    const vocab = readdirSync(dir)
+      .filter((f) => f.startsWith("vocab-") && f.endsWith(".json"))
+      .flatMap((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")) as VocabCard[]);
+    useCardsStore.setState({ vocab, vocabByWord: new Map(vocab.map((v) => [v.word, v])) });
+    const bare: string[] = [];
+    for (const f of files)
+      for (const c of load(f)) {
+        const card = { category: f.startsWith("particles-") ? "particle" : "vocab", ...c } as unknown as SentenceCard;
+        for (const choice of generateSentenceChoices(card, 1).choices)
+          if (/[一-鿿]/.test(choice.replace(/\{[^}]*\}/g, ""))) bare.push(`${c.id}: ${choice}`);
+      }
+    expect(bare).toEqual([]);
+  });
+
   test("빈칸은 하나, 오답은 서로 다른 3개이고 정답과 다르다", () => {
     for (const f of files) {
       for (const c of load(f)) {
@@ -670,6 +739,12 @@ describe("sentence seeds", () => {
         expect(c.distractors, `${c.id}: 정답이 오답에 섞임`).not.toContain(c.blank);
       }
     }
+  });
+
+  // 빈칸 정답은 단어 공부 카드의 예문에도 채워져 나온다 — 루비가 없으면 그 자리만 후리가나가 빠진다.
+  test("한자가 든 빈칸은 blankRuby가 있다", () => {
+    const bare = files.flatMap((f) => load(f).filter((c) => /[一-鿿]/.test(c.blank) && !c.blankRuby).map((c) => `${f} ${c.id}`));
+    expect(bare).toEqual([]);
   });
 
   test("ruby를 벗기면 원문과 같다", () => {
@@ -1006,6 +1081,20 @@ describe("영어 뜻이 겹치는 유의어는 선지에서 제외", () => {
     for (let seed = 0; seed < 40; seed++) {
       expect(generateVocabChoices(target, "recognition", seed).choices).not.toContain("커다랗다");
       expect(generateVocabChoices(target, "recall", seed).choices).not.toContain("でかい");
+    }
+  });
+
+  test("자·타동사 짝은 영어 뜻(stop)이 겹쳐도 오답으로 꼭 나온다", () => {
+    const mk = (id: string, word: string, reading: string, ko: string, verbGroup: VocabCard["verbGroup"]): VocabCard => ({
+      id, word, reading, meanings: ["stop"], koreanMeanings: [ko], jlptLevel: 5, verbGroup, adjGroup: "not_adj",
+    });
+    const vi = mk("tomaru", "止まる", "とまる", "멈추다", "godan");
+    const vt = mk("tomeru", "止める", "とめる", "세우다", "ichidan");
+    const rest = Array.from({ length: 12 }, (_, i) => ({ ...mk(`r${i}`, `語${i}`, `ご${i}`, `뜻${i}`, "godan"), meanings: [`thing${i}`] }));
+    useCardsStore.setState({ vocab: [vi, vt, ...rest] });
+    for (let seed = 0; seed < 20; seed++) {
+      expect(generateVocabChoices(vi, "recall", seed).choices).toContain("止める");
+      expect(generateVocabChoices(vi, "recognition", seed).choices).toContain("세우다");
     }
   });
 });

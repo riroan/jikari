@@ -12,6 +12,8 @@ const idx = buildExampleIndex(
     s("ご飯を食べました。", "x"),
     s("本を読む。", "x"),
     s("はいる。", "x"),
+    s("＿＿＿にありますよ。", "そこ"),
+    s("毎日＿＿＿を炊きます。", "米"),
   ],
   [{ id: "e", expression_jp: "お疲れ様でした", ruby: "{お疲|つか}れ{様|さま}でした", translation_ko: "수고", situation_ko: "", register: "polite" } as ExpressionCard],
 );
@@ -33,6 +35,10 @@ describe("findExamples", () => {
   });
   it("short kana words are skipped", () => {
     expect(w("いる", { verbGroup: "ichidan" })).toEqual([]);
+  });
+  it("a sentence whose blank is the word is its example, even short kana or inside kanji", () => {
+    expect(w("そこ")).toEqual(["そこにありますよ。"]);
+    expect(w("米")).toEqual(["毎日米を炊きます。"]);
   });
   it("no match -> empty; searches expressions; caps at 2", () => {
     expect(w("猫")).toEqual([]);
@@ -66,5 +72,15 @@ describe("godan te/ta forms", () => {
     expect(m("洗う")).toEqual(["手を洗った。"]);
     expect(m("飲む")).not.toContain("水を飲いた。");
     expect(m("ある")).toEqual([]);
+  });
+  it("finds conjugated kana-only verbs of 3+ chars", () => {
+    const kx = buildExampleIndex([
+      { sentence: "財布をなくしてしまった。", translation: "", blank: "x" } as never,
+      { sentence: "電気をつけてください。", translation: "", blank: "x" } as never,
+      { sentence: "とてもうれしかった。", translation: "", blank: "x" } as never,
+    ], []);
+    expect(findExamples({ word: "しかる", verbGroup: "godan" }, kx)).toEqual([]);
+    expect(findExamples({ word: "なくす", verbGroup: "godan" }, kx).map((e) => e.plain)).toEqual(["財布をなくしてしまった。"]);
+    expect(findExamples({ word: "つける", verbGroup: "ichidan" }, kx).map((e) => e.plain)).toEqual(["電気をつけてください。"]);
   });
 });
