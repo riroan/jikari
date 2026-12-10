@@ -29,8 +29,8 @@
   },
   {
     "id": "sv03",
-    "sentence": "会議は九時に＿＿＿。",
-    "sentenceRuby": "{会議|かいぎ}は{九時|くじ}に＿＿＿。",
+    "sentence": "会議が九時に＿＿＿。",
+    "sentenceRuby": "{会議|かいぎ}が{九時|くじ}に＿＿＿。",
     "blank": "始まります",
     "blankRuby": "{始|はじ}まります",
     "distractors": [
@@ -38,7 +38,7 @@
       "集めます",
       "続けます"
     ],
-    "translation": "회의는 9시에 시작됩니다.",
+    "translation": "회의가 9시에 시작됩니다.",
     "jlptLevel": 4
   },
   {
