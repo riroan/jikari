@@ -7,8 +7,8 @@
     "blankRuby": "{明|あき}らか",
     "distractors": [
       "豊か",
-      "親切",
-      "派手"
+      "穏やか",
+      "爽やか"
     ],
     "translation": "그가 거짓말하고 있는 건 분명하다",
     "jlptLevel": 3
@@ -20,9 +20,9 @@
     "blank": "与えた",
     "blankRuby": "{与|あた}えた",
     "distractors": [
-      "重ねた",
-      "進めた",
-      "済ませた"
+      "加えた",
+      "渡した",
+      "重ねた"
     ],
     "translation": "이 뉴스는 사회에 큰 영향을 주었다",
     "jlptLevel": 3
@@ -34,8 +34,8 @@
     "blank": "扱って",
     "blankRuby": "{扱|あつか}って",
     "distractors": [
-      "争って",
-      "追って",
+      "割って",
+      "投げて",
       "表して"
     ],
     "translation": "이 접시는 깨지기 쉬우니 조심히 다뤄 주세요",
@@ -48,9 +48,9 @@
     "blank": "争った",
     "blankRuby": "{争|あらそ}った",
     "distractors": [
-      "表した",
-      "教わった",
-      "過ごした"
+      "遊んだ",
+      "譲った",
+      "表した"
     ],
     "translation": "아이들이 장난감 하나를 두고 다퉜다",
     "jlptLevel": 3
@@ -62,9 +62,9 @@
     "blank": "現れた",
     "blankRuby": "{現|あらわ}れた",
     "distractors": [
-      "重ねた",
-      "与えた",
-      "勧めた"
+      "表した",
+      "沈んだ",
+      "隠れた"
     ],
     "translation": "구름 사이로 해가 나타났다",
     "jlptLevel": 3
@@ -76,9 +76,9 @@
     "blank": "表して",
     "blankRuby": "{表|あらわ}して",
     "distractors": [
+      "現れて",
       "争って",
-      "過ごして",
-      "教わって"
+      "守って"
     ],
     "translation": "이 빨간 표시는 금지를 나타낸다",
     "jlptLevel": 3
@@ -90,9 +90,9 @@
     "blank": "生き物",
     "blankRuby": "{生|い}き{物|もの}",
     "distractors": [
-      "思い出",
-      "数字",
-      "資格"
+      "景色",
+      "荷物",
+      "思い出"
     ],
     "translation": "바다에는 여러 생물이 있다",
     "jlptLevel": 3
@@ -104,9 +104,9 @@
     "blank": "居眠り",
     "blankRuby": "{居眠|いねむ}り",
     "distractors": [
+      "勉強",
       "合格",
-      "上達",
-      "進歩"
+      "上達"
     ],
     "translation": "수업 중에 졸다가 선생님께 혼났다",
     "jlptLevel": 3
@@ -118,9 +118,9 @@
     "blank": "印象",
     "blankRuby": "{印象|いんしょう}",
     "distractors": [
+      "影響",
       "記録",
-      "時期",
-      "数字"
+      "時期"
     ],
     "translation": "그녀의 첫인상은 아주 좋았다",
     "jlptLevel": 3
@@ -133,8 +133,8 @@
     "blankRuby": "{影響|えいきょう}",
     "distractors": [
       "印象",
-      "事実",
-      "期限"
+      "原因",
+      "効果"
     ],
     "translation": "태풍 영향으로 전철이 멈췄다",
     "jlptLevel": 3
@@ -146,9 +146,9 @@
     "blank": "追って",
     "blankRuby": "{追|お}って",
     "distractors": [
-      "扱って",
-      "表して",
-      "教わって"
+      "投げて",
+      "打って",
+      "扱って"
     ],
     "translation": "개가 공을 쫓아 달려간다",
     "jlptLevel": 3
@@ -161,8 +161,8 @@
     "blankRuby": "{教|おそ}わる",
     "distractors": [
       "教える",
-      "扱う",
-      "争う"
+      "助ける",
+      "褒める"
     ],
     "translation": "모르는 건 선배한테 배우면 돼",
     "jlptLevel": 3
@@ -174,9 +174,9 @@
     "blank": "落ち着く",
     "blankRuby": "{落|お}ち{着|つ}く",
     "distractors": [
-      "扱う",
-      "追う",
-      "争う"
+      "焦る",
+      "落ち込む",
+      "慌てる"
     ],
     "translation": "따뜻한 차를 마시면 마음이 차분해진다",
     "jlptLevel": 3
@@ -189,8 +189,8 @@
     "blankRuby": "{思|おも}い{出|で}",
     "distractors": [
       "印象",
-      "資格",
-      "借金"
+      "予定",
+      "経験"
     ],
     "translation": "여행 추억으로 사진을 많이 찍었다",
     "jlptLevel": 3
@@ -202,9 +202,9 @@
     "blank": "思い付いた",
     "blankRuby": "{思|おも}い{付|つ}いた",
     "distractors": [
-      "争った",
-      "追った",
-      "過ごした"
+      "忘れた",
+      "捨てた",
+      "争った"
     ],
     "translation": "좋은 아이디어가 떠올라서 바로 메모했다",
     "jlptLevel": 3
@@ -216,9 +216,9 @@
     "blank": "確認",
     "blankRuby": "{確認|かくにん}",
     "distractors": [
+      "準備",
       "指定",
-      "上達",
-      "合格"
+      "予約"
     ],
     "translation": "나가기 전에 문을 잠갔는지 확인했다",
     "jlptLevel": 3
@@ -230,9 +230,9 @@
     "blank": "重ねて",
     "blankRuby": "{重|かさ}ねて",
     "distractors": [
-      "与えて",
-      "勧めて",
-      "進めて"
+      "積んで",
+      "畳んで",
+      "並べて"
     ],
     "translation": "추워서 옷을 여러 겹 껴입었다",
     "jlptLevel": 3
@@ -244,9 +244,9 @@
     "blank": "片方",
     "blankRuby": "{片方|かたほう}",
     "distractors": [
-      "数字",
-      "事実",
-      "時期"
+      "形",
+      "番号",
+      "事実"
     ],
     "translation": "양말 한 짝이 어디에도 없다",
     "jlptLevel": 3
@@ -258,9 +258,9 @@
     "blank": "活動",
     "blankRuby": "{活動|かつどう}",
     "distractors": [
-      "記録",
-      "指定",
-      "資格"
+      "生活",
+      "移動",
+      "記録"
     ],
     "translation": "주말에는 봉사 활동에 참여하고 있다",
     "jlptLevel": 3
@@ -273,8 +273,8 @@
     "blankRuby": "{期限|きげん}",
     "distractors": [
       "時期",
-      "印象",
-      "数字"
+      "締め切り",
+      "印象"
     ],
     "translation": "이 우유는 벌써 유통기한이 지났다",
     "jlptLevel": 3
@@ -286,9 +286,9 @@
     "blank": "記録",
     "blankRuby": "{記録|きろく}",
     "distractors": [
+      "記念",
       "指定",
-      "合格",
-      "活動"
+      "合格"
     ],
     "translation": "매일 몸무게를 노트에 기록하고 있다",
     "jlptLevel": 3
@@ -300,9 +300,9 @@
     "blank": "合格",
     "blankRuby": "{合格|ごうかく}",
     "distractors": [
-      "上達",
-      "進歩",
-      "混雑"
+      "失敗",
+      "遅刻",
+      "上達"
     ],
     "translation": "시험에 합격해서 아주 기쁘다",
     "jlptLevel": 3
@@ -314,9 +314,9 @@
     "blank": "混雑",
     "blankRuby": "{混雑|こんざつ}",
     "distractors": [
-      "上達",
-      "進歩",
-      "合格"
+      "渋滞",
+      "故障",
+      "上達"
     ],
     "translation": "아침 역은 항상 붐빈다",
     "jlptLevel": 3
@@ -342,8 +342,8 @@
     "blank": "最低",
     "blankRuby": "{最低|さいてい}",
     "distractors": [
-      "明らか",
-      "豊か",
+      "最高",
+      "立派",
       "丁寧"
     ],
     "translation": "남 험담만 하다니 최악이다",
@@ -356,9 +356,9 @@
     "blank": "資格",
     "blankRuby": "{資格|しかく}",
     "distractors": [
+      "試験",
       "記録",
-      "期限",
-      "印象"
+      "成績"
     ],
     "translation": "간호사 자격을 따려고 공부하고 있다",
     "jlptLevel": 3
@@ -370,9 +370,9 @@
     "blank": "時期",
     "blankRuby": "{時期|じき}",
     "distractors": [
+      "時代",
       "期限",
-      "事実",
-      "片方"
+      "時間"
     ],
     "translation": "지금은 벚꽃 철이라 공원이 붐빈다",
     "jlptLevel": 3
@@ -385,8 +385,8 @@
     "blankRuby": "{事実|じじつ}",
     "distractors": [
       "印象",
-      "数字",
-      "時期"
+      "予報",
+      "数字"
     ],
     "translation": "그 이야기는 소문이 아니라 사실이었다",
     "jlptLevel": 3
@@ -426,9 +426,9 @@
     "blank": "自然",
     "blankRuby": "{自然|しぜん}",
     "distractors": [
-      "明らか",
+      "当然",
       "複雑",
-      "最低"
+      "微妙"
     ],
     "translation": "웃는 얼굴이 자연스러워서 아주 좋은 사진이다",
     "jlptLevel": 3
@@ -440,9 +440,9 @@
     "blank": "借金",
     "blankRuby": "{借金|しゃっきん}",
     "distractors": [
-      "資格",
-      "記録",
-      "片方"
+      "貯金",
+      "約束",
+      "料金"
     ],
     "translation": "친구한테 진 빚을 드디어 다 갚았다",
     "jlptLevel": 3
@@ -469,8 +469,8 @@
     "blankRuby": "{上達|じょうたつ}",
     "distractors": [
       "合格",
-      "混雑",
-      "確認"
+      "成長",
+      "故障"
     ],
     "translation": "매일 연습해서 피아노 실력이 늘었다",
     "jlptLevel": 3
@@ -482,9 +482,9 @@
     "blank": "初心者",
     "blankRuby": "{初心者|しょしんしゃ}",
     "distractors": [
-      "生き物",
-      "思い出",
-      "片方"
+      "老人",
+      "若者",
+      "大人"
     ],
     "translation": "이 코스는 초보자용이라 누구나 참가할 수 있다",
     "jlptLevel": 3
@@ -496,8 +496,8 @@
     "blank": "進歩",
     "blankRuby": "{進歩|しんぽ}",
     "distractors": [
+      "上達",
       "混雑",
-      "居眠り",
       "借金"
     ],
     "translation": "과학 기술의 발전으로 생활이 편리해졌다",
@@ -510,9 +510,9 @@
     "blank": "数字",
     "blankRuby": "{数字|すうじ}",
     "distractors": [
-      "事実",
-      "時期",
-      "印象"
+      "漢字",
+      "単語",
+      "事実"
     ],
     "translation": "이 숫자는 7이에요, 1이에요?",
     "jlptLevel": 3
@@ -524,9 +524,9 @@
     "blank": "過ごした",
     "blankRuby": "{過|す}ごした",
     "distractors": [
-      "扱った",
-      "争った",
-      "表した"
+      "過ぎた",
+      "急いだ",
+      "慌てた"
     ],
     "translation": "주말에는 집에서 느긋하게 보냈다",
     "jlptLevel": 3
@@ -538,9 +538,9 @@
     "blank": "進めて",
     "blankRuby": "{進|すす}めて",
     "distractors": [
-      "重ねて",
-      "与えて",
-      "現れて"
+      "進んで",
+      "勧めて",
+      "重ねて"
     ],
     "translation": "여행 계획을 조금씩 진행하고 있다",
     "jlptLevel": 3
@@ -552,9 +552,9 @@
     "blank": "勧めた",
     "blankRuby": "{勧|すす}めた",
     "distractors": [
-      "重ねた",
-      "現れた",
-      "進めた"
+      "進めた",
+      "誘った",
+      "重ねた"
     ],
     "translation": "친구에게 재미있는 책을 추천했다",
     "jlptLevel": 3
@@ -566,9 +566,9 @@
     "blank": "済ませた",
     "blankRuby": "{済|す}ませた",
     "distractors": [
+      "過ごした",
       "重ねた",
-      "現れた",
-      "与えた"
+      "進めた"
     ],
     "translation": "점심은 벌써 먹었어?",
     "jlptLevel": 3

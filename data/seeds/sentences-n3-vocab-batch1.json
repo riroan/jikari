@@ -35,8 +35,8 @@
     "blankRuby": "{無駄|むだ}",
     "distractors": [
       "余裕",
-      "自慢",
-      "役割"
+      "貯金",
+      "心配"
     ],
     "translation": "안 쓸 물건을 사는 건 돈 낭비다",
     "jlptLevel": 3
@@ -48,9 +48,9 @@
     "blank": "面倒",
     "blankRuby": "{面倒|めんどう}",
     "distractors": [
-      "平凡",
-      "素直",
-      "夢中"
+      "楽",
+      "得意",
+      "平気"
     ],
     "translation": "매일 요리하는 건 귀찮지만 몸에는 좋다",
     "jlptLevel": 3
@@ -77,7 +77,7 @@
     "blankRuby": "{工夫|くふう}",
     "distractors": [
       "比較",
-      "募集",
+      "我慢",
       "納得"
     ],
     "translation": "좁은 방이라도 궁리하면 넓게 쓸 수 있다",
@@ -119,8 +119,8 @@
     "blankRuby": "{納得|なっとく}",
     "distractors": [
       "感動",
-      "募集",
-      "留守"
+      "注目",
+      "発見"
     ],
     "translation": "설명을 들어도 아직 납득이 안 된다",
     "jlptLevel": 2
@@ -132,9 +132,9 @@
     "blank": "比較",
     "blankRuby": "{比較|ひかく}",
     "distractors": [
-      "表現",
-      "自慢",
-      "募集"
+      "注文",
+      "想像",
+      "表現"
     ],
     "translation": "두 가게의 가격을 비교하고 나서 산다",
     "jlptLevel": 3
@@ -161,8 +161,8 @@
     "blankRuby": "{変化|へんか}",
     "distractors": [
       "話題",
-      "役割",
-      "種"
+      "成長",
+      "効果"
     ],
     "translation": "요즘 동네 모습에 큰 변화가 있었다",
     "jlptLevel": 3
@@ -175,7 +175,7 @@
     "blankRuby": "{迷子|まいご}",
     "distractors": [
       "留守",
-      "本番",
+      "人気",
       "話題"
     ],
     "translation": "백화점에서 아이가 미아가 되어 안내 방송으로 호출됐다",
@@ -189,8 +189,8 @@
     "blankRuby": "{余裕|よゆう}",
     "distractors": [
       "無駄",
-      "面倒",
-      "注目"
+      "用事",
+      "理由"
     ],
     "translation": "바빠서 여행 갈 여유가 없다",
     "jlptLevel": 3
@@ -202,9 +202,9 @@
     "blank": "利用",
     "blankRuby": "{利用|りよう}",
     "distractors": [
-      "表現",
-      "比較",
-      "変化"
+      "案内",
+      "掃除",
+      "比較"
     ],
     "translation": "도서관을 이용하려면 카드가 필요합니다",
     "jlptLevel": 3
@@ -217,8 +217,8 @@
     "blankRuby": "{留守|るす}",
     "distractors": [
       "迷子",
-      "本番",
-      "募集"
+      "暇",
+      "本番"
     ],
     "translation": "전화했는데 다나카 씨는 집에 없었다",
     "jlptLevel": 3
@@ -232,7 +232,7 @@
     "distractors": [
       "留守",
       "話題",
-      "役割"
+      "締め切り"
     ],
     "translation": "5월 연휴에는 가족과 온천에 간다",
     "jlptLevel": 3
@@ -244,9 +244,9 @@
     "blank": "話題",
     "blankRuby": "{話題|わだい}",
     "distractors": [
-      "役割",
+      "番組",
       "変化",
-      "余裕"
+      "規則"
     ],
     "translation": "지금 학교에서는 그 노래가 화제가 되고 있다",
     "jlptLevel": 3
@@ -259,8 +259,8 @@
     "blankRuby": "{手続|てつづ}き",
     "distractors": [
       "待ち合わせ",
-      "募集",
-      "表現"
+      "受付",
+      "募集"
     ],
     "translation": "이사하면 시청에서 수속을 해야 한다",
     "jlptLevel": 3
@@ -300,9 +300,9 @@
     "blank": "引き出した",
     "blankRuby": "{引|ひ}き{出|だ}した",
     "distractors": [
-      "見送った",
+      "引き受けた",
       "加えた",
-      "解いた"
+      "見送った"
     ],
     "translation": "ATM에서 돈을 뽑았다",
     "jlptLevel": 3
@@ -314,9 +314,9 @@
     "blank": "散らかって",
     "blankRuby": "{散|ち}らかって",
     "distractors": [
+      "散らかして",
       "腐って",
-      "焦って",
-      "疑って"
+      "焦って"
     ],
     "translation": "남동생 방은 늘 어질러져 있다",
     "jlptLevel": 3
@@ -327,9 +327,9 @@
     "sentenceRuby": "{傘|かさ}を{忘|わす}れて、{服|ふく}が＿＿＿しまった。",
     "blank": "ぬれて",
     "distractors": [
-      "腐って",
-      "散らかって",
-      "焦って"
+      "乾いて",
+      "破れて",
+      "縮んで"
     ],
     "translation": "우산을 잊어서 옷이 젖어 버렸다",
     "jlptLevel": 3
@@ -341,9 +341,9 @@
     "blank": "腐って",
     "blankRuby": "{腐|くさ}って",
     "distractors": [
-      "ぬれて",
-      "散らかって",
-      "焦って"
+      "凍って",
+      "焦げて",
+      "冷えて"
     ],
     "translation": "냉장고에 안 넣어서 고기가 상해 버렸다",
     "jlptLevel": 3
@@ -354,9 +354,9 @@
     "sentenceRuby": "フライパンで{野菜|やさい}を＿＿＿。",
     "blank": "いためる",
     "distractors": [
-      "見送る",
-      "許す",
-      "解く"
+      "炊く",
+      "漬ける",
+      "刻む"
     ],
     "translation": "프라이팬에 채소를 볶는다",
     "jlptLevel": 3
@@ -382,9 +382,9 @@
     "blank": "加えて",
     "blankRuby": "{加|くわ}えて",
     "distractors": [
-      "見送って",
-      "任せて",
-      "疑って"
+      "与えて",
+      "塗って",
+      "漬けて"
     ],
     "translation": "수프에 소금을 조금 넣어 주세요",
     "jlptLevel": 3
@@ -410,9 +410,9 @@
     "blank": "焦る",
     "blankRuby": "{焦|あせ}る",
     "distractors": [
+      "落ち着く",
       "頼る",
-      "許す",
-      "願う"
+      "許す"
     ],
     "translation": "시간이 없다고 조급해하면 실수해",
     "jlptLevel": 3
@@ -438,9 +438,9 @@
     "blank": "励ました",
     "blankRuby": "{励|はげ}ました",
     "distractors": [
-      "盗んだ",
+      "慰めた",
       "疑った",
-      "解いた"
+      "盗んだ"
     ],
     "translation": "시합 전에 다 같이 선수를 격려했다",
     "jlptLevel": 3
@@ -452,9 +452,9 @@
     "blank": "慰めた",
     "blankRuby": "{慰|なぐさ}めた",
     "distractors": [
-      "盗んだ",
-      "任せた",
-      "加えた"
+      "褒めた",
+      "祝った",
+      "任せた"
     ],
     "translation": "시험에 떨어진 친구를 위로했다",
     "jlptLevel": 2
@@ -466,9 +466,9 @@
     "blank": "頼って",
     "blankRuby": "{頼|たよ}って",
     "distractors": [
+      "慰めて",
       "疑って",
-      "盗んで",
-      "焦って"
+      "励まして"
     ],
     "translation": "곤란할 때는 늘 언니에게 의지해 버린다",
     "jlptLevel": 3
@@ -480,8 +480,8 @@
     "blank": "任せる",
     "blankRuby": "{任|まか}せる",
     "distractors": [
+      "引き受ける",
       "疑う",
-      "盗む",
       "慰める"
     ],
     "translation": "이 일은 야마다 씨에게 맡기기로 했다",
@@ -508,9 +508,9 @@
     "blank": "疑って",
     "blankRuby": "{疑|うたが}って",
     "distractors": [
+      "信じて",
       "頼って",
-      "願って",
-      "焦って"
+      "願って"
     ],
     "translation": "그의 이야기가 진짜인지 의심하고 있다",
     "jlptLevel": 3
@@ -536,9 +536,9 @@
     "blank": "恋しく",
     "blankRuby": "{恋|こい}しく",
     "distractors": [
+      "寂しく",
       "鋭く",
-      "鈍く",
-      "細かく"
+      "悔しく"
     ],
     "translation": "외국에 살다 보면 엄마 요리가 그리워진다",
     "jlptLevel": 2
@@ -550,9 +550,9 @@
     "blank": "退屈",
     "blankRuby": "{退屈|たいくつ}",
     "distractors": [
-      "素直",
-      "生意気",
-      "微妙"
+      "爽やか",
+      "にぎやか",
+      "生意気"
     ],
     "translation": "비 때문에 밖에 못 나가서 따분한 하루였다",
     "jlptLevel": 3
@@ -579,8 +579,8 @@
     "blankRuby": "{素直|すなお}",
     "distractors": [
       "生意気",
-      "退屈",
-      "貧乏"
+      "乱暴",
+      "意地悪"
     ],
     "translation": "잘못을 지적받으면 순순히 사과하는 게 좋다",
     "jlptLevel": 3
@@ -592,9 +592,9 @@
     "blank": "貧乏",
     "blankRuby": "{貧乏|びんぼう}",
     "distractors": [
-      "平凡",
-      "素直",
-      "微妙"
+      "豊か",
+      "健康",
+      "真面目"
     ],
     "translation": "학생 때는 가난해서 매일 컵라면을 먹었다",
     "jlptLevel": 3
@@ -606,8 +606,8 @@
     "blank": "平凡",
     "blankRuby": "{平凡|へいぼん}",
     "distractors": [
-      "生意気",
-      "貧乏",
+      "派手",
+      "複雑",
       "退屈"
     ],
     "translation": "특별한 일은 없지만 평범한 매일이 행복하다",
@@ -635,8 +635,8 @@
     "blankRuby": "{鋭|するど}い",
     "distractors": [
       "鈍い",
-      "恋しい",
-      "眠い"
+      "優しい",
+      "恋しい"
     ],
     "translation": "여동생은 예리해서 거짓말을 해도 금방 들킨다",
     "jlptLevel": 2
@@ -649,7 +649,7 @@
     "blankRuby": "{鈍|にぶ}い",
     "distractors": [
       "鋭い",
-      "恋しい",
+      "速い",
       "細かい"
     ],
     "translation": "잠이 부족해서 머리가 둔하다",
@@ -662,7 +662,7 @@
     "blank": "湯気",
     "blankRuby": "{湯気|ゆげ}",
     "distractors": [
-      "泡",
+      "煙",
       "粉",
       "種"
     ],
@@ -704,9 +704,9 @@
     "blank": "種",
     "blankRuby": "{種|たね}",
     "distractors": [
+      "芽",
       "粉",
-      "泡",
-      "湯気"
+      "泡"
     ],
     "translation": "마당에 해바라기 씨를 뿌렸다",
     "jlptLevel": 3
@@ -760,8 +760,8 @@
     "blank": "本番",
     "blankRuby": "{本番|ほんばん}",
     "distractors": [
+      "本物",
       "留守",
-      "迷子",
       "連休"
     ],
     "translation": "연습 때는 잘했는데 실전에서 실수해 버렸다",
@@ -774,9 +774,9 @@
     "blank": "募集",
     "blankRuby": "{募集|ぼしゅう}",
     "distractors": [
+      "注文",
       "満足",
-      "納得",
-      "感動"
+      "納得"
     ],
     "translation": "편의점에서 아르바이트를 모집하고 있다",
     "jlptLevel": 2
