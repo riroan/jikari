@@ -11,6 +11,7 @@ import { daysSinceLastStudy, daysStudiedInLast, toLocalDateKey } from "@/lib/hea
 import { splitDue, topDueKey, totalDue } from "@/lib/due";
 import { REVIEW_DUE_KEYS, REVIEW_KANJI_KEY } from "@/lib/review-deck";
 import { isOnOffPref } from "@/lib/use-quiz-run";
+import { TRIP_DATE_KEY, isTripDate, tripLabel } from "@/lib/trip-date";
 import { useDueByKey } from "@/lib/use-due-by-key";
 import { SUBJECTS } from "@/lib/subjects";
 import { describeVisit, isLastVisit, LAST_VISIT_KEY } from "@/lib/last-visit";
@@ -71,6 +72,8 @@ export default function Home() {
     () => (hydrated ? forecastDue(learningStates, now).tomorrow : 0),
     [hydrated, learningStates, now],
   );
+  const [tripDate] = useLocalPref(TRIP_DATE_KEY, "", isTripDate);
+  const tripTrail = now ? tripLabel(tripDate, now) : "";
   const allDue = useDueByKey();
   // 설정에서 한자를 복습에서 뺐으면 홈의 복습 수·「섞어서」도 실제 덱과 맞춘다.
   const [reviewKanji] = useLocalPref<"on" | "off">(REVIEW_KANJI_KEY, "on", isOnOffPref);
@@ -238,6 +241,7 @@ export default function Home() {
           {[
             { href: "/chapters", ko: "단원", jp: "単元" },
             { href: "/mix", ko: "종합 퀴즈", jp: "混合" },
+            { href: "/trip", ko: "1달살기 준비", jp: "準備", trail: tripTrail ? `${tripTrail} →` : "→" },
             { href: "/quick", ko: "순발력 말하기", jp: "瞬発" },
             { href: "/build", ko: "문장 만들기", jp: "組立" },
             ...(missCount > 0

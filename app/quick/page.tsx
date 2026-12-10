@@ -13,6 +13,7 @@ import { useStore } from "@/lib/store";
 import { weightedShuffleIds } from "@/lib/deck";
 import { dictationReading } from "@/lib/dictation";
 import { REPLY_PAIRS } from "@/lib/reply-pairs";
+import { SHOP_SCENE, STAFF_LINES, isSurvival, sceneById, type TripScene } from "@/lib/trip-scenes";
 import { cardKey, takeSlow } from "@/lib/srs";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -25,23 +26,7 @@ import type { ExpressionCard } from "@/lib/types";
 const SECONDS = 8;
 const MAX_READING = 24;
 
-/** 「생존」 묶음: 되묻기·버티기 표현(sv…) + 같은 용도로 이미 있던 표현. */
-const SURVIVAL_EXISTING = new Set(["e014", "e032", "e033", "e034", "e035", "e048", "e078", "e079", "e080"]);
-const isSurvival = (id: string) => id.startsWith("sv") || SURVIVAL_EXISTING.has(id);
-
-/**
- * 점원·직원이 하는 말(温めますか·いらっしゃいませ·満席です…) — 알아들을 말이지 내가 할 말이 아니라
- * 말하기에서만 뺀다. 듣기·표현 퀴즈에는 그대로 나온다.
- */
-const STAFF_LINES = new Set([
-  "e013", "e083", "e084", "e085", "e086", "e087", "e088", "e089", "e090",
-  "e091", "e092", "e093", "e094", "e095", "e096", "e097", "e098", "e247", "e338",
-]);
-
-/** 「가게·식당」 묶음: 상황 설명에 가게·식당 장면 말이 들어간 표현 (점원 말은 위에서 뺀다). */
-const SHOP_SCENE = /가게|식당|편의점|점원|주문|계산|메뉴|카페|술집|약국|마트|영수증|봉투/;
-
-type DeckKind = "survival" | "shop" | "reply" | "all" | "words";
+type DeckKind = "survival" | "shop" | "reply" | "all" | "words" | "scene";
 
 /** 단어 말하기: 뜻을 보고 단어 하나를 꺼내는 데는 표현보다 짧은 시간. */
 const WORD_SECONDS = 5;
@@ -56,6 +41,8 @@ export default function QuickPage() {
 
 function KindSwitch() {
   const set = useSearchParams().get("set");
+  const scene = set?.startsWith("scene:") ? sceneById(set.slice("scene:".length)) : undefined;
+  if (scene) return <Quick key={scene.id} kind="scene" scene={scene} />;
   const kind: DeckKind = set === "all" || set === "shop" || set === "reply" || set === "words" ? set : "survival";
   if (kind === "words") return <QuickWords />;
   if (kind === "reply") return <QuickReplies />;
@@ -163,7 +150,7 @@ function QuickWords() {
   );
 }
 
-function Quick({ kind }: { kind: DeckKind }) {
+function Quick({ kind, scene }: { kind: DeckKind; scene?: TripScene }) {
   const mounted = useIsClient();
   const expressionIds = useCardsStore((s) => s.expressionIds);
   const expressionById = useCardsStore((s) => s.expressionById);
@@ -178,13 +165,27 @@ function Quick({ kind }: { kind: DeckKind }) {
       if (STAFF_LINES.has(id)) return false;
       const c = expressionById.get(id);
       if (kind === "shop" && !(c && SHOP_SCENE.test(c.situation_ko))) return false;
+      if (scene && !(c && scene.test(c))) return false;
       const r = c && dictationReading(c.ruby ?? c.expression_jp);
       return !!r && r.length <= MAX_READING;
     });
     return weightedShuffleIds(ids, (id) => getBox("expression", id), seed);
-  }, [expressionIds, expressionById, kind, seed, getBox]);
+  }, [expressionIds, expressionById, kind, scene, seed, getBox]);
   const run = useQuizRun(deck.length);
-  const shell = (children?: React.ReactNode) => <Shell active={kind}>{children}</Shell>;
+  const shell = (children?: React.ReactNode) => (
+    <Shell active={kind}>
+      {scene && (
+        // 1달살기 준비에서 장면을 골라 들어온 덱
+        <p className="-mt-4 mb-6 text-caption text-[color:var(--fg-faint)]">
+          <Link href="/trip" className="underline underline-offset-4">
+            準備
+          </Link>{" "}
+          · {scene.ko}
+        </p>
+      )}
+      {children}
+    </Shell>
+  );
 
   if (!mounted) return shell();
   if (deck.length === 0)
