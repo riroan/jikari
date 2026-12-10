@@ -906,3 +906,75 @@ UPDATE sentence_cards
 UPDATE sentence_cards
   SET distractors = JSON_ARRAY('池', '鼻', '耳')
   WHERE id = 's873';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('具合', '都合', '試合')
+  WHERE id = 's874';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('湖', '池', '岩')
+  WHERE id = 's876';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('湖', '川', '池')
+  WHERE id = 's878';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('茶色', '毛', '太陽')
+  WHERE id = 's898';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('毛', '糸', '皮')
+  WHERE id = 's899';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('進める', '曲がる', '止まる')
+  WHERE id = 's900';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('中心', '中止', '予想')
+  WHERE id = 's907';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('交番', '映画館', '本屋')
+  WHERE id = 's928';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('帽子', '手袋', '眼鏡')
+  WHERE id = 's379';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('靴下', '手袋', 'シャツ')
+  WHERE id = 's381';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('消えて', 'つけて', '売って')
+  WHERE id = 's382';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('脱いで', '着て', '消して')
+  WHERE id = 's383';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('静か', '不便', '暇')
+  WHERE id = 's389';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('近い', '細い', '低い')
+  WHERE id = 's390';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('寒く', '冷たく', '狭く')
+  WHERE id = 's395';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('暑く', '狭く', '細く')
+  WHERE id = 's396';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('多い', '細い', '狭い')
+  WHERE id = 's399';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('階段', 'ベッド', 'チケット')
+  WHERE id = 's406';
