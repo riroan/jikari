@@ -369,7 +369,7 @@
     ],
     "koreanMeanings": [
       "밥공기",
-      "찻잔"
+      "밥그릇"
     ],
     "ruby": "{茶|ちゃ}わん",
     "jlptLevel": 4,
@@ -530,7 +530,7 @@
       "볕이 듦",
       "일조"
     ],
-    "ruby": "{日当|ひあ}たり",
+    "ruby": "{日|ひ}{当|あ}たり",
     "jlptLevel": 2,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"

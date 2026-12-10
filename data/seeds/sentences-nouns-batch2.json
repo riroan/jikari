@@ -451,7 +451,7 @@
     "sentence": "この部屋は＿＿＿がよくて明るい。",
     "sentenceRuby": "この{部屋|へや}は＿＿＿がよくて{明|あか}るい。",
     "blank": "日当たり",
-    "blankRuby": "{日当|ひあ}たり",
+    "blankRuby": "{日|ひ}{当|あ}たり",
     "distractors": [
       "隙間",
       "手首",
@@ -554,7 +554,7 @@
       "泥",
       "癖"
     ],
-    "translation": "역 앞의 큰 나무가 표지예요",
+    "translation": "역 앞의 큰 나무가 표시예요",
     "jlptLevel": 2
   },
   {
