@@ -614,7 +614,7 @@ function KindTabs({ active }: { active: Kind }) {
     <div
       role="tablist"
       aria-label="듣기 종류"
-      className="flex gap-4 mb-8 border-b border-[color:var(--line)] overflow-x-auto pr-6 max-[389px]:[mask-image:linear-gradient(to_right,black_82%,transparent)]"
+      className="flex gap-3 sm:gap-4 mb-8 border-b border-[color:var(--line)] overflow-x-auto pr-6 max-[389px]:[mask-image:linear-gradient(to_right,black_82%,transparent)]"
     >
       {KINDS.map((k) => (
         <Link
