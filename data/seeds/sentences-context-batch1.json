@@ -1,0 +1,529 @@
+[
+  {
+    "id": "se01",
+    "sentence": "では、私から説明＿＿＿。",
+    "sentenceRuby": "では、{私|わたし}から{説明|せつめい}＿＿＿。",
+    "blank": "いたします",
+    "distractors": [
+      "なさいます",
+      "おります",
+      "ございます"
+    ],
+    "translation": "그럼 제가 설명해 드리겠습니다",
+    "jlptLevel": 4
+  },
+  {
+    "id": "se02",
+    "sentence": "父は今、出かけて＿＿＿。",
+    "sentenceRuby": "{父|ちち}は{今|いま}、{出|で}かけて＿＿＿。",
+    "blank": "おります",
+    "distractors": [
+      "いたします",
+      "なさいます",
+      "ございます"
+    ],
+    "translation": "아버지는 지금 외출 중입니다",
+    "jlptLevel": 4
+  },
+  {
+    "id": "se03",
+    "sentence": "その件はよく＿＿＿おります。",
+    "sentenceRuby": "その{件|けん}はよく＿＿＿おります。",
+    "blank": "存じて",
+    "blankRuby": "{存|ぞん}じて",
+    "distractors": [
+      "腫れて",
+      "震えて",
+      "刻んで"
+    ],
+    "translation": "그 건은 잘 알고 있습니다",
+    "jlptLevel": 4
+  },
+  {
+    "id": "se04",
+    "sentence": "台所から黒い＿＿＿が出ている。",
+    "sentenceRuby": "{台所|だいどころ}から{黒|くろ}い＿＿＿が{出|で}ている。",
+    "blank": "煙",
+    "blankRuby": "{煙|けむり}",
+    "distractors": [
+      "汗",
+      "涙",
+      "鍵"
+    ],
+    "translation": "부엌에서 검은 연기가 나고 있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se05",
+    "sentence": "壁にポスターを＿＿＿。",
+    "sentenceRuby": "{壁|かべ}にポスターを＿＿＿。",
+    "blank": "貼った",
+    "blankRuby": "{貼|は}った",
+    "distractors": [
+      "拾った",
+      "抜いた",
+      "咲いた"
+    ],
+    "translation": "벽에 포스터를 붙였다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se06",
+    "sentence": "＿＿＿で木が何本も倒れた。",
+    "sentenceRuby": "＿＿＿で{木|き}が{何本|なんぼん}も{倒|たお}れた。",
+    "blank": "嵐",
+    "blankRuby": "{嵐|あらし}",
+    "distractors": [
+      "亀",
+      "粒",
+      "箱"
+    ],
+    "translation": "폭풍으로 나무가 몇 그루나 쓰러졌다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se07",
+    "sentence": "山の上から大きな＿＿＿が流れ落ちている。",
+    "sentenceRuby": "{山|やま}の{上|うえ}から{大|おお}きな＿＿＿が{流|なが}れ{落|お}ちている。",
+    "blank": "滝",
+    "blankRuby": "{滝|たき}",
+    "distractors": [
+      "鬼",
+      "皿",
+      "膝"
+    ],
+    "translation": "산 위에서 큰 폭포가 쏟아져 내리고 있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se08",
+    "sentence": "うさぎがぴょんと＿＿＿。",
+    "sentenceRuby": "うさぎがぴょんと＿＿＿。",
+    "blank": "跳んだ",
+    "blankRuby": "{跳|と}んだ",
+    "distractors": [
+      "泳いだ",
+      "光った",
+      "咲いた"
+    ],
+    "translation": "토끼가 깡충 뛰어올랐다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se09",
+    "sentence": "夜中に＿＿＿夢を見て、目が覚めた。",
+    "sentenceRuby": "{夜中|よなか}に＿＿＿{夢|ゆめ}を{見|み}て、{目|め}が{覚|さ}めた。",
+    "blank": "恐ろしい",
+    "blankRuby": "{恐|おそ}ろしい",
+    "distractors": [
+      "図々しい",
+      "頼もしい",
+      "肌寒い"
+    ],
+    "translation": "한밤중에 무서운 꿈을 꾸고 잠이 깼다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se10",
+    "sentence": "重い荷物を運んで、＿＿＿になった。",
+    "sentenceRuby": "{重|おも}い{荷物|にもつ}を{運|はこ}んで、＿＿＿になった。",
+    "blank": "腰痛",
+    "blankRuby": "{腰痛|ようつう}",
+    "distractors": [
+      "虫歯",
+      "遅延",
+      "診察"
+    ],
+    "translation": "무거운 짐을 옮기다가 허리가 아파졌다",
+    "jlptLevel": 2
+  },
+  {
+    "id": "se11",
+    "sentence": "＿＿＿は火曜日と金曜日に出してください。",
+    "sentenceRuby": "＿＿＿は{火曜日|かようび}と{金曜日|きんようび}に{出|だ}してください。",
+    "blank": "燃えるごみ",
+    "blankRuby": "{燃|も}えるごみ",
+    "distractors": [
+      "満員電車",
+      "引き出し",
+      "定期券"
+    ],
+    "translation": "타는 쓰레기는 화요일과 금요일에 내놓으세요",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se12",
+    "sentence": "駅で電車の＿＿＿を確かめた。",
+    "sentenceRuby": "{駅|えき}で{電車|でんしゃ}の＿＿＿を{確|たし}かめた。",
+    "blank": "時刻表",
+    "blankRuby": "{時刻表|じこくひょう}",
+    "distractors": [
+      "自販機",
+      "腰痛",
+      "診察"
+    ],
+    "translation": "역에서 전철 시간표를 확인했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se13",
+    "sentence": "まぶしいので、＿＿＿を閉めてください。",
+    "sentenceRuby": "まぶしいので、＿＿＿を{閉|し}めてください。",
+    "blank": "カーテン",
+    "distractors": [
+      "チケット",
+      "レシート",
+      "タオル"
+    ],
+    "translation": "눈부시니까 커튼을 쳐 주세요",
+    "jlptLevel": 4
+  },
+  {
+    "id": "se14",
+    "sentence": "＿＿＿がいっぱいになったので、新しいのに替えた。",
+    "sentenceRuby": "＿＿＿がいっぱいになったので、{新|あたら}しいのに{替|か}えた。",
+    "blank": "ごみ袋",
+    "blankRuby": "ごみ{袋|ぶくろ}",
+    "distractors": [
+      "定期券",
+      "時刻表",
+      "診察"
+    ],
+    "translation": "쓰레기봉투가 꽉 차서 새것으로 바꿨다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se15",
+    "sentence": "花粉症で＿＿＿が止まらない。",
+    "sentenceRuby": "{花粉症|かふんしょう}で＿＿＿が{止|と}まらない。",
+    "blank": "くしゃみ",
+    "distractors": [
+      "ホテル",
+      "タオル",
+      "おにぎり"
+    ],
+    "translation": "꽃가루 알레르기로 재채기가 멈추지 않는다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se16",
+    "sentence": "肩が痛いので、＿＿＿を貼った。",
+    "sentenceRuby": "{肩|かた}が{痛|いた}いので、＿＿＿を{貼|は}った。",
+    "blank": "湿布",
+    "blankRuby": "{湿布|しっぷ}",
+    "distractors": [
+      "切手",
+      "地図",
+      "財布"
+    ],
+    "translation": "어깨가 아파서 파스를 붙였다",
+    "jlptLevel": 2
+  },
+  {
+    "id": "se17",
+    "sentence": "＿＿＿が切れたので、駅で更新した。",
+    "sentenceRuby": "＿＿＿が{切|き}れたので、{駅|えき}で{更新|こうしん}した。",
+    "blank": "定期券",
+    "blankRuby": "{定期券|ていきけん}",
+    "distractors": [
+      "自販機",
+      "腰痛",
+      "診察"
+    ],
+    "translation": "정기권이 만료돼서 역에서 갱신했다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se18",
+    "sentence": "毎朝の＿＿＿で、座れたことがない。",
+    "sentenceRuby": "{毎朝|まいあさ}の＿＿＿で、{座|すわ}れたことがない。",
+    "blank": "満員電車",
+    "blankRuby": "{満員|まんいん}{電車|でんしゃ}",
+    "distractors": [
+      "時刻表",
+      "自販機",
+      "定期券"
+    ],
+    "translation": "매일 아침 만원 전철에서 앉아 본 적이 없다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se19",
+    "sentence": "のどが渇いたので、＿＿＿で水を買った。",
+    "sentenceRuby": "のどが{渇|かわ}いたので、＿＿＿で{水|みず}を{買|か}った。",
+    "blank": "自販機",
+    "blankRuby": "{自販機|じはんき}",
+    "distractors": [
+      "時刻表",
+      "腰痛",
+      "遅延"
+    ],
+    "translation": "목이 말라서 자판기에서 물을 샀다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se20",
+    "sentence": "お昼ごはんに、梅干しの＿＿＿を食べた。",
+    "sentenceRuby": "お{昼|ひる}ごはんに、{梅干|うめぼ}しの＿＿＿を{食|た}べた。",
+    "blank": "おにぎり",
+    "distractors": [
+      "カーテン",
+      "タオル",
+      "ベンチ"
+    ],
+    "translation": "점심으로 매실장아찌 주먹밥을 먹었다",
+    "jlptLevel": 4
+  },
+  {
+    "id": "se21",
+    "sentence": "大雪で電車に＿＿＿が出ている。",
+    "sentenceRuby": "{大雪|おおゆき}で{電車|でんしゃ}に＿＿＿が{出|で}ている。",
+    "blank": "遅延",
+    "blankRuby": "{遅延|ちえん}",
+    "distractors": [
+      "湿布",
+      "腰痛",
+      "診察"
+    ],
+    "translation": "폭설로 전철이 지연되고 있다",
+    "jlptLevel": 2
+  },
+  {
+    "id": "se22",
+    "sentence": "約束を破った彼が＿＿＿。",
+    "sentenceRuby": "{約束|やくそく}を{破|やぶ}った{彼|かれ}が＿＿＿。",
+    "blank": "憎い",
+    "blankRuby": "{憎|にく}い",
+    "distractors": [
+      "丸い",
+      "苦い",
+      "細い"
+    ],
+    "translation": "약속을 어긴 그가 밉다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se23",
+    "sentence": "温泉に入って、仕事の疲れを＿＿＿。",
+    "sentenceRuby": "{温泉|おんせん}に{入|はい}って、{仕事|しごと}の{疲|つか}れを＿＿＿。",
+    "blank": "癒した",
+    "blankRuby": "{癒|いや}した",
+    "distractors": [
+      "刻んだ",
+      "譲った",
+      "拾った"
+    ],
+    "translation": "온천에 들어가 일의 피로를 풀었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se24",
+    "sentence": "病院で医者に＿＿＿してもらった。",
+    "sentenceRuby": "{病院|びょういん}で{医者|いしゃ}に＿＿＿してもらった。",
+    "blank": "診察",
+    "blankRuby": "{診察|しんさつ}",
+    "distractors": [
+      "遅延",
+      "腰痛",
+      "嵐"
+    ],
+    "translation": "병원에서 의사에게 진찰을 받았다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se25",
+    "sentence": "節分の日には、豆をまいて＿＿＿を追い払う。",
+    "sentenceRuby": "{節分|せつぶん}の{日|ひ}には、{豆|まめ}をまいて＿＿＿を{追|お}い{払|はら}う。",
+    "blank": "鬼",
+    "blankRuby": "{鬼|おに}",
+    "distractors": [
+      "亀",
+      "桃",
+      "皿"
+    ],
+    "translation": "세쓰분 날에는 콩을 뿌려 도깨비를 쫓아낸다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se26",
+    "sentence": "公園で小さい＿＿＿が泣いている。",
+    "sentenceRuby": "{公園|こうえん}で{小|ちい}さい＿＿＿が{泣|な}いている。",
+    "blank": "男の子",
+    "blankRuby": "{男|おとこ}の{子|こ}",
+    "distractors": [
+      "時計",
+      "財布",
+      "地図"
+    ],
+    "translation": "공원에서 작은 남자아이가 울고 있다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "se27",
+    "sentence": "あの髪の長い＿＿＿は私の妹です。",
+    "sentenceRuby": "あの{髪|かみ}の{長|なが}い＿＿＿は{私|わたし}の{妹|いもうと}です。",
+    "blank": "女の子",
+    "blankRuby": "{女|おんな}の{子|こ}",
+    "distractors": [
+      "時計",
+      "財布",
+      "地図"
+    ],
+    "translation": "저 머리 긴 여자아이는 제 여동생입니다",
+    "jlptLevel": 5
+  },
+  {
+    "id": "se28",
+    "sentence": "歯医者で虫歯を＿＿＿。",
+    "sentenceRuby": "{歯医者|はいしゃ}で{虫歯|むしば}を＿＿＿。",
+    "blank": "抜いた",
+    "blankRuby": "{抜|ぬ}いた",
+    "distractors": [
+      "拾った",
+      "刻んだ",
+      "譲った"
+    ],
+    "translation": "치과에서 충치를 뽑았다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se29",
+    "sentence": "草むらに長い＿＿＿がいて、びっくりした。",
+    "sentenceRuby": "{草|くさ}むらに{長|なが}い＿＿＿がいて、びっくりした。",
+    "blank": "蛇",
+    "blankRuby": "{蛇|へび}",
+    "distractors": [
+      "桃",
+      "扉",
+      "鍵"
+    ],
+    "translation": "풀숲에 긴 뱀이 있어서 깜짝 놀랐다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se30",
+    "sentence": "＿＿＿は歩くのがとても遅い。",
+    "sentenceRuby": "＿＿＿は{歩|ある}くのがとても{遅|おそ}い。",
+    "blank": "亀",
+    "blankRuby": "{亀|かめ}",
+    "distractors": [
+      "扉",
+      "粒",
+      "傘"
+    ],
+    "translation": "거북은 걷는 게 아주 느리다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se31",
+    "sentence": "夏になると、甘い＿＿＿が店に並ぶ。",
+    "sentenceRuby": "{夏|なつ}になると、{甘|あま}い＿＿＿が{店|みせ}に{並|なら}ぶ。",
+    "blank": "桃",
+    "blankRuby": "{桃|もも}",
+    "distractors": [
+      "膝",
+      "鍵",
+      "煙"
+    ],
+    "translation": "여름이 되면 달콤한 복숭아가 가게에 늘어선다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se32",
+    "sentence": "秋は焼き＿＿＿がおいしい。",
+    "sentenceRuby": "{秋|あき}は{焼|や}き＿＿＿がおいしい。",
+    "blank": "芋",
+    "blankRuby": "{芋|いも}",
+    "distractors": [
+      "膝",
+      "扉",
+      "汗"
+    ],
+    "translation": "가을에는 군고구마가 맛있다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se33",
+    "sentence": "このぶどうは＿＿＿が大きくて甘い。",
+    "sentenceRuby": "このぶどうは＿＿＿が{大|おお}きくて{甘|あま}い。",
+    "blank": "粒",
+    "blankRuby": "{粒|つぶ}",
+    "distractors": [
+      "膝",
+      "傘",
+      "鬼"
+    ],
+    "translation": "이 포도는 알이 크고 달다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se34",
+    "sentence": "＿＿＿の名前は田中です。よろしく。",
+    "sentenceRuby": "＿＿＿の{名前|なまえ}は{田中|たなか}です。よろしく。",
+    "blank": "僕",
+    "blankRuby": "{僕|ぼく}",
+    "distractors": [
+      "桃",
+      "箱",
+      "傘"
+    ],
+    "translation": "내 이름은 다나카야. 잘 부탁해",
+    "jlptLevel": 4
+  },
+  {
+    "id": "se35",
+    "sentence": "＿＿＿が払うから、気にするなよ。",
+    "sentenceRuby": "＿＿＿が{払|はら}うから、{気|き}にするなよ。",
+    "blank": "俺",
+    "blankRuby": "{俺|おれ}",
+    "distractors": [
+      "膝",
+      "皿",
+      "箱"
+    ],
+    "translation": "내가 낼 테니까 신경 쓰지 마",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se36",
+    "sentence": "階段で転んで、＿＿＿をすりむいた。",
+    "sentenceRuby": "{階段|かいだん}で{転|ころ}んで、＿＿＿をすりむいた。",
+    "blank": "膝",
+    "blankRuby": "{膝|ひざ}",
+    "distractors": [
+      "桃",
+      "扉",
+      "粒"
+    ],
+    "translation": "계단에서 넘어져 무릎이 까졌다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se37",
+    "sentence": "重い＿＿＿をゆっくり開けた。",
+    "sentenceRuby": "{重|おも}い＿＿＿をゆっくり{開|あ}けた。",
+    "blank": "扉",
+    "blankRuby": "{扉|とびら}",
+    "distractors": [
+      "汗",
+      "粒",
+      "涙"
+    ],
+    "translation": "무거운 문을 천천히 열었다",
+    "jlptLevel": 3
+  },
+  {
+    "id": "se38",
+    "sentence": "息子の＿＿＿は料理がとても上手だ。",
+    "sentenceRuby": "{息子|むすこ}の＿＿＿は{料理|りょうり}がとても{上手|じょうず}だ。",
+    "blank": "嫁",
+    "blankRuby": "{嫁|よめ}",
+    "distractors": [
+      "扉",
+      "皿",
+      "傘"
+    ],
+    "translation": "며느리는 요리를 아주 잘한다",
+    "jlptLevel": 3
+  }
+]
