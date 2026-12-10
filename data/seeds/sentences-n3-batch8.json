@@ -6,9 +6,9 @@
     "blank": "仮名",
     "blankRuby": "{仮名|かな}",
     "distractors": [
+      "漢字",
       "字幕",
-      "硬貨",
-      "肥料"
+      "硬貨"
     ],
     "translation": "히라가나와 가타카나는 가나 문자입니다.",
     "jlptLevel": 3
@@ -20,9 +20,9 @@
     "blank": "変更",
     "blankRuby": "{変更|へんこう}",
     "distractors": [
+      "変化",
       "訓練",
-      "投票",
-      "創立"
+      "投票"
     ],
     "translation": "비가 와서 일정을 변경했습니다.",
     "jlptLevel": 3

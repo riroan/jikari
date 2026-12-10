@@ -1258,3 +1258,31 @@ UPDATE sentence_cards
 UPDATE sentence_cards
   SET distractors = JSON_ARRAY('運転', '事故', '地震')
   WHERE id = 's308';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('漢字', '字幕', '硬貨')
+  WHERE id = 's1258';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('変化', '訓練', '投票')
+  WHERE id = 's1259';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('机', '箱', '窓')
+  WHERE id = 's1098';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('笛', '刀', '炭')
+  WHERE id = 's1100';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('栃木', '埼玉', '静岡')
+  WHERE id = 's1118';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('埼玉', '茨城', '岐阜')
+  WHERE id = 's1121';
+
+UPDATE sentence_cards
+  SET distractors = JSON_ARRAY('眼科', '踏切', '封筒')
+  WHERE id = 's652';
