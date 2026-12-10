@@ -53,7 +53,7 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd53: ["pattern-node", "pattern-ni-suru-choice"],
   rd54: ["pattern-ue-ni", "pattern-zu-ni-sumu", "pattern-hazu-datta", "pattern-hodo-extent"],
   rd55: ["pattern-koto-ni-suru"],
-  rd56: ["pattern-naosu", "pattern-au", "pattern-casual-ou"],
+  rd56: ["pattern-naosu", "pattern-au", "pattern-casual-ou", "pattern-ba-ii"],
   rd57: ["pattern-casual-to-ii", "pattern-casual-te-kurenai", "pattern-casual-mon", "pattern-casual-ba-suggest"],
   rd58: ["pattern-ku-suru", "pattern-de-ii", "pattern-te-iku-kuru", "pattern-nagara"],
   rd62: ["pattern-te-tamaranai", "pattern-ba-hodo", "pattern-wake-dewa-nai", "pattern-adv-sekkaku"],
@@ -79,6 +79,11 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd79: ["pattern-tameni", "pattern-sou-hearsay", "pattern-temo", "pattern-deshou"],
   rd80: ["pattern-tokoro", "pattern-ba", "pattern-adv-kitto-tabun", "pattern-te-bakari"],
   rd81: ["pattern-adv-amari", "pattern-conj-dakara", "pattern-adv-mou-mada"],
+  rd82: ["pattern-mashou-ka", "pattern-conj-demo", "pattern-mashou"],
+  rd83: ["pattern-tagaru", "pattern-you-da", "pattern-hazu", "pattern-ni-tsuite"],
+  rd84: ["pattern-conj-soretomo", "pattern-casual-toka", "pattern-casual-kana", "pattern-casual-kedo"],
+  rd85: ["pattern-adv-yatto", "pattern-oki-ni", "pattern-you-ga-nai", "pattern-zuni"],
+  rd86: ["pattern-hazu-ga-nai", "pattern-conj-tokorode", "pattern-noni-purpose", "pattern-uchi-ni"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
