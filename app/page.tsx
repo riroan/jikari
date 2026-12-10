@@ -9,7 +9,8 @@ import { Heatmap } from "@/components/Heatmap";
 import { HomeHeader } from "@/components/HomeHeader";
 import { daysSinceLastStudy, daysStudiedInLast, toLocalDateKey } from "@/lib/heatmap";
 import { splitDue, topDueKey, totalDue } from "@/lib/due";
-import { REVIEW_DUE_KEYS } from "@/lib/review-deck";
+import { REVIEW_DUE_KEYS, REVIEW_KANJI_KEY } from "@/lib/review-deck";
+import { isOnOffPref } from "@/lib/use-quiz-run";
 import { useDueByKey } from "@/lib/use-due-by-key";
 import { SUBJECTS } from "@/lib/subjects";
 import { describeVisit, isLastVisit, LAST_VISIT_KEY } from "@/lib/last-visit";
@@ -70,7 +71,10 @@ export default function Home() {
     () => (hydrated ? forecastDue(learningStates, now).tomorrow : 0),
     [hydrated, learningStates, now],
   );
-  const dueByKey = useDueByKey();
+  const allDue = useDueByKey();
+  // 설정에서 한자를 복습에서 뺐으면 홈의 복습 수·「섞어서」도 실제 덱과 맞춘다.
+  const [reviewKanji] = useLocalPref<"on" | "off">(REVIEW_KANJI_KEY, "on", isOnOffPref);
+  const dueByKey = useMemo(() => (reviewKanji === "off" ? { ...allDue, kanji: 0 } : allDue), [allDue, reviewKanji]);
   const missCount = useLiveMisses().length;
   const dueCount = useMemo(() => totalDue(dueByKey), [dueByKey]);
   const { today: dueToday, backlog } = splitDue(dueCount, DAILY_GOAL);

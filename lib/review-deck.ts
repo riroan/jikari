@@ -4,6 +4,9 @@ import type { MixSubject } from "./mix-deck";
 export type ReviewMode = MixSubject;
 
 export const REVIEW_CAP = 20;
+
+/** 설정 「오늘의 복습에 한자 카드」 — "off"면 한자 단독 카드는 복습 덱·홈 복습 수에서 뺀다 (한자 퀴즈에는 그대로, 이 기기만). */
+export const REVIEW_KANJI_KEY = "jikari-review-kanji";
 export const REVIEW_DUE_KEYS = [
   "kanji", "vocab", "sentence_vocab", "sentence_particle",
   "conjugation", "adjective", "grammar", "expression",

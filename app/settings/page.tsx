@@ -16,6 +16,7 @@ import { SPEED_KEY, SPEED_RATES, isSpeechSpeed, type SpeechSpeed } from "@/lib/t
 import { AUTO_NEXT_KEY } from "@/components/QuizCard";
 import { STUDY_AUTOPLAY_KEY } from "@/components/StudyCard";
 import { FURIGANA_ADAPTIVE_KEY } from "@/components/FuriganaBoundary";
+import { REVIEW_KANJI_KEY } from "@/lib/review-deck";
 import { RELEARN_KEY, RUN_LENGTH_KEY, isOnOffPref, isRunLengthPref, type RunLengthPref } from "@/lib/use-quiz-run";
 import { speak } from "@/lib/tts";
 import {
@@ -66,6 +67,7 @@ export default function SettingsPage() {
   const [audioFirst, setAudioFirst] = useLocalPref(AUDIO_FIRST_KEY, "off", isOnOff);
   const [runLength, setRunLength] = useLocalPref<RunLengthPref>(RUN_LENGTH_KEY, "10", isRunLengthPref);
   const [relearn, setRelearn] = useLocalPref<"on" | "off">(RELEARN_KEY, "on", isOnOffPref);
+  const [reviewKanji, setReviewKanji] = useLocalPref<"on" | "off">(REVIEW_KANJI_KEY, "on", isOnOffPref);
   const [autoNext, setAutoNext] = useLocalPref<"on" | "off">(AUTO_NEXT_KEY, "off", isOnOffPref);
   const [furiganaAdaptive, setFuriganaAdaptive] = useLocalPref<"on" | "off">(FURIGANA_ADAPTIVE_KEY, "off", isOnOffPref);
   const [studyAutoplay, setStudyAutoplay] = useLocalPref<"on" | "off">(STUDY_AUTOPLAY_KEY, "off", isOnOffPref);
@@ -406,6 +408,24 @@ export default function SettingsPage() {
           >
             <option value="on">켬</option>
             <option value="off">끔</option>
+          </select>
+        </label>
+        <label className="flex justify-between items-center text-small py-2">
+          <span className="text-[color:var(--fg-soft)]">
+            오늘의 복습에 한자 카드
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              단어로 외우고 한자는 단어 속에서 익힐 때 빼요. 한자 퀴즈에는 그대로 나와요 (이 기기만)
+            </span>
+          </span>
+          <select
+            value={reviewKanji}
+            onChange={(e) => setReviewKanji(e.target.value as "on" | "off")}
+            aria-label="오늘의 복습에 한자 카드"
+            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+            style={{ minHeight: 44, minWidth: 64 }}
+          >
+            <option value="on">넣기</option>
+            <option value="off">빼기</option>
           </select>
         </label>
         <label className="flex justify-between items-center text-small py-2">

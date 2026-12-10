@@ -64,3 +64,24 @@ test("/review draws every due subject, answers update their boxes, no overflow a
 
   await expect.poll(() => keys.filter((k) => (saved[k]?.lastReviewed ?? 0) > 1000).length).toBe(total);
 });
+
+test("설정에서 한자를 빼면 /review에 한자 카드가 나오지 않는다", async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem("jikari-review-kanji", "off"));
+  const states: Record<string, unknown> = {};
+  await page.route("**/api/progress", async (r) =>
+    r.request().method() === "GET"
+      ? r.fulfill({ json: { schemaVersion: 6, learningStates: states, heatmap: {}, currentStreak: 0 } })
+      : r.fulfill({ json: { ok: true } }),
+  );
+  await page.goto("/mistakes");
+  const cards = await page.evaluate(async () => (await fetch("/api/cards")).json());
+  const put = (mode: string, cardId: string) => {
+    const key = `${mode}:${cardId}`;
+    states[key] = { cardKey: key, mode, cardId, box: 2, nextDue: 1, correctStreak: 1, lastReviewed: 1 };
+  };
+  put("kanji", cards.kanji[0].id);
+  put("vocab", cards.vocab.find((v: { verbGroup?: string; adjGroup?: string }) => v.verbGroup === "not_verb" && v.adjGroup === "not_adj").id);
+
+  await page.goto("/review");
+  await expect(page.getByText(/^1 \/ 1 · 단어/)).toBeVisible();
+});

@@ -8,7 +8,7 @@ import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
 import { useIsClient } from "@/lib/use-is-client";
 import { getExpression, getGrammar, getKanji, getSentence, getVocab } from "@/lib/data";
-import { buildReviewDeck } from "@/lib/review-deck";
+import { REVIEW_KANJI_KEY, buildReviewDeck } from "@/lib/review-deck";
 import { ADJ_FORMS_FOR, ALL_CONJUGATION_FORMS, BASIC_FORMS } from "@/lib/types";
 import type { AdjectiveForm, ConjugationForm, VocabCard } from "@/lib/types";
 
@@ -34,6 +34,12 @@ const split = (cardId: string): [string, string] => {
 /** 덱은 한 번만 뽑는다 — 답할 때마다 due가 줄어도 순서가 흔들리지 않게. */
 function buildEntries(): MixEntry[] {
   const cs = useCardsStore.getState();
+  let withKanji = true;
+  try {
+    withKanji = localStorage.getItem(REVIEW_KANJI_KEY) !== "off";
+  } catch {
+    // localStorage를 못 쓰면 기본(포함)
+  }
   const sentences = new Set(cs.sentenceIds);
   const particles = new Set(cs.particleIds);
   const verb = (id: string) => {
@@ -57,7 +63,7 @@ function buildEntries(): MixEntry[] {
       switch (m) {
         case "sentence": return sentences.has(id) && !!getSentence(id);
         case "particle": return particles.has(id) && !!getSentence(id);
-        case "kanji": return !!getKanji(id);
+        case "kanji": return withKanji && !!getKanji(id);
         case "vocab": return !!getVocab(id);
         case "grammar": return !!getGrammar(id);
         case "expression": return !!getExpression(id);
