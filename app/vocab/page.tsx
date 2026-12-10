@@ -433,7 +433,7 @@ function VocabRecognitionQuestion({ card }: { card: VocabCard }) {
       >
         {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
       </div>
-      {!card.ruby && (
+      {!card.ruby && card.reading !== card.word && (
         <div
           className="text-[16px] text-[color:var(--fg-faint)]"
           style={{ fontFamily: "var(--font-jp-sans)" }}
@@ -673,7 +673,7 @@ function VocabBack({ card }: { card: VocabCard }) {
       >
         {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
       </div>
-      {!card.ruby && (
+      {!card.ruby && card.reading !== card.word && (
         <div
           data-answer
           className="text-[16px] text-[color:var(--fg-faint)]"

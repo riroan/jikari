@@ -206,7 +206,7 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
           >
             {card.ruby ? <RubyText text={card.ruby} /> : card.word}
           </div>
-          {!card.ruby && (
+          {!card.ruby && card.reading !== card.word && (
             <div
               className="text-[16px] text-[color:var(--fg-faint)]"
               style={{ fontFamily: "var(--font-jp-sans)" }}

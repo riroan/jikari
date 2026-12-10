@@ -192,7 +192,7 @@ function VocabBody({ card }: { card: VocabCard }) {
         >
           {card.ruby ? <RubyText text={card.ruby} /> : card.word}
         </div>
-        {!card.ruby && (
+        {!card.ruby && card.reading !== card.word && (
           <div
             lang="ja"
             className="text-[16px] text-[color:var(--fg-faint)]"
