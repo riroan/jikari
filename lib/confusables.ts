@@ -89,8 +89,8 @@ export const CONFUSABLES: ConfusablePair[] = [
     { ref: "pattern-mashou-ka", label: "〜ましょうか", diff: "'~할까요?'. 상대의 의향을 물으며 제안·도움을 제의함.", jp: "手伝い[[ましょうか]]。", ko: "도와드릴까요?" },
   ),
   g(
-    { ref: "pattern-mashou", label: "〜ましょう", diff: "'~합시다'. 나도 함께 하자는 권유.", jp: "ここで休み[[ましょう]]。", ko: "여기서 쉬어요." },
-    { ref: "pattern-te-kudasai", label: "〜てください", diff: "'~해 주세요'. 상대에게 해 달라는 부탁.", jp: "ここにすわって[[ください]]。", ko: "여기에 앉아 주세요." },
+    { ref: "pattern-koto-ni-shite-iru", label: "〜ことにしている", diff: "내가 스스로 정해서 지키는 습관.", jp: "{毎朝|まいあさ}{走|はし}る[[ことにしている]]。", ko: "매일 아침 달리기로 하고 있다." },
+    { ref: "pattern-koto-ni-natte-iru", label: "〜ことになっている", diff: "규칙·약속으로 정해져 있음 (내가 정한 게 아님).", jp: "{会社|かいしゃ}では{毎朝|まいあさ}{会議|かいぎ}をする[[ことになっている]]。", ko: "회사에서는 매일 아침 회의를 하게 되어 있다." },
   ),
   g(
     { ref: "pattern-temo-ii", label: "〜てもいい", diff: "허가. '~해도 된다'.", jp: "ここで写真をとっ[[てもいい]]です。", ko: "여기서 사진을 찍어도 돼요." },
