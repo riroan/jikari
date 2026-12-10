@@ -70,10 +70,15 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd70: ["pattern-tsumori", "pattern-rashii", "pattern-koto-ga-aru", "pattern-demo-suggest"],
   rd71: ["pattern-ni-yotte", "pattern-to-shite", "pattern-baai-wa"],
   rd72: ["pattern-casual-nakya", "pattern-casual-kke", "pattern-casual-jan", "pattern-casual-kamo"],
-  rd73: ["pattern-aida-ni", "pattern-te-ageru", "pattern-te-yokatta", "pattern-ba-yokatta"],
+  rd73: ["pattern-aida-ni", "pattern-te-kureru", "pattern-te-yokatta", "pattern-ba-yokatta"],
   rd74: ["pattern-ni-totte", "pattern-hodo-nai", "pattern-to-wa-kagiranai", "pattern-you-ni-suru"],
   rd75: ["pattern-sasete-kudasai", "pattern-mitai", "pattern-shika-nai"],
   rd76: ["pattern-kuse-ni", "pattern-ni-shite-wa", "pattern-wake-da", "pattern-wake-ga-nai"],
+  rd77: ["pattern-adv-sorosoro", "pattern-casual-desho", "pattern-casual-chadame", "pattern-casual-toku"],
+  rd78: ["pattern-hajimeru", "pattern-te-kara", "pattern-yasui-nikui", "pattern-ga-suru-sense"],
+  rd79: ["pattern-tameni", "pattern-sou-hearsay", "pattern-temo", "pattern-deshou"],
+  rd80: ["pattern-tokoro", "pattern-ba", "pattern-adv-kitto-tabun", "pattern-te-bakari"],
+  rd81: ["pattern-adv-amari", "pattern-conj-dakara", "pattern-adv-mou-mada"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
