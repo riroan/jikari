@@ -65,7 +65,7 @@
     "sentenceRuby": "{新|あたら}しい＿＿＿をはいて{出|で}かけます。",
     "blank": "靴",
     "blankRuby": "{靴|くつ}",
-    "distractors": ["本", "歌", "漢字"],
+    "distractors": ["帽子", "上着", "眼鏡"],
     "translation": "새 신발을 신고 나갑니다.",
     "jlptLevel": 4
   },
@@ -95,7 +95,7 @@
     "sentenceRuby": "{時間|じかん}がないので＿＿＿。",
     "blank": "急ぐ",
     "blankRuby": "{急|いそ}ぐ",
-    "distractors": ["貸す", "書く", "選ぶ"],
+    "distractors": ["泳ぐ", "脱ぐ", "騒ぐ"],
     "translation": "시간이 없어서 서두릅니다.",
     "jlptLevel": 4
   },
@@ -115,7 +115,7 @@
     "sentenceRuby": "{電車|でんしゃ}は{十時|じゅうじ}に{駅|えき}に＿＿＿。",
     "blank": "着く",
     "blankRuby": "{着|つ}く",
-    "distractors": ["選ぶ", "習う", "書く"],
+    "distractors": ["着る", "届く", "置く"],
     "translation": "전철은 10시에 역에 도착합니다.",
     "jlptLevel": 4
   },
@@ -145,7 +145,7 @@
     "sentenceRuby": "この{部屋|へや}は＿＿＿ので、{三人|さんにん}では{住|す}めません。",
     "blank": "狭い",
     "blankRuby": "{狭|せま}い",
-    "distractors": ["辛い", "痛い", "悲しい"],
+    "distractors": ["浅い", "短い", "薄い"],
     "translation": "이 방은 좁아서 세 명은 살 수 없습니다.",
     "jlptLevel": 4
   },
@@ -185,7 +185,7 @@
     "sentenceRuby": "いらないものは＿＿＿。",
     "blank": "捨てる",
     "blankRuby": "{捨|す}てる",
-    "distractors": ["泳ぐ", "働く", "歩く"],
+    "distractors": ["拾う", "育てる", "建てる"],
     "translation": "필요 없는 것은 버립니다.",
     "jlptLevel": 4
   },

@@ -6,9 +6,9 @@
   "blank": "揚げる",
   "blankRuby": "{揚|あ}げる",
   "distractors": [
-   "座る",
-   "泳ぐ",
-   "笑う"
+   "焼く",
+   "煮る",
+   "炊く"
   ],
   "translation": "튀김을 튀긴다.",
   "jlptLevel": 3
@@ -34,9 +34,9 @@
   "blank": "塗る",
   "blankRuby": "{塗|ぬ}る",
   "distractors": [
-   "待つ",
-   "死ぬ",
-   "休む"
+   "敷く",
+   "漬ける",
+   "縫う"
   ],
   "translation": "빵에 버터를 바른다.",
   "jlptLevel": 3
@@ -62,9 +62,9 @@
   "blank": "雷",
   "blankRuby": "{雷|かみなり}",
   "distractors": [
+   "雪",
    "霧",
-   "滝",
-   "袖"
+   "虹"
   ],
   "translation": "밤에 천둥이 쳐서 무서웠다.",
   "jlptLevel": 3
@@ -90,7 +90,7 @@
   "blank": "縫った",
   "blankRuby": "{縫|ぬ}った",
   "distractors": [
-   "働いた",
+   "塗った",
    "泣いた",
    "乗った"
   ],
@@ -104,7 +104,7 @@
   "blank": "吹いて",
   "blankRuby": "{吹|ふ}いて",
   "distractors": [
-   "書いて",
+   "拭いて",
    "聞いて",
    "置いて"
   ],

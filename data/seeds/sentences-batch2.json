@@ -216,9 +216,9 @@
     "blank": "分かる",
     "blankRuby": "{分|わ}かる",
     "distractors": [
-      "飲む",
-      "泳ぐ",
-      "使う"
+      "分ける",
+      "知る",
+      "覚える"
     ],
     "translation": "일본어를 조금 안다.",
     "jlptLevel": 5

@@ -34,9 +34,9 @@
   "blank": "悔しい",
   "blankRuby": "{悔|くや}しい",
   "distractors": [
-   "明るい",
-   "丸い",
-   "古い"
+   "楽しい",
+   "懐かしい",
+   "明るい"
   ],
   "translation": "시합에 져서 너무 분하다.",
   "jlptLevel": 3
@@ -62,9 +62,9 @@
   "blank": "慎重",
   "blankRuby": "{慎重|しんちょう}",
   "distractors": [
-   "有名",
-   "便利",
-   "必要"
+   "貴重",
+   "重要",
+   "有名"
   ],
   "translation": "눈 오는 날은 신중하게 운전해 주세요.",
   "jlptLevel": 3
@@ -76,8 +76,8 @@
   "blank": "浸かった",
   "blankRuby": "{浸|つ}かった",
   "distractors": [
+   "助かった",
    "勝った",
-   "飛んだ",
    "光った"
   ],
   "translation": "온천에 느긋하게 몸을 담갔다.",
@@ -104,9 +104,9 @@
   "blank": "治療",
   "blankRuby": "{治療|ちりょう}",
   "distractors": [
-   "約束",
-   "返事",
-   "旅行"
+   "試験",
+   "授業",
+   "招待"
   ],
   "translation": "이가 아파서 치과에서 치료를 받았다.",
   "jlptLevel": 3
@@ -174,9 +174,9 @@
   "blank": "朝寝坊",
   "blankRuby": "{朝寝坊|あさねぼう}",
   "distractors": [
+   "早退",
    "結婚",
-   "留学",
-   "卒業"
+   "留学"
   ],
   "translation": "늦잠을 자서 회사에 늦었다.",
   "jlptLevel": 3
@@ -216,9 +216,9 @@
   "blank": "羨んだ",
   "blankRuby": "{羨|うらや}んだ",
   "distractors": [
-   "数えた",
-   "消した",
-   "磨いた"
+   "悩んだ",
+   "頼んだ",
+   "叫んだ"
   ],
   "translation": "친구의 성공을 부러워했다.",
   "jlptLevel": 3
