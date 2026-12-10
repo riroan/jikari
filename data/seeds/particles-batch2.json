@@ -135,7 +135,7 @@
     "sentence": "この本は先生＿＿＿もらいました。",
     "sentenceRuby": "この{本|ほん}は{先生|せんせい}＿＿＿もらいました。",
     "blank": "に",
-    "distractors": ["を", "で", "が"],
+    "distractors": ["を", "で", "へ"],
     "translation": "이 책은 선생님께 받았습니다.",
     "jlptLevel": 4
   },
@@ -235,7 +235,7 @@
     "sentence": "先生＿＿＿質問します。",
     "sentenceRuby": "{先生|せんせい}＿＿＿{質問|しつもん}します。",
     "blank": "に",
-    "distractors": ["を", "で", "が"],
+    "distractors": ["を", "で", "の"],
     "translation": "선생님께 질문합니다.",
     "jlptLevel": 4
   },
@@ -245,7 +245,7 @@
     "sentence": "母＿＿＿電話をかけます。",
     "sentenceRuby": "{母|はは}＿＿＿{電話|でんわ}をかけます。",
     "blank": "に",
-    "distractors": ["を", "で", "が"],
+    "distractors": ["を", "で", "の"],
     "translation": "어머니께 전화를 겁니다.",
     "jlptLevel": 5
   },
