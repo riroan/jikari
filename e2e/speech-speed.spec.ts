@@ -3,6 +3,10 @@ import { test, expect } from "@playwright/test";
 test.use({ viewport: { width: 393, height: 852 } });
 
 test.beforeEach(async ({ page }) => {
+  // 미리 만든 음성(mp3)이 있으면 그걸 틀고 Web Speech는 안 쓴다 — 여기선 Web Speech 속도를 보므로 클립 목록을 비운다
+  await page.route("**/api/audio", (r) =>
+    r.request().method() === "GET" ? r.fulfill({ json: { keys: [] } }) : r.fulfill({ json: { ok: true } }),
+  );
   await page.addInitScript(() => {
     const w = window as unknown as { __rates: number[]; SpeechSynthesisUtterance: unknown };
     w.__rates = [];

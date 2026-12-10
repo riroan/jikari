@@ -12,7 +12,9 @@ test("/passages: read, answer every question, and the score shows on the list", 
   );
   const passage = passageById.get("rd01")!;
   await page.goto("/passages");
-  await page.getByRole("link", { name: new RegExp(passage.title) }).click();
+  // 「엄마의 메모 2」처럼 제목이 겹치는 글이 생겨 href로 고른다
+  const link = page.locator('a[href="/passages?id=rd01"]');
+  await link.click();
   await expect(page.getByRole("region", { name: "본문" })).toBeVisible();
 
   for (const q of passage.questions) {
@@ -28,5 +30,5 @@ test("/passages: read, answer every question, and the score shows on the list", 
   await expect(page.getByText(passage.lines[0][1])).toBeVisible();
 
   await page.getByRole("link", { name: "← 목록" }).click();
-  await expect(page.getByRole("link", { name: new RegExp(passage.title) })).toContainText(`${n}/${n}`);
+  await expect(link).toContainText(`${n}/${n}`);
 });

@@ -101,7 +101,7 @@ test("home has 오늘의 복습 CTA and a top-left menu", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByText("오늘의 복습")).toBeVisible();
   await page.getByRole("button", { name: "메뉴" }).click();
-  await expect(page.locator("#home-menu").getByRole("link")).toHaveCount(5);
+  await expect(page.locator("#home-menu").getByRole("link")).toHaveCount(6); // 프로필·상점·급단·진도·검색·설정
   expect(await noOverflow(page)).toBe(true);
 });
 
@@ -164,6 +164,8 @@ test.describe("gentle streak", () => {
     await expect(page.getByText("7일 중 2일")).toBeVisible();
     await expect(page.getByText(/오랜만이에요/)).toHaveCount(0);
     await page.unrouteAll();
+    // 앞 시나리오의 기록이 이 기기(localStorage)에 남아 서버 상태와 합쳐지지 않게 비운다
+    await page.evaluate(() => localStorage.clear());
     await seed(page, [9], false);
     await page.goto("/");
     await expect(page.getByText("7일 중 0일")).toBeVisible();

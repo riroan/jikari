@@ -73,7 +73,7 @@ test("질문 중 화면이 숨겨졌다 돌아오면 느려도 정상 승급", a
   expect(state.box).toBe(2);
 });
 
-test("느림 안내는 정답 뒤에만 보이고 레이아웃을 밀지 않는다", async ({ page }) => {
+test("느린 정답에도 안내 문구는 없고 레이아웃을 밀지 않는다", async ({ page }) => {
   // answerCorrect clicks 다음 at the end; re-run the slow path and inspect before it.
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
@@ -100,7 +100,8 @@ test("느림 안내는 정답 뒤에만 보이고 레이아웃을 밀지 않는�
     await page.clock.fastForward(12_000);
     await choices.nth(i).click();
     if (await page.getByText("正解", { exact: true }).isVisible()) {
-      await expect(page.getByText("느렸어요 · 한 번 더 볼게요")).toBeVisible();
+      // 「느렸어요」 문구는 사용자 요청으로 뺐다 (기록은 그대로 — 위 테스트들이 박스로 확인)
+      await expect(page.getByText(/느렸어요/)).toHaveCount(0);
       expect((await choices.first().boundingBox())!.y).toBe(firstTop!.y);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       return;
