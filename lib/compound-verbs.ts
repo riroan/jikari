@@ -15,10 +15,13 @@ export const COMPOUND_SUFFIXES: readonly { suffix: string; reading: string; glos
   { suffix: "かける", reading: "かける", gloss: "〜하다 말다 · 상대에게 〜하다" },
   { suffix: "込む", reading: "こむ", gloss: "안으로 〜하다" },
   { suffix: "換える", reading: "かえる", gloss: "바꿔 〜하다" },
+  { suffix: "替える", reading: "かえる", gloss: "갈아 〜하다" },
   { suffix: "過ぎる", reading: "すぎる", gloss: "지나쳐 〜하다" },
   { suffix: "切れる", reading: "きれる", gloss: "다 〜되어 없다" },
   { suffix: "遅れる", reading: "おくれる", gloss: "〜할 때를 놓치다" },
   { suffix: "忘れる", reading: "わすれる", gloss: "〜하는 것을 깜빡하다" },
+  { suffix: "始める", reading: "はじめる", gloss: "〜하기 시작하다" },
+  { suffix: "終わる", reading: "おわる", gloss: "다 〜하다" },
 ];
 
 /** 뒷동사 모양은 같지만 복합동사로 읽으면 틀리는 단어 (出かける = 외출하다). */
@@ -62,19 +65,30 @@ export function compoundParts(card: VocabCard, vocab: readonly VocabCard[]): Com
   return null;
 }
 
-/** 복합동사 문형 카드 → 그 뒷동사. 문형 카드에서 "이 짜임의 단어"를 모을 때 쓴다. */
-export const SUFFIX_OF_PATTERN: Readonly<Record<string, string>> = {
-  "pattern-au": "合う",
-  "pattern-dasu": "出す",
-  "pattern-naosu": "直す",
-  "pattern-kiru": "切る",
-  "pattern-tsuzukeru": "続ける",
-  "pattern-kakeru": "かける",
+/** 복합동사 문형 카드 → 그 뒷동사(들). 문형 카드에서 "이 짜임의 단어"를 모을 때 쓴다. */
+export const SUFFIX_OF_PATTERN: Readonly<Record<string, readonly string[]>> = {
+  "pattern-au": ["合う"],
+  "pattern-dasu": ["出す"],
+  "pattern-naosu": ["直す"],
+  "pattern-kiru": ["切る"],
+  "pattern-tsuzukeru": ["続ける"],
+  "pattern-kakeru": ["かける"],
+  "pattern-komu": ["込む"],
+  "pattern-kaeru": ["換える", "替える"],
+  "pattern-kireru": ["切れる"],
+  "pattern-okureru": ["遅れる"],
+  "pattern-wasureru": ["忘れる"],
+  "pattern-hajimeru": ["始める"],
+  "pattern-owaru": ["終わる"],
+  "pattern-sugiru": ["過ぎる"],
 };
 
 /** 그 문형의 뒷동사로 끝나는 복합동사 단어들 (단어장 순서). */
 export function compoundWordsFor(grammarId: string, vocab: readonly VocabCard[]): VocabCard[] {
-  const suffix = SUFFIX_OF_PATTERN[grammarId];
-  if (!suffix) return [];
-  return vocab.filter((v) => v.word.endsWith(suffix) && compoundParts(v, vocab)?.suffix === suffix);
+  const suffixes = SUFFIX_OF_PATTERN[grammarId];
+  if (!suffixes) return [];
+  return vocab.filter((v) => {
+    const s = compoundParts(v, vocab)?.suffix;
+    return s !== undefined && suffixes.includes(s);
+  });
 }

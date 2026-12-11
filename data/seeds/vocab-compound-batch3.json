@@ -1,0 +1,92 @@
+[
+ {
+  "id": "食べ終わる",
+  "word": "食べ終わる",
+  "reading": "たべおわる",
+  "meanings": [
+   "finish eating"
+  ],
+  "koreanMeanings": [
+   "다 먹다"
+  ],
+  "ruby": "{食|た}べ{終|お}わる",
+  "jlptLevel": 4,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "読み終わる",
+  "word": "読み終わる",
+  "reading": "よみおわる",
+  "meanings": [
+   "finish reading"
+  ],
+  "koreanMeanings": [
+   "다 읽다"
+  ],
+  "ruby": "{読|よ}み{終|お}わる",
+  "jlptLevel": 4,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "書き終わる",
+  "word": "書き終わる",
+  "reading": "かきおわる",
+  "meanings": [
+   "finish writing"
+  ],
+  "koreanMeanings": [
+   "다 쓰다"
+  ],
+  "ruby": "{書|か}き{終|お}わる",
+  "jlptLevel": 4,
+  "verbGroup": "godan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "降り始める",
+  "word": "降り始める",
+  "reading": "ふりはじめる",
+  "meanings": [
+   "begin to fall (rain, snow)"
+  ],
+  "koreanMeanings": [
+   "내리기 시작하다"
+  ],
+  "ruby": "{降|ふ}り{始|はじ}める",
+  "jlptLevel": 4,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "使い始める",
+  "word": "使い始める",
+  "reading": "つかいはじめる",
+  "meanings": [
+   "begin to use"
+  ],
+  "koreanMeanings": [
+   "쓰기 시작하다"
+  ],
+  "ruby": "{使|つか}い{始|はじ}める",
+  "jlptLevel": 4,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ },
+ {
+  "id": "歩き始める",
+  "word": "歩き始める",
+  "reading": "あるきはじめる",
+  "meanings": [
+   "begin to walk"
+  ],
+  "koreanMeanings": [
+   "걷기 시작하다"
+  ],
+  "ruby": "{歩|ある}き{始|はじ}める",
+  "jlptLevel": 4,
+  "verbGroup": "ichidan",
+  "adjGroup": "not_adj"
+ }
+]

@@ -20,7 +20,7 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd15: ["pattern-kara-made", "pattern-toki", "pattern-te-kudasai"],
   rd16: ["pattern-o-suru", "pattern-kenjougo-verbs", "pattern-te-hoshii", "pattern-ni-iku"],
   rd17: ["pattern-sasete-itadaku", "pattern-kawari-ni", "pattern-te-kureru", "pattern-nara"],
-  rd18: ["pattern-to-conditional", "pattern-made-ni", "pattern-te-kudasai"],
+  rd18: ["pattern-komu", "pattern-to-conditional", "pattern-made-ni", "pattern-te-kudasai"],
   rd19: ["pattern-tewa-ikenai", "pattern-te-kureru", "pattern-mae-ni", "pattern-koto-ga-dekiru"],
   rd20: ["pattern-you-to-suru", "pattern-noni", "pattern-adv-nakanaka", "pattern-te-miru"],
   rd21: ["pattern-made-ni", "pattern-kara-made", "pattern-yotei"],
@@ -49,7 +49,7 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd46: ["pattern-goro-gurai"],
   rd48: ["pattern-houdai", "pattern-tate", "pattern-gimi", "pattern-gachi"],
   rd49: ["pattern-ki-ga-suru", "pattern-ni-kurabete", "pattern-naku-naru", "pattern-tara-ii"],
-  rd50: ["pattern-suru-shika-nai", "pattern-nakereba-naranai"],
+  rd50: ["pattern-okureru", "pattern-suru-shika-nai", "pattern-nakereba-naranai"],
   rd51: ["pattern-casual-tte", "pattern-koto-ni-suru"],
   rd52: ["pattern-to-itte-ita", "pattern-ni-suru-choice", "pattern-node", "pattern-nai-hou-ga-ii"],
   rd53: ["pattern-node", "pattern-ni-suru-choice"],
@@ -184,6 +184,7 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd185: ["pattern-wake-dewa-nai", "pattern-ni-totte", "pattern-ukemi", "pattern-to-iu"],
   rd186: ["pattern-o-kudasai", "pattern-toki"],
   rd187: ["pattern-casual-chau", "pattern-casual-mon", "pattern-casual-nai-invite", "pattern-tara"],
+  rd188: ["pattern-kireru", "pattern-kaeru", "pattern-wasureru", "pattern-sugiru"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
