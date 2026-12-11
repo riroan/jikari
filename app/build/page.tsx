@@ -11,6 +11,7 @@ import { useStore } from "@/lib/store";
 import { buildItems, pickDistractors, pickParticleDistractors, splitItem } from "@/lib/build-deck";
 import { weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating, registerDifficulty } from "@/lib/rating";
+import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import { stripMarkup, parseMarkup } from "@/lib/jp-markup";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -61,15 +62,18 @@ export default function BuildPage() {
   const ratingTier = quantizeRating(useStore((s) => s.ratings.sentence ?? INITIAL_RATING));
   const sentenceById = useCardsStore((s) => s.sentenceById);
   const expressionById = useCardsStore((s) => s.expressionById);
+  const known = useKnownKanji();
   const deck = useMemo(() => {
     const items = style === "write" ? writeAll : split ? splitAll : all;
     const byId = new Map(items.map((i) => [i.id, i]));
     return weightedShuffleIds(items.map((i) => i.id), () => 1, seed, {
       difficultyOf: (id) =>
-        sentenceById.has(id) ? jlptDifficulty(sentenceById.get(id)) : registerDifficulty(expressionById.get(id)),
+        sentenceById.has(id)
+          ? knownKanjiDifficulty(jlptDifficulty(sentenceById.get(id)), byId.get(id)!.markup, known)
+          : registerDifficulty(expressionById.get(id)),
       rating: ratingTier,
     }).map((id) => byId.get(id)!);
-  }, [all, splitAll, writeAll, style, split, seed, ratingTier, sentenceById, expressionById]);
+  }, [all, splitAll, writeAll, style, split, seed, ratingTier, sentenceById, expressionById, known]);
   const run = useQuizRun(started ? deck.length : 0); // 시작 화면에서는 진행 표시를 띄우지 않게 0
 
   const shell = (children?: React.ReactNode) => (

@@ -8,11 +8,10 @@ import { useCardsStore } from "@/lib/cards-store";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { isOnOffPref } from "@/lib/use-quiz-run";
 import { kanjiReadings, type KanjiReadings, type KnownKanji } from "@/lib/furigana-known";
+import { KNOWN_KANJI_BOX } from "@/lib/known-kanji";
 
 /** 「아는 한자는 후리가나 숨기기」 (기기 로컬). */
 export const FURIGANA_ADAPTIVE_KEY = "jikari-furigana-adaptive";
-/** 이 상자 이상인 한자 카드를 「아는 한자」로 본다. */
-export const KNOWN_KANJI_BOX = 4;
 
 /**
  * Client boundary that reads showFurigana from the store and provides it

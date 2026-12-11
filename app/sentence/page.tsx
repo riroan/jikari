@@ -28,6 +28,7 @@ import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import type { SentenceCard } from "@/lib/types";
 
 type StudyMode = "study" | "quiz";
@@ -57,6 +58,7 @@ function SentencePageInner() {
   const sentenceById = useCardsStore((s) => s.sentenceById);
   const rating = useStore((s) => s.ratings.sentence ?? INITIAL_RATING);
   const ratingTier = quantizeRating(rating);
+  const known = useKnownKanji();
 
   const [epoch, setEpoch] = useState(0);
   const [index, setIndex] = useState(0);
@@ -74,12 +76,15 @@ function SentencePageInner() {
             (id) => getBox("sentence", id),
             seed + epoch * 7919,
             {
-              difficultyOf: (id) => jlptDifficulty(sentenceById.get(id)),
+              difficultyOf: (id) => {
+                const c = sentenceById.get(id);
+                return knownKanjiDifficulty(jlptDifficulty(c), c ? c.sentence.replace("＿＿＿", c.blank) : "", known);
+              },
               rating: ratingTier,
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier]
+    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known]
   );
 
   const run = useQuizRun(deck.length);

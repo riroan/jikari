@@ -43,6 +43,7 @@ import { WordInPassages } from "@/components/WordInPassages";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import { pickMode } from "@/lib/srs";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
 import type { VocabCard } from "@/lib/types";
@@ -85,6 +86,7 @@ function VocabPageInner() {
   );
   const rating = useStore((s) => s.ratings.vocab ?? INITIAL_RATING);
   const ratingTier = quantizeRating(rating);
+  const known = useKnownKanji();
 
   const [epoch, setEpoch] = useState(0);
   const [index, setIndex] = useState(0);
@@ -97,20 +99,28 @@ function VocabPageInner() {
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : mode === "study"
         ? // 처음 보는 사람이 さっぱり·懇親会부터 만나지 않게: 쉬운 레벨(N5)부터, 같은 레벨 안에서만 섞는다.
-          shuffleIds(vocabIds, seed + epoch * 7919).sort(
-            (a, b) => (vocabById.get(b)?.jlptLevel ?? 0) - (vocabById.get(a)?.jlptLevel ?? 0),
-          )
+          // 같은 레벨 안에서는 이미 아는 한자로 된 단어가 먼저.
+          shuffleIds(vocabIds, seed + epoch * 7919).sort((a, b) => {
+            const d = (id: string) => {
+              const c = vocabById.get(id);
+              return knownKanjiDifficulty(jlptDifficulty(c), c?.word ?? "", known);
+            };
+            return d(a) - d(b);
+          })
         : weightedShuffleIds(
             vocabIds,
             (id) => getBox("vocab", id),
             seed + epoch * 7919,
             {
-              difficultyOf: (id) => jlptDifficulty(vocabById.get(id)),
+              difficultyOf: (id) => {
+                const c = vocabById.get(id);
+                return knownKanjiDifficulty(jlptDifficulty(c), c?.word ?? "", known);
+              },
               rating: ratingTier,
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier]
+    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known]
   );
 
   const run = useQuizRun(deck.length);
