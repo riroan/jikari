@@ -52,7 +52,7 @@ export function BuildCard({
     result === false ? misplacedTiles(placed.map((s) => all[order[s]]), item.chunks) : null;
   const missing = result === false && placed.length < n;
   const check = () => {
-    if (done) return;
+    if (done || placed.length === 0) return;
     setResult(isAssembled(placed.map((s) => all[order[s]]), item.chunks));
   };
   // 첫 조각을 맨 앞에 놓는다 (이미 다른 자리에 놓았으면 옮긴다). 카드당 한 번.
@@ -124,14 +124,23 @@ export function BuildCard({
       </div>
 
       {!done && (
-        <button
-          type="button"
-          onClick={hint}
-          disabled={assisted}
-          className="self-start min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4 disabled:no-underline disabled:opacity-50"
-        >
-          첫 조각 보기
-        </button>
+        <div className="flex flex-wrap gap-x-4">
+          <button
+            type="button"
+            onClick={hint}
+            disabled={assisted}
+            className="min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4 disabled:no-underline disabled:opacity-50"
+          >
+            첫 조각 보기
+          </button>
+          <button
+            type="button"
+            onClick={() => setResult(false)}
+            className="min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4"
+          >
+            모르겠어요 · 정답 보기
+          </button>
+        </div>
       )}
 
       <div className="flex flex-col gap-3">
@@ -147,8 +156,9 @@ export function BuildCard({
         <button
           type="button"
           onClick={check}
+          disabled={placed.length === 0}
           style={{ minHeight: 56 }}
-          className="inline-flex items-center justify-center rounded-sm border border-[color:var(--fg)] text-body font-medium text-[color:var(--fg)] transition-colors hover:bg-[color:var(--bg-deep)]"
+          className="inline-flex items-center justify-center rounded-sm border border-[color:var(--fg)] text-body font-medium text-[color:var(--fg)] transition-colors hover:bg-[color:var(--bg-deep)] disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-default"
         >
           확인
         </button>

@@ -11,9 +11,9 @@ test("/build: assemble a sentence, check, and finish the run summary", async ({ 
   );
   await page.goto("/build");
   await page.getByRole("button", { name: "시작" }).click();
-  // 확인은 언제나 눌린다 (조각 수와 상관없이 채점).
+  // 조각을 하나도 안 놓으면 확인이 꺼져 있다 (빈 답을 오답 처리하지 않게).
   const check = page.getByRole("button", { name: "확인", exact: true });
-  await expect(check).toBeEnabled();
+  await expect(check).toBeDisabled();
   // 틀린 문제는 판 안에서 한 번 더 나오므로(재학습) 요약이 뜰 때까지 푼다.
   const summary = page.getByRole("region", { name: "세션 요약" });
   for (let q = 0; q < 30 && !(await summary.isVisible()); q++) {

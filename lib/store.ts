@@ -61,6 +61,8 @@ interface StoreActions {
     difficulty?: number,
     /** 포인트 반복 적립 상한을 셀 키 (기본 = cardKey). 숫자 듣기처럼 SRS 카드 하나에 문제가 무한한 곳. */
     earnKey?: string,
+    /** false = 오답 노트에 남기지 않는다 (공부 카드의 "다시 학습"은 자가 판정이지 오답이 아니다). */
+    logMiss?: boolean,
   ) => void;
 
   /**
@@ -143,9 +145,9 @@ export const useStore = create<Store>()(
     (set, get) => ({
       ...initialState,
 
-      review: (mode, cardId, correct, answerMode = "choice", difficulty, earnKey) => {
+      review: (mode, cardId, correct, answerMode = "choice", difficulty, earnKey, logMiss = true) => {
         const now = Date.now();
-        recordMissAnswer(mode, cardId, correct, now);
+        if (logMiss) recordMissAnswer(mode, cardId, correct, now);
         const key = cardKey(mode, cardId);
         const states = get().learningStates;
         const existing = states[key];

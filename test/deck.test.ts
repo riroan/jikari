@@ -204,3 +204,18 @@ describe("1단계 카드 하한", () => {
     expect(kept2.length / ids.length).toBeLessThan(0.1);
   });
 });
+
+describe("어려운 띠 카드 수 보정", () => {
+  it("N5가 적고 N1이 많아도 초보 덱은 N5가 N1보다 훨씬 많다", async () => {
+    const { weightedShuffleIds } = await import("@/lib/deck");
+    // 한자 실제 분포처럼: N5 113, N4 180, N3 360, N2 370, N1 1000
+    const sizes: [number, number][] = [[1000, 113], [1250, 180], [1500, 360], [1750, 370], [2000, 1000]];
+    const ids: string[] = [];
+    const diff = new Map<string, number>();
+    for (const [d, n] of sizes) for (let i = 0; i < n; i++) { ids.push(`${d}-${i}`); diff.set(`${d}-${i}`, d); }
+    const kept = weightedShuffleIds(ids, () => 1, 11, { difficultyOf: (id) => diff.get(id)!, rating: 1000 });
+    const share = (d: number) => kept.filter((id) => diff.get(id) === d).length / kept.length;
+    expect(share(1000)).toBeGreaterThan(0.4);
+    expect(share(1500) + share(1750) + share(2000)).toBeLessThan(0.3);
+  });
+});

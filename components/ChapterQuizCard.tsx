@@ -143,7 +143,7 @@ function KanjiSlot({
           {card.kanji}
         </div>
       }
-      subtitle={qType === "on" ? "音読み" : "訓読み"}
+      subtitle={qType === "on" ? "音読み · 음독 (중국에서 온 한자음)" : "訓読み · 훈독 (일본 고유어로 읽기)"}
       input={input}
       back={<KanjiBack card={card} />}
       onResolved={(correct) => onResolved("kanji", card.id, correct, answerMode)}

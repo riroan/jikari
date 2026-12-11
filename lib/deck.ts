@@ -73,6 +73,31 @@ export const BOX1_FLOOR = 0.5;
 const UINT32 = 0x1_0000_0000;
 
 /**
+ * 카드별 확률만 곱하면 레벨별 카드 *수*가 그대로 섞인다: 한자 N5는 113자인데
+ * N4~N1은 수백~천 자라, 초보에게 가중치 0.1짜리 N1이 0.96짜리 N5만큼 나왔다.
+ * 그래서 목표 레벨(가중치가 가장 큰 띠)보다 *어려운* 띠는 목표 띠의 카드 수에
+ * 맞춰 줄인다 — 띠끼리의 비율이 카드 수가 아니라 가중치를 따른다.
+ * 쉬운 띠는 줄이지 않는다 (복습·1단계 하한을 굶기지 않게).
+ */
+function harderBandShrink(ids: readonly string[], weighting: DifficultyWeighting): Map<number, number> {
+  const counts = new Map<number, number>();
+  for (const id of ids) {
+    const d = weighting.difficultyOf(id);
+    counts.set(d, (counts.get(d) ?? 0) + 1);
+  }
+  let peak = 0;
+  let peakW = -1;
+  for (const d of counts.keys()) {
+    const w = difficultyWeight(d, weighting.rating);
+    if (w > peakW) [peak, peakW] = [d, w];
+  }
+  const peakCount = counts.get(peak) ?? 0;
+  const shrink = new Map<number, number>();
+  for (const [d, n] of counts) shrink.set(d, d > peak ? Math.min(1, peakCount / n) : 1);
+  return shrink;
+}
+
+/**
  * Box-weighted deck, optionally narrowed to the user's difficulty band.
  *
  * Each id is included with probability `1/INTERVAL_DAYS[box] * difficultyWeight`,
@@ -93,11 +118,12 @@ export function weightedShuffleIds(
   seed: number,
   weighting?: DifficultyWeighting,
 ): string[] {
+  const shrink = weighting ? harderBandShrink(ids, weighting) : undefined;
   const kept: string[] = [];
   for (const id of ids) {
     const box = getBox(id);
     const d = weighting ? weighting.difficultyOf(id) : 0;
-    const w = weighting ? difficultyWeight(d, weighting.rating) : 1;
+    const w = weighting ? difficultyWeight(d, weighting.rating) * (shrink!.get(d) ?? 1) : 1;
     // 실력보다 쉬운 1단계 카드(처음 보는 카드·틀려서 돌아온 카드)는 실력이 올라도
     // 덜 나오면 안 된다: N3 수준이 되면 남은 N5 미학습 단어가 판마다 17%로만 나와
     // 다 보기까지 오래 걸렸다. 어려운 쪽에는 걸지 않는다 (초보에게 N1 새 카드가 쏟아지면 안 됨).

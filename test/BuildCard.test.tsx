@@ -7,12 +7,22 @@ afterEach(cleanup);
 const item = { id: "x", markup: "わたしはがくせいです", chunks: ["わたしは", "がくせい", "です"], ko: "저는 학생입니다" };
 
 describe("BuildCard 확인 버튼", () => {
-  it("조각을 놓지 않아도 언제나 눌리고, 모자라면 오답", () => {
+  it("조각을 하나도 안 놓으면 확인이 꺼져 있고, 하나라도 놓고 모자라면 오답", () => {
     const onResolved = vi.fn();
     render(<BuildCard item={item} seed={1} onResolved={onResolved} />);
     const check = screen.getByRole("button", { name: "확인" });
+    expect((check as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: item.chunks[0] }));
     expect((check as HTMLButtonElement).disabled).toBe(false);
     fireEvent.click(check);
+    fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
+    expect(onResolved).toHaveBeenCalledWith(false, false);
+  });
+
+  it("모르겠어요를 누르면 오답으로 정답을 보여 준다", () => {
+    const onResolved = vi.fn();
+    render(<BuildCard item={item} seed={1} onResolved={onResolved} />);
+    fireEvent.click(screen.getByRole("button", { name: "모르겠어요 · 정답 보기" }));
     fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
     expect(onResolved).toHaveBeenCalledWith(false, false);
   });

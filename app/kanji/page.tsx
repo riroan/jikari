@@ -307,7 +307,7 @@ function KanjiQuiz({
         question={
           <div className="flex items-baseline gap-3">
             <span className="text-caption tracking-label text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
-              {qType === "on" ? "音" : "訓"}
+              {qType === "on" ? "音 음독" : "訓 훈독"}
             </span>
             <span lang="ja" className="text-[44px] leading-tight font-medium text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
               {readings[0]}
@@ -379,7 +379,7 @@ function KanjiQuiz({
           {card.kanji}
         </div>
       }
-      subtitle={qType === "on" ? "音読み" : "訓読み"}
+      subtitle={qType === "on" ? "音読み · 음독 (중국에서 온 한자음)" : "訓読み · 훈독 (일본 고유어로 읽기)"}
       input={input}
       // 이 한자의 다른 종류 읽기면 짚어 주고 (음독 자리에 훈독), 아니면 그렇게 읽는 다른 한자 (최대 3자).
       explainChoice={(choice) => explainKanjiReadingChoice(allKanji, card, qType, choice)}

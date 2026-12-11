@@ -9,7 +9,8 @@ import { SessionSummary } from "@/components/SessionSummary";
 import { useCardsStore } from "@/lib/cards-store";
 import { useStore } from "@/lib/store";
 import { buildItems, pickDistractors, pickParticleDistractors, splitItem } from "@/lib/build-deck";
-import { shuffleIds } from "@/lib/deck";
+import { weightedShuffleIds } from "@/lib/deck";
+import { INITIAL_RATING, jlptDifficulty, quantizeRating, registerDifficulty } from "@/lib/rating";
 import { stripMarkup, parseMarkup } from "@/lib/jp-markup";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -56,11 +57,20 @@ export default function BuildPage() {
     () => buildItems(sentences, expressions, 2).filter((i) => splitItem(i).chunks.length >= 3),
     [sentences, expressions],
   );
-  const deck = useMemo(
-    () => shuffleIds(style === "write" ? writeAll : split ? splitAll : all, seed),
-    [all, splitAll, writeAll, style, split, seed],
-  );
-  const run = useQuizRun(deck.length);
+  // 실력 띠에 맞춰 뽑는다 — 처음 온 사람의 첫 문장이 "나라 빚은 1조 엔 이상"(N1)이면 안 된다.
+  const ratingTier = quantizeRating(useStore((s) => s.ratings.sentence ?? INITIAL_RATING));
+  const sentenceById = useCardsStore((s) => s.sentenceById);
+  const expressionById = useCardsStore((s) => s.expressionById);
+  const deck = useMemo(() => {
+    const items = style === "write" ? writeAll : split ? splitAll : all;
+    const byId = new Map(items.map((i) => [i.id, i]));
+    return weightedShuffleIds(items.map((i) => i.id), () => 1, seed, {
+      difficultyOf: (id) =>
+        sentenceById.has(id) ? jlptDifficulty(sentenceById.get(id)) : registerDifficulty(expressionById.get(id)),
+      rating: ratingTier,
+    }).map((id) => byId.get(id)!);
+  }, [all, splitAll, writeAll, style, split, seed, ratingTier, sentenceById, expressionById]);
+  const run = useQuizRun(started ? deck.length : 0); // 시작 화면에서는 진행 표시를 띄우지 않게 0
 
   const shell = (children?: React.ReactNode) => (
     <ModePageShell title="組立">{children}</ModePageShell>

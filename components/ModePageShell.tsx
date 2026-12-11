@@ -8,6 +8,21 @@ import { QuizStats } from "./QuizStats";
 import { useDueByKey } from "@/lib/use-due-by-key";
 import { useActiveRun, useRelearning } from "@/lib/active-run";
 import type { QuizStatKey } from "@/lib/types";
+import { SUBJECTS } from "@/lib/subjects";
+
+/** 일본어 제목 옆에 붙이는 한국어 뜻 — 처음 온 사람이 混合·組立가 뭔지 알 수 있게. */
+const TITLE_KO: Record<string, string> = {
+  ...Object.fromEntries(SUBJECTS.map((s) => [s.jp, s.ko])),
+  混合: "종합 퀴즈",
+  組立: "문장 만들기",
+  復習: "복습",
+  場面: "장면별 회화",
+  瞬発: "순발력 말하기",
+  誤答: "오답 노트",
+  音読: "문장 읽기",
+  読解: "짧은 글 읽기",
+  単元: "단원",
+};
 
 /**
  * Shared page shell for all mode/utility routes. Replaces ~11 local `Shell`
@@ -115,7 +130,16 @@ export function ModePageShell({
             className={`${titleClass} shrink-0 whitespace-nowrap`}
             style={{ fontFamily: "var(--font-jp-serif)" }}
           >
-            {title}
+            {typeof title === "string" && TITLE_KO[title] ? <span>{title}</span> : title}
+            {typeof title === "string" && TITLE_KO[title] && " "}
+            {typeof title === "string" && TITLE_KO[title] && (
+              <span
+                className="ml-1 text-tiny font-normal tracking-normal text-[color:var(--fg-faint)]"
+                style={{ fontFamily: "var(--font-kr-sans)" }}
+              >
+                {TITLE_KO[title]}
+              </span>
+            )}
           </h1>
         </header>
         {afterHeader}
@@ -124,7 +148,15 @@ export function ModePageShell({
             ↻ 아까 틀린 문제
           </p>
         )}
-        {activeRun && activeRun.count > 0 && (
+        {activeRun && activeRun.total !== null && (
+          <p
+            className="-mt-2 mb-3 text-right text-caption tabular-nums text-[color:var(--fg-faint)]"
+            aria-label={`${activeRun.total}문제 중 ${Math.min(activeRun.count + 1, activeRun.total)}번째`}
+          >
+            {Math.min(activeRun.count + 1, activeRun.total)} / {activeRun.total}
+          </p>
+        )}
+        {activeRun && activeRun.total === null && activeRun.count > 0 && (
           // 무한 판: 끝이 없으니 여기서 멈추고 요약을 본다.
           <div className="-mt-2 mb-3 flex items-center justify-end gap-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
             <span>∞ {activeRun.count}문제</span>

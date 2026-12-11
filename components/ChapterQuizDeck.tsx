@@ -83,7 +83,7 @@ export function ChapterQuizDeck({
     [ids, seed, epoch, grammarById, fixedOrder],
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, false);
 
   const currentKey = run.retryId ?? deck[index];
   const current = members.find(

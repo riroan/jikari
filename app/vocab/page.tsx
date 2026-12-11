@@ -74,12 +74,14 @@ function VocabPageInner() {
   // 품사 필터 (?pos=verb 등). 카드의 verbGroup/adjGroup으로만 나눈다.
   const posParam = searchParams.get("pos");
   const pos: VocabPos = isVocabPos(posParam) ? posParam : "all";
+  // 레벨 고르기는 공부 모드에서만 — 퀴즈는 실력 띠(rating)로 이미 난이도를 맞춘다.
+  const level = mode === "study" ? parseLevel(searchParams.get("lv")) : null;
   const vocabIds = useMemo(
-    () => (pos === "all" ? allVocabIds : allVocabIds.filter((id) => {
+    () => (pos === "all" && !level ? allVocabIds : allVocabIds.filter((id) => {
       const c = vocabById.get(id);
-      return !!c && matchesPos(c, pos);
+      return !!c && (pos === "all" || matchesPos(c, pos)) && (!level || c.jlptLevel === level);
     })),
-    [allVocabIds, vocabById, pos],
+    [allVocabIds, vocabById, pos, level],
   );
   const rating = useStore((s) => s.ratings.vocab ?? INITIAL_RATING);
   const ratingTier = quantizeRating(rating);
@@ -94,7 +96,10 @@ function VocabPageInner() {
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : mode === "study"
-        ? shuffleIds(vocabIds, seed + epoch * 7919)
+        ? // 처음 보는 사람이 さっぱり·懇親会부터 만나지 않게: 쉬운 레벨(N5)부터, 같은 레벨 안에서만 섞는다.
+          shuffleIds(vocabIds, seed + epoch * 7919).sort(
+            (a, b) => (vocabById.get(b)?.jlptLevel ?? 0) - (vocabById.get(a)?.jlptLevel ?? 0),
+          )
         : weightedShuffleIds(
             vocabIds,
             (id) => getBox("vocab", id),
@@ -209,7 +214,7 @@ function VocabPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="vocab" dueKey="vocab" title="単語" afterHeader={<PosChips />}>
+    <ModePageShell statKey="vocab" dueKey="vocab" title="単語" afterHeader={<><PosChips /><LevelChips /></>}>
       {children}
     </ModePageShell>
   );
@@ -259,6 +264,53 @@ function PosChips() {
             VOCAB_POS_LABEL[p]
           )}
           <span className="tabular-nums text-tiny opacity-70">{counts[p]}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+const LEVELS = [5, 4, 3, 2, 1] as const;
+type Level = (typeof LEVELS)[number];
+function parseLevel(v: string | null): Level | null {
+  const n = Number(v);
+  return (LEVELS as readonly number[]).includes(n) ? (n as Level) : null;
+}
+
+/** 레벨 칩 (?lv=5 …): 품사 칩과 같은 모양. N5가 가장 쉽다. */
+function LevelChips() {
+  const searchParams = useSearchParams();
+  const vocab = useCardsStore((s) => s.vocab);
+  const active = parseLevel(searchParams.get("lv"));
+  const counts = useMemo(() => {
+    const out = new Map<number, number>();
+    for (const c of vocab) out.set(c.jlptLevel, (out.get(c.jlptLevel) ?? 0) + 1);
+    return out;
+  }, [vocab]);
+  if (searchParams.get("mode") !== "study") return null;
+  const hrefFor = (lv: Level | null) => {
+    const q = new URLSearchParams(searchParams.toString());
+    if (lv) q.set("lv", String(lv));
+    else q.delete("lv");
+    const qs = q.toString();
+    return qs ? `/vocab?${qs}` : "/vocab";
+  };
+  return (
+    <nav aria-label="레벨 (N5가 가장 쉬워요)" className="-mt-3 mb-5 flex flex-wrap gap-1.5">
+      {([null, ...LEVELS] as const).map((lv) => (
+        <Link
+          key={lv ?? "all"}
+          href={hrefFor(lv)}
+          replace
+          aria-current={active === lv ? "true" : undefined}
+          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+            active === lv
+              ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+              : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
+          }`}
+        >
+          {lv ? `N${lv}` : "모든 레벨"}
+          {lv && <span className="tabular-nums text-tiny opacity-70">{counts.get(lv) ?? 0}</span>}
         </Link>
       ))}
     </nav>

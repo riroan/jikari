@@ -48,4 +48,18 @@ describe("WriteCard", () => {
     answer("私が毎朝新聞を読みます");
     expect(screen.getByText(/거의 맞아요/)).toBeDefined();
   });
+
+  it("모르겠어요: 입력 없이 오답으로 정답을 보여 준다", () => {
+    const onResolved = vi.fn();
+    render(<WriteCard item={item} onResolved={onResolved} />);
+    fireEvent.click(screen.getByRole("button", { name: "모르겠어요 · 정답 보기" }));
+    fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
+    expect(onResolved).toHaveBeenCalledWith(false, false);
+  });
+
+  it("완전히 틀려도 어디가 다른지 밑줄로 보여 준다", () => {
+    render(<WriteCard item={item} onResolved={vi.fn()} />);
+    answer("あなたはテレビをみます");
+    expect(screen.getByText("밑줄 친 글자가 내 답에 없거나 달라요")).toBeTruthy();
+  });
 });

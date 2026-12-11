@@ -22,7 +22,20 @@ import type { CardMode } from "@/lib/types";
  *
  * Empty state: render nothing if chapters is empty (DB not seeded yet).
  */
-export type ChapterSort = "default" | "mastery-asc" | "due-desc";
+export type ChapterSort = "recommended" | "default" | "mastery-asc" | "due-desc";
+
+/** 「추천 순서」에서 맨 위에 오는 단원 — 처음 온 사람이 46개 앞에서 막막하지 않게, 쉬운 생활 기초부터. */
+export const STARTER_CHAPTERS = [
+  "a17-daily-greetings",
+  "a9-numbers-money",
+  "e7-n5-numbers-time",
+  "a2-food",
+  "a11-time-dates",
+  "a8-action-verbs",
+  "a6-adjectives",
+  "b1-wa-ga",
+  "c1-polite-want-request",
+];
 
 export function ChapterMastery({
   mounted = true,
@@ -119,7 +132,13 @@ export function ChapterMastery({
   const sortedRows = useMemo(() => {
     if (sort === "default" || !mounted) return rows;
     const copy = [...rows];
-    if (sort === "mastery-asc") {
+    if (sort === "recommended") {
+      const rank = (id: string) => {
+        const i = STARTER_CHAPTERS.indexOf(id);
+        return i < 0 ? STARTER_CHAPTERS.length : i;
+      };
+      copy.sort((a, b) => rank(a.chapter.id) - rank(b.chapter.id)); // 안정 정렬: 나머지는 기본 순서 그대로
+    } else if (sort === "mastery-asc") {
       copy.sort((a, b) => a.summary.ratio - b.summary.ratio);
     } else if (sort === "due-desc") {
       copy.sort((a, b) => b.dueCount - a.dueCount);

@@ -31,7 +31,13 @@ export const isOnOffPref = (raw: string): raw is "on" | "off" => raw === "on" ||
  * 덱이 RUN_LENGTH보다 짧으면 덱 길이만큼만 한 판. 카드 선택은 `run.retryId ?? deck[...]`, 요약은 `run.summary`가 있으면 렌더.
  * allowEndless=false: 고정 덱(믹스)처럼 순환하지 않는 판은 무한 설정을 무시한다.
  */
-export function useQuizRun(deckLength = RUN_LENGTH, maxLength = RUN_LENGTH, allowEndless = true) {
+export function useQuizRun(
+  deckLength = RUN_LENGTH,
+  maxLength = RUN_LENGTH,
+  allowEndless = true,
+  /** false = 머리에 "3 / 10"을 띄우지 않는다 (자체 진행 표시가 있는 믹스·단원 퀴즈). 무한 판의 "그만하기"는 그대로. */
+  headerProgress = true,
+) {
   const [pref] = useLocalPref(RUN_LENGTH_KEY, "10", isRunLengthPref);
   const [relearnPref] = useLocalPref(RELEARN_KEY, "on", isOnOffPref);
   const relearn = relearnPref === "on";
@@ -43,9 +49,9 @@ export function useQuizRun(deckLength = RUN_LENGTH, maxLength = RUN_LENGTH, allo
   const [xpStart, setXpStart] = useState(xpNow);
   const summary: RunSummary | null = s.done ? { ...summarize(s.answers), xpStart } : null;
   const endless = length === Infinity;
-  // 무한 판은 스스로 끝나지 않으므로 화면 머리(ModePageShell)에 "그만하기"를 띄운다.
+  // 화면 머리(ModePageShell)에 진행을 띄운다: "3 / 10", 무한 판은 끝이 없으니 "그만하기"까지.
   const count = s.answers.filter((x) => !x.relearn).length;
-  const live = endless && !s.done && s.retry === null;
+  const live = length > 0 && !s.done && s.retry === null && (endless || headerProgress);
   // (판 안 재학습 중에도 무한 판은 이어진다)
   // 판 안 재학습 문제(재시도 큐가 아니라 "아까 틀린 문제")면 머리에 표시한다.
   const relearnNow = s.retry === null && retryId(s, length) !== null;
@@ -55,9 +61,9 @@ export function useQuizRun(deckLength = RUN_LENGTH, maxLength = RUN_LENGTH, allo
   }, [relearnNow]);
   useEffect(() => {
     if (!live) return;
-    setActiveRun({ count, finish: () => setS(finishRun) });
+    setActiveRun({ count, total: endless ? null : length, finish: () => setS(finishRun) });
     return () => setActiveRun(null);
-  }, [live, count]);
+  }, [live, count, endless, length]);
   return {
     summary,
     retryId: retryId(s, length),

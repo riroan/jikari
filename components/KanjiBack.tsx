@@ -183,7 +183,7 @@ function ReadingRow({
   const [primary, ...rest] = readings;
   return (
     <div className="flex gap-3.5 items-baseline">
-      <span className="text-caption text-[color:var(--fg-faint)] tracking-label w-9 font-medium">
+      <span className="text-caption text-[color:var(--fg-faint)] tracking-label w-14 shrink-0 font-medium">
         {label}
       </span>
       <span className="text-body">
@@ -219,8 +219,8 @@ export function KanjiBack({ card }: { card: KanjiCard }) {
         {card.kanji}
       </div>
       <div className="flex flex-col gap-1.5 pl-1">
-        <ReadingRow label="音" readings={card.onReadings} />
-        <ReadingRow label="訓" readings={card.kunReadings} />
+        <ReadingRow label="音 음독" readings={card.onReadings} />
+        <ReadingRow label="訓 훈독" readings={card.kunReadings} />
         <div className="mt-2 pt-2 border-t border-dashed border-[color:var(--line)] flex gap-2.5 items-baseline">
           <span
             className="text-xs font-semibold tracking-[0.1em] text-[color:var(--accent-korean)]"

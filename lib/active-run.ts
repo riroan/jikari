@@ -3,12 +3,14 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * 지금 화면에서 진행 중인 "무한" 퀴즈 판. useQuizRun이 등록하고 ModePageShell이
- * 읽어서 "N문제째 · 그만하기"를 보여 준다 — 퀴즈 페이지 17곳에 각각 버튼을 달지
+ * 지금 화면에서 진행 중인 퀴즈 판. useQuizRun이 등록하고 ModePageShell이
+ * 읽어서 "3 / 10" (무한 판이면 "∞ N문제 · 그만하기")을 보여 준다 — 퀴즈 페이지 17곳에 각각 버튼을 달지
  * 않기 위한 작은 전역 칸이다. 화면에 판은 하나뿐이라 단일 슬롯이면 된다.
  */
 export interface ActiveRun {
   count: number;
+  /** 한 판 문제 수. null = 무한 판. */
+  total: number | null;
   finish: () => void;
 }
 

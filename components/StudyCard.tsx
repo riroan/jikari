@@ -122,7 +122,7 @@ export function StudyCard({
   const judge = (known: boolean) => {
     if (!grade) return;
     const snap = snapshotForUndo();
-    review(grade.mode, grade.cardId, known, "choice", grade.difficulty);
+    review(grade.mode, grade.cardId, known, "choice", grade.difficulty, undefined, false);
     setHistory((h) => [...h.slice(-19), snap]);
     if (onJudged) onJudged(known);
     else onNext();

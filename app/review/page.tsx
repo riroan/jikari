@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { MixRun, type MixEntry } from "@/components/MixRun";
@@ -101,8 +102,24 @@ function Session() {
 
   if (entries.length === 0) {
     return (
-      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
-        오늘 복습할 카드가 없어요. 공부나 퀴즈를 풀면 여기에 쌓여요.
+      <div className="flex flex-col gap-4">
+        <p className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+          오늘 복습할 카드가 없어요. 공부나 퀴즈를 풀면 여기에 쌓여요.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/vocab?mode=study"
+            className="inline-flex items-center min-h-[48px] px-4 rounded-sm border border-[color:var(--fg)] text-body font-medium text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]"
+          >
+            단어 공부하기 →
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex items-center min-h-[48px] px-4 rounded-sm border border-[color:var(--line)] text-body text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"
+          >
+            홈으로
+          </Link>
+        </div>
       </div>
     );
   }

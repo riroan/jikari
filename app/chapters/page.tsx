@@ -7,13 +7,14 @@ import { useLocalPref } from "@/lib/use-local-pref";
 import { useCardsStore } from "@/lib/cards-store";
 
 const SORT_OPTIONS: { id: ChapterSort; label: string }[] = [
+  { id: "recommended", label: "추천 순서" },
   { id: "default", label: "기본" },
   { id: "mastery-asc", label: "약한 순" },
   { id: "due-desc", label: "복습 순" },
 ];
 
 const isValidSort = (raw: string): raw is ChapterSort =>
-  raw === "default" || raw === "mastery-asc" || raw === "due-desc";
+  raw === "recommended" || raw === "default" || raw === "mastery-asc" || raw === "due-desc";
 
 export default function ChaptersPage() {
   const mounted = useIsClient();
@@ -22,13 +23,18 @@ export default function ChaptersPage() {
   // a UI ergonomic, not learning data, and the DB schema doesn't carry it.
   const [sort, setSort] = useLocalPref<ChapterSort>(
     "jikari-chapter-sort",
-    "default",
+    "recommended",
     isValidSort,
   );
 
   return (
     <ModePageShell title="単元">
       {hasChapters && <SortChoice value={sort} onChange={setSort} />}
+      {hasChapters && sort === "recommended" && (
+        <p className="-mt-1 mb-4 text-caption text-[color:var(--fg-faint)]">
+          처음이라면 위에서부터 차례로 하면 돼요. 인사·숫자·음식처럼 쉬운 생활 기초가 먼저 나와요.
+        </p>
+      )}
       <ChapterMastery mounted={mounted} sort={sort} />
     </ModePageShell>
   );

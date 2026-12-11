@@ -64,6 +64,15 @@ export function WriteCard({
         hintAnswer={plain}
         onHintUsed={() => setAssisted(true)}
       />
+      {!done && (
+        <button
+          type="button"
+          onClick={() => setJudge({ tier: "miss", closest: plain })}
+          className="-mt-3 self-start min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4"
+        >
+          모르겠어요 · 정답 보기
+        </button>
+      )}
 
       {done && judge && (
         <div className="flex flex-col gap-3">
@@ -73,7 +82,10 @@ export function WriteCard({
               <p className="mt-1 text-caption text-[color:var(--fg-faint)]">거의 맞아요 — 한두 글자가 달라요</p>
             )}
           </div>
-          {judge.tier === "close" && answer !== null && (
+          {judge.tier === "miss" && answer !== null && (
+            <p className="text-caption text-[color:var(--fg-faint)]">밑줄 친 글자가 내 답에 없거나 달라요</p>
+          )}
+          {judge.tier !== "exact" && answer !== null && (
             <p lang="ja" className="text-body text-[color:var(--fg-soft)] break-words" style={{ fontFamily: "var(--font-jp-sans)" }}>
               {diffAgainst(answer, judge.closest).map((d, i) => (
                 <span key={i} className={d.ok ? "" : "text-[color:var(--accent-korean)] underline underline-offset-4"}>
