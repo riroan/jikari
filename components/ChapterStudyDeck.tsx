@@ -134,7 +134,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
         <div className="flex flex-col gap-5" style={{ containerType: "inline-size" }}>
           <div
             lang="ja"
-            className="font-semibold leading-[1.3] text-[color:var(--fg)]"
+            className="font-semibold leading-[1.3] text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
             style={{
               fontFamily: "var(--font-jp-serif)",
               fontSize: isPattern
@@ -185,12 +185,14 @@ function VocabBody({ card }: { card: VocabCard }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <div
-          lang="ja"
-          className="text-[56px] leading-tight font-semibold text-[color:var(--fg)]"
-          style={{ fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em" }}
-        >
-          {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+        <div style={{ containerType: "inline-size" }}>
+          <div
+            lang="ja"
+            className="leading-tight font-semibold text-[color:var(--fg)]"
+            style={{ fontSize: fitFontSize(56, card.word, 28), fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em" }}
+          >
+            {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+          </div>
         </div>
         {!card.ruby && card.reading !== card.word && (
           <div

@@ -1,5 +1,6 @@
 "use client";
 
+import { fitFontSize } from "@/lib/fit-text";
 import { MixedScript } from "@/components/MixedScript";
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
@@ -414,12 +415,14 @@ function VocabQuiz({
         speak={dict.shownReading}
         question={
           <div>
-            <div
-              lang="ja"
-              className="text-[44px] leading-tight font-semibold"
-              style={{ fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em", color: "var(--fg)" }}
-            >
-              {dict.shown}
+            <div style={{ containerType: "inline-size" }}>
+              <div
+                lang="ja"
+                className="leading-tight font-semibold"
+                style={{ fontSize: fitFontSize(44, dict.shown, 28), fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em", color: "var(--fg)" }}
+              >
+                {dict.shown}
+              </div>
             </div>
             <div lang="ja" className="mt-1 text-meta text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
               {dict.shownReading}
@@ -468,16 +471,19 @@ function VocabQuiz({
 /** 후리가나 설정과 상관없이 읽기를 가린다 — 읽기가 곧 정답이다. */
 function VocabReadingQuestion({ card }: { card: VocabCard }) {
   return (
-    <div
-      lang="ja"
-      className="text-[56px] leading-tight font-semibold mb-2"
-      style={{
-        fontFamily: "var(--font-jp-serif)",
-        letterSpacing: "-0.02em",
-        color: "var(--fg)",
-      }}
-    >
-      {card.word}
+    <div style={{ containerType: "inline-size" }}>
+      <div
+        lang="ja"
+        className="leading-tight font-semibold mb-2"
+        style={{
+          fontSize: fitFontSize(56, card.word, 28),
+          fontFamily: "var(--font-jp-serif)",
+          letterSpacing: "-0.02em",
+          color: "var(--fg)",
+        }}
+      >
+        {card.word}
+      </div>
     </div>
   );
 }
@@ -485,15 +491,18 @@ function VocabReadingQuestion({ card }: { card: VocabCard }) {
 function VocabRecognitionQuestion({ card }: { card: VocabCard }) {
   return (
     <div>
-      <div
-        className="text-[56px] leading-tight font-semibold mb-2"
-        style={{
-          fontFamily: "var(--font-jp-serif)",
-          letterSpacing: "-0.02em",
-          color: "var(--fg)",
-        }}
-      >
-        {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
+      <div style={{ containerType: "inline-size" }}>
+        <div
+          className="leading-tight font-semibold mb-2"
+          style={{
+            fontSize: fitFontSize(56, card.word, 28),
+            fontFamily: "var(--font-jp-serif)",
+            letterSpacing: "-0.02em",
+            color: "var(--fg)",
+          }}
+        >
+          {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
+        </div>
       </div>
       {!card.ruby && card.reading !== card.word && (
         <div
@@ -725,15 +734,18 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
 function VocabBack({ card }: { card: VocabCard }) {
   return (
     <div className="flex flex-col gap-3">
-      <div
-        className="text-[56px] leading-tight font-semibold"
-        style={{
-          fontFamily: "var(--font-jp-serif)",
-          color: "var(--fg)",
-          letterSpacing: "-0.02em",
-        }}
-      >
-        {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
+      <div style={{ containerType: "inline-size" }}>
+        <div
+          className="leading-tight font-semibold"
+          style={{
+            fontSize: fitFontSize(56, card.word, 28),
+            fontFamily: "var(--font-jp-serif)",
+            color: "var(--fg)",
+            letterSpacing: "-0.02em",
+          }}
+        >
+          {card.ruby ? <KeepReadings><RubyText text={card.ruby} /></KeepReadings> : card.word}
+        </div>
       </div>
       {!card.ruby && card.reading !== card.word && (
         <div

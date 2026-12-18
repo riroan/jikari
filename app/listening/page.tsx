@@ -1,5 +1,6 @@
 "use client";
 
+import { fitFontSize } from "@/lib/fit-text";
 import { Suspense, useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -196,15 +197,18 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
       // 정답을 맞힌 뒤에만 글자를 보여준다 (후리가나 포함).
       back={
         <div>
-          <div
-            className="text-[56px] leading-tight font-semibold"
-            style={{
-              fontFamily: "var(--font-jp-serif)",
-              letterSpacing: "-0.02em",
-              color: "var(--fg)",
-            }}
-          >
-            {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+          <div style={{ containerType: "inline-size" }}>
+            <div
+              className="leading-tight font-semibold"
+              style={{
+                fontSize: fitFontSize(56, card.word, 28),
+                fontFamily: "var(--font-jp-serif)",
+                letterSpacing: "-0.02em",
+                color: "var(--fg)",
+              }}
+            >
+              {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+            </div>
           </div>
           {!card.ruby && card.reading !== card.word && (
             <div

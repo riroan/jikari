@@ -1,5 +1,6 @@
 "use client";
 
+import { fitFontSize } from "@/lib/fit-text";
 import { GrammarQuizBack } from "@/components/GrammarQuizBack";
 import { KanjiBack } from "@/components/KanjiBack";
 import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
@@ -187,15 +188,18 @@ function VocabSlot({
       speak={card.reading}
       question={
         <div>
-          <div
-            className="text-[56px] leading-tight font-semibold mb-2"
-            style={{
-              fontFamily: "var(--font-jp-serif)",
-              letterSpacing: "-0.02em",
-              color: "var(--fg)",
-            }}
-          >
-            {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+          <div style={{ containerType: "inline-size" }}>
+            <div
+              className="leading-tight font-semibold mb-2"
+              style={{
+                fontSize: fitFontSize(56, card.word, 28),
+                fontFamily: "var(--font-jp-serif)",
+                letterSpacing: "-0.02em",
+                color: "var(--fg)",
+              }}
+            >
+              {card.ruby ? <RubyText text={card.ruby} /> : card.word}
+            </div>
           </div>
           {!card.ruby && card.reading !== card.word && (
             <div
