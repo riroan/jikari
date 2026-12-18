@@ -1,5 +1,6 @@
 "use client";
 
+import { fitFontSize } from "@/lib/fit-text";
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
@@ -236,10 +237,11 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="text-center">
+      <div className="text-center" style={{ containerType: "inline-size" }}>
         <div
-          className="text-[64px] leading-none font-semibold"
+          className="leading-none font-semibold"
           style={{
+            fontSize: fitFontSize(64, adj.word),
             fontFamily: "var(--font-jp-serif)",
             letterSpacing: "-0.02em",
             color: "var(--fg)",

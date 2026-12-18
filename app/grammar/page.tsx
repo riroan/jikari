@@ -305,7 +305,7 @@ function PatternStudyBody({
     <div className="flex flex-col gap-6">
       <div style={{ containerType: "inline-size" }}>
         <div
-          className="font-semibold leading-[1.3] text-[color:var(--fg)] [overflow-wrap:anywhere]"
+          className="font-semibold leading-[1.3] text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
           style={{
             fontFamily: "var(--font-jp-serif)",
             letterSpacing: "-0.01em",

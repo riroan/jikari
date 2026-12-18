@@ -1,5 +1,6 @@
 "use client";
 
+import { fitFontSize } from "@/lib/fit-text";
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
@@ -255,10 +256,11 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
   return (
     <div className="flex flex-col gap-5">
       {/* Hero */}
-      <div className="text-center">
+      <div className="text-center" style={{ containerType: "inline-size" }}>
         <div
-          className="text-[72px] leading-none font-semibold"
+          className="leading-none font-semibold"
           style={{
+            fontSize: fitFontSize(72, verb.word),
             fontFamily: "var(--font-jp-serif)",
             letterSpacing: "-0.02em",
             color: "var(--fg)",
