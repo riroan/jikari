@@ -9,7 +9,8 @@ import { useCardsStore } from "@/lib/cards-store";
 import { masteryLevel } from "@/lib/srs";
 import { INITIAL_RATING, ratingBand } from "@/lib/rating";
 import { weakCardIds } from "@/lib/weak";
-import { forecastDue } from "@/lib/forecast";
+import { forecastDays } from "@/lib/forecast";
+import { ForecastBars } from "@/components/ForecastBars";
 import { subjectMastery, sumMastery } from "@/lib/subject-mastery";
 import { RubyText } from "@/components/Furigana";
 import Link from "next/link";
@@ -111,9 +112,10 @@ export default function ProgressPage() {
   // doesn't flicker (total → remaining) when the store rehydrates.
   const now = useClientNow();
   const forecast = useMemo(
-    () => forecastDue(now === null ? {} : states, now ?? 0),
+    () => forecastDays(now === null ? {} : states, now ?? 0, 7),
     [now, states],
   );
+  const forecastWeek = forecast.reduce((a, b) => a + b, 0);
 
 
   const subjects = useMemo(() => {
@@ -299,24 +301,16 @@ export default function ProgressPage() {
         >
           FORECAST
         </div>
-        <ul role="list">
-          {(
-            [
-              ["오늘", forecast.today],
-              ["내일", forecast.tomorrow],
-              ["7일 내", forecast.week],
-            ] as const
-          ).map(([label, n]) => (
-            <li
-              key={label}
-              className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
-              style={{ minHeight: 44 }}
-            >
-              <span className="text-body text-[color:var(--fg)]">{label}</span>
-              <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{n}장</span>
-            </li>
-          ))}
-        </ul>
+        <div className="pt-3 pb-3 border-t border-[color:var(--line)]">
+          <ForecastBars days={forecast} now={now ?? 0} />
+        </div>
+        <div
+          className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
+          style={{ minHeight: 44 }}
+        >
+          <span className="text-body text-[color:var(--fg)]">7일 내</span>
+          <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{forecastWeek}장</span>
+        </div>
       </section>
 
       {weak.length > 0 && (
