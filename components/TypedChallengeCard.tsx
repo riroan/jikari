@@ -101,6 +101,13 @@ export function TypedChallengeCard({
 
   useEffect(() => markShown(), []);
 
+  // 답한 순간 「次へ」이 화면 밖이면 보이는 데까지만 내린다 — 정답 면이 길면(큰 글씨 375px)
+  // 버튼이 첫 화면 아래로 밀린다. 보이면 "nearest"는 아무것도 안 한다 (QuizCard와 같은 규칙).
+  const nextRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (result !== null) nextRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [result]);
+
   useEffect(() => {
     return () => {
       setResult(null);
@@ -268,8 +275,9 @@ export function TypedChallengeCard({
             <div className="ml-auto flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
             <button
+              ref={nextRef}
               onClick={handleNext}
-              className="px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
+              className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
               style={{ minHeight: 44 }}
             >
               次へ
@@ -313,8 +321,9 @@ export function TypedChallengeCard({
             <div className="flex items-center gap-1">
               {speakText && <SpeakButton text={speakText} />}
               <button
+                ref={nextRef}
                 onClick={handleNext}
-                className="px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
+                className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
                 style={{ minHeight: 44 }}
               >
                 次へ

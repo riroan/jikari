@@ -141,7 +141,8 @@ export function CardNote({
   if (!note) {
     return (
       <div data-testid="card-note" className={`flex ${className}`}>
-        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={action}>
+        {/* -ml-1: px-1 안쪽 여백만큼 당겨 글자가 위 줄들(되돌리기·설명)과 같은 왼쪽 선에 선다 */}
+        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={`${action} -ml-1`}>
           메모 쓰기
         </button>
       </div>
@@ -152,7 +153,7 @@ export function CardNote({
     <div data-testid="card-note" className={`flex flex-col gap-0.5 ${className}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-caption tracking-label font-medium text-[color:var(--fg-faint)]">내 메모</span>
-        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={action}>
+        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={`${action} -mr-1`}>
           메모 고치기
         </button>
       </div>

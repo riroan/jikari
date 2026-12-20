@@ -242,9 +242,30 @@ export function QuizCard({
     return () => window.removeEventListener("keydown", handler);
   }, [disabled, result, advance]);
 
+  // 답한 순간 「다음 →」이 화면 밖이면 보이는 데까지만 내린다 (보이면 "nearest"는 아무것도 안 함).
+  // 정답 면 일부(획순 줄 등)는 조금 늦게 불러와 버튼을 다시 화면 밖으로 밀므로, 답한 직후
+  // 잠깐 동안은 위쪽이 커질 때마다 한 번 더 맞춘다. 그 뒤(메모를 쓰려고 내려 읽는 중 등)는 건드리지 않는다.
+  const nextRef = useRef<HTMLButtonElement>(null);
+  const faceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (result === null) return;
+    const reveal = () => nextRef.current?.scrollIntoView?.({ block: "nearest" });
+    reveal();
+    const face = faceRef.current;
+    if (!face || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(reveal);
+    ro.observe(face);
+    const t = window.setTimeout(() => ro.disconnect(), 1500);
+    return () => {
+      ro.disconnect();
+      window.clearTimeout(t);
+    };
+  }, [result]);
+
   return (
     <div className="flex flex-col gap-6 md:gap-8">
       <div
+        ref={faceRef}
         className="relative min-h-[var(--qc-min-mobile)] md:min-h-[var(--qc-min)]"
         style={
           {
@@ -300,10 +321,9 @@ export function QuizCard({
           <button
             type="button"
             onClick={advance}
-            // 가로 모드(높이 ~400px)에선 정답 면이 길어 이 버튼이 화면 밖으로
-            // 밀린다. 보이는 상태면 "nearest"는 아무것도 하지 않는다.
+            // 정답 면이 길면(가로 모드, 큰 글씨 375px) 이 버튼이 화면 밖으로 밀린다 — 위 effect가 내려 준다.
             // scroll-mb: 화면 바닥(홈 인디케이터)에 붙지 않고 한 줄 위에 멈춘다.
-            ref={(el) => el?.scrollIntoView?.({ block: "nearest" })}
+            ref={nextRef}
             className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
             style={{ minHeight: 44 }}
             aria-label="다음 문제"
@@ -314,34 +334,40 @@ export function QuizCard({
         )}
       </div>
 
-      {disabled && result === "wrong" && <UndoMisTap onUndo={undoWrong} />}
-      {disabled && result === "wrong" && leechMisses >= LEECH_MISSES && (
-        // 또 틀린 "자주 틀리는 카드" — 반복보다 연상 메모가 필요하다는 신호
-        <p className="anim-fade-in -mt-3 text-caption text-[color:var(--accent-korean)]">
-          자주 틀리는 카드예요 ({leechMisses + 1}번째) ·{" "}
-          {memo ? (
-            <span className="text-[color:var(--fg-soft)]">아래 내 메모를 다시 읽어 보세요</span>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setNoteOpen(true)}
-              className="hit-44 underline underline-offset-4"
-            >
-              메모 남기기
-            </button>
+      {disabled && result === "wrong" && (
+        // 오답 아래 줄들(되돌리기 · 자주 틀림 · 고른 것)은 한 묶음 — 버튼 줄에 붙이고 서로 같은 간격으로.
+        // 되돌리기는 44px 높이라 그 안쪽 여백이 곧 다음 줄과의 틈이 된다.
+        <div className="-mt-4 flex flex-col items-start gap-1">
+          <UndoMisTap onUndo={undoWrong} className="" />
+          {leechMisses >= LEECH_MISSES && (
+            // 또 틀린 "자주 틀리는 카드" — 반복보다 연상 메모가 필요하다는 신호
+            <p className="anim-fade-in w-full text-caption text-[color:var(--accent-korean)]">
+              자주 틀리는 카드예요 ({leechMisses + 1}번째) ·{" "}
+              {memo ? (
+                <span className="text-[color:var(--fg-soft)]">아래 내 메모를 다시 읽어 보세요</span>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setNoteOpen(true)}
+                  className="hit-44 underline underline-offset-4"
+                >
+                  메모 남기기
+                </button>
+              )}
+            </p>
           )}
-        </p>
+          {explainChoice && (() => {
+            // 타이핑 오답도 다른 단어·읽기와 맞으면 그게 무엇인지 짚어 준다.
+            const pick = selectedChoice ?? typedUserAnswer?.trim() ?? "";
+            const note = pick ? explainChoice(pick) : null;
+            return note ? (
+              <p data-testid="choice-explain" className="anim-fade-in w-full break-keep [overflow-wrap:anywhere] text-caption text-[color:var(--fg-soft)]">
+                {selectedChoice !== null ? "고른 것" : "입력한 것"}: {note}
+              </p>
+            ) : null;
+          })()}
+        </div>
       )}
-      {disabled && result === "wrong" && explainChoice && (() => {
-        // 타이핑 오답도 다른 단어·읽기와 맞으면 그게 무엇인지 짚어 준다.
-        const pick = selectedChoice ?? typedUserAnswer?.trim() ?? "";
-        const note = pick ? explainChoice(pick) : null;
-        return note ? (
-          <p data-testid="choice-explain" className="anim-fade-in -mt-3 break-keep [overflow-wrap:anywhere] text-caption text-[color:var(--fg-soft)]">
-            {selectedChoice !== null ? "고른 것" : "입력한 것"}: {note}
-          </p>
-        ) : null;
-      })()}
       {disabled && result !== null && ((result === "wrong" && missExample) || memoKey) && (
         // Below the button row, so it can never push the 다음 button. -mt-3: tucked closer than the card gap.
         <div
