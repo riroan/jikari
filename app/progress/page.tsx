@@ -513,7 +513,7 @@ function KanjiGrid({ cards, levelOf }: { cards: readonly KanjiCard[]; levelOf: (
               setFilter(key);
               setLimit(GRID_PAGE);
             }}
-            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 border rounded-sm text-caption transition-colors ${
+            className={`hit-44 inline-flex items-center gap-1.5 min-h-[36px] px-3 border rounded-sm text-caption transition-colors ${
               filter === key
                 ? "border-[color:var(--fg)] text-[color:var(--fg)]"
                 : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"

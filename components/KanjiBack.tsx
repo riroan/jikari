@@ -62,7 +62,7 @@ export function KanjiPartsRow({ kanji }: { kanji: string }) {
                 key={k}
                 href={`/search?q=${encodeURIComponent(k)}`}
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+                className="hit-44 inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
               >
                 {k}
               </Link>
@@ -88,7 +88,7 @@ export function KanjiPartsRow({ kanji }: { kanji: string }) {
                       key={k}
                       href={`/search?q=${encodeURIComponent(k)}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+                      className="hit-44 inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
                     >
                       {k}
                     </Link>

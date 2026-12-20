@@ -26,7 +26,7 @@ function RankLine() {
   const rank = rankOf(p.xp);
   const ratio = rank.next ? (p.xp - rank.floor) / (rank.next.xp - rank.floor) : 1;
   return (
-    <Link href="/rewards" className="block mb-4 py-1" aria-label={`${rank.name}, 포인트 ${pointsOf(p)}`}>
+    <Link href="/rewards" className="hit-44 block mb-4 py-1" aria-label={`${rank.name}, 포인트 ${pointsOf(p)}`}>
       <div className="h-px bg-[color:var(--line)]">
         <div className="h-px bg-[color:var(--fg-faint)]" style={{ width: `${Math.min(ratio, 1) * 100}%` }} />
       </div>

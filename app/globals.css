@@ -32,7 +32,7 @@
   --paper-light: #F9F4E8;
   --ink:         #1A1915;
   --ink-soft:    #3A3631;
-  --ink-faint:   #6F675B;
+  --ink-faint:   #6C6458; /* paper-deep 위 작은 글자 AA 4.65:1 (#6F675B는 4.45) */
   --accent-clay: #A8503A;
   --accent-sage: #7A8F6E;
   --line:        rgba(26, 25, 21, 0.08);
@@ -311,6 +311,23 @@ a, button {
   button:not(:disabled):active,
   a:active {
     opacity: 0.55;
+  }
+}
+
+/*
+ * DESIGN.md § 8 — 44×44 탭 영역. 보이는 크기는 그대로 두고 투명 ::after로
+ * 눌리는 영역만 가운데 기준 44px까지 넓힌다 (작은 칩·한자 링크·텍스트 버튼).
+ */
+@utility hit-44 {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    transform: translate(-50%, -50%);
   }
 }
 
