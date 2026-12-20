@@ -78,7 +78,7 @@ function Scenes() {
                 >
                   <span className="flex-1 min-w-0 text-small text-[color:var(--fg)]">
                     {scene.ko}{" "}
-                    <span lang="ja" className="text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+                    <span lang="ja" className="inline-block whitespace-nowrap text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                       {scene.jp}
                     </span>
                   </span>
