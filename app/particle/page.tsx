@@ -206,7 +206,7 @@ function ParticleQuiz({
               card.sentence
             )}
           </div>
-          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {card.translation}
           </div>
         </div>
@@ -247,7 +247,7 @@ function ParticleQuizBack({ card }: { card: SentenceCard }) {
       >
         {hasRuby || src.includes("[[") ? <RubyText text={src} /> : src}
       </div>
-      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         {card.translation}
       </div>
       {info && <ParticleInfoBlock particle={card.blank} info={info} />}
@@ -285,7 +285,7 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
         </span>
         {after !== undefined && (hasRuby ? <RubyText text={after} /> : after)}
       </div>
-      <div className="text-small text-[color:var(--fg-soft)] leading-relaxed">
+      <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         {card.translation}
       </div>
       <div data-answer>
@@ -316,7 +316,7 @@ function ParticleInfoBlock({
         </span>
         <span className="text-label text-[color:var(--fg-soft)]">{info.gloss}</span>
       </div>
-      <div className="text-caption text-[color:var(--fg-soft)] leading-relaxed">
+      <div className="text-caption text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         <JpNote text={info.note} />
       </div>
     </div>

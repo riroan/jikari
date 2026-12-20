@@ -167,7 +167,7 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
             >
               <RubyText text={ruby} />
             </div>
-            <div className="text-small text-[color:var(--fg-soft)] leading-relaxed">
+            <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
               {card.translation}
             </div>
           </div>
@@ -372,7 +372,7 @@ function Numbers() {
           <div className="text-body text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {q.reading}
           </div>
-          {q.note && <div className="text-caption text-[color:var(--fg-faint)]">{q.note}</div>}
+          {q.note && <div className="text-caption text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]">{q.note}</div>}
         </div>
       }
       speak={q.reading}

@@ -65,14 +65,14 @@ function Row({ side }: { side: ConfusableSide }) {
       >
         {side.label}
       </div>
-      <div className="text-caption text-[color:var(--fg-soft)] leading-relaxed">{side.diff}</div>
+      <div className="text-caption text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">{side.diff}</div>
       <div
         className="text-meta leading-[1.7] text-[color:var(--fg)] [overflow-wrap:anywhere]"
         style={{ fontFamily: "var(--font-jp-serif)" }}
       >
         <RubyText text={side.jp} />
       </div>
-      <div className="text-label text-[color:var(--fg-faint)]">{side.ko}</div>
+      <div className="text-label text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]">{side.ko}</div>
     </div>
   );
 }

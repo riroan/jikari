@@ -121,7 +121,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
             </span>
             {after !== undefined && r(after)}
           </div>
-          <div className="text-small text-[color:var(--fg-soft)] leading-relaxed">
+          <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {s.translation}
           </div>
         </div>
@@ -144,12 +144,12 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
           >
             {isPattern ? <RubyText text={g.pattern} /> : `${g.particles[0]} vs ${g.particles[1]}`}
           </div>
-          <div className="text-body text-[color:var(--accent-korean)] font-medium leading-relaxed">
+          <div className="text-body text-[color:var(--accent-korean)] font-medium leading-relaxed break-keep [overflow-wrap:anywhere]">
             {isPattern ? g.koreanStructure : g.rule}
           </div>
           {isPattern && <GrammarConnection id={g.id} />}
           {isPattern && (
-            <div className="text-meta text-[color:var(--fg-soft)]"><JpNote text={meaningWithoutFormula(g.id, g.meaningKo)} /></div>
+            <div className="text-meta text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]"><JpNote text={meaningWithoutFormula(g.id, g.meaningKo)} /></div>
           )}
           <ul className="border-t border-[color:var(--line)]">
             {g.examples.slice(0, 2).map((ex, idx) => (
@@ -161,7 +161,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
                 >
                   <RubyText text={ex.jp} />
                 </span>
-                <span className="text-caption text-[color:var(--fg-faint)]">{ex.ko}</span>
+                <span className="text-caption text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
               </li>
             ))}
           </ul>
@@ -203,7 +203,7 @@ function VocabBody({ card }: { card: VocabCard }) {
             {card.reading}
           </div>
         )}
-        <div className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
+        <div className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1 break-keep [overflow-wrap:anywhere]">
           {card.koreanMeanings.join(", ")}
         </div>
         <CompoundLine card={card} />
@@ -225,7 +225,7 @@ function VocabBody({ card }: { card: VocabCard }) {
                 >
                   <RubyText text={ex.ruby} />
                 </span>
-                <span className="text-small text-[color:var(--fg-soft)]">{ex.ko}</span>
+                <span className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
               </div>
               <SpeakButton text={ex.plain} />
             </li>

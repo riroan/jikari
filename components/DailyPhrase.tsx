@@ -44,7 +44,7 @@ export function DailyPhrase({ dateKey }: { dateKey: string }) {
             <RubyText text={picked.jp} />
           </div>
           <div className="text-caption text-[color:var(--fg-soft)] flex items-center gap-2">
-            <span>{picked.ko}</span>
+            <span className="break-keep [overflow-wrap:anywhere]">{picked.ko}</span>
             <span className="text-tiny text-[color:var(--fg-faint)] border border-[color:var(--line)] rounded-sm px-1.5 py-0.5 whitespace-nowrap">
               {picked.tag}
             </span>

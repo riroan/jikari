@@ -49,7 +49,7 @@ export function WriteCard({
       <div>
         <p className="text-caption tracking-label text-[color:var(--fg-faint)]">일본어로 써 보세요</p>
         <p
-          className="mt-2 text-h2 leading-snug font-medium text-[color:var(--fg)]"
+          className="mt-2 text-h2 leading-snug font-medium text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
           style={{ fontFamily: "var(--font-kr-sans)" }}
         >
           {item.ko}

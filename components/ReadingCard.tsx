@@ -177,7 +177,7 @@ export function ReadingCard({
       ) : (
         <div className="flex flex-col gap-4">
           <p
-            className="text-body leading-snug text-[color:var(--fg)]"
+            className="text-body leading-snug text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
             style={{ fontFamily: "var(--font-kr-sans)" }}
           >
             {item.ko}

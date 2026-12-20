@@ -175,7 +175,7 @@ function Row({ e, open, onToggle }: { e: SearchEntry; open: boolean; onToggle: (
             text={e.ruby}
             className="block text-[20px] leading-[1.9] text-[color:var(--fg)] break-words"
           />
-          <span className="block text-meta text-[color:var(--fg-soft)] break-words">{e.ko}</span>
+          <span className="block text-meta text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{e.ko}</span>
           <span
             className="block mt-1 text-[11px] tracking-wider text-[color:var(--fg-faint)]"
             style={{ fontFamily: "var(--font-jp-serif)" }}
@@ -221,7 +221,7 @@ function VocabExamples({ id }: { id: string }) {
             <span style={{ fontFamily: "var(--font-jp-sans)" }}>
               <RubyText text={ex.ruby} className="text-body leading-loose text-[color:var(--fg)]" />
             </span>
-            <span className="text-caption text-[color:var(--fg-soft)]">{ex.ko}</span>
+            <span className="text-caption text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
           </div>
           <SpeakButton text={ex.plain} />
         </li>

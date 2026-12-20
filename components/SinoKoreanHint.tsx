@@ -15,7 +15,7 @@ export function SinoKoreanHint({
   if (!hint) return null;
   return (
     <div
-      className="text-caption text-[color:var(--fg-faint)] leading-relaxed"
+      className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]"
       style={{ fontFamily: "var(--font-kr-sans)" }}
       data-testid="sino-korean-hint"
     >

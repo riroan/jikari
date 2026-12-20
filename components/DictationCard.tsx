@@ -84,7 +84,7 @@ export function DictationCard({
             >
               <RubyText text={item.markup} />
             </div>
-            <div className="text-body text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
+            <div className="text-body text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]" style={{ fontFamily: "var(--font-kr-sans)" }}>
               {item.ko}
             </div>
           </div>

@@ -519,7 +519,7 @@ function VocabRecognitionQuestion({ card }: { card: VocabCard }) {
 function VocabRecallQuestion({ card }: { card: VocabCard }) {
   return (
     <div
-      className="text-[32px] leading-snug font-medium text-[color:var(--fg)]"
+      className="text-[32px] leading-snug font-medium text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
       style={{ letterSpacing: "-0.01em" }}
     >
       {card.koreanMeanings.join(", ")}
@@ -720,7 +720,7 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
                 >
                   <RubyText text={ex.ruby} />
                 </span>
-                <span data-answer className="text-small text-[color:var(--fg-soft)]">{ex.ko}</span>
+                <span data-answer className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
               </div>
               <SpeakButton text={ex.plain} />
             </li>
@@ -756,7 +756,7 @@ function VocabBack({ card }: { card: VocabCard }) {
           {card.reading}
         </div>
       )}
-      <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
+      <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1 break-keep [overflow-wrap:anywhere]">
         {card.koreanMeanings.join(", ")}
       </div>
       <CompoundLine card={card} />

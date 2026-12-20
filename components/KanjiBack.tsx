@@ -228,7 +228,7 @@ export function KanjiBack({ card }: { card: KanjiCard }) {
           >
             韓
           </span>
-          <span className="text-small text-[color:var(--fg-soft)]">
+          <span className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">
             {card.koreanMeaning} {card.koreanSound[0]}
             {card.koreanSound.length > 1 && (
               <span className="text-[color:var(--fg-faint)]">

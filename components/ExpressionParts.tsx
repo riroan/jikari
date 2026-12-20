@@ -98,7 +98,7 @@ function RecallQuestion({ card }: { card: ExpressionCard }) {
         style={{ fontFamily: "var(--font-jp-sans), inherit" }}
       >
         {/* Korean situation prompt — use Pretendard default, not jp-sans. */}
-        <span style={{ fontFamily: "inherit" }}>{card.situation_ko}</span>
+        <span className="break-keep [overflow-wrap:anywhere]" style={{ fontFamily: "inherit" }}>{card.situation_ko}</span>
       </div>
     </div>
   );
@@ -152,7 +152,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
 
       <div
         data-answer
-        className="text-body font-medium text-[color:var(--fg)] leading-snug"
+        className="text-body font-medium text-[color:var(--fg)] leading-snug break-keep [overflow-wrap:anywhere]"
       >
         {card.translation_ko}
       </div>
@@ -161,7 +161,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
         <span className="text-tiny text-[color:var(--fg-faint)] tracking-[0.18em] uppercase font-medium">
           SITUATION
         </span>
-        <span className="text-caption text-[color:var(--fg-soft)] leading-relaxed">
+        <span className="text-caption text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
           {card.situation_ko}
         </span>
       </div>
@@ -172,7 +172,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
             같은 상황에서 이런 말도 써요
           </span>
           {others.map((e) => (
-            <span key={e.id} className="text-caption text-[color:var(--fg-soft)] leading-relaxed">
+            <span key={e.id} className="text-caption text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
               <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>
                 <RubyText text={e.ruby ?? e.expression_jp} />
               </span>{" "}
@@ -183,7 +183,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
       )}
 
       {card.note_ko && (
-        <p className="text-[12px] text-[color:var(--fg-faint)] leading-relaxed border-t border-[color:var(--line)] pt-3">
+        <p className="text-[12px] text-[color:var(--fg-faint)] leading-relaxed border-t border-[color:var(--line)] pt-3 break-keep [overflow-wrap:anywhere]">
           <JpNote text={card.note_ko} />
         </p>
       )}

@@ -47,6 +47,7 @@
   --accent-progress: var(--accent-sage);
   --accent-progress-text: #586C4F; /* small text on paper, AA 5.0:1 */
   --on-progress:     var(--ink); /* text on accent-progress fills (AA) */
+  --pal-default:     var(--accent-sage); /* 색 테마 '기본' 견본 — 팔레트가 덮지 않는 원래 진행색 */
 
   /* Bg gradient — DESIGN.md § 3 */
   --bg-gradient: radial-gradient(ellipse at top, var(--paper-light) 0%, var(--paper) 60%);
@@ -143,6 +144,7 @@
   --accent-progress: var(--gold);
   --accent-progress-text: var(--gold);
   --on-progress:     var(--bg);
+  --pal-default:     var(--gold);
 
   --bg-gradient: radial-gradient(ellipse at top, var(--bg-soft) 0%, var(--bg-deep) 55%);
 }
@@ -167,6 +169,7 @@
     --accent-progress: var(--gold);
     --accent-progress-text: var(--gold);
     --on-progress:     var(--bg);
+    --pal-default:     var(--gold);
 
     --bg-gradient: radial-gradient(ellipse at top, var(--bg-soft) 0%, var(--bg-deep) 55%);
   }

@@ -131,11 +131,11 @@ export function SpeakingCard({
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <p className="text-caption tracking-label text-[color:var(--fg-faint)]">일본어로 말해 보세요</p>
-        <p data-testid="speak-meaning" className="text-h2 leading-snug font-medium" style={{ fontFamily: "var(--font-kr-sans)", color: "var(--fg)" }}>
+        <p data-testid="speak-meaning" className="text-h2 leading-snug font-medium break-keep [overflow-wrap:anywhere]" style={{ fontFamily: "var(--font-kr-sans)", color: "var(--fg)" }}>
           {card.translation_ko}
         </p>
         {card.situation_ko && (
-          <p className="text-small text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
+          <p className="text-small text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]" style={{ fontFamily: "var(--font-kr-sans)" }}>
             {card.situation_ko}
           </p>
         )}
@@ -238,7 +238,7 @@ export function SpeakingCard({
             <RubyText text={card.ruby ?? card.expression_jp} />
           </div>
           {card.note_ko && (
-            <p className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+            <p className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
               <JpNote text={card.note_ko} />
             </p>
           )}
