@@ -266,6 +266,23 @@ export function markKnown(state: LearningState, now: number): LearningState {
   };
 }
 
+/** 「다시 보기」로 돌린 카드의 단계 — 4일 간격 단계(가운데)에서 다시 쌓는다. */
+export const REVIEW_AGAIN_BOX = 3;
+
+/**
+ * 「다시 보기」 — 쉬는 카드(markKnown 등)를 보통 복습으로 되돌린다. 오늘 바로 복습 차례가 되고,
+ * 단계는 3으로 내린다: 「이미 알아요」는 답 없이 5단계로 올린 것이라, 그대로 5단계면 한 번 맞히자마자
+ * 다시 14일 넘게 쉰다. 1단계까지는 내리지 않는다 (틀린 게 아니므로).
+ * lastReviewed는 그대로 — 새 카드 목록으로 돌아가지 않고 복습 덱에 들어간다.
+ */
+export function reviewAgain(state: LearningState, now: number): LearningState {
+  return {
+    ...state,
+    box: Math.min(state.box, REVIEW_AGAIN_BOX) as LearningState["box"],
+    nextDue: now,
+  };
+}
+
 /** 익힌(box 5) 카드가 아직 복습 날이 오지 않아 쉬는 중인지. 공부 덱에서 뺀다. */
 export function isResting(state: LearningState | undefined, now: number): boolean {
   return !!state && state.box === 5 && state.lastReviewed > 0 && state.nextDue > now;

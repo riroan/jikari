@@ -16,6 +16,7 @@ import {
   cardKey,
   getTodayQueue as srsGetTodayQueue,
   markKnown as srsMarkKnown,
+  reviewAgain as srsReviewAgain,
   newLearningState,
   takeSlow,
   type AnswerMode,
@@ -72,6 +73,12 @@ interface StoreActions {
    * 퀴즈 통계·레이팅·포인트는 건드리지 않는다. 되돌리기는 snapshotForUndo로 덮인다.
    */
   markKnown: (mode: CardMode, cardId: string) => void;
+
+  /**
+   * 「다시 보기」 — 쉬는 카드를 오늘 복습 차례로, 단계는 최대 3 (lib/srs reviewAgain).
+   * 일정만 바꾼다: 히트맵·복습 로그·통계·포인트는 그대로. 상태가 없는 카드는 아무 일도 없다.
+   */
+  reviewAgain: (mode: CardMode, cardId: string) => void;
 
   /**
    * review()를 부르지 않는 연습(문장 만들기·음독)의 포인트 적립. SRS·히트맵은 그대로.
@@ -215,6 +222,14 @@ export const useStore = create<Store>()(
           currentStreak: currentStreak(heatmap, now, progression.frozenDays),
           progression,
         });
+      },
+
+      reviewAgain: (mode, cardId) => {
+        const key = cardKey(mode, cardId);
+        const states = get().learningStates;
+        const cur = states[key];
+        if (!cur) return;
+        set({ learningStates: { ...states, [key]: srsReviewAgain(cur, Date.now()) } });
       },
 
       earnPractice: (key, correct, typed, spoken = false) => {

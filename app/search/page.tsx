@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { RubyText } from "@/components/Furigana";
@@ -8,6 +8,13 @@ import { findExamples, getExampleIndex } from "@/lib/examples";
 import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useCardsStore } from "@/lib/cards-store";
+import { CardNote } from "@/components/CardNote";
+import { useStore } from "@/lib/store";
+import { isResting, parseCardKey } from "@/lib/srs";
+import { loadReviewLog } from "@/lib/review-log";
+import { cardStatusParts, missCounts } from "@/lib/card-status";
+import { useMemos } from "@/lib/use-memos";
+import type { LearningState } from "@/lib/types";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { SUBJECT_LABEL, buildIndex, search, type SearchEntry, type SearchSource } from "@/lib/search";
 
@@ -84,6 +91,10 @@ function SearchPageInner() {
   }, [input]);
 
   const { hits, total } = useMemo(() => search(index, query, limit), [index, query, limit]);
+  // 카드 브라우저: 줄마다 복습 단계·다음 복습·틀린 횟수. 복습 기록은 페이지에 들어올 때 한 번만 읽는다.
+  const learningStates = useStore((s) => s.learningStates);
+  const [now] = useState(() => Date.now());
+  const misses = useMemo(() => missCounts(loadReviewLog()), []);
   const trimmed = query.trim();
 
   const first = hits[0];
@@ -139,6 +150,9 @@ function SearchPageInner() {
           <Row
             key={h.key}
             e={h}
+            state={learningStates[h.srsKey ?? h.key]}
+            misses={misses.get(h.srsKey ?? h.key) ?? 0}
+            now={now}
             open={shownOpen === h.key}
             onToggle={() => {
               if (shownOpen !== h.key) remember(trimmed);
@@ -161,7 +175,21 @@ function SearchPageInner() {
   );
 }
 
-function Row({ e, open, onToggle }: { e: SearchEntry; open: boolean; onToggle: () => void }) {
+function Row({
+  e,
+  state,
+  misses,
+  now,
+  open,
+  onToggle,
+}: {
+  e: SearchEntry;
+  state: LearningState | undefined;
+  misses: number;
+  now: number;
+  open: boolean;
+  onToggle: () => void;
+}) {
   return (
     <li className="border-b border-[color:var(--line)]">
       <div className="flex items-start">
@@ -176,11 +204,13 @@ function Row({ e, open, onToggle }: { e: SearchEntry; open: boolean; onToggle: (
             className="block text-[20px] leading-[1.9] text-[color:var(--fg)] break-words"
           />
           <span className="block text-meta text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{e.ko}</span>
-          <span
-            className="block mt-1 text-[11px] tracking-wider text-[color:var(--fg-faint)]"
-            style={{ fontFamily: "var(--font-jp-serif)" }}
-          >
-            {SUBJECT_LABEL[e.subject]}
+          <span className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[color:var(--fg-faint)]">
+            <span className="text-[11px] tracking-wider" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              {SUBJECT_LABEL[e.subject]}
+            </span>
+            <span className="text-tiny tabular-nums break-keep [overflow-wrap:anywhere]">
+              {cardStatusParts(state, now, misses).join(" · ")}
+            </span>
           </span>
           {open && e.extra.length > 0 && (
             <span className="block mt-2 space-y-1 text-caption text-[color:var(--fg-soft)]">
@@ -195,6 +225,7 @@ function Row({ e, open, onToggle }: { e: SearchEntry; open: boolean; onToggle: (
         <SpeakButton text={e.speak} />
       </div>
       {/* 버튼 안에 버튼을 넣을 수 없어 펼친 행 아래에 따로 둔다 */}
+      {open && <CardActions srsKey={e.srsKey ?? e.key} state={state} now={now} />}
       {open && e.subject === "kanji" && (
         <div className="pb-3">
           <KanjiStrokes kanji={e.ruby} />
@@ -202,6 +233,54 @@ function Row({ e, open, onToggle }: { e: SearchEntry; open: boolean; onToggle: (
       )}
       {open && e.subject === "vocab" && <VocabExamples id={e.key.slice("vocab:".length)} />}
     </li>
+  );
+}
+
+const action =
+  "hit-44 inline-flex items-center min-h-[32px] px-1 text-caption break-keep text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)] transition-colors";
+
+/**
+ * 펼친 행의 조용한 동작: 「이미 알아요」(markKnown — 5단계, 180일 쉼) 또는 쉬는 카드면 「다시 보기」
+ * (reviewAgain — 오늘 복습, 3단계), 그리고 「메모」(공부·퀴즈와 같은 CardNote를 그 자리에서 연다).
+ */
+function CardActions({ srsKey, state, now }: { srsKey: string; state: LearningState | undefined; now: number }) {
+  const markKnown = useStore((s) => s.markKnown);
+  const reviewAgain = useStore((s) => s.reviewAgain);
+  const hasNote = useMemos().has(srsKey);
+  const [editing, setEditing] = useState(false);
+  const memoBtn = useRef<HTMLButtonElement>(null);
+  const { mode, cardId } = parseCardKey(srsKey);
+  const resting = isResting(state, now);
+  return (
+    <div className="pb-3 flex flex-col gap-2">
+      <div className="-ml-1 flex flex-wrap items-center gap-x-5 gap-y-1">
+        {resting ? (
+          <button type="button" onClick={() => reviewAgain(mode, cardId)} className={action}>
+            다시 보기
+          </button>
+        ) : (
+          <button type="button" onClick={() => markKnown(mode, cardId)} className={action}>
+            이미 알아요
+          </button>
+        )}
+        {!hasNote && !editing && (
+          <button ref={memoBtn} type="button" onClick={() => setEditing(true)} className={action}>
+            메모
+          </button>
+        )}
+      </div>
+      {(hasNote || editing) && (
+        <CardNote
+          cardKey={srsKey}
+          editing={editing}
+          onEditingChange={(v) => {
+            setEditing(v);
+            // 비운 채 닫으면 입력란이 사라지니 「메모」 버튼으로 포커스를 돌린다
+            if (!v) requestAnimationFrame(() => memoBtn.current?.focus({ preventScroll: true }));
+          }}
+        />
+      )}
+    </div>
   );
 }
 
