@@ -150,7 +150,7 @@ function ParticlePageInner() {
               );
               recordQuizResult("particle", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank));
+            run.record(card.id, wasCorrect, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank), `sentence:${card.id}`);
             if (!run.retrying) advance();
           }}
         />

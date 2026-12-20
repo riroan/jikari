@@ -217,7 +217,7 @@ function VocabPageInner() {
               );
               recordQuizResult("vocab", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.word, card.koreanMeanings[0] ?? "", card.reading);
+            run.record(card.id, wasCorrect, card.word, card.koreanMeanings[0] ?? "", card.reading, `vocab:${card.id}`);
             if (!run.retrying) advance();
           }}
           // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
@@ -227,7 +227,7 @@ function VocabPageInner() {
               : () => {
                   markKnown("vocab", card.id);
                   recordQuizResult("vocab", true);
-                  run.record(card.id, true, card.word, card.koreanMeanings[0] ?? "", card.reading);
+                  run.record(card.id, true, card.word, card.koreanMeanings[0] ?? "", card.reading, `vocab:${card.id}`);
                   advance();
                 }
           }

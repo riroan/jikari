@@ -184,7 +184,7 @@ function SentencePageInner() {
               );
               recordQuizResult("sentence", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank));
+            run.record(card.id, wasCorrect, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank), `sentence:${card.id}`);
             if (!run.retrying) advance();
           }}
           // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
@@ -194,7 +194,7 @@ function SentencePageInner() {
               : () => {
                   markKnown("sentence", card.id);
                   recordQuizResult("sentence", true);
-                  run.record(card.id, true, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank));
+                  run.record(card.id, true, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank), `sentence:${card.id}`);
                   advance();
                 }
           }

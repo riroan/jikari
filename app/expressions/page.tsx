@@ -178,7 +178,7 @@ function ExpressionsPageInner() {
             );
             recordQuizResult("expression", wasCorrect);
           }
-          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko, card.expression_jp);
+          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko, card.expression_jp, `expression:${card.id}`);
           if (!run.retrying) advance();
         }}
         // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
@@ -188,7 +188,7 @@ function ExpressionsPageInner() {
             : () => {
                 markKnown("expression", card.id);
                 recordQuizResult("expression", true);
-                run.record(card.id, true, card.expression_jp, card.translation_ko, card.expression_jp);
+                run.record(card.id, true, card.expression_jp, card.translation_ko, card.expression_jp, `expression:${card.id}`);
                 advance();
               }
         }

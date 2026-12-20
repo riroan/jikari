@@ -125,7 +125,7 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
 
   const resolve = (id: string, ok: boolean, label: string, answer: string) => {
     if (!run.retrying) record(`${prefix}:${id}`, ok);
-    run.record(id, ok, label, answer);
+    run.record(id, ok, label, answer, undefined, `listening:${prefix}:${id}`);
     if (!run.retrying) setIndex((i) => i + 1);
   };
 
@@ -271,7 +271,7 @@ function Pairs() {
       memoKey={`listening:pair:${pair.id}`}
       onResolved={(ok) => {
         if (!run.retrying) record(`pair:${pair.id}`, ok);
-        run.record(pair.id, ok, target.kana, target.ko);
+        run.record(pair.id, ok, target.kana, target.ko, undefined, `listening:pair:${pair.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,
@@ -520,7 +520,7 @@ function Dictation() {
       prompt={<ListenPrompt text={item.reading} label="들리는 대로 써 보세요" />}
       onResolved={(ok) => {
         if (!run.retrying) record(`${prefix}:${item.id}`, ok, true);
-        run.record(item.id, ok, item.plain, item.ko);
+        run.record(item.id, ok, item.plain, item.ko, undefined, `listening:${prefix}:${item.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,
@@ -551,7 +551,7 @@ function Speaking() {
       onResolved={(ok, heard) => {
         // 연습이라 SRS는 그대로 (표현 SRS는 순발력 말하기 몫), 경험치만
         if (!run.retrying) earnPractice(`speak:${card.id}`, ok, true, heard);
-        run.record(card.id, ok, card.expression_jp, card.translation_ko);
+        run.record(card.id, ok, card.expression_jp, card.translation_ko, undefined, `expression:${card.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,

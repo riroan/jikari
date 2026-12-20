@@ -177,7 +177,7 @@ function KanjiPageInner() {
               );
               recordQuizResult("kanji", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`);
+            run.record(card.id, wasCorrect, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`, undefined, `kanji:${card.id}`);
             if (!run.retrying) advance();
           }}
           // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
@@ -187,7 +187,7 @@ function KanjiPageInner() {
               : () => {
                   markKnown("kanji", card.id);
                   recordQuizResult("kanji", true);
-                  run.record(card.id, true, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`);
+                  run.record(card.id, true, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`, undefined, `kanji:${card.id}`);
                   advance();
                 }
           }

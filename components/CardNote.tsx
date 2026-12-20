@@ -42,7 +42,8 @@ export function CardNote({
   const id = useId();
   const area = useRef<HTMLTextAreaElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const wasEditing = useRef(editing);
+  // false로 시작 — 처음부터 열린 채 붙어도(세션 요약의 「메모」) 채우고 포커스한다.
+  const wasEditing = useRef(false);
 
   // 열릴 때: 지금 메모로 채우고 입력란에 포커스. 닫힐 때: 키보드 사용자를 위해 버튼으로 포커스를 돌린다.
   useEffect(() => {

@@ -149,7 +149,7 @@ function QuickWords() {
           review("vocab", v.id, ok, heard ? "spoken" : "typed");
           recordQuizResult("vocab", ok);
         }
-        run.record(v.id, ok, v.word, v.koreanMeanings[0] ?? "", v.reading);
+        run.record(v.id, ok, v.word, v.koreanMeanings[0] ?? "", v.reading, cardKey("vocab", v.id));
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,
@@ -216,7 +216,7 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
           review("expression", card.id, ok, heard ? "spoken" : "typed");
           recordQuizResult("expression", ok);
         }
-        run.record(card.id, ok, card.expression_jp, card.translation_ko, card.expression_jp);
+        run.record(card.id, ok, card.expression_jp, card.translation_ko, card.expression_jp, cardKey("expression", card.id));
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,

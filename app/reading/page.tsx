@@ -60,7 +60,7 @@ export default function ReadingPage() {
           setWeak(next);
           saveWeak(next);
         }
-        run.record(item.id, ok && !peeked, stripMarkup(parseMarkup(item.markup)), item.ko, stripMarkup(parseMarkup(item.markup)));
+        run.record(item.id, ok && !peeked, stripMarkup(parseMarkup(item.markup)), item.ko, stripMarkup(parseMarkup(item.markup)), `${sentenceById.has(item.id) ? "sentence" : "expression"}:${item.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,

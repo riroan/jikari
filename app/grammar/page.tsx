@@ -187,7 +187,7 @@ function GrammarPageInner() {
               );
               recordQuizResult("grammar", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.type === "pattern" ? card.pattern : card.particles.join("・"), card.type === "pattern" ? card.meaningKo : card.rule);
+            run.record(card.id, wasCorrect, card.type === "pattern" ? card.pattern : card.particles.join("・"), card.type === "pattern" ? card.meaningKo : card.rule, undefined, `grammar:${card.type === "pattern" ? "pattern" : "particle"}:${card.id}`);
             if (!run.retrying) advance();
           }}
         />

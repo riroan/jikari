@@ -68,8 +68,10 @@ export function useQuizRun(
     summary,
     retryId: retryId(s, length),
     retrying: retryId(s, length) !== null,
-    record: (id: string, correct: boolean, front: string, back: string, speak?: string) =>
-      setS((p) => recordAnswer(p, { id, correct, front, back, ...(speak ? { speak } : {}) }, length, relearn)),
+    record: (id: string, correct: boolean, front: string, back: string, speak?: string, cardKey?: string) =>
+      setS((p) =>
+        recordAnswer(p, { id, correct, front, back, ...(speak ? { speak } : {}), ...(cardKey ? { cardKey } : {}) }, length, relearn),
+      ),
     retryMissed: () => setS(retryMissed),
     /** 무한 판을 끝내고 요약으로. */
     finish: () => setS(finishRun),

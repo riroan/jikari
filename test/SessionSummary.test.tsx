@@ -6,6 +6,7 @@ import { toLocalDateKey } from "@/lib/heatmap";
 import { forecastDue } from "@/lib/forecast";
 import type { LearningState } from "@/lib/types";
 import type { RunSummary } from "@/lib/quiz-run";
+import { MEMOS_KEY, loadMemos } from "@/lib/memos";
 
 let path = "/vocab/quiz";
 let due: Record<string, number> = {};
@@ -32,6 +33,29 @@ const base: RunSummary = {
 const ui = (s = base, onRetry = () => {}) => render(<SessionSummary summary={s} onRetry={onRetry} onNext={() => {}} />);
 
 describe("SessionSummary", () => {
+  it("keyed missed row offers 메모 and opens CardNote under it with the same key; unkeyed rows get nothing", () => {
+    localStorage.removeItem(MEMOS_KEY);
+    ui({
+      ...base,
+      missed: [
+        { id: "a", correct: false, front: "猫", back: "고양이", cardKey: "vocab:a" },
+        { id: "b", correct: false, front: "犬", back: "개" },
+      ],
+    });
+    expect(screen.getAllByRole("button", { name: /^메모 쓰기/ })).toHaveLength(1);
+    fireEvent.click(screen.getByRole("button", { name: "메모 쓰기: 猫" }));
+    const box = screen.getByLabelText("내 메모");
+    expect(document.activeElement).toBe(box);
+    fireEvent.change(box, { target: { value: "고양이는 네코" } });
+    fireEvent.click(screen.getByText("저장"));
+    expect(loadMemos().find((m) => m.key === "vocab:a")?.text).toBe("고양이는 네코");
+    // 저장된 메모는 행 아래에 보이고, 「메모」 대신 「메모 고치기」
+    expect(screen.getByText("고양이는 네코")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^메모 쓰기/ })).toBeNull();
+    expect(screen.getByText("메모 고치기")).toBeTruthy();
+    localStorage.removeItem(MEMOS_KEY);
+  });
+
   it("renders accuracy, counts and the missed list; retry fires", () => {
     const onRetry = vi.fn();
     ui(base, onRetry);
