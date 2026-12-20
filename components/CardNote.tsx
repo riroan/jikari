@@ -11,7 +11,7 @@
  * "자주 틀리는 카드" 안내에서 바로 연다). 안 주면 스스로 쥔다.
  */
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { MEMO_MAX, cleanMemoText, setMemo } from "@/lib/memos";
 import { useMemos } from "@/lib/use-memos";
 
@@ -60,6 +60,14 @@ export function CardNote({
     }
     wasEditing.current = editing;
   }, [editing, note]);
+
+  // 글 길이에 맞춰 입력란 높이를 늘린다 — iOS Safari는 field-sizing을 모른다 (최대 화면 절반)
+  useLayoutEffect(() => {
+    const el = area.current;
+    if (!editing || !el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight + 2, window.innerHeight * 0.5)}px`;
+  }, [editing, draft]);
 
   const save = () => {
     setMemo(cardKey, draft);
