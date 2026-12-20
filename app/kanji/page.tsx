@@ -20,7 +20,8 @@ import { generateKanjiChoices, generateKanjiFromPartsChoices, generateKanjiFromR
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
-import { pickMode } from "@/lib/srs";
+import { pickMode, withoutResting } from "@/lib/srs";
+import { useRestingIds } from "@/lib/use-resting";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
 import { normalizeJapanese } from "@/lib/normalize";
 import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
@@ -67,14 +68,15 @@ function KanjiPageInner() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
   const [weakIds, emptyWeak] = useWeakIds("kanji", kanjiIds);
+  const resting = useRestingIds("kanji", epoch);
   const deck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : mode === "study"
-        ? shuffleIds(kanjiIds, seed + epoch * 7919)
+        ? shuffleIds(withoutResting(kanjiIds, resting), seed + epoch * 7919)
         : weightedShuffleIds(
-            kanjiIds,
+            withoutResting(kanjiIds, resting),
             (id) => getBox("kanji", id),
             seed + epoch * 7919,
             {
@@ -83,7 +85,7 @@ function KanjiPageInner() {
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, ratingTier]
+    [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, ratingTier, resting]
   );
 
   const run = useQuizRun(deck.length);
@@ -456,7 +458,7 @@ function ReadingChips({
                   speak(r);
                 }}
                 aria-label={`${r} 발음 듣기`}
-                className="min-h-[32px] underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
+                className="hit-44 min-h-[32px] underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
               >
                 {stem}
                 {okuri && <span className="text-[color:var(--fg-faint)]">{okuri}</span>}

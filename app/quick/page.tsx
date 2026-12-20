@@ -15,7 +15,8 @@ import { weightedShuffleIds } from "@/lib/deck";
 import { dictationReading } from "@/lib/dictation";
 import { REPLY_PAIRS } from "@/lib/reply-pairs";
 import { SHOP_SCENE, STAFF_LINES, isSurvival, sceneById, type Scene } from "@/lib/scenes";
-import { cardKey, takeSlow } from "@/lib/srs";
+import { cardKey, takeSlow, withoutResting } from "@/lib/srs";
+import { useRestingIds } from "@/lib/use-resting";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import type { ExpressionCard } from "@/lib/types";
@@ -104,6 +105,8 @@ function QuickWords() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
   const [index, setIndex] = useState(0);
   const learningStates = useStore((s) => s.learningStates);
+  // 「다시 안 보기」/익힌 카드는 쉬는 동안 빼서 180일 일정이 연습 정답으로 줄지 않게 (판 시작 때 한 번 읽음).
+  const resting = useRestingIds("vocab", 0);
   // 공부한 단어 목록이 같으면 같은 문자열 — 판 도중 복습 기록이 바뀌어도 덱을 다시 섞지 않는다.
   const seenKey = vocabIds.filter((id) => (learningStates[cardKey("vocab", id)]?.lastReviewed ?? 0) > 0).join("\n");
   const deck = useMemo(() => {
@@ -112,8 +115,8 @@ function QuickWords() {
       const v = vocabById.get(id);
       return seen.has(id) && !!v && v.reading.length <= MAX_READING;
     });
-    return weightedShuffleIds(ids, (id) => getBox("vocab", id), seed);
-  }, [vocabIds, vocabById, seenKey, seed, getBox]);
+    return weightedShuffleIds(withoutResting(ids, resting), (id) => getBox("vocab", id), seed);
+  }, [vocabIds, vocabById, seenKey, seed, getBox, resting]);
   const run = useQuizRun(deck.length);
   const shell = (children?: React.ReactNode) => <Shell active="words">{children}</Shell>;
 
@@ -161,6 +164,7 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
   const [index, setIndex] = useState(0);
+  const resting = useRestingIds("expression", 0);
   const deck = useMemo(() => {
     const ids = expressionIds.filter((id) => {
       if (kind === "survival" && !isSurvival(id)) return false;
@@ -171,8 +175,8 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
       const r = c && dictationReading(c.ruby ?? c.expression_jp);
       return !!r && r.length <= MAX_READING;
     });
-    return weightedShuffleIds(ids, (id) => getBox("expression", id), seed);
-  }, [expressionIds, expressionById, kind, scene, seed, getBox]);
+    return weightedShuffleIds(withoutResting(ids, resting), (id) => getBox("expression", id), seed);
+  }, [expressionIds, expressionById, kind, scene, seed, getBox, resting]);
   const run = useQuizRun(deck.length);
   const shell = (children?: React.ReactNode) => (
     <Shell active={kind}>
@@ -238,7 +242,7 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
                 role="tab"
                 aria-selected={active === kind}
                 href={href}
-                className={`inline-flex items-center min-h-[44px] py-2 -mb-px border-b-2 text-small tracking-wide ${
+                className={`hit-44 inline-flex items-center min-h-[44px] py-2 -mb-px border-b-2 text-small tracking-wide ${
                   active === kind
                     ? "text-[color:var(--fg)] border-[color:var(--accent-korean)]"
                     : "text-[color:var(--fg-faint)] border-transparent hover:text-[color:var(--fg-soft)]"

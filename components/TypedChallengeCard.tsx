@@ -116,8 +116,8 @@ export function TypedChallengeCard({
     if (!disabled || result === null) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key !== " " && e.key !== "Enter") return;
-      // 포커스된 버튼(되돌리기·次へ)은 제 클릭으로 처리한다.
-      if ((e.target as HTMLElement).closest?.("button,a")) return;
+      // 포커스된 버튼(되돌리기·次へ)은 제 클릭으로, 입력란은 글자로 처리한다.
+      if ((e.target as HTMLElement).closest?.("button,a,textarea,select,[contenteditable],input:not(:disabled)")) return;
       if (Date.now() - resolvedAtRef.current < KEYBOARD_GRACE_MS) return;
       e.preventDefault();
       handleNext();

@@ -207,7 +207,7 @@ describe("backup extras (device-local)", () => {
       ...Array.from({ length: 400 }, (_, i) => ({ key: `vocab:${i}`, count: 1, ok: 0, last: i })),
     ];
     const memos = [
-      { key: "a", text: "x".repeat(200), at: 1 },
+      { key: "a", text: "x".repeat(500), at: 1 },
       { key: "b", text: "  ", at: 2 },
       { key: "c", text: 1, at: 3 },
     ];
@@ -215,7 +215,7 @@ describe("backup extras (device-local)", () => {
     if (!r.ok || !r.extras) throw new Error("expected extras");
     expect(r.extras.misses).toHaveLength(300);
     expect(r.extras.misses![0].last).toBe(399);
-    expect(r.extras.memos).toEqual([{ key: "a", text: "x".repeat(80), at: 1 }]);
+    expect(r.extras.memos).toEqual([{ key: "a", text: "x".repeat(300), at: 1 }]);
     expect(r.extras.readingWeak).toEqual(["s1", "s2"]);
   });
 });

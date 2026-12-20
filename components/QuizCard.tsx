@@ -6,6 +6,7 @@ import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
 import { TypingInput } from "./TypingInput";
 import { UndoMisTap } from "./UndoMisTap";
+import { CardNote } from "./CardNote";
 import {
   matchesAnyAnswer,
   normalizeJapanese,
@@ -17,7 +18,6 @@ import { useMemos } from "@/lib/use-memos";
 import type { Example } from "@/lib/examples";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { LEECH_MISSES, loadReviewLog, missCountOf } from "@/lib/review-log";
-import Link from "next/link";
 
 /** 설정 "맞히면 자동으로 다음" (이 기기만). 틀린 답은 확인하도록 그대로 기다린다. */
 export const AUTO_NEXT_KEY = "jikari-auto-next";
@@ -67,7 +67,7 @@ export interface QuizCardProps {
   back?: React.ReactNode;
   /** Japanese text to pronounce; the speaker button shows only after answering. */
   speak?: string;
-  /** cardKey (`mode:cardId`, same as the misses log): shows the learner's memo after answering. */
+  /** cardKey (`mode:cardId`, same as the misses log): shows / edits the learner's 「내 메모」 after answering. */
   memoKey?: string;
   /** Shown only after a WRONG answer, below the next button (never shifts it). Null/undefined renders nothing. */
   missExample?: Example | null;
@@ -107,6 +107,8 @@ export function QuizCard({
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [typedUserAnswer, setTypedUserAnswer] = useState<string | null>(null);
   const [hinted, setHinted] = useState(false);
+  // 「내 메모」 입력란이 열려 있는 동안: 자동 넘김을 멈춘다.
+  const [noteOpen, setNoteOpen] = useState(false);
   const resolvedAtRef = useRef(0);
 
   const advance = useCallback(() => {
@@ -116,6 +118,7 @@ export function QuizCard({
     if (result === "wrong" && selectedChoice !== null) onResolved(ok, selectedChoice);
     else onResolved(ok);
     setHinted(false);
+    setNoteOpen(false);
     markShown();
     setResult(null);
     setDisabled(false);
@@ -142,6 +145,7 @@ export function QuizCard({
   // 카드만 답하기 전으로 돌린다. 힌트를 쓴 사실(hinted)은 남겨 되돌려도 승급하지 못하게 한다.
   const undoWrong = useCallback(() => {
     if (result !== "wrong") return;
+    setNoteOpen(false);
     markShown();
     setResult(null);
     setDisabled(false);
@@ -217,10 +221,10 @@ export function QuizCard({
   // 시간을 두 배로 준다. 힌트를 쓴 답·메모가 있는 카드는 기다린다.
   const [autoNext] = useLocalPref(AUTO_NEXT_KEY, "off", isOnOff);
   useEffect(() => {
-    if (autoNext !== "on" || result !== "correct" || hinted || memo) return;
+    if (autoNext !== "on" || result !== "correct" || hinted || memo || noteOpen) return;
     const t = window.setTimeout(advance, back ? AUTO_NEXT_MS * 2 : AUTO_NEXT_MS);
     return () => window.clearTimeout(t);
-  }, [autoNext, result, hinted, back, memo, advance]);
+  }, [autoNext, result, hinted, back, memo, noteOpen, advance]);
 
   // Space/Enter to advance once feedback is shown. Grace period swallows the
   // same Enter that submitted a typed answer (key-repeat would otherwise skip).
@@ -228,7 +232,8 @@ export function QuizCard({
     if (!disabled || result === null) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key !== " " && e.key !== "Enter") return;
-      if ((e.target as HTMLElement).closest?.("button,a")) return;
+      // 버튼·링크는 제 클릭으로, 입력란(「내 메모」 등)은 글자로 처리한다.
+      if ((e.target as HTMLElement).closest?.("button,a,textarea,select,[contenteditable],input:not(:disabled)")) return;
       if (Date.now() - resolvedAtRef.current < KEYBOARD_GRACE_MS) return;
       e.preventDefault();
       advance();
@@ -314,9 +319,17 @@ export function QuizCard({
         // 또 틀린 "자주 틀리는 카드" — 반복보다 연상 메모가 필요하다는 신호
         <p className="anim-fade-in -mt-3 text-caption text-[color:var(--accent-korean)]">
           자주 틀리는 카드예요 ({leechMisses + 1}번째) ·{" "}
-          <Link href={`/mistakes#${encodeURIComponent(memoKey ?? "")}`} className="underline underline-offset-4">
-            메모 남기기 →
-          </Link>
+          {memo ? (
+            <span className="text-[color:var(--fg-soft)]">아래 내 메모를 다시 읽어 보세요</span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setNoteOpen(true)}
+              className="hit-44 underline underline-offset-4"
+            >
+              메모 남기기
+            </button>
+          )}
         </p>
       )}
       {disabled && result === "wrong" && explainChoice && (() => {
@@ -329,7 +342,7 @@ export function QuizCard({
           </p>
         ) : null;
       })()}
-      {disabled && result !== null && ((result === "wrong" && missExample) || memo) && (
+      {disabled && result !== null && ((result === "wrong" && missExample) || memoKey) && (
         // Below the button row, so it can never push the 다음 button. -mt-3: tucked closer than the card gap.
         <div
           className="anim-fade-in -mt-3 flex flex-col gap-2"
@@ -350,10 +363,13 @@ export function QuizCard({
               <SpeakButton text={missExample.plain} />
             </div>
           )}
-          {memo && (
-            <p lang="ko" className="text-caption text-[color:var(--fg-faint)] break-words">
-              {memo}
-            </p>
+          {memoKey && (
+            <CardNote
+              cardKey={memoKey}
+              editing={noteOpen}
+              onEditingChange={setNoteOpen}
+              className={result === "wrong" && missExample ? "" : "pt-1"}
+            />
           )}
         </div>
       )}

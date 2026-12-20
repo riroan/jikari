@@ -24,6 +24,8 @@ import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { withoutResting } from "@/lib/srs";
 import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
@@ -65,14 +67,15 @@ function SentencePageInner() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
   const [weakIds, emptyWeak] = useWeakIds("sentence", sentenceIds);
+  const resting = useRestingIds("sentence", epoch);
   const deck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : mode === "study"
-        ? shuffleIds(sentenceIds, seed + epoch * 7919)
+        ? shuffleIds(withoutResting(sentenceIds, resting), seed + epoch * 7919)
         : weightedShuffleIds(
-            sentenceIds,
+            withoutResting(sentenceIds, resting),
             (id) => getBox("sentence", id),
             seed + epoch * 7919,
             {
@@ -84,7 +87,7 @@ function SentencePageInner() {
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known]
+    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known, resting]
   );
 
   const run = useQuizRun(deck.length);

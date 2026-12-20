@@ -15,6 +15,7 @@ import {
   advance as srsAdvance,
   cardKey,
   getTodayQueue as srsGetTodayQueue,
+  markKnown as srsMarkKnown,
   newLearningState,
   takeSlow,
   type AnswerMode,
@@ -64,6 +65,13 @@ interface StoreActions {
     /** false = 오답 노트에 남기지 않는다 (공부 카드의 "다시 학습"은 자가 판정이지 오답이 아니다). */
     logMiss?: boolean,
   ) => void;
+
+  /**
+   * 「이미 잘 알아요 · 다시 안 보기」 — box 5 + 180일 뒤로 (lib/srs markKnown).
+   * 오늘 공부한 장수(히트맵·연속)에는 넣지만, 답이 아니므로 복습 로그·오답 노트·
+   * 퀴즈 통계·레이팅·포인트는 건드리지 않는다. 되돌리기는 snapshotForUndo로 덮인다.
+   */
+  markKnown: (mode: CardMode, cardId: string) => void;
 
   /**
    * review()를 부르지 않는 연습(문장 만들기·음독)의 포인트 적립. SRS·히트맵은 그대로.
@@ -189,6 +197,23 @@ export const useStore = create<Store>()(
                     correct,
                   ),
                 },
+        });
+      },
+
+      markKnown: (mode, cardId) => {
+        const now = Date.now();
+        const key = cardKey(mode, cardId);
+        const states = get().learningStates;
+        const next = srsMarkKnown(states[key] ?? newLearningState(mode, cardId, now), now);
+        takeSlow(); // 판정 전 답 시간 플래그가 다음 review()로 새지 않게
+        const progression = consumeFreezes(progOf(get()), get().heatmap, now);
+        const heatmap = incrementToday(get().heatmap, now);
+        set({
+          learningStates: { ...states, [key]: next },
+          heatmap,
+          lastActiveAt: now,
+          currentStreak: currentStreak(heatmap, now, progression.frozenDays),
+          progression,
         });
       },
 

@@ -45,7 +45,8 @@ import { ConfusableNote } from "@/components/ConfusableNote";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
-import { pickMode } from "@/lib/srs";
+import { pickMode, withoutResting } from "@/lib/srs";
+import { useRestingIds } from "@/lib/use-resting";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
 import type { VocabCard } from "@/lib/types";
 
@@ -94,6 +95,7 @@ function VocabPageInner() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
   const [weakIds, emptyWeak] = useWeakIds("vocab", vocabIds);
+  const resting = useRestingIds("vocab", epoch);
   const deck = useMemo(
     () =>
       weakIds
@@ -101,7 +103,7 @@ function VocabPageInner() {
         : mode === "study"
         ? // 처음 보는 사람이 さっぱり·懇親会부터 만나지 않게: 쉬운 레벨(N5)부터, 같은 레벨 안에서만 섞는다.
           // 같은 레벨 안에서는 이미 아는 한자로 된 단어가 먼저.
-          shuffleIds(vocabIds, seed + epoch * 7919).sort((a, b) => {
+          shuffleIds(withoutResting(vocabIds, resting), seed + epoch * 7919).sort((a, b) => {
             const d = (id: string) => {
               const c = vocabById.get(id);
               return knownKanjiDifficulty(jlptDifficulty(c), c?.word ?? "", known);
@@ -109,7 +111,7 @@ function VocabPageInner() {
             return d(a) - d(b);
           })
         : weightedShuffleIds(
-            vocabIds,
+            withoutResting(vocabIds, resting),
             (id) => getBox("vocab", id),
             seed + epoch * 7919,
             {
@@ -121,7 +123,7 @@ function VocabPageInner() {
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known]
+    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known, resting]
   );
 
   const run = useQuizRun(deck.length);
@@ -257,7 +259,7 @@ function PosChips() {
           href={hrefFor(p)}
           replace
           aria-current={active === p ? "true" : undefined}
-          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+          className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
             active === p
               ? "border-[color:var(--fg)] text-[color:var(--fg)]"
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
@@ -274,7 +276,7 @@ function PosChips() {
           ) : (
             VOCAB_POS_LABEL[p]
           )}
-          <span className="tabular-nums text-tiny opacity-70">{counts[p]}</span>
+          <span className="tabular-nums text-tiny">{counts[p]}</span>
         </Link>
       ))}
     </nav>
@@ -314,14 +316,14 @@ function LevelChips() {
           href={hrefFor(lv)}
           replace
           aria-current={active === lv ? "true" : undefined}
-          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+          className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
             active === lv
               ? "border-[color:var(--fg)] text-[color:var(--fg)]"
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
           }`}
         >
           {lv ? `N${lv}` : "모든 레벨"}
-          {lv && <span className="tabular-nums text-tiny opacity-70">{counts.get(lv) ?? 0}</span>}
+          {lv && <span className="tabular-nums text-tiny">{counts.get(lv) ?? 0}</span>}
         </Link>
       ))}
     </nav>
