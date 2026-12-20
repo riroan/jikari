@@ -5,6 +5,7 @@ import { AnswerFeedback } from "./AnswerFeedback";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
 import { TypingInput } from "./TypingInput";
+import { UndoMisTap } from "./UndoMisTap";
 import {
   matchesAnyAnswer,
   normalizeJapanese,
@@ -136,6 +137,18 @@ export function QuizCard({
     },
     [back, input.mode],
   );
+
+  // 틀린 답 되돌리기: 아직 onResolved 전이라 스토어엔 아무것도 쓰이지 않았다 (UndoMisTap 참고).
+  // 카드만 답하기 전으로 돌린다. 힌트를 쓴 사실(hinted)은 남겨 되돌려도 승급하지 못하게 한다.
+  const undoWrong = useCallback(() => {
+    if (result !== "wrong") return;
+    markShown();
+    setResult(null);
+    setDisabled(false);
+    setShowingBack(false);
+    setSelectedChoice(null);
+    setTypedUserAnswer(null);
+  }, [result]);
 
   const handleChoice = useCallback(
     (choice: string) => {
@@ -296,6 +309,7 @@ export function QuizCard({
         )}
       </div>
 
+      {disabled && result === "wrong" && <UndoMisTap onUndo={undoWrong} />}
       {disabled && result === "wrong" && leechMisses >= LEECH_MISSES && (
         // 또 틀린 "자주 틀리는 카드" — 반복보다 연상 메모가 필요하다는 신호
         <p className="anim-fade-in -mt-3 text-caption text-[color:var(--accent-korean)]">

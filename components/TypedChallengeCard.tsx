@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
+import { UndoMisTap } from "./UndoMisTap";
 import { MixedScript } from "./MixedScript";
 import { fitFontSize } from "@/lib/fit-text";
 import { normalizeJapanese, matchesAnyAnswer } from "@/lib/normalize";
@@ -89,6 +90,15 @@ export function TypedChallengeCard({
     setUserAnswer(null);
   }, [result, hinted, onResolved]);
 
+  // 틀린 답 되돌리기 — onResolved 전이라 기록된 것이 없다 (UndoMisTap 참고). hinted는 유지.
+  const undoWrong = useCallback(() => {
+    if (result !== "wrong") return;
+    markShown();
+    setResult(null);
+    setDisabled(false);
+    setUserAnswer(null);
+  }, [result]);
+
   useEffect(() => markShown(), []);
 
   useEffect(() => {
@@ -106,6 +116,8 @@ export function TypedChallengeCard({
     if (!disabled || result === null) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key !== " " && e.key !== "Enter") return;
+      // 포커스된 버튼(되돌리기·次へ)은 제 클릭으로 처리한다.
+      if ((e.target as HTMLElement).closest?.("button,a")) return;
       if (Date.now() - resolvedAtRef.current < KEYBOARD_GRACE_MS) return;
       e.preventDefault();
       handleNext();
@@ -251,7 +263,9 @@ export function TypedChallengeCard({
                 <MixedScript text={rule} />
               </div>
             )}
-            <div className="self-end mt-2 flex items-center gap-1">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
+            <UndoMisTap onUndo={undoWrong} className="" />
+            <div className="ml-auto flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
             <button
               onClick={handleNext}
@@ -260,6 +274,7 @@ export function TypedChallengeCard({
             >
               次へ
             </button>
+            </div>
             </div>
           </div>
         )}
