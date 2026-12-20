@@ -14,7 +14,8 @@ import { ForecastBars } from "@/components/ForecastBars";
 import { subjectMastery, sumMastery } from "@/lib/subject-mastery";
 import { RubyText } from "@/components/Furigana";
 import Link from "next/link";
-import { loadReviewLog, recentStats, weakForms } from "@/lib/review-log";
+import { accuracyTrend, loadReviewLog, recentStats, weakForms } from "@/lib/review-log";
+import { AccuracyTrend } from "@/components/AccuracyTrend";
 import { MixedScript } from "@/components/MixedScript";
 import { FORM_LABELS_KO } from "@/lib/conjugation";
 import { ADJ_FORM_LABELS_KO } from "@/lib/adjective";
@@ -138,6 +139,8 @@ export default function ProgressPage() {
   // 기기 로컬 답변 기록 — 마운트 뒤에만 읽는다 (서버 렌더와 어긋나지 않게).
   // states가 바뀌면(답한 뒤) 다시 읽는다.
   const recent = useMemo(() => (now !== null && states ? recentStats(loadReviewLog(), now) : null), [now, states]);
+  // 30일 정답률 추이 — 답변 20개 미만이면 섹션째 숨긴다.
+  const trend = useMemo(() => (now !== null && states ? accuracyTrend(loadReviewLog(), now) : null), [now, states]);
   // 자주 틀리는 활용형 — 그 형만 연습하는 칩(?form=)으로 바로 보낸다.
   const formWeak = useMemo(() => {
     if (now === null || !states) return [];
@@ -291,6 +294,18 @@ export default function ProgressPage() {
               </li>
             ))}
           </ul>
+        </section>
+      )}
+
+      {trend && (
+        <section className="mb-8" aria-labelledby="progress-accuracy-heading">
+          <div
+            id="progress-accuracy-heading"
+            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
+          >
+            ACCURACY · 30 DAYS
+          </div>
+          <AccuracyTrend trend={trend} />
         </section>
       )}
 

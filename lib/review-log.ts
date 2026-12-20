@@ -137,3 +137,91 @@ export function weakForms<F extends string>(
     .sort((a, b) => a.accuracy - b.accuracy || b.n - a.n)
     .slice(0, limit);
 }
+
+export interface AccuracyDay {
+  /** 그날 답변 수 */
+  n: number;
+  /** 0–100, 답이 없던 날은 null */
+  accuracy: number | null;
+}
+
+export interface ModeAccuracy {
+  /** cardKey의 mode 부분 (`kanji`, `vocab`, …) */
+  mode: string;
+  n: number;
+  accuracy: number;
+}
+
+export interface AccuracyTrend {
+  /** 오래된 날 → 오늘 순서, 길이 = days. 마지막이 오늘. */
+  days: AccuracyDay[];
+  answers: number;
+  accuracy: number;
+  /** 첫 칸 날짜의 로컬 자정 (ms) */
+  start: number;
+  /** 과목별 (답변 많은 순, `minPerMode`개 미만은 뺀다) */
+  modes: ModeAccuracy[];
+  /** 답하기 전 1–2단계 카드 */
+  young: { n: number; accuracy: number };
+  /** 답하기 전 4–5단계 카드 (Anki의 mature retention) */
+  mature: { n: number; accuracy: number };
+}
+
+const DAY_MS = 86_400_000;
+const localMidnight = (t: number) => {
+  const d = new Date(t);
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+};
+
+/**
+ * 최근 `days`일(오늘 포함, 로컬 날짜 기준) 정답률 추이. 하루 한 칸, 과목별·단계별로도 나눈다.
+ * 기록이 `min`개 미만이면 null — 보여 줄 만큼 쌓이지 않음.
+ */
+export function accuracyTrend(
+  log: readonly ReviewLogEntry[],
+  now: number,
+  { days = 30, min = 20, minPerMode = 5 } = {},
+): AccuracyTrend | null {
+  const d = new Date(now);
+  const start = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (days - 1)).getTime();
+  const tally = Array.from({ length: days }, () => ({ n: 0, ok: 0 }));
+  const byMode = new Map<string, { n: number; ok: number }>();
+  const young = { n: 0, ok: 0 };
+  const mature = { n: 0, ok: 0 };
+  let n = 0;
+  let ok = 0;
+  for (const e of log) {
+    if (e.t < start || e.t > now) continue;
+    // 로컬 자정끼리 빼서 반올림 — 서머타임으로 23/25시간인 날도 하루로 센다.
+    const i = Math.round((localMidnight(e.t) - start) / DAY_MS);
+    if (i < 0 || i >= days) continue;
+    const hit = e.ok ? 1 : 0;
+    tally[i].n++;
+    tally[i].ok += hit;
+    n++;
+    ok += hit;
+    const mode = e.k.slice(0, Math.max(0, e.k.indexOf(":"))) || e.k;
+    const m = byMode.get(mode) ?? { n: 0, ok: 0 };
+    m.n++;
+    m.ok += hit;
+    byMode.set(mode, m);
+    const bucket = e.b <= 2 ? young : e.b >= 4 ? mature : null;
+    if (bucket) {
+      bucket.n++;
+      bucket.ok += hit;
+    }
+  }
+  if (n < min) return null;
+  return {
+    days: tally.map((d) => ({ n: d.n, accuracy: d.n ? pct(d.ok, d.n) : null })),
+    answers: n,
+    accuracy: pct(ok, n),
+    start,
+    modes: [...byMode]
+      .filter(([, m]) => m.n >= minPerMode)
+      .map(([mode, m]) => ({ mode, n: m.n, accuracy: pct(m.ok, m.n) }))
+      .sort((a, b) => b.n - a.n || a.mode.localeCompare(b.mode)),
+    young: { n: young.n, accuracy: pct(young.ok, young.n) },
+    mature: { n: mature.n, accuracy: pct(mature.ok, mature.n) },
+  };
+}
