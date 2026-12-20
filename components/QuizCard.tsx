@@ -79,6 +79,12 @@ export interface QuizCardProps {
   /** Called after feedback, caller advances to next card */
   onResolved: (wasCorrect: boolean, wrongPick?: string) => void;
   /**
+   * 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 — 페이지가 넘길 때만 (새 카드·낮은 상자, 선택형).
+   * 누르면 onResolved 대신 이것을 부르고 다음으로 넘어간다: 페이지는 markKnown + 세션 정답 기록만 하고
+   * review()는 하지 않는다 (review가 쉬는 상자를 덮어쓰지 않게).
+   */
+  onKnown?: () => void;
+  /**
    * Min height (px) reserved for the question block. Default 260.
    * On mobile (<md) the value is capped at 180 so choices stay visible without scrolling.
    */
@@ -97,6 +103,7 @@ export function QuizCard({
   missExample,
   explainChoice,
   onResolved,
+  onKnown,
   minQuestionHeight = 260,
 }: QuizCardProps) {
   const memo = useMemos().get(memoKey ?? "");
@@ -111,12 +118,7 @@ export function QuizCard({
   const [noteOpen, setNoteOpen] = useState(false);
   const resolvedAtRef = useRef(0);
 
-  const advance = useCallback(() => {
-    if (result === null) return;
-    // Assisted answers never promote the card: report them as a miss.
-    const ok = result === "correct" && !hinted;
-    if (result === "wrong" && selectedChoice !== null) onResolved(ok, selectedChoice);
-    else onResolved(ok);
+  const resetTurn = useCallback(() => {
     setHinted(false);
     setNoteOpen(false);
     markShown();
@@ -125,7 +127,24 @@ export function QuizCard({
     setShowingBack(false);
     setSelectedChoice(null);
     setTypedUserAnswer(null);
-  }, [result, hinted, selectedChoice, onResolved]);
+  }, []);
+
+  const advance = useCallback(() => {
+    if (result === null) return;
+    // Assisted answers never promote the card: report them as a miss.
+    const ok = result === "correct" && !hinted;
+    if (result === "wrong" && selectedChoice !== null) onResolved(ok, selectedChoice);
+    else onResolved(ok);
+    resetTurn();
+  }, [result, hinted, selectedChoice, onResolved, resetTurn]);
+
+  // 「이미 잘 알아요」: 이번 답은 review로 기록하지 않고 페이지의 onKnown으로 넘긴다.
+  const advanceKnown = useCallback(() => {
+    if (result !== "correct" || hinted || !onKnown) return;
+    onKnown();
+    resetTurn();
+  }, [result, hinted, onKnown, resetTurn]);
+
 
   const resolve = useCallback(
     (wasCorrect: boolean) => {
@@ -334,6 +353,19 @@ export function QuizCard({
         )}
       </div>
 
+      {disabled && result === "correct" && !hinted && onKnown && input.mode === "choice" && (
+        // 되돌리기와 같은 자리·결: 새 카드를 맞혔는데 이미 아는 단어면 반복 없이 쉬게 한다.
+        <div className="-mt-4 flex flex-col items-start gap-1">
+          <button
+            type="button"
+            onClick={advanceKnown}
+            data-testid="quiz-known"
+            className="anim-fade-in inline-flex items-center min-h-[44px] -ml-1 px-1 text-caption text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)] underline-offset-4 hover:underline transition-colors"
+          >
+            이미 잘 알아요 · 다시 안 보기
+          </button>
+        </div>
+      )}
       {disabled && result === "wrong" && (
         // 오답 아래 줄들(되돌리기 · 자주 틀림 · 고른 것)은 한 묶음 — 버튼 줄에 붙이고 서로 같은 간격으로.
         // 되돌리기는 44px 높이라 그 안쪽 여백이 곧 다음 줄과의 틈이 된다.

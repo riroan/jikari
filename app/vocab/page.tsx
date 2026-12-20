@@ -70,6 +70,7 @@ function VocabPageInner() {
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const threshold = useStore((s) => s.settings.typingThresholdBox);
   const allVocabIds = useCardsStore((s) => s.vocabIds);
@@ -219,6 +220,17 @@ function VocabPageInner() {
             run.record(card.id, wasCorrect, card.word, card.koreanMeanings[0] ?? "", card.reading);
             if (!run.retrying) advance();
           }}
+          // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
+          onKnown={
+            run.retrying || getBox("vocab", card.id) > 2
+              ? undefined
+              : () => {
+                  markKnown("vocab", card.id);
+                  recordQuizResult("vocab", true);
+                  run.record(card.id, true, card.word, card.koreanMeanings[0] ?? "", card.reading);
+                  advance();
+                }
+          }
         />
       )}
     </Shell>
@@ -347,6 +359,7 @@ function VocabQuiz({
   expected,
   box = 1,
   onResolved,
+  onKnown,
 }: {
   card: VocabCard;
   seed: number;
@@ -357,6 +370,8 @@ function VocabQuiz({
   /** 지금 상자 — 익숙한 동사(3+)에만 활용형 → 원형 문제를 섞는다. */
   box?: number;
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
+  /** 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 (QuizCard onKnown) */
+  onKnown?: () => void;
 }) {
   const missExample = useVocabMissExample(card);
   const allVocab = useCardsStore((s) => s.vocab);
@@ -465,6 +480,13 @@ function VocabQuiz({
         settleConfusion(`vocab:${card.id}`, correct, wrongPick);
         onResolved(correct, answerMode);
       }}
+      onKnown={
+        onKnown &&
+        (() => {
+          settleConfusion(`vocab:${card.id}`, true);
+          onKnown();
+        })
+      }
       minQuestionHeight={0}
     />
   );

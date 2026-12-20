@@ -55,6 +55,7 @@ function KanjiPageInner() {
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const threshold = useStore((s) => s.settings.typingThresholdBox);
   const kanjiIds = useCardsStore((s) => s.kanjiIds);
@@ -179,6 +180,17 @@ function KanjiPageInner() {
             run.record(card.id, wasCorrect, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`);
             if (!run.retrying) advance();
           }}
+          // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
+          onKnown={
+            run.retrying || getBox("kanji", card.id) > 2
+              ? undefined
+              : () => {
+                  markKnown("kanji", card.id);
+                  recordQuizResult("kanji", true);
+                  run.record(card.id, true, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`);
+                  advance();
+                }
+          }
         />
       )}
     </Shell>
@@ -208,6 +220,7 @@ function KanjiQuiz({
   answerMode,
   expected,
   onResolved,
+  onKnown,
 }: {
   card: KanjiCard;
   seed: number;
@@ -215,6 +228,8 @@ function KanjiQuiz({
   /** 이 카드를 맞힐 기대 확률 — 선지의 닮은 정도를 조절한다. */
   expected: number;
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
+  /** 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 (QuizCard onKnown) */
+  onKnown?: () => void;
 }) {
   const missExample = useKanjiMissExample(card);
   const allKanji = useCardsStore((st) => st.kanji);
@@ -390,6 +405,13 @@ function KanjiQuiz({
         settleConfusion(`kanji:${card.id}`, correct, wrongPick);
         onResolved(correct, answerMode);
       }}
+      onKnown={
+        onKnown &&
+        (() => {
+          settleConfusion(`kanji:${card.id}`, true);
+          onKnown();
+        })
+      }
       minQuestionHeight={320}
     />
   );

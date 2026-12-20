@@ -31,6 +31,7 @@ export function ExpressionQuiz({
   seed,
   expected,
   onResolved,
+  onKnown,
 }: {
   card: ExpressionCard;
   direction: QuizDirection;
@@ -38,6 +39,8 @@ export function ExpressionQuiz({
   /** 이 카드를 맞힐 기대 확률 (rating). 선지의 닮은 정도를 조절한다. */
   expected?: number;
   onResolved: (correct: boolean) => void;
+  /** 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 (QuizCard onKnown) */
+  onKnown?: () => void;
 }) {
   const choices = generateExpressionChoices(card, direction, seed, expected);
   const expressions = useCardsStore((st) => st.expressions);
@@ -82,6 +85,7 @@ export function ExpressionQuiz({
       }}
       back={<ExpressionBack card={card} />}
       onResolved={onResolved}
+      onKnown={onKnown}
       minQuestionHeight={0}
     />
   );

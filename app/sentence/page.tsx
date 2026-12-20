@@ -54,6 +54,7 @@ function SentencePageInner() {
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const [audioFirst] = useLocalPref(AUDIO_FIRST_KEY, "off", isOnOff);
   const sentenceIds = useCardsStore((s) => s.sentenceIds);
@@ -186,6 +187,17 @@ function SentencePageInner() {
             run.record(card.id, wasCorrect, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank));
             if (!run.retrying) advance();
           }}
+          // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
+          onKnown={
+            run.retrying || getBox("sentence", card.id) > 2
+              ? undefined
+              : () => {
+                  markKnown("sentence", card.id);
+                  recordQuizResult("sentence", true);
+                  run.record(card.id, true, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank));
+                  advance();
+                }
+          }
         />
       )}
     </Shell>
@@ -214,11 +226,14 @@ function SentenceQuiz({
   seed,
   audioFirst,
   onResolved,
+  onKnown,
 }: {
   audioFirst: boolean;
   card: SentenceCard;
   seed: number;
   onResolved: (correct: boolean) => void;
+  /** 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 (QuizCard onKnown) */
+  onKnown?: () => void;
 }) {
   const choices = generateSentenceChoices(card, seed);
   const vocabByWord = useCardsStore((st) => st.vocabByWord);
@@ -265,6 +280,7 @@ function SentenceQuiz({
       }}
       back={<SentenceFilled card={card} />}
       onResolved={onResolved}
+      onKnown={onKnown}
       minQuestionHeight={0}
     />
   );
