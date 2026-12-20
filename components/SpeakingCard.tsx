@@ -8,6 +8,8 @@ import { interchangeableWith } from "@/lib/expression-interchangeable";
 import { RubyText } from "./Furigana";
 import { JpNote } from "./JpNote";
 import { SpeakButton } from "./SpeakButton";
+import { UndoMisTap } from "./UndoMisTap";
+import { CardNote } from "./CardNote";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
 import { acceptableForms } from "@/lib/write-grade";
 import type { ExpressionCard } from "@/lib/types";
@@ -22,12 +24,15 @@ export function SpeakingCard({
   card,
   reading,
   timeLimit,
+  memoKey,
   onResolved,
 }: {
   card: ExpressionCard;
   reading: string;
   /** 순발력 연습: 이 초 안에 마이크를 누르거나 직접 확인하지 않으면 오답으로 공개. */
   timeLimit?: number;
+  /** 「내 메모」 cardKey (`mode:cardId`) — 정답을 연 뒤에만 보인다. */
+  memoKey?: string;
   /** heard: 음성 인식이 맞다고 확인한 정답 (스스로 표시한 것은 false). */
   onResolved: (ok: boolean, heard: boolean) => void;
 }) {
@@ -39,6 +44,8 @@ export function SpeakingCard({
   const [notice, setNotice] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
   const [heardOk, setHeardOk] = useState(false);
+  // 「건너뛰기」·「정답 보기」를 눌러 연 오답 (시간 초과는 아니다) — 이때만 되돌리기를 준다.
+  const [tappedMiss, setTappedMiss] = useState(false);
   const nextRef = useRef<HTMLButtonElement>(null);
   const rec = useRecognizer();
   const ctor = rec.supported;
@@ -109,7 +116,18 @@ export function SpeakingCard({
     kill();
     setOk(good);
     setHeardOk(good && heard);
+    setTappedMiss(!good);
     setPhase("revealed");
+  };
+  // 잘못 누른 「건너뛰기」 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다.
+  // 제한 시간은 다시 재지 않는다 (tried) — 정답을 본 뒤 시간을 새로 얻는 길이 되지 않게.
+  const undoMiss = () => {
+    setTappedMiss(false);
+    setTried(true);
+    setJudge(null);
+    setAltHit(null);
+    setNotice(null);
+    setPhase("idle");
   };
 
   const status =
@@ -288,6 +306,8 @@ export function SpeakingCard({
               다음 →
             </button>
           </div>
+          {tappedMiss && <UndoMisTap onUndo={undoMiss} className="-mt-2 self-start" />}
+          {memoKey && <CardNote cardKey={memoKey} />}
         </div>
       )}
     </div>

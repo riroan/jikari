@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnswerFeedback } from "@/components/AnswerFeedback";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
+import { UndoMisTap } from "@/components/UndoMisTap";
+import { CardNote } from "@/components/CardNote";
 import { shuffleIds } from "@/lib/deck";
 import { isAssembled, misplacedTiles } from "@/lib/build-chunks";
 import { isParticleTile, type BuildItem } from "@/lib/build-deck";
@@ -19,12 +21,15 @@ export function BuildCard({
   item,
   seed,
   distractors = [],
+  memoKey,
   onResolved,
 }: {
   item: BuildItem;
   seed: number;
   /** 어려움 모드의 함정 조각 (쓰면 오답). */
   distractors?: string[];
+  /** 「내 메모」 cardKey (`mode:cardId`) — 정답을 연 뒤에만 보인다. */
+  memoKey?: string;
   onResolved: (ok: boolean, assisted: boolean) => void;
 }) {
   const n = item.chunks.length;
@@ -38,6 +43,8 @@ export function BuildCard({
   const [assisted, setAssisted] = useState(false);
   const [placed, setPlaced] = useState<number[]>([]); // 은행 슬롯 번호, 놓은 순서
   const [result, setResult] = useState<boolean | null>(null);
+  // 「모르겠어요」로 연 오답 — 일부러 본 정답이라 되돌리기를 주지 않는다.
+  const [gaveUp, setGaveUp] = useState(false);
   const done = result !== null;
   const nextRef = useRef<HTMLButtonElement>(null);
   // 확인 버튼이 사라지며 포커스를 잃으므로 다음 버튼으로 옮기고 화면 안으로 가져온다.
@@ -135,7 +142,10 @@ export function BuildCard({
           </button>
           <button
             type="button"
-            onClick={() => setResult(false)}
+            onClick={() => {
+              setGaveUp(true);
+              setResult(false);
+            }}
             className="min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4"
           >
             모르겠어요 · 정답 보기
@@ -183,6 +193,10 @@ export function BuildCard({
               다음 →
             </button>
           </div>
+          {/* 잘못 누른 「확인」 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다.
+              놓은 조각은 그대로 두어 어긋난 한 조각만 고칠 수 있게. 힌트(assisted)는 유지. */}
+          {result === false && !gaveUp && <UndoMisTap onUndo={() => setResult(null)} className="-mt-1 self-start" />}
+          {memoKey && <CardNote cardKey={memoKey} />}
         </div>
       )}
       </div>

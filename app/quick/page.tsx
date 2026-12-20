@@ -142,6 +142,7 @@ function QuickWords() {
       card={card}
       reading={v.reading}
       timeLimit={WORD_SECONDS}
+      memoKey={cardKey("vocab", v.id)}
       onResolved={(ok, heard) => {
         if (!run.retrying) {
           takeSlow();
@@ -208,6 +209,7 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
       card={card}
       reading={reading}
       timeLimit={SECONDS}
+      memoKey={cardKey("expression", card.id)}
       onResolved={(ok, heard) => {
         if (!run.retrying) {
           takeSlow(); // 시간은 여기서 따로 재므로 남아 있는 느림 표시는 버린다.

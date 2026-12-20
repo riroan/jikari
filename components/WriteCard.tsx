@@ -5,6 +5,8 @@ import { AnswerFeedback } from "@/components/AnswerFeedback";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
 import { TypingInput } from "@/components/TypingInput";
+import { UndoMisTap } from "@/components/UndoMisTap";
+import { CardNote } from "@/components/CardNote";
 import { diffAgainst } from "@/lib/diff";
 import { judgeWriting, type WriteJudgement } from "@/lib/write-grade";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
@@ -18,9 +20,12 @@ import type { BuildItem } from "@/lib/build-deck";
  */
 export function WriteCard({
   item,
+  memoKey,
   onResolved,
 }: {
   item: BuildItem;
+  /** 「내 메모」 cardKey (`mode:cardId`) — 정답을 연 뒤에만 보인다. */
+  memoKey?: string;
   onResolved: (ok: boolean, assisted: boolean) => void;
 }) {
   const [answer, setAnswer] = useState<string | null>(null);
@@ -124,6 +129,19 @@ export function WriteCard({
               다음 →
             </button>
           </div>
+          {/* 잘못 친 답 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다.
+              「모르겠어요」(answer === null)로 연 정답은 일부러 본 것이라 주지 않는다. 힌트(assisted)는 유지. */}
+          {!ok && answer !== null && (
+            <UndoMisTap
+              onUndo={() => {
+                setJudge(null);
+                setAnswer(null);
+                setOverridden(false);
+              }}
+              className="-mt-1 self-start"
+            />
+          )}
+          {memoKey && <CardNote cardKey={memoKey} />}
         </div>
       )}
     </div>
