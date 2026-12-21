@@ -46,7 +46,7 @@ export function KanjiStrokes({ kanji }: { kanji: string }) {
             setOpenPref(open ? "off" : "on");
             setPlay((n) => n + 1);
           }}
-          className="min-h-[32px] px-1 text-caption text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+          className="hit-44 min-h-[32px] px-1 text-caption text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
         >
           {open ? "접기" : "보기"}
         </button>

@@ -11,7 +11,7 @@ export function GrammarConnection({ id, labeled = false }: { id: string; labeled
   const text = GRAMMAR_CONNECTION[id];
   if (!text) return null;
   const body = (
-    <span className="text-meta text-[color:var(--fg-soft)] [overflow-wrap:anywhere]" data-testid="grammar-connection">
+    <span className="text-meta text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]" data-testid="grammar-connection">
       {text.split(JP).map((part, i) =>
         i % 2 === 1 ? (
           <span key={i} lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }} className="text-[color:var(--fg)]">

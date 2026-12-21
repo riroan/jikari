@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { render, cleanup } from "@testing-library/react";
+import { render, cleanup, fireEvent } from "@testing-library/react";
 import { Heatmap } from "@/components/Heatmap";
 
 afterEach(() => {
@@ -73,5 +73,49 @@ describe("Heatmap", () => {
     }
     // Exactly one cell ('today') should be outlined.
     expect(outlined).toBe(1);
+  });
+
+  describe("detail readout", () => {
+    const readout = (c: HTMLElement) => c.querySelector('[data-testid="heatmap-readout"]')?.textContent ?? "";
+
+    it("defaults to today with date, weekday and count", () => {
+      const { container } = render(<Heatmap data={{ "2026-05-10": 5 }} now={NOW} weeks={1} />);
+      // 2026-05-10 is a Sunday.
+      expect(readout(container)).toBe("5월 10일 (일) 오늘 · 5장");
+    });
+
+    it("says 학습 없음 for an empty day", () => {
+      const { container } = render(<Heatmap data={{}} now={NOW} weeks={1} />);
+      expect(readout(container)).toContain("학습 없음");
+    });
+
+    it("tap/click on a cell pins it in the readout", () => {
+      const { container } = render(<Heatmap data={{ "2026-05-08": 23 }} now={NOW} weeks={1} />);
+      const cells = container.querySelectorAll("time");
+      fireEvent.click(cells[cells.length - 3]);
+      expect(readout(container)).toBe("5월 8일 (금) · 23장");
+      expect(cells[cells.length - 3].getAttribute("data-selected")).toBe("true");
+    });
+
+    it("mouse hover previews, leaving the grid restores the pinned day", () => {
+      const { container } = render(<Heatmap data={{ "2026-05-09": 3 }} now={NOW} weeks={1} />);
+      const cells = container.querySelectorAll("time");
+      fireEvent.pointerEnter(cells[cells.length - 2], { pointerType: "mouse" });
+      expect(readout(container)).toContain("5월 9일 (토)");
+      fireEvent.pointerLeave(container.querySelector('[role="list"]')!);
+      expect(readout(container)).toContain("5월 10일");
+    });
+
+    it("roving tabindex: one tab stop (today), arrow keys move selection", () => {
+      const { container } = render(<Heatmap data={{}} now={NOW} weeks={2} />);
+      const cells = Array.from(container.querySelectorAll("time"));
+      expect(cells.filter((c) => c.tabIndex === 0)).toHaveLength(1);
+      expect(cells[cells.length - 1].tabIndex).toBe(0);
+      fireEvent.keyDown(cells[cells.length - 1], { key: "ArrowLeft" });
+      expect(readout(container)).toContain("5월 9일");
+      expect(document.activeElement).toBe(cells[cells.length - 2]);
+      fireEvent.keyDown(cells[cells.length - 2], { key: "ArrowUp" });
+      expect(readout(container)).toContain("5월 7일");
+    });
   });
 });

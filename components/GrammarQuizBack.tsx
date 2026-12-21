@@ -30,11 +30,11 @@ export function GrammarQuizBack({
       >
         <RubyText text={filledBack} />
       </div>
-      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         {translation}
       </div>
       {card.type === "pattern" && (
-        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--accent-korean)]">
+        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--accent-korean)] break-keep [overflow-wrap:anywhere]">
           {/* 문형 이름 + 한국어 구조 — 빈칸에 들어간 꼴이 어느 문형인지 이름으로 묶어 기억한다 */}
           <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {card.pattern}
@@ -49,7 +49,7 @@ export function GrammarQuizBack({
         <ConfusableNote kind="grammar" refId={card.id} defaultOpen />
       )}
       {card.type === "particle_contrast" && (
-        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5 text-caption text-[color:var(--accent-korean)]">
+        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5 text-caption text-[color:var(--accent-korean)] break-keep [overflow-wrap:anywhere]">
           <div className="text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {card.particles
               .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())

@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { MixedScript } from "@/components/MixedScript";
 import { SpeakButton } from "@/components/SpeakButton";
+import { CardNote } from "@/components/CardNote";
+import { useMemos } from "@/lib/use-memos";
 import { usePathname } from "next/navigation";
 import { SUBJECTS } from "@/lib/subjects";
 import { topDueKey } from "@/lib/due";
@@ -89,6 +91,10 @@ export function SessionSummary({
   const today = now === null ? 0 : (heatmap[toLocalDateKey(now)] ?? 0);
   const tomorrow = now === null ? 0 : forecastDue(learningStates, now).tomorrow;
   const reached = now !== null && today >= goal;
+  // 틀린 카드에 바로 연상 메모 — 한 번에 하나만 연다 (키는 run.record가 채운 cardKey = QuizCard memoKey).
+  const memos = useMemos();
+  const [noteOpen, setNoteOpen] = useState<string | null>(null);
+  const memoBtns = useRef(new Map<string, HTMLButtonElement>());
   useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   return (
     <section
@@ -128,20 +134,54 @@ export function SessionSummary({
             틀린 것 {missed.length}
           </h2>
           <ul className="border-t border-[color:var(--line)]">
-            {missed.map((m) => (
-              <li key={m.id} className="flex items-center gap-2 border-b border-[color:var(--line)]">
-                <div className="flex-1 min-w-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                  {/* 한 줄에 한국어·일본어가 섞이므로(食べる て형) 일본어 부분만 일본어 폰트 */}
-                  <span className="text-body text-[color:var(--fg)] break-words min-w-0">
-                    <MixedScript text={m.front} />
-                  </span>
-                  <span className="text-body text-right ml-auto text-[color:var(--accent-progress-text)] break-words min-w-0">
-                    <MixedScript text={m.back} />
-                  </span>
-                </div>
-                {m.speak && <SpeakButton text={m.speak} />}
-              </li>
-            ))}
+            {missed.map((m) => {
+              const k = m.cardKey;
+              const hasNote = !!k && memos.has(k);
+              const open = !!k && noteOpen === k;
+              return (
+                <li key={m.id} className="border-b border-[color:var(--line)]">
+                  <div className="flex items-center gap-2">
+                    <div className="flex-1 min-w-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                      {/* 한 줄에 한국어·일본어가 섞이므로(食べる て형) 일본어 부분만 일본어 폰트 */}
+                      <span className="text-body text-[color:var(--fg)] break-words min-w-0">
+                        <MixedScript text={m.front} />
+                      </span>
+                      <span className="text-body text-right ml-auto text-[color:var(--accent-progress-text)] break-words min-w-0">
+                        <MixedScript text={m.back} />
+                      </span>
+                    </div>
+                    {k && !hasNote && !open && (
+                      <button
+                        type="button"
+                        ref={(el) => {
+                          if (el) memoBtns.current.set(k, el);
+                          else memoBtns.current.delete(k);
+                        }}
+                        onClick={() => setNoteOpen(k)}
+                        aria-label={`메모 쓰기: ${m.front}`}
+                        className="hit-44 shrink-0 inline-flex items-center min-h-[32px] px-1 text-caption break-keep text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)] transition-colors"
+                      >
+                        메모
+                      </button>
+                    )}
+                    {m.speak && <SpeakButton text={m.speak} />}
+                  </div>
+                  {k && (hasNote || open) && (
+                    <CardNote
+                      cardKey={k}
+                      editing={open}
+                      onEditingChange={(v) => {
+                        setNoteOpen(v ? k : null);
+                        // 메모 없이 닫으면 입력란이 사라지므로 행의 「메모」로 포커스를 돌린다
+                        if (!v)
+                          requestAnimationFrame(() => memoBtns.current.get(k)?.focus({ preventScroll: true }));
+                      }}
+                      className="pb-3"
+                    />
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </div>
       ) : (

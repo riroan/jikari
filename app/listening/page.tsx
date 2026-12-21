@@ -125,7 +125,7 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
 
   const resolve = (id: string, ok: boolean, label: string, answer: string) => {
     if (!run.retrying) record(`${prefix}:${id}`, ok);
-    run.record(id, ok, label, answer);
+    run.record(id, ok, label, answer, undefined, `listening:${prefix}:${id}`);
     if (!run.retrying) setIndex((i) => i + 1);
   };
 
@@ -167,12 +167,14 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
             >
               <RubyText text={ruby} />
             </div>
-            <div className="text-small text-[color:var(--fg-soft)] leading-relaxed">
+            <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
               {card.translation}
             </div>
           </div>
         }
         speak={full}
+        // 「내 메모」·자주 틀림 집계는 듣기 기록과 같은 키 (단어 SRS와 섞지 않는다)
+        memoKey={`listening:sent:${card.id}`}
         onResolved={(ok) => resolve(card.id, ok, full, card.translation)}
       />,
     );
@@ -224,6 +226,7 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
         </div>
       }
       speak={card.reading}
+      memoKey={`listening:word:${card.id}`}
       onResolved={(ok) => resolve(card.id, ok, card.word, card.koreanMeanings[0] ?? "")}
     />,
   );
@@ -265,9 +268,10 @@ function Pairs() {
           ))}
         </div>
       }
+      memoKey={`listening:pair:${pair.id}`}
       onResolved={(ok) => {
         if (!run.retrying) record(`pair:${pair.id}`, ok);
-        run.record(pair.id, ok, target.kana, target.ko);
+        run.record(pair.id, ok, target.kana, target.ko, undefined, `listening:pair:${pair.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,
@@ -372,7 +376,7 @@ function Numbers() {
           <div className="text-body text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {q.reading}
           </div>
-          {q.note && <div className="text-caption text-[color:var(--fg-faint)]">{q.note}</div>}
+          {q.note && <div className="text-caption text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]">{q.note}</div>}
         </div>
       }
       speak={q.reading}
@@ -512,10 +516,11 @@ function Dictation() {
       key={`${source}:${item.id}`}
       item={item}
       reading={item.reading}
+      memoKey={`listening:${prefix}:${item.id}`}
       prompt={<ListenPrompt text={item.reading} label="들리는 대로 써 보세요" />}
       onResolved={(ok) => {
         if (!run.retrying) record(`${prefix}:${item.id}`, ok, true);
-        run.record(item.id, ok, item.plain, item.ko);
+        run.record(item.id, ok, item.plain, item.ko, undefined, `listening:${prefix}:${item.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,
@@ -542,10 +547,11 @@ function Speaking() {
       key={card.id}
       card={card}
       reading={reading}
+      memoKey={`expression:${card.id}`}
       onResolved={(ok, heard) => {
         // 연습이라 SRS는 그대로 (표현 SRS는 순발력 말하기 몫), 경험치만
         if (!run.retrying) earnPractice(`speak:${card.id}`, ok, true, heard);
-        run.record(card.id, ok, card.expression_jp, card.translation_ko);
+        run.record(card.id, ok, card.expression_jp, card.translation_ko, undefined, `expression:${card.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,

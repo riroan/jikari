@@ -30,6 +30,8 @@ export interface SearchEntry {
   ko: string;
   /** Extra lines shown when a row is expanded. */
   extra: string[];
+  /** 복습 일정 키 (lib/srs cardKey)가 `key`와 다를 때 — 문법은 `grammar:pattern:{id}` / `grammar:particle:{id}`. */
+  srsKey?: string;
   /** Normalized match keys (kana → hiragana, lowercased). */
   keys: string[];
   /**
@@ -147,6 +149,7 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
         entry(
           {
             key: `grammar:${c.id}`,
+            srsKey: `grammar:pattern:${c.id}`,
             subject: "grammar",
             ruby: c.pattern,
             speak: c.pattern.replace(/[〜~]/g, ""),
@@ -162,6 +165,7 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
         entry(
           {
             key: `grammar:${c.id}`,
+            srsKey: `grammar:particle:${c.id}`,
             subject: "grammar",
             ruby: c.particles.join("・"),
             speak: c.particles.join("と"),

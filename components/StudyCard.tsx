@@ -7,6 +7,8 @@
  *
  * `grade`를 주면 하단이 "다시 학습 / 알고있음 (N일 후 복습)" 두 버튼이 되고, 누르면
  * review()로 복습 일정에 기록한다. 되돌리기는 직전 판정 전의 상태 조각으로 되돌린다.
+ * 카드 틀 아래 「이미 잘 알아요 · 다시 안 보기」는 markKnown() — box 5, 180일 뒤 복습
+ * (이것도 되돌리기 대상). 공부 덱은 쉬는 box 5 카드를 다음 판부터 뺀다 (lib/use-resting).
  * `grade`가 없으면(활용·문법처럼 화면 카드와 SRS 카드가 1:1이 아닌 곳) 이전/다음.
  *
  * `hideable`이면 눈 아이콘으로 본문의 `data-answer` 부분을 가린다 (탭하면 그 카드만 보임).
@@ -16,6 +18,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SpeakButton } from "./SpeakButton";
 import { ShadowButton } from "./ShadowButton";
+import { CardNote } from "./CardNote";
 import { useStore, type UndoSnapshot } from "@/lib/store";
 import { cardKey, previewKnownDays } from "@/lib/srs";
 import { toLocalDateKey } from "@/lib/heatmap";
@@ -84,6 +87,7 @@ export function StudyCard({
   }, []);
 
   const review = useStore((s) => s.review);
+  const markKnown = useStore((s) => s.markKnown);
   const snapshotForUndo = useStore((s) => s.snapshotForUndo);
   const restoreUndo = useStore((s) => s.restoreUndo);
   const state = useStore((s) => (grade ? s.learningStates[cardKey(grade.mode, grade.cardId)] : undefined));
@@ -125,6 +129,16 @@ export function StudyCard({
     review(grade.mode, grade.cardId, known, "choice", grade.difficulty, undefined, false);
     setHistory((h) => [...h.slice(-19), snap]);
     if (onJudged) onJudged(known);
+    else onNext();
+  };
+  // 「이미 잘 알아요 · 다시 안 보기」: 판정이 아니라 일정에서 치우기 — 180일 뒤 복습까지 안 나온다.
+  // 다음 카드로 가는 길은 "알고있음"과 같다 (다시 학습 대기열에서도 빠진다).
+  const dismissKnown = () => {
+    if (!grade) return;
+    const snap = snapshotForUndo();
+    markKnown(grade.mode, grade.cardId);
+    setHistory((h) => [...h.slice(-19), snap]);
+    if (onJudged) onJudged(true);
     else onNext();
   };
   useEffect(() => {
@@ -246,9 +260,11 @@ export function StudyCard({
         {hidden && (
           <p className="text-center text-caption text-[color:var(--fg-faint)]">탭해서 보기</p>
         )}
+        {/* 「내 메모」 — 답이 보일 때만 (가린 동안엔 메모가 답을 흘릴 수 있다) */}
+        {gradeKey && !hidden && <CardNote cardKey={gradeKey} />}
 
         {grade && (
-          <div className="-mx-1">
+          <div className="-mx-1 flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={undo}
@@ -259,6 +275,15 @@ export function StudyCard({
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M9 7H5V3 M5.5 7.5A8 8 0 1 1 4 12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
+            </button>
+            {/* 두 판정 버튼과 다투지 않게 카드 틀 안, 되돌리기 맞은편에 조용한 글자로 */}
+            <button
+              type="button"
+              onClick={dismissKnown}
+              title="익힘으로 옮기고 6개월 뒤 복습 때까지 공부 목록에서 뺍니다"
+              className="inline-flex items-center justify-end min-h-[44px] px-1 text-right text-caption break-keep text-[color:var(--fg-faint)] underline-offset-4 decoration-[color:var(--line)] hover:underline hover:text-[color:var(--fg-soft)] transition-colors"
+            >
+              이미 잘 알아요 · 다시 안 보기
             </button>
           </div>
         )}

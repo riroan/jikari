@@ -246,3 +246,76 @@ export function previewKnownDays(
   const next = advance(base, true, now);
   return Math.max(1, Math.round((next.nextDue - now) / DAY_MS));
 }
+
+/** 「이미 알아요」로 치운 카드가 다시 나오기까지 — box 5의 최장 간격과 같다. */
+export const KNOWN_INTERVAL_DAYS = MAX_INTERVAL_DAYS;
+
+/**
+ * 「이미 잘 알아요 · 다시 안 보기」 — 처음 보는 카드라도 곧바로 box 5에 올리고
+ * 최장 간격(180일) 뒤로 미룬다. Anki의 suspend와 달리 영영 숨기지는 않는다: 그때 복습에서
+ * 한 번 확인하고, 맞히면 graduatedIntervalMs가 180일을 그대로 이어 간다.
+ * lastReviewed = now — 새 카드 목록에서 빠지고, 기기 간 병합에서도 이 결정이 이긴다.
+ */
+export function markKnown(state: LearningState, now: number): LearningState {
+  return {
+    ...state,
+    box: 5,
+    nextDue: now + KNOWN_INTERVAL_DAYS * DAY_MS,
+    correctStreak: state.correctStreak + 1,
+    lastReviewed: now,
+  };
+}
+
+/** 「다시 보기」로 돌린 카드의 단계 — 4일 간격 단계(가운데)에서 다시 쌓는다. */
+export const REVIEW_AGAIN_BOX = 3;
+
+/**
+ * 「다시 보기」 — 쉬는 카드(markKnown 등)를 보통 복습으로 되돌린다. 오늘 바로 복습 차례가 되고,
+ * 단계는 3으로 내린다: 「이미 알아요」는 답 없이 5단계로 올린 것이라, 그대로 5단계면 한 번 맞히자마자
+ * 다시 14일 넘게 쉰다. 1단계까지는 내리지 않는다 (틀린 게 아니므로).
+ * lastReviewed는 그대로 — 새 카드 목록으로 돌아가지 않고 복습 덱에 들어간다.
+ */
+export function reviewAgain(state: LearningState, now: number): LearningState {
+  return {
+    ...state,
+    box: Math.min(state.box, REVIEW_AGAIN_BOX) as LearningState["box"],
+    nextDue: now,
+  };
+}
+
+/** 익힌(box 5) 카드가 아직 복습 날이 오지 않아 쉬는 중인지. 공부 덱에서 뺀다. */
+export function isResting(state: LearningState | undefined, now: number): boolean {
+  return !!state && state.box === 5 && state.lastReviewed > 0 && state.nextDue > now;
+}
+
+/** 이 과목에서 쉬는 중인 카드 id. */
+export function restingIds(
+  states: Record<string, LearningState>,
+  mode: CardMode,
+  now: number = Date.now(),
+): Set<string> {
+  const out = new Set<string>();
+  for (const s of Object.values(states)) {
+    if (s.mode === mode && isResting(s, now)) out.add(s.cardId);
+  }
+  return out;
+}
+
+/**
+ * 공부 덱에서 쉬는 카드를 뺀다. 전부 쉬는 중이면 빈 덱 대신 원래 목록을 돌려준다
+ * (다 익힌 사람도 넘겨 보기는 할 수 있게).
+ */
+export function withoutRestingBy<T>(
+  ids: readonly T[],
+  stateOf: (id: T) => LearningState | undefined,
+  now: number = Date.now(),
+): readonly T[] {
+  const kept = ids.filter((id) => !isResting(stateOf(id), now));
+  return kept.length > 0 ? kept : ids;
+}
+
+export function withoutResting<T extends string>(ids: readonly T[], resting: ReadonlySet<string>): readonly T[] {
+  if (resting.size === 0) return ids;
+  const kept = ids.filter((id) => !resting.has(id));
+  return kept.length > 0 ? kept : ids;
+}

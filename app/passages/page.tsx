@@ -103,7 +103,7 @@ function PassageList() {
   const nextUp = started ? ORDERED.find((p) => scores[p.id] === undefined) : undefined;
   return (
     <ModePageShell title="読解">
-      <p className="mb-6 text-small leading-relaxed text-[color:var(--fg-soft)]">
+      <p className="mb-6 text-small leading-relaxed text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">
         메모·메일·공지처럼 생활에서 읽는 짧은 글. 끝까지 읽고 필요한 정보를 찾는 연습이에요. 듣고 풀기는 글을 가린 채 소리로만 풀어요.
       </p>
       <ModeChips />
@@ -215,7 +215,7 @@ function PassageRun({ passage }: { passage: Passage }) {
                     >
                       <RubyText text={jp} />
                     </span>
-                    {finished && showKo && <span className="text-small text-[color:var(--fg-soft)]">{ko}</span>}
+                    {finished && showKo && <span className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{ko}</span>}
                   </span>
                 </p>
               ))}
@@ -229,7 +229,7 @@ function PassageRun({ passage }: { passage: Passage }) {
         <QuizCard
           key={`${passage.id}:${qi}:${seed}`}
           question={
-            <p className="text-body leading-relaxed text-[color:var(--fg)]">
+            <p className="text-body leading-relaxed text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]">
               <span className="mr-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
                 {qi + 1}/{passage.questions.length}
               </span>
@@ -245,7 +245,7 @@ function PassageRun({ passage }: { passage: Passage }) {
               <span lang="ja" className="text-meta leading-loose text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                 <RubyText text={passage.lines[q.at][0]} />
               </span>
-              <span className="text-small text-[color:var(--fg-soft)]">{passage.lines[q.at][1]}</span>
+              <span className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{passage.lines[q.at][1]}</span>
             </div>
           }
           onResolved={(ok) => {
@@ -324,7 +324,7 @@ function PassageGrammar({ passage }: { passage: Passage }) {
             >
               <RubyText text={g.pattern} />
             </Link>
-            <span className="text-[color:var(--fg-soft)]">{g.koreanStructure}</span>
+            <span className="text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{g.koreanStructure}</span>
           </li>
         ))}
       </ul>

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
+import { UndoMisTap } from "./UndoMisTap";
 import { MixedScript } from "./MixedScript";
 import { fitFontSize } from "@/lib/fit-text";
 import { normalizeJapanese, matchesAnyAnswer } from "@/lib/normalize";
@@ -89,7 +90,23 @@ export function TypedChallengeCard({
     setUserAnswer(null);
   }, [result, hinted, onResolved]);
 
+  // 틀린 답 되돌리기 — onResolved 전이라 기록된 것이 없다 (UndoMisTap 참고). hinted는 유지.
+  const undoWrong = useCallback(() => {
+    if (result !== "wrong") return;
+    markShown();
+    setResult(null);
+    setDisabled(false);
+    setUserAnswer(null);
+  }, [result]);
+
   useEffect(() => markShown(), []);
+
+  // 답한 순간 「次へ」이 화면 밖이면 보이는 데까지만 내린다 — 정답 면이 길면(큰 글씨 375px)
+  // 버튼이 첫 화면 아래로 밀린다. 보이면 "nearest"는 아무것도 안 한다 (QuizCard와 같은 규칙).
+  const nextRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (result !== null) nextRef.current?.scrollIntoView?.({ block: "nearest" });
+  }, [result]);
 
   useEffect(() => {
     return () => {
@@ -106,6 +123,8 @@ export function TypedChallengeCard({
     if (!disabled || result === null) return;
     const handler = (e: KeyboardEvent) => {
       if (e.key !== " " && e.key !== "Enter") return;
+      // 포커스된 버튼(되돌리기·次へ)은 제 클릭으로, 입력란은 글자로 처리한다.
+      if ((e.target as HTMLElement).closest?.("button,a,textarea,select,[contenteditable],input:not(:disabled)")) return;
       if (Date.now() - resolvedAtRef.current < KEYBOARD_GRACE_MS) return;
       e.preventDefault();
       handleNext();
@@ -251,15 +270,19 @@ export function TypedChallengeCard({
                 <MixedScript text={rule} />
               </div>
             )}
-            <div className="self-end mt-2 flex items-center gap-1">
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
+            <UndoMisTap onUndo={undoWrong} className="" />
+            <div className="ml-auto flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
             <button
+              ref={nextRef}
               onClick={handleNext}
-              className="px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
+              className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
               style={{ minHeight: 44 }}
             >
               次へ
             </button>
+            </div>
             </div>
           </div>
         )}
@@ -298,8 +321,9 @@ export function TypedChallengeCard({
             <div className="flex items-center gap-1">
               {speakText && <SpeakButton text={speakText} />}
               <button
+                ref={nextRef}
                 onClick={handleNext}
-                className="px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
+                className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
                 style={{ minHeight: 44 }}
               >
                 次へ

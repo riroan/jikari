@@ -24,6 +24,8 @@ import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { withoutResting } from "@/lib/srs";
 import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
@@ -52,6 +54,7 @@ function SentencePageInner() {
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const [audioFirst] = useLocalPref(AUDIO_FIRST_KEY, "off", isOnOff);
   const sentenceIds = useCardsStore((s) => s.sentenceIds);
@@ -65,14 +68,15 @@ function SentencePageInner() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
   const [weakIds, emptyWeak] = useWeakIds("sentence", sentenceIds);
+  const resting = useRestingIds("sentence", epoch);
   const deck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : mode === "study"
-        ? shuffleIds(sentenceIds, seed + epoch * 7919)
+        ? shuffleIds(withoutResting(sentenceIds, resting), seed + epoch * 7919)
         : weightedShuffleIds(
-            sentenceIds,
+            withoutResting(sentenceIds, resting),
             (id) => getBox("sentence", id),
             seed + epoch * 7919,
             {
@@ -84,7 +88,7 @@ function SentencePageInner() {
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known]
+    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known, resting]
   );
 
   const run = useQuizRun(deck.length);
@@ -180,9 +184,20 @@ function SentencePageInner() {
               );
               recordQuizResult("sentence", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank));
+            run.record(card.id, wasCorrect, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank), `sentence:${card.id}`);
             if (!run.retrying) advance();
           }}
+          // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
+          onKnown={
+            run.retrying || getBox("sentence", card.id) > 2
+              ? undefined
+              : () => {
+                  markKnown("sentence", card.id);
+                  recordQuizResult("sentence", true);
+                  run.record(card.id, true, card.sentence, card.blank, card.sentence.replace("＿＿＿", card.blank), `sentence:${card.id}`);
+                  advance();
+                }
+          }
         />
       )}
     </Shell>
@@ -211,11 +226,14 @@ function SentenceQuiz({
   seed,
   audioFirst,
   onResolved,
+  onKnown,
 }: {
   audioFirst: boolean;
   card: SentenceCard;
   seed: number;
   onResolved: (correct: boolean) => void;
+  /** 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 (QuizCard onKnown) */
+  onKnown?: () => void;
 }) {
   const choices = generateSentenceChoices(card, seed);
   const vocabByWord = useCardsStore((st) => st.vocabByWord);
@@ -247,7 +265,7 @@ function SentenceQuiz({
           ) : (
             sentenceText
           )}
-          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {card.translation}
           </div>
         </div>
@@ -262,6 +280,7 @@ function SentenceQuiz({
       }}
       back={<SentenceFilled card={card} />}
       onResolved={onResolved}
+      onKnown={onKnown}
       minQuestionHeight={0}
     />
   );

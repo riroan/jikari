@@ -44,7 +44,7 @@ export function FormChips<F extends string>({
       replace
       aria-current={active === f ? "true" : undefined}
       ref={active === f && f !== null ? keepInView : undefined}
-      className={`shrink-0 inline-flex items-center min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+      className={`hit-44 shrink-0 inline-flex items-center min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
         active === f
           ? "border-[color:var(--fg)] text-[color:var(--fg)]"
           : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
@@ -56,7 +56,7 @@ export function FormChips<F extends string>({
   return (
     <nav
       aria-label="연습할 활용형"
-      className="-mt-2 mb-5 -mx-6 px-6 flex gap-1.5 overflow-x-auto [scrollbar-width:none] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible"
+      className="-mt-2.5 mb-4.5 py-0.5 -mx-6 px-6 flex gap-1.5 overflow-x-auto [scrollbar-width:none] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible"
     >
       {chip(null, "골고루")}
       {forms.map((f) => chip(f, labels[f]))}

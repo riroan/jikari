@@ -17,6 +17,7 @@ import {
   type MixSubject,
 } from "@/lib/mix-deck";
 import type { LearningState, VocabCard } from "@/lib/types";
+import { withoutRestingBy } from "@/lib/srs";
 
 interface Config {
   subjects: MixSubject[];
@@ -82,16 +83,21 @@ function buildEntries(c: Config): MixEntry[] {
     return weakWeight(states[mixStateKey(s, id, s === "grammar" ? grammarSub(id) : undefined)]);
   };
 
+  // 쉬는 익힌 카드(「다시 안 보기」 포함)는 빼서 180일 일정이 이른 정답으로 줄지 않게. 풀이 다 쉬면 그대로.
+  // 활용/형용사는 형마다 상태가 따로라 해당 없음.
+  type Keyed = Exclude<MixSubject, "conjugation" | "adjective">;
+  const awake = (s: Keyed, ids: readonly string[]) =>
+    withoutRestingBy(ids, (id) => states[mixStateKey(s, id, s === "grammar" ? grammarSub(id) : undefined)]);
   const items = buildMixDeck({
     pools: {
-      kanji: cs.kanjiIds,
-      vocab: cs.vocabIds,
-      sentence: cs.sentenceIds,
-      particle: cs.particleIds,
+      kanji: awake("kanji", cs.kanjiIds),
+      vocab: awake("vocab", cs.vocabIds),
+      sentence: awake("sentence", cs.sentenceIds),
+      particle: awake("particle", cs.particleIds),
       conjugation: verbs.map((v) => v.id),
       adjective: adjs.map((v) => v.id),
-      grammar: cs.grammar.map((g) => g.id),
-      expression: cs.expressionIds,
+      grammar: awake("grammar", cs.grammar.map((g) => g.id)),
+      expression: awake("expression", cs.expressionIds),
     },
     subjects: c.subjects,
     length: c.length,

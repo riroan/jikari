@@ -9,11 +9,13 @@ import { useCardsStore } from "@/lib/cards-store";
 import { masteryLevel } from "@/lib/srs";
 import { INITIAL_RATING, ratingBand } from "@/lib/rating";
 import { weakCardIds } from "@/lib/weak";
-import { forecastDue } from "@/lib/forecast";
+import { forecastDays } from "@/lib/forecast";
+import { ForecastBars } from "@/components/ForecastBars";
 import { subjectMastery, sumMastery } from "@/lib/subject-mastery";
 import { RubyText } from "@/components/Furigana";
 import Link from "next/link";
-import { loadReviewLog, recentStats, weakForms } from "@/lib/review-log";
+import { accuracyTrend, loadReviewLog, recentStats, weakForms } from "@/lib/review-log";
+import { AccuracyTrend } from "@/components/AccuracyTrend";
 import { MixedScript } from "@/components/MixedScript";
 import { FORM_LABELS_KO } from "@/lib/conjugation";
 import { ADJ_FORM_LABELS_KO } from "@/lib/adjective";
@@ -111,9 +113,10 @@ export default function ProgressPage() {
   // doesn't flicker (total → remaining) when the store rehydrates.
   const now = useClientNow();
   const forecast = useMemo(
-    () => forecastDue(now === null ? {} : states, now ?? 0),
+    () => forecastDays(now === null ? {} : states, now ?? 0, 7),
     [now, states],
   );
+  const forecastWeek = forecast.reduce((a, b) => a + b, 0);
 
 
   const subjects = useMemo(() => {
@@ -136,6 +139,8 @@ export default function ProgressPage() {
   // 기기 로컬 답변 기록 — 마운트 뒤에만 읽는다 (서버 렌더와 어긋나지 않게).
   // states가 바뀌면(답한 뒤) 다시 읽는다.
   const recent = useMemo(() => (now !== null && states ? recentStats(loadReviewLog(), now) : null), [now, states]);
+  // 30일 정답률 추이 — 답변 20개 미만이면 섹션째 숨긴다.
+  const trend = useMemo(() => (now !== null && states ? accuracyTrend(loadReviewLog(), now) : null), [now, states]);
   // 자주 틀리는 활용형 — 그 형만 연습하는 칩(?form=)으로 바로 보낸다.
   const formWeak = useMemo(() => {
     if (now === null || !states) return [];
@@ -292,6 +297,18 @@ export default function ProgressPage() {
         </section>
       )}
 
+      {trend && (
+        <section className="mb-8" aria-labelledby="progress-accuracy-heading">
+          <div
+            id="progress-accuracy-heading"
+            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
+          >
+            ACCURACY · 30 DAYS
+          </div>
+          <AccuracyTrend trend={trend} />
+        </section>
+      )}
+
       <section className="mb-8" aria-labelledby="progress-forecast-heading">
         <div
           id="progress-forecast-heading"
@@ -299,24 +316,16 @@ export default function ProgressPage() {
         >
           FORECAST
         </div>
-        <ul role="list">
-          {(
-            [
-              ["오늘", forecast.today],
-              ["내일", forecast.tomorrow],
-              ["7일 내", forecast.week],
-            ] as const
-          ).map(([label, n]) => (
-            <li
-              key={label}
-              className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
-              style={{ minHeight: 44 }}
-            >
-              <span className="text-body text-[color:var(--fg)]">{label}</span>
-              <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{n}장</span>
-            </li>
-          ))}
-        </ul>
+        <div className="pt-3 pb-3 border-t border-[color:var(--line)]">
+          <ForecastBars days={forecast} now={now ?? 0} />
+        </div>
+        <div
+          className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
+          style={{ minHeight: 44 }}
+        >
+          <span className="text-body text-[color:var(--fg)]">7일 내</span>
+          <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{forecastWeek}장</span>
+        </div>
       </section>
 
       {weak.length > 0 && (
@@ -519,7 +528,7 @@ function KanjiGrid({ cards, levelOf }: { cards: readonly KanjiCard[]; levelOf: (
               setFilter(key);
               setLimit(GRID_PAGE);
             }}
-            className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 border rounded-sm text-caption transition-colors ${
+            className={`hit-44 inline-flex items-center gap-1.5 min-h-[36px] px-3 border rounded-sm text-caption transition-colors ${
               filter === key
                 ? "border-[color:var(--fg)] text-[color:var(--fg)]"
                 : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"

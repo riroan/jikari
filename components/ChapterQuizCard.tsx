@@ -254,7 +254,7 @@ function SentenceSlot({
               card.sentence
             )}
           </div>
-          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {card.translation}
           </div>
         </div>
@@ -314,7 +314,7 @@ function GrammarSlot({
           >
             <RubyText text={sentenceSrc} />
           </div>
-          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {quiz.translation}
           </div>
         </div>

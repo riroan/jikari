@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
+import { CardNote } from "@/components/CardNote";
 import { dictationReading } from "@/lib/dictation";
 import { parseMarkup, type Segment } from "@/lib/jp-markup";
 import type { ReadingItem } from "@/lib/reading";
@@ -24,9 +25,12 @@ function flatten(segs: Segment[]): Exclude<Segment, { kind: "highlight" }>[] {
  */
 export function ReadingCard({
   item,
+  memoKey,
   onResolved,
 }: {
   item: ReadingItem;
+  /** 「내 메모」 cardKey (`mode:cardId`) — 정답을 연 뒤에만 보인다. */
+  memoKey?: string;
   /** heard: 음성 인식이 읽기와 똑같이 들었음. */
   onResolved: (ok: boolean, peeked: boolean, heard: boolean) => void;
 }) {
@@ -177,7 +181,7 @@ export function ReadingCard({
       ) : (
         <div className="flex flex-col gap-4">
           <p
-            className="text-body leading-snug text-[color:var(--fg)]"
+            className="text-body leading-snug text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
             style={{ fontFamily: "var(--font-kr-sans)" }}
           >
             {item.ko}
@@ -228,6 +232,7 @@ export function ReadingCard({
               </button>
             </div>
           )}
+          {memoKey && <CardNote cardKey={memoKey} />}
         </div>
       )}
     </div>

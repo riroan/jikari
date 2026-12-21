@@ -113,11 +113,13 @@ export default function BuildPage() {
     if (assisted) setAssists((a) => a + 1);
     // SRS는 안 건드리지만 포인트는 쌓는다 (작문 = 직접 입력, 조립 = 선택형).
     if (!run.retrying) earnPractice(`build:${item.id}`, ok && !assisted, style === "write");
-    run.record(item.id, ok, item.ko, stripMarkup(parseMarkup(item.markup)), stripMarkup(parseMarkup(item.markup)));
+    run.record(item.id, ok, item.ko, stripMarkup(parseMarkup(item.markup)), stripMarkup(parseMarkup(item.markup)), memoKey);
     if (!run.retrying) setIndex((i) => i + 1);
   };
   const key = `${item.id}:${index}:${run.retrying}`;
-  if (style === "write") return shell(<WriteCard key={key} item={item} onResolved={onResolved} />);
+  // 「내 메모」는 출처 카드(문장·표현) 키에 단다 — 조립 결과는 SRS에 안 쌓아도 메모는 같은 카드 것.
+  const memoKey = `${sentenceById.has(item.id) ? "sentence" : "expression"}:${item.id}`;
+  if (style === "write") return shell(<WriteCard key={key} item={item} memoKey={memoKey} onResolved={onResolved} />);
   const tiles = split ? splitItem(item) : item;
   const distractors = [
     ...(split ? pickParticleDistractors(tiles, seed + index) : []),
@@ -129,6 +131,7 @@ export default function BuildPage() {
       item={tiles}
       seed={seed + index}
       distractors={distractors.length ? distractors : undefined}
+      memoKey={memoKey}
       onResolved={onResolved}
     />,
   );

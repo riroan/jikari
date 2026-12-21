@@ -112,7 +112,10 @@ export default function ProfilePage() {
       <section className="mb-10">
         <h2 className={h2}>색 테마</h2>
         <div className={row}>
-          <span className="text-[color:var(--fg-soft)]">기본</span>
+          <span className="flex items-center gap-3 text-[color:var(--fg-soft)]">
+            <span aria-hidden="true" className="inline-block w-6 h-1 rounded-sm bg-[color:var(--pal-default)]" />
+            기본
+          </span>
           {action(p.palette === "", () => shop({ kind: "use", id: "" }))}
         </div>
         {PALETTES.filter((pal) => p.palettes.includes(pal.id)).map((pal) => (

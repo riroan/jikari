@@ -20,7 +20,8 @@ import { generateKanjiChoices, generateKanjiFromPartsChoices, generateKanjiFromR
 import { useCardsStore } from "@/lib/cards-store";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
-import { pickMode } from "@/lib/srs";
+import { pickMode, withoutResting } from "@/lib/srs";
+import { useRestingIds } from "@/lib/use-resting";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
 import { normalizeJapanese } from "@/lib/normalize";
 import { explainKanjiReadingChoice } from "@/components/explain-kanji-reading";
@@ -54,6 +55,7 @@ function KanjiPageInner() {
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const threshold = useStore((s) => s.settings.typingThresholdBox);
   const kanjiIds = useCardsStore((s) => s.kanjiIds);
@@ -67,14 +69,15 @@ function KanjiPageInner() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
   const [weakIds, emptyWeak] = useWeakIds("kanji", kanjiIds);
+  const resting = useRestingIds("kanji", epoch);
   const deck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : mode === "study"
-        ? shuffleIds(kanjiIds, seed + epoch * 7919)
+        ? shuffleIds(withoutResting(kanjiIds, resting), seed + epoch * 7919)
         : weightedShuffleIds(
-            kanjiIds,
+            withoutResting(kanjiIds, resting),
             (id) => getBox("kanji", id),
             seed + epoch * 7919,
             {
@@ -83,7 +86,7 @@ function KanjiPageInner() {
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, ratingTier]
+    [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, ratingTier, resting]
   );
 
   const run = useQuizRun(deck.length);
@@ -174,9 +177,20 @@ function KanjiPageInner() {
               );
               recordQuizResult("kanji", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`);
+            run.record(card.id, wasCorrect, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`, undefined, `kanji:${card.id}`);
             if (!run.retrying) advance();
           }}
+          // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
+          onKnown={
+            run.retrying || getBox("kanji", card.id) > 2
+              ? undefined
+              : () => {
+                  markKnown("kanji", card.id);
+                  recordQuizResult("kanji", true);
+                  run.record(card.id, true, card.kanji, `${card.koreanMeaning} · ${card.onReadings[0] ?? card.kunReadings[0] ?? ""}`, undefined, `kanji:${card.id}`);
+                  advance();
+                }
+          }
         />
       )}
     </Shell>
@@ -206,6 +220,7 @@ function KanjiQuiz({
   answerMode,
   expected,
   onResolved,
+  onKnown,
 }: {
   card: KanjiCard;
   seed: number;
@@ -213,6 +228,8 @@ function KanjiQuiz({
   /** 이 카드를 맞힐 기대 확률 — 선지의 닮은 정도를 조절한다. */
   expected: number;
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
+  /** 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 (QuizCard onKnown) */
+  onKnown?: () => void;
 }) {
   const missExample = useKanjiMissExample(card);
   const allKanji = useCardsStore((st) => st.kanji);
@@ -388,6 +405,13 @@ function KanjiQuiz({
         settleConfusion(`kanji:${card.id}`, correct, wrongPick);
         onResolved(correct, answerMode);
       }}
+      onKnown={
+        onKnown &&
+        (() => {
+          settleConfusion(`kanji:${card.id}`, true);
+          onKnown();
+        })
+      }
       minQuestionHeight={320}
     />
   );
@@ -456,7 +480,7 @@ function ReadingChips({
                   speak(r);
                 }}
                 aria-label={`${r} 발음 듣기`}
-                className="min-h-[32px] underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
+                className="hit-44 min-h-[32px] underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
               >
                 {stem}
                 {okuri && <span className="text-[color:var(--fg-faint)]">{okuri}</span>}

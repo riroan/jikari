@@ -5,6 +5,8 @@ import { AnswerFeedback } from "./AnswerFeedback";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
 import { TypingInput } from "./TypingInput";
+import { UndoMisTap } from "./UndoMisTap";
+import { CardNote } from "./CardNote";
 import { checkDictation, type DictationResult } from "@/lib/dictation";
 
 /** 받아쓰기 한 문제: 들은 말을 입력(가나·한자 모두 인정) → 맞춤/틀린 글자 → 후리가나 + 뜻. */
@@ -12,12 +14,15 @@ export function DictationCard({
   item,
   reading,
   prompt,
+  memoKey,
   onResolved,
 }: {
   /** 후리가나 마크업과 한국어 뜻 (표현·문장·단어 공용). */
   item: { markup: string; ko: string };
   reading: string;
   prompt: React.ReactNode;
+  /** 「내 메모」 cardKey (`mode:cardId`) — 정답을 연 뒤에만 보인다. */
+  memoKey?: string;
   onResolved: (ok: boolean) => void;
 }) {
   const [answer, setAnswer] = useState<{ input: string; res: DictationResult } | null>(null);
@@ -84,7 +89,7 @@ export function DictationCard({
             >
               <RubyText text={item.markup} />
             </div>
-            <div className="text-body text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-kr-sans)" }}>
+            <div className="text-body text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]" style={{ fontFamily: "var(--font-kr-sans)" }}>
               {item.ko}
             </div>
           </div>
@@ -101,6 +106,10 @@ export function DictationCard({
               다음 →
             </button>
           </div>
+          {/* 틀린 받아쓰기 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다. hinted는 유지.
+              버튼 줄 아래에 둔다 (한 줄에 넣으면 좁은 화면·큰 글자에서 「다음 →」이 접힌다). */}
+          {!res.correct && <UndoMisTap onUndo={() => setAnswer(null)} className="-mt-2 self-start" />}
+          {memoKey && <CardNote cardKey={memoKey} />}
         </div>
       )}
     </div>

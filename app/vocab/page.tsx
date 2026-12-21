@@ -45,7 +45,8 @@ import { ConfusableNote } from "@/components/ConfusableNote";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
-import { pickMode } from "@/lib/srs";
+import { pickMode, withoutResting } from "@/lib/srs";
+import { useRestingIds } from "@/lib/use-resting";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
 import type { VocabCard } from "@/lib/types";
 
@@ -69,6 +70,7 @@ function VocabPageInner() {
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const threshold = useStore((s) => s.settings.typingThresholdBox);
   const allVocabIds = useCardsStore((s) => s.vocabIds);
@@ -94,6 +96,7 @@ function VocabPageInner() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
   const [weakIds, emptyWeak] = useWeakIds("vocab", vocabIds);
+  const resting = useRestingIds("vocab", epoch);
   const deck = useMemo(
     () =>
       weakIds
@@ -101,7 +104,7 @@ function VocabPageInner() {
         : mode === "study"
         ? // 처음 보는 사람이 さっぱり·懇親会부터 만나지 않게: 쉬운 레벨(N5)부터, 같은 레벨 안에서만 섞는다.
           // 같은 레벨 안에서는 이미 아는 한자로 된 단어가 먼저.
-          shuffleIds(vocabIds, seed + epoch * 7919).sort((a, b) => {
+          shuffleIds(withoutResting(vocabIds, resting), seed + epoch * 7919).sort((a, b) => {
             const d = (id: string) => {
               const c = vocabById.get(id);
               return knownKanjiDifficulty(jlptDifficulty(c), c?.word ?? "", known);
@@ -109,7 +112,7 @@ function VocabPageInner() {
             return d(a) - d(b);
           })
         : weightedShuffleIds(
-            vocabIds,
+            withoutResting(vocabIds, resting),
             (id) => getBox("vocab", id),
             seed + epoch * 7919,
             {
@@ -121,7 +124,7 @@ function VocabPageInner() {
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known]
+    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known, resting]
   );
 
   const run = useQuizRun(deck.length);
@@ -214,9 +217,20 @@ function VocabPageInner() {
               );
               recordQuizResult("vocab", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.word, card.koreanMeanings[0] ?? "", card.reading);
+            run.record(card.id, wasCorrect, card.word, card.koreanMeanings[0] ?? "", card.reading, `vocab:${card.id}`);
             if (!run.retrying) advance();
           }}
+          // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
+          onKnown={
+            run.retrying || getBox("vocab", card.id) > 2
+              ? undefined
+              : () => {
+                  markKnown("vocab", card.id);
+                  recordQuizResult("vocab", true);
+                  run.record(card.id, true, card.word, card.koreanMeanings[0] ?? "", card.reading, `vocab:${card.id}`);
+                  advance();
+                }
+          }
         />
       )}
     </Shell>
@@ -257,7 +271,7 @@ function PosChips() {
           href={hrefFor(p)}
           replace
           aria-current={active === p ? "true" : undefined}
-          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+          className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
             active === p
               ? "border-[color:var(--fg)] text-[color:var(--fg)]"
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
@@ -274,7 +288,7 @@ function PosChips() {
           ) : (
             VOCAB_POS_LABEL[p]
           )}
-          <span className="tabular-nums text-tiny opacity-70">{counts[p]}</span>
+          <span className="tabular-nums text-tiny">{counts[p]}</span>
         </Link>
       ))}
     </nav>
@@ -314,14 +328,14 @@ function LevelChips() {
           href={hrefFor(lv)}
           replace
           aria-current={active === lv ? "true" : undefined}
-          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+          className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
             active === lv
               ? "border-[color:var(--fg)] text-[color:var(--fg)]"
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
           }`}
         >
           {lv ? `N${lv}` : "모든 레벨"}
-          {lv && <span className="tabular-nums text-tiny opacity-70">{counts.get(lv) ?? 0}</span>}
+          {lv && <span className="tabular-nums text-tiny">{counts.get(lv) ?? 0}</span>}
         </Link>
       ))}
     </nav>
@@ -345,6 +359,7 @@ function VocabQuiz({
   expected,
   box = 1,
   onResolved,
+  onKnown,
 }: {
   card: VocabCard;
   seed: number;
@@ -355,6 +370,8 @@ function VocabQuiz({
   /** 지금 상자 — 익숙한 동사(3+)에만 활용형 → 원형 문제를 섞는다. */
   box?: number;
   onResolved: (correct: boolean, mode: "choice" | "typed") => void;
+  /** 맞힌 뒤 「이미 잘 알아요 · 다시 안 보기」 (QuizCard onKnown) */
+  onKnown?: () => void;
 }) {
   const missExample = useVocabMissExample(card);
   const allVocab = useCardsStore((s) => s.vocab);
@@ -463,6 +480,13 @@ function VocabQuiz({
         settleConfusion(`vocab:${card.id}`, correct, wrongPick);
         onResolved(correct, answerMode);
       }}
+      onKnown={
+        onKnown &&
+        (() => {
+          settleConfusion(`vocab:${card.id}`, true);
+          onKnown();
+        })
+      }
       minQuestionHeight={0}
     />
   );
@@ -519,7 +543,7 @@ function VocabRecognitionQuestion({ card }: { card: VocabCard }) {
 function VocabRecallQuestion({ card }: { card: VocabCard }) {
   return (
     <div
-      className="text-[32px] leading-snug font-medium text-[color:var(--fg)]"
+      className="text-[32px] leading-snug font-medium text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
       style={{ letterSpacing: "-0.01em" }}
     >
       {card.koreanMeanings.join(", ")}
@@ -720,7 +744,7 @@ function VocabStudyBody({ card }: { card: VocabCard }) {
                 >
                   <RubyText text={ex.ruby} />
                 </span>
-                <span data-answer className="text-small text-[color:var(--fg-soft)]">{ex.ko}</span>
+                <span data-answer className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
               </div>
               <SpeakButton text={ex.plain} />
             </li>
@@ -756,7 +780,7 @@ function VocabBack({ card }: { card: VocabCard }) {
           {card.reading}
         </div>
       )}
-      <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1">
+      <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1 break-keep [overflow-wrap:anywhere]">
         {card.koreanMeanings.join(", ")}
       </div>
       <CompoundLine card={card} />

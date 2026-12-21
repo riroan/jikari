@@ -14,6 +14,8 @@ import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { withoutResting } from "@/lib/srs";
 import {
   chooseDirection,
   getExpression,
@@ -43,6 +45,7 @@ function ExpressionsPageInner() {
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
+  const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const allExpressionIds = useCardsStore((s) => s.expressionIds);
   const expressionById = useCardsStore((s) => s.expressionById);
@@ -61,14 +64,15 @@ function ExpressionsPageInner() {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
   const [weakIds, emptyWeak] = useWeakIds("expression", expressionIds);
+  const resting = useRestingIds("expression", epoch);
   const deck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : mode === "study"
-        ? shuffleIds(expressionIds, seed + epoch * 7919)
+        ? shuffleIds(withoutResting(expressionIds, resting), seed + epoch * 7919)
         : weightedShuffleIds(
-            expressionIds,
+            withoutResting(expressionIds, resting),
             (id) => getBox("expression", id),
             seed + epoch * 7919,
             {
@@ -77,7 +81,7 @@ function ExpressionsPageInner() {
             },
           ),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, expressionIds, getBox, expressionById, ratingTier],
+    [weakIds, mode, seed, epoch, expressionIds, getBox, expressionById, ratingTier, resting],
   );
 
   const run = useQuizRun(deck.length);
@@ -174,9 +178,20 @@ function ExpressionsPageInner() {
             );
             recordQuizResult("expression", wasCorrect);
           }
-          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko, card.expression_jp);
+          run.record(card.id, wasCorrect, card.expression_jp, card.translation_ko, card.expression_jp, `expression:${card.id}`);
           if (!run.retrying) advance();
         }}
+        // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
+        onKnown={
+          run.retrying || box > 2
+            ? undefined
+            : () => {
+                markKnown("expression", card.id);
+                recordQuizResult("expression", true);
+                run.record(card.id, true, card.expression_jp, card.translation_ko, card.expression_jp, `expression:${card.id}`);
+                advance();
+              }
+        }
       />
     </Shell>
   );
@@ -222,14 +237,14 @@ function RegisterChips() {
           href={hrefFor(r)}
           replace
           aria-current={active === r ? "true" : undefined}
-          className={`inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+          className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
             active === r
               ? "border-[color:var(--fg)] text-[color:var(--fg)]"
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
           }`}
         >
           {REGISTER_FILTER_LABEL[r]}
-          <span className="tabular-nums text-tiny opacity-70">{counts[r]}</span>
+          <span className="tabular-nums text-tiny">{counts[r]}</span>
         </Link>
       ))}
     </nav>

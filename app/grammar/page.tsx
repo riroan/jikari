@@ -187,7 +187,7 @@ function GrammarPageInner() {
               );
               recordQuizResult("grammar", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.type === "pattern" ? card.pattern : card.particles.join("・"), card.type === "pattern" ? card.meaningKo : card.rule);
+            run.record(card.id, wasCorrect, card.type === "pattern" ? card.pattern : card.particles.join("・"), card.type === "pattern" ? card.meaningKo : card.rule, undefined, `grammar:${card.type === "pattern" ? "pattern" : "particle"}:${card.id}`);
             if (!run.retrying) advance();
           }}
         />
@@ -321,7 +321,7 @@ function PatternStudyBody({
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
           韓
         </div>
-        <div data-answer className="text-body text-[color:var(--accent-korean)] font-medium">
+        <div data-answer className="text-body text-[color:var(--accent-korean)] font-medium break-keep [overflow-wrap:anywhere]">
           {card.koreanStructure}
         </div>
       </div>
@@ -332,7 +332,7 @@ function PatternStudyBody({
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
           意味
         </div>
-        <div data-answer className="text-meta text-[color:var(--fg-soft)]">
+        <div data-answer className="text-meta text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">
           <JpNote text={meaningWithoutFormula(card.id, card.meaningKo)} />
         </div>
       </div>
@@ -350,7 +350,7 @@ function PatternStudyBody({
               >
                 <RubyText text={ex.jp} />
               </div>
-              <div data-answer className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+              <div data-answer className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
                 {ex.ko}
               </div>
             </div>
@@ -403,7 +403,7 @@ function CompoundWords({ card }: { card: GrammarPatternCard }) {
           <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {w.word}
           </span>
-          <span className="min-w-0 text-caption text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
+          <span className="min-w-0 text-caption text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{w.koreanMeanings[0]}</span>
         </div>
       ))}
     </div>
@@ -430,7 +430,7 @@ function RelatedPatterns({ card, onJump }: { card: GrammarPatternCard; onJump?: 
           <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {p.pattern}
           </span>
-          <span className="min-w-0 text-caption text-[color:var(--fg-soft)]">{p.koreanStructure}</span>
+          <span className="min-w-0 text-caption text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{p.koreanStructure}</span>
         </button>
       ))}
     </div>
@@ -455,7 +455,7 @@ function ParticleStudyBody({ card }: { card: ParticleContrastCard }) {
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
           規則
         </div>
-        <div className="text-meta text-[color:var(--accent-korean)] leading-relaxed">
+        <div className="text-meta text-[color:var(--accent-korean)] leading-relaxed break-keep [overflow-wrap:anywhere]">
           <JpNote text={card.rule} />
         </div>
       </div>
@@ -490,7 +490,7 @@ function ParticleGroup({
             >
               <RubyText text={ex.jp} />
             </div>
-            <div data-answer className="text-label text-[color:var(--fg-faint)]">{ex.ko}</div>
+            <div data-answer className="text-label text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]">{ex.ko}</div>
           </div>
           <SpeakButton text={stripRuby(ex.jp)} />
         </div>
@@ -534,7 +534,7 @@ function GrammarQuiz({
           >
             <RubyText text={sentenceSrc} />
           </div>
-          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
+          <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {quiz.translation}
           </div>
         </div>

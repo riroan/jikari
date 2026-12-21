@@ -146,7 +146,7 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   const [draft, setDraft] = useState<string | null>(null);
-  const input = useRef<HTMLInputElement>(null);
+  const input = useRef<HTMLTextAreaElement>(null);
   const { front, back, serif } = faceBack(r.card);
   const speech = speakOf(r.card);
   // 펼쳤을 때만 읽는다 (localStorage) — 목록 렌더마다 읽지 않게.
@@ -182,7 +182,7 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
         </button>
       </div>
       {memo && !open && (
-        <p lang="ko" className="pb-2 text-tiny leading-relaxed text-[color:var(--fg-faint)] break-words">
+        <p lang="ko" className="mb-2 text-caption leading-relaxed whitespace-pre-line break-keep [overflow-wrap:anywhere] line-clamp-3 text-[color:var(--fg-soft)]">
           {memo}
         </p>
       )}
@@ -210,10 +210,11 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
               })}
             </p>
           )}
-          <input
+          {/* 퀴즈·공부 카드의 「내 메모」와 같은 메모 — 여러 줄로 쓴 메모도 줄바꿈이 남게 textarea */}
+          <textarea
             ref={input}
             lang="ko"
-            type="text"
+            rows={2}
             maxLength={MEMO_MAX}
             enterKeyHint="done"
             aria-label="내 메모 (연상)"
@@ -225,9 +226,9 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
               if (draft !== null) setMemo(r.miss.key, draft);
               setDraft(null);
             }}
-            onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+            onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing && e.currentTarget.blur()}
             style={{ minHeight: 44, fontSize: 16 }}
-            className="w-full bg-transparent border-b border-[color:var(--line)] focus:border-[color:var(--fg)] outline-none text-[color:var(--fg)] placeholder:text-[color:var(--fg-faint)]"
+            className="w-full resize-none [field-sizing:content] max-h-[40svh] leading-relaxed py-2 bg-transparent border-b border-[color:var(--line)] focus:border-[color:var(--fg)] outline-none text-[color:var(--fg)] placeholder:text-[color:var(--fg-faint)]"
           />
         </div>
       )}

@@ -17,6 +17,8 @@ export interface RunAnswer {
   back: string;
   /** 요약에서 들려줄 일본어 (없으면 발음 버튼 없음). */
   speak?: string;
+  /** 이 카드의 `mode:cardId` (lib/memos 키, QuizCard의 memoKey와 같다) — 있으면 요약에서 메모를 쓸 수 있다. */
+  cardKey?: string;
 }
 
 export interface RunState {

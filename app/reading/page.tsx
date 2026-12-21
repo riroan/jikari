@@ -22,6 +22,7 @@ export default function ReadingPage() {
   const sentences = useCardsStore((s) => s.sentences);
   const earnPractice = useStore((s) => s.earnPractice);
   const expressions = useCardsStore((s) => s.expressions);
+  const sentenceById = useCardsStore((s) => s.sentenceById);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
   const [index, setIndex] = useState(0);
   const [weak, setWeak] = useState<ReadonlySet<string>>(() =>
@@ -50,6 +51,8 @@ export default function ReadingPage() {
     <ReadingCard
       key={`${item.id}:${index}:${run.retrying}`}
       item={item}
+      // 「내 메모」는 출처 카드(문장·표현) 키에 — 음독 결과는 SRS에 안 쌓아도 메모는 같은 카드 것.
+      memoKey={`${sentenceById.has(item.id) ? "sentence" : "expression"}:${item.id}`}
       onResolved={(ok, peeked, heard) => {
         if (!run.retrying) {
           earnPractice(`reading:${item.id}`, ok && !peeked, false, heard && ok && !peeked);
@@ -57,7 +60,7 @@ export default function ReadingPage() {
           setWeak(next);
           saveWeak(next);
         }
-        run.record(item.id, ok && !peeked, stripMarkup(parseMarkup(item.markup)), item.ko, stripMarkup(parseMarkup(item.markup)));
+        run.record(item.id, ok && !peeked, stripMarkup(parseMarkup(item.markup)), item.ko, stripMarkup(parseMarkup(item.markup)), `${sentenceById.has(item.id) ? "sentence" : "expression"}:${item.id}`);
         if (!run.retrying) setIndex((i) => i + 1);
       }}
     />,

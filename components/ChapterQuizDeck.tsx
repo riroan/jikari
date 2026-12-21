@@ -8,6 +8,7 @@ import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
 import { weightedShuffleIds } from "@/lib/deck";
+import { withoutRestingBy } from "@/lib/srs";
 import { registerDifficulty } from "@/lib/rating";
 import type {
   ChapterMember,
@@ -57,31 +58,28 @@ export function ChapterQuizDeck({
     [members],
   );
 
-  const deck = useMemo(
-    () =>
-      fixedOrder
-        ? ids
-        : weightedShuffleIds(
-        ids,
-        (id) => {
-          // Map "{mode}:{cardId}" back to the SRS state key (grammar uses
-          // the pattern:/particle: subtype prefix).
-          const colonIdx = id.indexOf(":");
-          const mode = id.slice(0, colonIdx);
-          const cardId = id.slice(colonIdx + 1);
-          const states = useStore.getState().learningStates;
-          if (mode === "grammar") {
-            const card = grammarById.get(cardId);
-            const sub = card?.type === "pattern" ? "pattern" : "particle";
-            return (states[`grammar:${sub}:${cardId}`]?.box ?? 1) as
-              | 1 | 2 | 3 | 4 | 5;
-          }
-          return (states[`${mode}:${cardId}`]?.box ?? 1) as 1 | 2 | 3 | 4 | 5;
-        },
-        seed + epoch * 7919,
-      ),
-    [ids, seed, epoch, grammarById, fixedOrder],
-  );
+  const deck = useMemo(() => {
+    if (fixedOrder) return ids;
+    // Map "{mode}:{cardId}" back to the SRS state key (grammar uses
+    // the pattern:/particle: subtype prefix).
+    const states = useStore.getState().learningStates;
+    const stateOf = (id: string) => {
+      const colonIdx = id.indexOf(":");
+      const mode = id.slice(0, colonIdx);
+      const cardId = id.slice(colonIdx + 1);
+      if (mode === "grammar") {
+        const sub = grammarById.get(cardId)?.type === "pattern" ? "pattern" : "particle";
+        return states[`grammar:${sub}:${cardId}`];
+      }
+      return states[`${mode}:${cardId}`];
+    };
+    // 쉬는 익힌 카드(「다시 안 보기」 포함)는 판마다 한 번 읽어 뺀다 — 전부 쉬면 그대로.
+    return weightedShuffleIds(
+      withoutRestingBy(ids, stateOf),
+      (id) => stateOf(id)?.box ?? 1,
+      seed + epoch * 7919,
+    );
+  }, [ids, seed, epoch, grammarById, fixedOrder]);
 
   const run = useQuizRun(deck.length, undefined, undefined, false);
 
@@ -197,7 +195,7 @@ export function ChapterQuizDeck({
           // 요약에서 들려줄 일본어: 단어는 읽기, 문장은 채운 문장, 표현은 그대로 (한자 한 글자·문형은 없음)
           const speakText =
             "expression_jp" in c ? c.expression_jp : "word" in c ? c.reading : "blank" in c ? c.sentence.replace("＿＿＿", c.blank) : undefined;
-          run.record(currentKey, wasCorrect, front, back, speakText);
+          run.record(currentKey, wasCorrect, front, back, speakText, `${srsMode}:${srsCardId}`);
           if (!run.retrying) advance();
         }}
       />
