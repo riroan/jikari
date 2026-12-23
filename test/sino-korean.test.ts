@@ -49,3 +49,20 @@ describe("koreanReadingOfWord", () => {
     expect(koreanReadingOfWord("学", m)).toBeNull(); // 한 글자는 한자 카드가 이미 보여 줌
   });
 });
+
+describe("applyDueum", () => {
+  test.each([
+    [["리", "용"], "이용"], // 利用
+    [["련", "습"], "연습"], // 練習
+    [["녀", "성"], "여성"], // 女性
+    [["로", "인"], "노인"], // 老人
+    [["래", "월"], "내월"], // 来月
+    [["미", "래"], "미래"], // 未来 — 첫 글자만
+    [["비", "률"], "비율"], // 比率
+    [["확", "률"], "확률"], // 確率
+    [["내", "용"], "내용"], // ㄴ은 ㅣ·이중모음 앞에서만
+  ] as const)("%j → %s", async (sounds, out) => {
+    const { applyDueum } = await import("@/lib/sino-korean");
+    expect(applyDueum(sounds)).toBe(out);
+  });
+});

@@ -97,9 +97,9 @@ test("settings has 하루 목표 select", async ({ page }) => {
   await expect(page.getByRole("combobox", { name: "하루 목표" })).toBeVisible();
 });
 
-test("home has 오늘의 복습 CTA and a top-left menu", async ({ page }) => {
+test("home has 오늘의 한 판 CTA and a top-left menu", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByText("오늘의 복습")).toBeVisible();
+  await expect(page.getByText("오늘의 한 판")).toBeVisible();
   await page.getByRole("button", { name: "메뉴" }).click();
   await expect(page.locator("#home-menu").getByRole("link")).toHaveCount(6); // 프로필·상점·급단·진도·검색·설정
   expect(await noOverflow(page)).toBe(true);

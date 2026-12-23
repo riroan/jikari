@@ -61,6 +61,7 @@ export function SessionSummary({
   onNext,
   breakdown,
   endlessAvailable = true,
+  nextLabel,
 }: {
   summary: RunSummary;
   onRetry: () => void;
@@ -69,6 +70,8 @@ export function SessionSummary({
   breakdown?: string;
   /** false면 "끝없이 풀기"를 숨긴다 (무한 설정을 따르지 않는 판). */
   endlessAvailable?: boolean;
+  /** 이어지는 단계가 있는 판(오늘의 한 판): onNext를 이 이름의 주 버튼으로 두고 다른 갈 곳은 감춘다. */
+  nextLabel?: string;
 }) {
   const { total, correct, accuracy, bestStreak, missed } = summary;
   const [runPrefRaw, setRunPref] = useLocalPref(RUN_LENGTH_KEY, "10", isRunLengthPref);
@@ -189,7 +192,17 @@ export function SessionSummary({
       )}
 
       <div className="flex flex-col gap-2 pb-[max(0rem,var(--safe-bottom))]">
-        {reached && (
+        {nextLabel && (
+          <button
+            type="button"
+            onClick={onNext}
+            style={{ minHeight: 44 }}
+            className={`${btn} border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
+          >
+            {nextLabel}
+          </button>
+        )}
+        {!nextLabel && reached && (
           <Link
             href="/"
             style={{ minHeight: 44 }}
@@ -198,7 +211,7 @@ export function SessionSummary({
             홈으로
           </Link>
         )}
-        {nextSubject && top && (
+        {!nextLabel && nextSubject && top && (
           <Link
             href={nextSubject.base}
             style={{ minHeight: 44 }}
@@ -217,7 +230,7 @@ export function SessionSummary({
             onClick={onRetry}
             style={{ minHeight: 44 }}
             className={`${btn} ${
-              nextSubject || reached
+              nextLabel || nextSubject || reached
                 ? "border-[color:var(--line)] text-[color:var(--fg-soft)]"
                 : "border-[color:var(--fg)] text-[color:var(--fg)]"
             } hover:bg-[color:var(--bg-deep)]`}
@@ -225,19 +238,21 @@ export function SessionSummary({
             틀린 것만 다시
           </button>
         )}
-        <button
-          type="button"
-          onClick={onNext}
-          style={{ minHeight: 44 }}
-          className={`${btn} ${
-            reached
-              ? "border-transparent text-[color:var(--fg-faint)] hover:text-[color:var(--fg)]"
-              : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"
-          }`}
-        >
-          {reached ? "더 풀기" : "계속하기"}
-        </button>
-        {runPref === "10" && (
+        {!nextLabel && (
+          <button
+            type="button"
+            onClick={onNext}
+            style={{ minHeight: 44 }}
+            className={`${btn} ${
+              reached
+                ? "border-transparent text-[color:var(--fg-faint)] hover:text-[color:var(--fg)]"
+                : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"
+            }`}
+          >
+            {reached ? "더 풀기" : "계속하기"}
+          </button>
+        )}
+        {!nextLabel && runPref === "10" && (
           // 10문제로 끝나는 게 아쉬우면 여기서 바로 무한으로 (설정 › 한 판 문제 수와 같은 값).
           <button
             type="button"
@@ -251,7 +266,7 @@ export function SessionSummary({
             끝없이 풀기
           </button>
         )}
-        {!reached && (
+        {!nextLabel && !reached && (
           <Link
             href="/"
             style={{ minHeight: 44 }}

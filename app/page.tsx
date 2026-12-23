@@ -17,6 +17,7 @@ import { describeVisit, isLastVisit, LAST_VISIT_KEY } from "@/lib/last-visit";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { forecastDue } from "@/lib/forecast";
 import { DailyPhrase } from "@/components/DailyPhrase";
+import { useTodayGlance } from "@/lib/today-build";
 import { useLiveMisses } from "@/lib/use-misses";
 import { DEFAULT_PROGRESSION, pointsOf, rankOf } from "@/lib/progression";
 
@@ -84,7 +85,9 @@ export default function Home() {
     gap !== null && gap >= 3 && Object.keys(learningStates).length > 0
       ? Math.min(10, dueCount)
       : 0;
-  // 한 번에 시작할 곳 — 복습이 제일 많이 쌓인 과목. 모드 8개를 하나씩 열어
+  const glance = useTodayGlance(now);
+  const todayDone = !!glance && glance.left.review + glance.left.fresh + glance.left.read === 0;
+  // 복습만 하고 싶을 때 갈 곳 — 복습이 제일 많이 쌓인 과목. 모드 8개를 하나씩 열어
   // 보지 않아도 오늘 할 일이 바로 시작된다.
   const nextReview = useMemo(() => {
     const top = topDueKey(
@@ -161,48 +164,55 @@ export default function Home() {
 
         {hydrated && <RankLine />}
 
-        {nextReview && (
+        {glance && !todayDone && (
+          // 복습 → 새 카드 → 짧은 글을 버튼 하나로. 새 카드 수는 복습량을 보고 앱이 정한다 (lib/today).
           <Link
-            href={nextReview.mixed ? "/review" : nextReview.subject.base}
-            className="flex items-center justify-between gap-3 bg-[color:var(--accent-progress)] text-[color:var(--on-progress)] rounded-sm px-4 py-4 mb-3 min-h-[56px] active:opacity-80 transition-opacity"
+            href="/today"
+            className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 bg-[color:var(--accent-progress)] text-[color:var(--on-progress)] rounded-sm px-4 py-4 mb-3 min-h-[56px] active:opacity-80 transition-opacity"
           >
-            <span className="flex items-baseline gap-3">
-              <span className="text-body font-semibold">
-                오늘의 복습
-              </span>
-              <span className="text-caption tracking-tab tabular-nums">
-                {dueToday}장
-              </span>
+            <span className="text-body font-semibold whitespace-nowrap">
+              오늘의 한 판{glance.started && " 이어서"}
             </span>
-            <span className="text-caption tracking-wide whitespace-nowrap">
-              {nextReview.mixed ? "섞어서 →" : `${nextReview.subject.ko}부터 →`}
+            <span className="ml-auto text-caption tabular-nums whitespace-nowrap">
+              {[
+                glance.left.review > 0 && `복습 ${glance.left.review}`,
+                glance.left.fresh > 0 && `새 카드 ${glance.left.fresh}`,
+                glance.left.read > 0 && "글 1",
+              ]
+                .filter(Boolean)
+                .join(" · ")}{" "}
+              →
             </span>
           </Link>
         )}
-        {nextReview && backlog > 0 && (
-          <p className="-mt-1 mb-3 text-tiny tabular-nums tracking-wide text-[color:var(--fg-faint)]">
-            밀린 복습 {backlog}장
+        {glance && !todayDone && (
+          <p className="-mt-1 mb-3 text-tiny tabular-nums tracking-wide text-[color:var(--fg-faint)] break-keep">
+            {glance.note}
+          </p>
+        )}
+        {todayDone && (
+          <p className="mb-3 text-small text-[color:var(--fg-soft)]">오늘의 한 판을 마쳤어요.</p>
+        )}
+
+        {nextReview && (
+          <p className="-mt-1 mb-3 flex flex-wrap items-center gap-x-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
+            <Link
+              href={nextReview.mixed ? "/review" : nextReview.subject.base}
+              className="inline-flex items-center min-h-11 underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+            >
+              복습만 {dueToday}장 →
+            </Link>
+            {backlog > 0 && <span>밀린 복습 {backlog}장</span>}
             {dueCount > DAILY_GOAL * 8 && (
-              <Link href="/settings#backlog" className="inline-flex items-center min-h-11 px-2 underline underline-offset-2">
+              <Link href="/settings#backlog" className="inline-flex items-center min-h-11 underline decoration-[color:var(--line)] underline-offset-4">
                 정리하기 →
               </Link>
             )}
           </p>
         )}
 
-        {hydrated && !nextReview && todayCount === 0 &&
-          Object.keys(learningStates).length === 0 && (
-          <Link
-            href="/vocab?mode=study"
-            className="flex items-center justify-between gap-3 bg-[color:var(--accent-progress)] text-[color:var(--on-progress)] rounded-sm px-4 py-4 mb-3 min-h-[56px] active:opacity-80 transition-opacity"
-          >
-            <span className="text-body font-semibold">처음이라면 단어 공부부터</span>
-            <span className="text-caption tracking-wide">→</span>
-          </Link>
-        )}
-
-        {hydrated && !nextReview && nextNew && (
-          // 복습이 없을 때: 아직 안 본 카드가 가장 많은 과목의 새 카드 덱으로 (?new=1)
+        {todayDone && !nextReview && nextNew && (
+          // 한 판도 복습도 끝났는데 더 하고 싶을 때: 안 본 카드가 가장 많은 과목의 새 카드 덱 (?new=1)
           <Link
             href={nextNew.href}
             className="flex items-center justify-between gap-3 border border-[color:var(--accent-progress)] text-[color:var(--accent-progress-text)] rounded-sm px-4 py-4 mb-3 min-h-[56px] active:opacity-80 transition-opacity"
