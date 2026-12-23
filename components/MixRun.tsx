@@ -37,7 +37,12 @@ const frontBack = (c: Plain): [string, string] =>
 const ko = (s: MixSubject) => MIX_SUBJECTS.find((m) => m.id === s)!.ko;
 
 /** 종합 퀴즈 한 판. 덱(entries)은 만들어 받고, 여기서는 섞지 않는다. */
-export function MixRun({ entries, onExit }: { entries: MixEntry[]; onExit: () => void }) {
+export function MixRun({ entries, onExit, nextLabel }: {
+  entries: MixEntry[];
+  onExit: () => void;
+  /** 요약의 주 버튼 이름 — 뒤에 이어지는 단계가 있을 때 (오늘의 한 판). */
+  nextLabel?: string;
+}) {
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const typingThreshold = useStore((s) => s.settings.typingThresholdBox);
@@ -64,6 +69,7 @@ export function MixRun({ entries, onExit }: { entries: MixEntry[]; onExit: () =>
         breakdown={retried ? undefined : breakdown}
         onRetry={() => { setRetried(true); run.retryMissed(); }}
         onNext={onExit}
+        nextLabel={nextLabel}
       />
     );
 
