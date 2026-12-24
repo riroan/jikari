@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { NextButton } from "@/components/NextButton";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
 import { UndoMisTap } from "./UndoMisTap";
@@ -161,7 +162,8 @@ export function TypedChallengeCard({
     ));
   // Kana form first: one definite reading for TTS (never rendered before answering).
   const speakText = kanaAnswers[0] ?? primaryAnswer;
-  const otherAnswers = acceptableAnswers.filter((x) => x !== primaryAnswer);
+  // 내 답과 가장 가까운 것을 앞에
+  const otherAnswers = [...new Set([...(diffTarget ? [diffTarget] : []), ...acceptableAnswers])].filter((x) => x !== primaryAnswer);
 
   return (
     <div className="flex flex-col gap-8">
@@ -172,7 +174,7 @@ export function TypedChallengeCard({
         {categoryLabel} · <MixedScript text={formLabelKo} />으로
       </div>
 
-      <div className="text-center" style={{ containerType: "inline-size" }}>
+      <div style={{ containerType: "inline-size" }}>
         <div
           className="leading-none font-semibold"
           style={{
@@ -196,15 +198,18 @@ export function TypedChallengeCard({
         </div>
       </div>
 
-      <TypingInput
-        ariaLabel="活用形 입력"
-        lang="ja"
-        disabled={disabled}
-        onSubmit={handleSubmit}
-        hintAnswer={kanaAnswers[0] ?? primaryAnswer}
-        onHintUsed={() => setHinted(true)}
-        ruleHint={rule}
-      />
+      {/* 틀리면 아래에 「입력: …」이 나오므로 칸은 숨긴다. 떼지 않아야 되돌렸을 때 본 힌트가 그대로다. */}
+      <div hidden={result === "wrong"}>
+        <TypingInput
+          ariaLabel="活用形 입력"
+          lang="ja"
+          disabled={disabled}
+          onSubmit={handleSubmit}
+          hintAnswer={kanaAnswers[0] ?? primaryAnswer}
+          onHintUsed={() => setHinted(true)}
+          ruleHint={rule}
+        />
+      </div>
 
         {result === "wrong" && (
           <div
@@ -241,27 +246,27 @@ export function TypedChallengeCard({
               {diffTarget === primaryAnswer ? renderDiff(primaryAnswer) : primaryAnswer}
             </div>
             {meaningKo && <div className="text-small text-[color:var(--fg-soft)]">{meaningKo}</div>}
-            {(otherAnswers.length > 0 || diffTarget) && (
+            {otherAnswers.length > 0 && (
               <div
                 className="text-caption text-[color:var(--fg-faint)]"
                 style={{ fontFamily: "var(--font-jp-sans)" }}
               >
-                {diffTarget && diffTarget !== primaryAnswer
-                  ? renderDiff(diffTarget)
-                  : otherAnswers.join(" · ")}
-                {diffTarget && diffTarget !== primaryAnswer && otherAnswers.length > 1
-                  ? " · " + otherAnswers.filter((x) => x !== diffTarget).join(" · ")
-                  : ""}
+                {/* 답 하나가 줄 끝에서 갈라지지 않게 통째로 다음 줄로 */}
+                {otherAnswers.map((x, i) => (
+                  <Fragment key={x}>
+                    {i > 0 && " · "}
+                    <span className="inline-block max-w-full">{x === diffTarget ? renderDiff(x) : x}</span>
+                  </Fragment>
+                ))}
               </div>
             )}
             <div className="text-caption text-[color:var(--fg-soft)] tracking-wide">
-              <span style={{ fontFamily: "var(--font-jp-sans)" }}>─ </span>
               <span style={{ fontFamily: "var(--font-kr-sans)" }}>
                 {groupLabelKo}
               </span>
               <span className="mx-1">·</span>
               <span style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {groupLabelJp} · {formLabelJp} ─
+                {groupLabelJp} · {formLabelJp}
               </span>
             </div>
             {rule && (
@@ -271,17 +276,10 @@ export function TypedChallengeCard({
               </div>
             )}
             <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
-            <UndoMisTap onUndo={undoWrong} className="" />
+            <UndoMisTap onUndo={undoWrong} />
             <div className="ml-auto flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
-            <button
-              ref={nextRef}
-              onClick={handleNext}
-              className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
-              style={{ minHeight: 44 }}
-            >
-              次へ
-            </button>
+            <NextButton ref={nextRef} onClick={handleNext} />
             </div>
             </div>
           </div>
@@ -320,14 +318,7 @@ export function TypedChallengeCard({
             <div className="flex flex-col items-end gap-1">
             <div className="flex items-center gap-1">
               {speakText && <SpeakButton text={speakText} />}
-              <button
-                ref={nextRef}
-                onClick={handleNext}
-                className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
-                style={{ minHeight: 44 }}
-              >
-                次へ
-              </button>
+              <NextButton ref={nextRef} onClick={handleNext} />
             </div>
             </div>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { InfoRow } from "@/components/InfoRow";
 import { loadStrokes, strokeStart } from "@/lib/kanji-strokes";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { isOnOffPref } from "@/lib/use-quiz-run";
@@ -33,11 +34,8 @@ export function KanjiStrokes({ kanji }: { kanji: string }) {
 
   return (
     <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-3">
-        <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-tiny text-[color:var(--fg-faint)]">
-          획순
-        </span>
-        <span className="text-body text-[color:var(--fg)] tabular-nums">{strokes.length}획</span>
+      <InfoRow label="획순">
+        <span className="text-small text-[color:var(--fg)] tabular-nums">{strokes.length}획</span>
         <button
           type="button"
           aria-expanded={open}
@@ -46,11 +44,11 @@ export function KanjiStrokes({ kanji }: { kanji: string }) {
             setOpenPref(open ? "off" : "on");
             setPlay((n) => n + 1);
           }}
-          className="hit-44 min-h-[32px] px-1 text-caption text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+          className="hit-44 text-caption text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
         >
           {open ? "접기" : "보기"}
         </button>
-      </div>
+      </InfoRow>
       {open && (
         <button
           type="button"
@@ -59,7 +57,7 @@ export function KanjiStrokes({ kanji }: { kanji: string }) {
             e.stopPropagation();
             setPlay((n) => n + 1);
           }}
-          className="self-center rounded-sm border border-[color:var(--line)] bg-[color:var(--bg)]"
+          className="self-start rounded-sm border border-[color:var(--line)] bg-[color:var(--bg)]"
         >
           <svg key={play} viewBox="0 0 109 109" width={168} height={168} aria-hidden="true" className="block">
             <g style={{ stroke: "var(--line)" }} strokeWidth={0.5} strokeDasharray="2 2">

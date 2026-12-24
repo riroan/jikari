@@ -13,8 +13,21 @@ export function formatHeatmapDate(date: Date): string {
   return `${date.getMonth() + 1}월 ${date.getDate()}일 (${WEEKDAYS_KO[date.getDay()]})`;
 }
 
+/** 달이 바뀌는 열과 그 달 이름. 왼쪽 끝에 걸친 달은 다음 이름과 겹치지 않을 때만. */
+export function monthLabels(cells: readonly { date: Date }[]): { col: number; label: string }[] {
+  const out: { col: number; label: string }[] = [];
+  for (let col = 0; col * 7 < cells.length; col++) {
+    const m = cells[col * 7].date.getMonth();
+    if (col > 0 && m === cells[(col - 1) * 7].date.getMonth()) continue;
+    out.push({ col, label: `${m + 1}월` });
+  }
+  return out.length > 1 && out[1].col < 3 ? out.slice(1) : out;
+}
+
 /**
- * N-week × 7-day learning heatmap.
+ * N-week learning heatmap: one column per calendar week (Sunday on top), so a
+ * row is always the same weekday and habits read across. The last column is
+ * this week and stops at today.
  * DESIGN.md § 6: self-contained, CSS grid, 4-level intensity.
  *
  * `now` is optional; when omitted, falls back to a stable client-side
@@ -27,12 +40,12 @@ export function formatHeatmapDate(date: Date): string {
  * tooltip, one quiet line under the grid names the selected day and its
  * count. Defaults to today; mouse hover previews, tap / click / keyboard
  * focus pins. Cells use a roving tabindex so the grid is a single tab stop
- * and arrow keys walk days (←→ one day, ↑↓ one row).
+ * and arrow keys walk days (↑↓ one day, ←→ one week).
  */
 export function Heatmap({
   data,
   now,
-  weeks = 7,
+  weeks = 14,
 }: {
   data: HeatmapData;
   now?: number;
@@ -40,7 +53,8 @@ export function Heatmap({
 }) {
   const clientNow = useClientNow();
   const ts = now ?? clientNow ?? 0;
-  const cells = generateCells(data, ts, weeks * 7);
+  const cells = generateCells(data, ts, (weeks - 1) * 7 + new Date(ts).getDay() + 1);
+  const gap = weeks > 20 ? 2 : 3;
   const todayKey = ts > 0 ? toLocalDateKey(ts) : null;
 
   const [pinned, setPinned] = useState<string | null>(null);
@@ -63,10 +77,10 @@ export function Heatmap({
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>, idx: number) => {
     const step: Record<string, number> = {
-      ArrowRight: 1,
-      ArrowLeft: -1,
-      ArrowDown: weeks,
-      ArrowUp: -weeks,
+      ArrowDown: 1,
+      ArrowUp: -1,
+      ArrowRight: 7,
+      ArrowLeft: -7,
     };
     if (e.key in step) {
       e.preventDefault();
@@ -82,9 +96,27 @@ export function Heatmap({
 
   return (
     <div>
+      <div className="grid grid-cols-[auto_1fr] gap-x-2 text-tiny leading-none text-[color:var(--fg-faint)]">
       <div
-        className="grid gap-[3px]"
-        style={{ gridTemplateColumns: `repeat(${weeks}, 1fr)` }}
+        aria-hidden="true"
+        className="col-start-2 mb-1.5 grid"
+        style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))`, columnGap: gap }}
+      >
+        {ts > 0 &&
+          monthLabels(cells).map((m) => (
+            <span key={m.col} className="row-start-1 whitespace-nowrap" style={{ gridColumnStart: m.col + 1 }}>
+              {m.label}
+            </span>
+          ))}
+      </div>
+      <div aria-hidden="true" className="col-start-1 grid grid-rows-7 items-center" style={{ rowGap: gap }}>
+        {WEEKDAYS_KO.map((d, i) => (
+          <span key={d}>{i % 2 ? d : ""}</span>
+        ))}
+      </div>
+      <div
+        className="grid grid-flow-col grid-rows-7"
+        style={{ gridTemplateColumns: `repeat(${weeks}, minmax(0, 1fr))`, gap }}
         role="list"
         aria-label={`지난 ${weeks}주 학습 히트맵`}
         onPointerLeave={() => setHovered(null)}
@@ -127,6 +159,7 @@ export function Heatmap({
             />
           );
         })}
+      </div>
       </div>
       {shown && ts > 0 && (
         <p

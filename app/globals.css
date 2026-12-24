@@ -86,6 +86,22 @@
 }
 
 /*
+ * 줄바꿈: 마지막 줄에 한두 글자만 남지 않게 (모르는 브라우저는 그냥 지나친다).
+ * word-break: auto-phrase는 쓰지 않는다 — 크롬에만 있고, 후리가나가 섞이면 문절을 못 찾아
+ * 「磨きま/す」처럼 더 나쁘게 끊거나 화면 밖으로 넘친다.
+ */
+@layer base {
+  /* text-wrap(축약형)는 안 된다 — nowrap까지 되돌려 한 줄 말줄임(truncate)이 전부 풀린다. */
+  :lang(ja) {
+    overflow-wrap: break-word;
+    text-wrap-style: pretty;
+  }
+  p {
+    text-wrap-style: pretty;
+  }
+}
+
+/*
  * Mobile hero — the quiz back face stacks 한자 + 읽기 + 선지 + 다음 버튼, and all
  * four have to land on one screen without scrolling. At 148px the 한자 alone
  * pushes the back face ~40px past a 664px viewport, so it shrinks below md.

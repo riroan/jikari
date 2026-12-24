@@ -85,7 +85,7 @@ function KanjiPageInner() {
     [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, ratingTier, resting]
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
 
   const advance = () => {

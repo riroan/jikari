@@ -1,8 +1,8 @@
 "use client";
 
+import { Suspense, useMemo, useState } from "react";
 import { JpNote } from "@/components/JpNote";
 import { explainParticleChoice } from "@/components/explain-grammar-choice";
-import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -70,7 +70,7 @@ function ParticlePageInner() {
     [mode, seed, epoch, particleIds, getBox, sentenceById, ratingTier]
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
     setIndex((i) => {
@@ -267,7 +267,7 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
     <div className="flex flex-col gap-4">
       {info && (
         <div data-answer>
-          <ParticleInfoBlock particle={card.blank} info={info} />
+          <ParticleInfoBlock particle={card.blank} info={info} flush />
         </div>
       )}
       <div
@@ -298,12 +298,15 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
 function ParticleInfoBlock({
   particle,
   info,
+  flush = false,
 }: {
   particle: string;
   info: { label: string; gloss: string; note: string };
+  /** 카드 맨 위에 놓일 때 — 위에 나눌 것이 없으므로 구분선을 뺀다. */
+  flush?: boolean;
 }) {
   return (
-    <div className="pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5">
+    <div className={`flex flex-col gap-1.5 ${flush ? "" : "pt-3 border-t border-[color:var(--line)]"}`}>
       <div className="flex items-baseline gap-2">
         <span
           className="text-title font-semibold text-[color:var(--accent-progress-text)]"

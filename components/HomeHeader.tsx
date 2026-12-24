@@ -4,7 +4,7 @@ import Link from "next/link";
 import { HomeMenu } from "@/components/HomeMenu";
 
 /**
- * Home page header — brand on the left, streak + 復習 chip on the right.
+ * Home page header — brand on the left, days studied this week on the right.
  * Pure presentation: caller derives the numeric props (hydrated,
  * studiedToday, weekDays, todayCount, dueCount, welcomeBackCount) from store/heatmap
  * and we just render the resulting chips.
@@ -28,9 +28,9 @@ export function HomeHeader({
 }) {
   return (
     <>
-    <header className="flex justify-between items-baseline mb-6">
+    <header className="flex justify-between items-baseline mb-5">
       <div className="flex items-baseline">
-        <div className="self-center">
+        <div className="self-center -ml-1.5">
           <HomeMenu />
         </div>
         <h1
@@ -44,8 +44,7 @@ export function HomeHeader({
         </span>
       </div>
       <div
-        className="text-caption text-[color:var(--fg-faint)] tracking-wider text-right flex flex-col items-end gap-0.5"
-        style={{ fontFamily: "var(--font-jp-sans)" }}
+        className="text-caption text-right"
         aria-label={
           !hydrated
             ? undefined
@@ -63,14 +62,6 @@ export function HomeHeader({
         >
           7일 중 {hydrated ? weekDays : 0}일
         </span>
-        {hydrated && dueCount > 0 && (
-          <span
-            className="text-tiny text-[color:var(--accent-progress-text)] font-medium tabular-nums tracking-wide"
-            aria-hidden="true"
-          >
-            復習 {dueCount}
-          </span>
-        )}
       </div>
     </header>
     {hydrated && welcomeBackCount > 0 && (

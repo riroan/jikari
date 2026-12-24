@@ -1,6 +1,7 @@
 "use client";
 
 import { fitFontSize } from "@/lib/fit-text";
+import { keepInView } from "@/components/FormChips";
 import { MixedScript } from "@/components/MixedScript";
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
@@ -108,7 +109,7 @@ function VocabPageInner() {
     [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known, resting]
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
 
   const advance = () => {
@@ -245,14 +246,15 @@ function PosChips() {
     return qs ? `/vocab?${qs}` : "/vocab";
   };
   return (
-    <nav aria-label="품사" className="-mt-2 mb-5 flex flex-wrap gap-1.5">
+    <nav aria-label="품사" className="-mt-2.5 mb-4 -mx-6 px-6 py-0.5 flex gap-1.5 overflow-x-auto [scrollbar-width:none] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible">
       {VOCAB_POS.map((p) => (
         <Link
           key={p}
           href={hrefFor(p)}
           replace
           aria-current={active === p ? "true" : undefined}
-          className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+          ref={active === p && p !== "all" ? keepInView : undefined}
+          className={`hit-44 shrink-0 whitespace-nowrap inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
             active === p
               ? "border-[color:var(--fg)] text-[color:var(--fg)]"
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
@@ -302,14 +304,15 @@ function LevelChips() {
     return qs ? `/vocab?${qs}` : "/vocab";
   };
   return (
-    <nav aria-label="레벨 (N5가 가장 쉬워요)" className="-mt-3 mb-5 flex flex-wrap gap-1.5">
+    <nav aria-label="레벨 (N5가 가장 쉬워요)" className="-mt-2 mb-4 -mx-6 px-6 py-0.5 flex gap-1.5 overflow-x-auto [scrollbar-width:none] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible">
       {([null, ...LEVELS] as const).map((lv) => (
         <Link
           key={lv ?? "all"}
           href={hrefFor(lv)}
           replace
           aria-current={active === lv ? "true" : undefined}
-          className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
+          ref={active === lv && lv !== null ? keepInView : undefined}
+          className={`hit-44 shrink-0 whitespace-nowrap inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
             active === lv
               ? "border-[color:var(--fg)] text-[color:var(--fg)]"
               : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"

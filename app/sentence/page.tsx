@@ -1,7 +1,7 @@
 "use client";
 
-import { explainSentenceChoice } from "@/components/explain-sentence-choice";
 import { Suspense, useMemo, useState } from "react";
+import { explainSentenceChoice } from "@/components/explain-sentence-choice";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -91,7 +91,7 @@ function SentencePageInner() {
     [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known, resting]
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
 
   const advance = () => {

@@ -14,6 +14,7 @@ import { homophonesOf } from "@/lib/homophones";
 import { conjugate } from "@/lib/conjugation";
 import { conjugateAdj } from "@/lib/adjective";
 import { useCardsStore } from "@/lib/cards-store";
+import { InfoRow } from "@/components/InfoRow";
 import { CompoundLine } from "@/components/CompoundLine";
 import { WordInPassages } from "@/components/WordInPassages";
 import { ConfusableNote } from "@/components/ConfusableNote";
@@ -50,60 +51,59 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
   );
   return (
     <div className="flex flex-col gap-6">
-      <VocabBack card={card} />
-      {koreanReading && (
-        // 한자어의 한국 한자음 — 학생 ↔ がくせい처럼 소리 대응을 잡는 단서
-        <div data-answer className="-mt-3 flex items-baseline gap-2.5">
-          <span
-            className="text-xs font-semibold tracking-[0.1em] text-[color:var(--accent-korean)]"
-            style={{ fontFamily: "var(--font-jp-serif)" }}
+      <VocabBack card={card}>
+        {koreanReading && (
+          // 한자어의 한국 한자음 — 학생 ↔ がくせい처럼 소리 대응을 잡는 단서
+          <InfoRow
+            answer
+            label={
+              <span className="font-semibold text-[color:var(--accent-korean)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+                韓
+              </span>
+            }
           >
-            韓
-          </span>
-          <span className="text-small text-[color:var(--fg-soft)]">{koreanReading}</span>
-        </div>
-      )}
-      {kanjiGloss.length > 0 && (
-        // 글자별 한자 훈음 (病 병 병 · 院 집 원) — 단어 뜻을 한자로 쪼개 보는 단서
-        <div data-answer className="-mt-2 flex flex-wrap gap-x-3 gap-y-1 text-caption text-[color:var(--fg-soft)]">
-          {kanjiGloss.map((g) => (
-            <span key={g.ch} className="inline-flex items-baseline gap-1">
-              {/* 누르면 그 한자로 검색 (한자 카드·그 한자를 쓰는 단어) */}
-              <Link
-                href={`/search?q=${encodeURIComponent(g.ch)}`}
-                onClick={(e) => e.stopPropagation()}
-                lang="ja"
-                className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
-                style={{ fontFamily: "var(--font-jp-serif)" }}
-              >
-                {g.ch}
-              </Link>
-              <span>{g.gloss}</span>
-            </span>
-          ))}
-        </div>
-      )}
-      {basicForms.length > 0 && (
-        // 동사·형용사의 기본 활용 — 단어를 외울 때 꼴이 바뀌는 모습도 함께 본다
-        <div className="-mt-2 flex items-baseline gap-2.5 text-caption">
-          <span className="shrink-0 text-[color:var(--fg-faint)]">활용</span>
-          <span lang="ja" className="flex flex-wrap gap-x-1 text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-            {basicForms.map((f, i) => (
-              <span key={f} className="whitespace-nowrap">
-                {f}
-                {i < basicForms.length - 1 && <span className="text-[color:var(--fg-faint)]"> ·</span>}
+            {koreanReading}
+          </InfoRow>
+        )}
+        {kanjiGloss.length > 0 && (
+          // 글자별 한자 훈음 (病 병 병 · 院 집 원) — 단어 뜻을 한자로 쪼개 보는 단서
+          <InfoRow answer label="한자">
+            {kanjiGloss.map((g) => (
+              <span key={g.ch} className="inline-flex items-baseline gap-1">
+                {/* 누르면 그 한자로 검색 (한자 카드·그 한자를 쓰는 단어) */}
+                <Link
+                  href={`/search?q=${encodeURIComponent(g.ch)}`}
+                  onClick={(e) => e.stopPropagation()}
+                  lang="ja"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  style={{ fontFamily: "var(--font-jp-serif)" }}
+                >
+                  {g.ch}
+                </Link>
+                <span>{g.gloss}</span>
               </span>
             ))}
-          </span>
-        </div>
-      )}
-      {pairs.length > 0 && (
-        // 자동사·타동사 짝 (閉まる ↔ 閉める) — 한국어로는 한 단어라 헷갈리기 쉬워 나란히 본다
-        <div className="-mt-2 flex items-baseline gap-2.5 text-caption">
-          <span className="shrink-0 text-[color:var(--fg-faint)]">짝 동사</span>
-          <span className="flex flex-wrap gap-x-3 gap-y-1">
+          </InfoRow>
+        )}
+        {basicForms.length > 0 && (
+          // 동사·형용사의 기본 활용 — 단어를 외울 때 꼴이 바뀌는 모습도 함께 본다
+          <InfoRow label="활용">
+            <span lang="ja" className="flex flex-wrap gap-x-1 text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+              {basicForms.map((f, i) => (
+                <span key={f} className="whitespace-nowrap">
+                  {f}
+                  {i < basicForms.length - 1 && <span className="text-[color:var(--fg-faint)]"> ·</span>}
+                </span>
+              ))}
+            </span>
+          </InfoRow>
+        )}
+        {pairs.length > 0 && (
+          // 자동사·타동사 짝 (閉まる ↔ 閉める) — 한국어로는 한 단어라 헷갈리기 쉬워 나란히 본다
+          <InfoRow label="짝 동사">
             {pairs.map((w) => (
-              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={w.id} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 {/* 타동사는 〜を, 자동사는 〜が — 짝 안에서 무엇을 쓰는지가 요점 (窓が開く / 窓を開ける) */}
                 {particleFrame(w, card) && (
                   <span lang="ja" className="text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
@@ -114,7 +114,8 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
                   lang="ja"
-                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
                   style={{ fontFamily: "var(--font-jp-serif)" }}
                 >
                   {w.word}
@@ -130,21 +131,19 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                 </span>
               </span>
             )}
-          </span>
-        </div>
-      )}
-      {homophones.length > 0 && (
-        // 같은 소리 다른 단어 (暑い · 熱い · 厚い) — 들어서는 못 가르고 쓸 때는 한자를 골라야 한다
-        <div className="-mt-2 flex items-baseline gap-2.5 text-caption" data-testid="homophones">
-          <span className="shrink-0 text-[color:var(--fg-faint)]">같은 소리</span>
-          <span className="flex flex-wrap gap-x-3 gap-y-1">
+          </InfoRow>
+        )}
+        {homophones.length > 0 && (
+          // 같은 소리 다른 단어 (暑い · 熱い · 厚い) — 들어서는 못 가르고 쓸 때는 한자를 골라야 한다
+          <InfoRow label="같은 소리" testId="homophones">
             {homophones.map((w) => (
-              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={w.id} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 <Link
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
                   lang="ja"
-                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
                   style={{ fontFamily: "var(--font-jp-serif)" }}
                 >
                   {w.word}
@@ -152,42 +151,42 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                 <span data-answer className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
               </span>
             ))}
-          </span>
-        </div>
-      )}
-      {counter && (
-        // 조수사는 1~10 중 소리가 바뀌는 수만 외우면 된다 (本: いっぽん · さんぼん · ろっぽん …)
-        <div data-answer className="-mt-2 flex items-baseline gap-2.5 text-caption">
-          <span className="shrink-0 text-[color:var(--fg-faint)]">
-            조수사{" "}
-            <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>
-              {counter.counter}
-            </span>
-          </span>
-          <span className="flex flex-wrap gap-x-3 gap-y-1">
+          </InfoRow>
+        )}
+        {counter && (
+          // 조수사는 1~10 중 소리가 바뀌는 수만 외우면 된다 (本: いっぽん · さんぼん · ろっぽん …)
+          <InfoRow
+            answer
+            label={
+              <>
+                조수사{" "}
+                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>
+                  {counter.counter}
+                </span>
+              </>
+            }
+          >
             {counter.items.map(({ n, reading }) => (
-              <span key={n} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={n} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 <span className="tabular-nums text-[color:var(--fg-faint)]">{n}</span>
                 <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                   {reading}
                 </span>
               </span>
             ))}
-          </span>
-        </div>
-      )}
-      {related.length > 0 && (
-        // 같은 한자를 쓰는 다른 단어 — 아는 단어에 걸어 기억한다. 누르면 그 단어를 검색으로 본다.
-        <div className="-mt-2 flex items-baseline gap-2.5 text-caption">
-          <span className="shrink-0 text-[color:var(--fg-faint)]">같은 한자</span>
-          <span className="flex flex-wrap gap-x-3 gap-y-1">
+          </InfoRow>
+        )}
+        {related.length > 0 && (
+          // 같은 한자를 쓰는 다른 단어 — 아는 단어에 걸어 기억한다. 누르면 그 단어를 검색으로 본다.
+          <InfoRow label="같은 한자">
             {related.map((w) => (
-              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={w.id} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 <Link
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
                   lang="ja"
-                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
                   style={{ fontFamily: "var(--font-jp-serif)" }}
                 >
                   {w.word}
@@ -195,9 +194,9 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                 <span data-answer className="text-[color:var(--fg-soft)]">{w.koreanMeanings[0]}</span>
               </span>
             ))}
-          </span>
-        </div>
-      )}
+          </InfoRow>
+        )}
+      </VocabBack>
       {examples.length > 0 && (
         <ul className="border-t border-[color:var(--line)]">
           {examples.map((ex, i) => (
@@ -224,7 +223,8 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
   );
 }
 
-export function VocabBack({ card }: { card: VocabCard }) {
+/** 단어 뒷면: 단어·뜻·곁다리 줄. `children`은 공부 카드가 더 끼워 넣는 InfoRow들. */
+export function VocabBack({ card, children }: { card: VocabCard; children?: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-3">
       <div style={{ containerType: "inline-size" }}>
@@ -252,8 +252,11 @@ export function VocabBack({ card }: { card: VocabCard }) {
       <div data-answer className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1 break-keep [overflow-wrap:anywhere]">
         {card.koreanMeanings.join(", ")}
       </div>
-      <CompoundLine card={card} />
-      <WordInPassages card={card} />
+      <div className="mt-2 flex flex-col gap-2.5 empty:hidden">
+        <CompoundLine card={card} />
+        {children}
+        <WordInPassages card={card} />
+      </div>
       <ConfusableNote kind="vocab" refId={card.word} />
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { NextButton, QUIET_LINK } from "@/components/NextButton";
 import { AnswerFeedback } from "@/components/AnswerFeedback";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
@@ -113,6 +114,8 @@ export function BuildCard({
           const used = placed.includes(s);
           // 풀이 후 남은 함정은 흐리게 + 점선으로 "안 쓰는 조각"임을 알린다.
           const leftover = done && c >= n && !used;
+          // 답한 뒤엔 위에 놓은 조각이 그대로 보이므로 아래의 흐린 사본은 치운다
+          if (done && used) return null;
           return (
             <button
               key={s}
@@ -131,12 +134,12 @@ export function BuildCard({
       </div>
 
       {!done && (
-        <div className="flex flex-wrap gap-x-4">
+        <div className="flex flex-wrap gap-x-6">
           <button
             type="button"
             onClick={hint}
             disabled={assisted}
-            className="min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4 disabled:no-underline disabled:opacity-50"
+            className={`${QUIET_LINK} disabled:no-underline disabled:opacity-50`}
           >
             첫 조각 보기
           </button>
@@ -146,7 +149,7 @@ export function BuildCard({
               setGaveUp(true);
               setResult(false);
             }}
-            className="min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4"
+            className={QUIET_LINK}
           >
             모르겠어요 · 정답 보기
           </button>
@@ -167,8 +170,7 @@ export function BuildCard({
           type="button"
           onClick={check}
           disabled={placed.length === 0}
-          style={{ minHeight: 56 }}
-          className="inline-flex items-center justify-center rounded-sm border border-[color:var(--fg)] text-body font-medium text-[color:var(--fg)] transition-colors hover:bg-[color:var(--bg-deep)] disabled:opacity-40 disabled:hover:bg-transparent disabled:cursor-default"
+          className="inline-flex min-h-[52px] items-center justify-center rounded-sm bg-[color:var(--fg)] text-body font-semibold text-[color:var(--bg)] active:opacity-80 transition-opacity border border-[color:var(--fg)] disabled:border-[color:var(--line)] disabled:bg-[color:var(--bg-deep)] disabled:text-[color:var(--fg-faint)] disabled:cursor-default"
         >
           확인
         </button>
@@ -182,21 +184,14 @@ export function BuildCard({
           </div>
           <div className="flex items-center justify-between gap-3">
             <SpeakButton text={item.markup} slow />
-            <button
-              type="button"
-              onClick={() => onResolved(result, assisted)}
-              ref={nextRef}
-              style={{ minHeight: 56 }}
-              className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-8 text-body font-medium rounded-sm border border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)] transition-colors"
-              aria-label="다음 문제"
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(result, assisted)} />
           </div>
           {/* 잘못 누른 「확인」 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다.
               놓은 조각은 그대로 두어 어긋난 한 조각만 고칠 수 있게. 힌트(assisted)는 유지. */}
-          {result === false && !gaveUp && <UndoMisTap onUndo={() => setResult(null)} className="-mt-1 self-start" />}
-          {memoKey && <CardNote cardKey={memoKey} />}
+          <div className="flex flex-wrap items-center gap-x-6">
+            {result === false && !gaveUp && <UndoMisTap onUndo={() => setResult(null)} />}
+            {memoKey && <CardNote cardKey={memoKey} />}
+          </div>
         </div>
       )}
       </div>

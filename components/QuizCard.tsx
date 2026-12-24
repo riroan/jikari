@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback, useEffect, useRef } from "react";
+import { NextButton, QUIET_LINK } from "@/components/NextButton";
 import { AnswerFeedback } from "./AnswerFeedback";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
@@ -281,6 +282,9 @@ export function QuizCard({
     };
   }, [result]);
 
+  // 새 카드를 맞혔는데 이미 아는 말이면 반복 없이 쉬게 한다 (힌트를 썼으면 안 됨).
+  const showKnown = disabled && result === "correct" && !hinted && !!onKnown && input.mode === "choice";
+
   return (
     <div className="flex flex-col gap-6 md:gap-8">
       <div
@@ -337,35 +341,11 @@ export function QuizCard({
         {disabled && result !== null && (
           <div className="flex items-center gap-1">
             {speak && <SpeakButton text={speak} />}
-          <button
-            type="button"
-            onClick={advance}
-            // 정답 면이 길면(가로 모드, 큰 글씨 375px) 이 버튼이 화면 밖으로 밀린다 — 위 effect가 내려 준다.
-            // scroll-mb: 화면 바닥(홈 인디케이터)에 붙지 않고 한 줄 위에 멈춘다.
-            ref={nextRef}
-            className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
-            style={{ minHeight: 44 }}
-            aria-label="다음 문제"
-          >
-            다음 →
-          </button>
+          <NextButton ref={nextRef} onClick={advance} />
           </div>
         )}
       </div>
 
-      {disabled && result === "correct" && !hinted && onKnown && input.mode === "choice" && (
-        // 되돌리기와 같은 자리·결: 새 카드를 맞혔는데 이미 아는 단어면 반복 없이 쉬게 한다.
-        <div className="-mt-4 flex flex-col items-start gap-1">
-          <button
-            type="button"
-            onClick={advanceKnown}
-            data-testid="quiz-known"
-            className="anim-fade-in inline-flex items-center min-h-[44px] -ml-1 px-1 text-caption text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)] underline-offset-4 hover:underline transition-colors"
-          >
-            이미 잘 알아요 · 다시 안 보기
-          </button>
-        </div>
-      )}
       {disabled && result === "wrong" && (
         // 오답 아래 줄들(되돌리기 · 자주 틀림 · 고른 것)은 한 묶음 — 버튼 줄에 붙이고 서로 같은 간격으로.
         // 되돌리기는 44px 높이라 그 안쪽 여백이 곧 다음 줄과의 틈이 된다.
@@ -400,7 +380,7 @@ export function QuizCard({
           })()}
         </div>
       )}
-      {disabled && result !== null && ((result === "wrong" && missExample) || memoKey) && (
+      {disabled && result !== null && ((result === "wrong" && missExample) || memoKey || showKnown) && (
         // Below the button row, so it can never push the 다음 button. -mt-3: tucked closer than the card gap.
         <div
           className="anim-fade-in -mt-3 flex flex-col gap-2"
@@ -416,18 +396,27 @@ export function QuizCard({
                 >
                   <RubyText text={missExample.ruby} />
                 </span>
-                <span className="text-small text-[color:var(--fg-soft)]">{missExample.ko}</span>
+                <span className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{missExample.ko}</span>
               </div>
               <SpeakButton text={missExample.plain} />
             </div>
           )}
-          {memoKey && (
-            <CardNote
-              cardKey={memoKey}
-              editing={noteOpen}
-              onEditingChange={setNoteOpen}
-              className={result === "wrong" && missExample ? "" : "pt-1"}
-            />
+          {(memoKey || showKnown) && (
+            // 부차 동작은 한 줄에 — 메모가 열리거나 이미 있으면 그 블록만 아래로 내려간다
+            <div className="flex flex-wrap items-center gap-x-6">
+              {showKnown && (
+                <button type="button" onClick={advanceKnown} data-testid="quiz-known" className={QUIET_LINK}>
+                  이미 잘 알아요 · 다시 안 보기
+                </button>
+              )}
+              {memoKey && (
+                <CardNote
+                  cardKey={memoKey}
+                  editing={noteOpen}
+                  onEditingChange={setNoteOpen}
+                />
+              )}
+            </div>
           )}
         </div>
       )}
@@ -464,7 +453,7 @@ function ChoicePanel({
             : isSelected ? "선택 · 오답" : null
           : null;
         let stateClass =
-          "border-[color:var(--line)] hover:bg-[color:var(--bg-deep)]";
+          disabled ? "border-[color:var(--line)]" : "border-[color:var(--line)] hover:bg-[color:var(--bg-deep)]";
         if (disabled && isSelected && isCorrectChoice) {
           stateClass =
             "border-[color:var(--accent-progress)] bg-[color:var(--accent-progress)]/10";
@@ -553,15 +542,18 @@ function TypedPanel({
   const canonicalAnswer = input.acceptableAnswers[0];
   return (
     <div className="flex flex-col gap-3">
-      <TypingInput
-        ariaLabel={ariaLabel}
-        placeholder={input.placeholder}
-        lang={input.lang}
-        disabled={disabled}
-        onSubmit={onSubmit}
-        hintAnswer={hintText}
-        onHintUsed={onHintUsed}
-      />
+      {/* 틀리면 아래에 「입력: …」이 나오므로 칸은 숨긴다 */}
+      <div hidden={result === "wrong"}>
+        <TypingInput
+          ariaLabel={ariaLabel}
+          placeholder={input.placeholder}
+          lang={input.lang}
+          disabled={disabled}
+          onSubmit={onSubmit}
+          hintAnswer={hintText}
+          onHintUsed={onHintUsed}
+        />
+      </div>
       {disabled && result === "wrong" && userAnswer !== null && (
         <div className="flex flex-col gap-1 text-caption text-[color:var(--fg-faint)]">
           <div>

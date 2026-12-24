@@ -1,9 +1,10 @@
 "use client";
 
+import { Suspense, useMemo, useState } from "react";
+import { PatternTitle, splitPattern } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
 import { explainGrammarChoice } from "@/components/explain-grammar-choice";
 import { GrammarQuizBack } from "@/components/GrammarQuizBack";
-import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -29,7 +30,6 @@ import { passagesUsing } from "@/lib/passage-grammar";
 import { passageById } from "@/lib/passages";
 import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
-import { fitFontSize } from "@/lib/fit-text";
 import type {
   GrammarCard,
   GrammarPatternCard,
@@ -105,7 +105,7 @@ function GrammarPageInner() {
     [mode, seed, epoch, ids, getBox, boxPrefix, grammarById, ratingTier],
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
     setJumpId(null);
@@ -187,7 +187,7 @@ function GrammarPageInner() {
               );
               recordQuizResult("grammar", wasCorrect);
             }
-            run.record(card.id, wasCorrect, card.type === "pattern" ? card.pattern : card.particles.join("・"), card.type === "pattern" ? card.meaningKo : card.rule, undefined, `grammar:${card.type === "pattern" ? "pattern" : "particle"}:${card.id}`);
+            run.record(card.id, wasCorrect, card.type === "pattern" ? card.pattern : card.particles.join("・"), card.type === "pattern" ? card.koreanStructure : card.rule, undefined, `grammar:${card.type === "pattern" ? "pattern" : "particle"}:${card.id}`);
             if (!run.retrying) advance();
           }}
         />
@@ -303,19 +303,7 @@ function PatternStudyBody({
 }) {
   return (
     <div className="flex flex-col gap-6">
-      <div style={{ containerType: "inline-size" }}>
-        <div
-          className="font-semibold leading-[1.3] text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
-          style={{
-            fontFamily: "var(--font-jp-serif)",
-            letterSpacing: "-0.01em",
-            // 한 줄에 맞추되 22px 아래로는 줄이지 않는다 — 그보다 길면 줄바꿈.
-            fontSize: fitFontSize(card.pattern.length > 10 ? 26 : 34, card.pattern, 22),
-          }}
-        >
-          <RubyText text={card.pattern} />
-        </div>
-      </div>
+      <PatternTitle pattern={card.pattern} />
 
       <div className="flex flex-col gap-1">
         <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">
@@ -378,7 +366,8 @@ function InPassages({ card }: { card: GrammarPatternCard }) {
         <Link
           key={p.id}
           href={`/passages?id=${p.id}`}
-          className="flex min-h-[44px] items-baseline gap-3 text-left"
+          // 긴 문형 이름(「〜なきゃ / 〜なくちゃ (← …)」)이면 뜻이 다음 줄로
+          className="flex min-h-[44px] flex-wrap content-center items-baseline gap-x-3 gap-y-0.5 py-1.5 text-left"
         >
           <span className="text-meta text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4">{p.title}</span>
           <span className="text-caption text-[color:var(--fg-faint)]">
@@ -427,8 +416,8 @@ function RelatedPatterns({ card, onJump }: { card: GrammarPatternCard; onJump?: 
           className="flex min-h-[44px] items-baseline gap-3 text-left"
           aria-label={`${p.pattern} 카드로 이동`}
         >
-          <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-            {p.pattern}
+          <span lang="ja" className="max-w-full text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {splitPattern(p.pattern).jp}
           </span>
           <span className="min-w-0 text-caption text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{p.koreanStructure}</span>
         </button>

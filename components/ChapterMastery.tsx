@@ -1,8 +1,8 @@
 "use client";
 
-import { MixedScript } from "@/components/MixedScript";
 import { useMemo } from "react";
 import Link from "next/link";
+import { MixedScript } from "@/components/MixedScript";
 import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
 import { aggregateChapterMastery } from "@/lib/chapter-mastery";
@@ -150,17 +150,17 @@ export function ChapterMastery({
 
   return (
     <section
-      className="mb-12 flex flex-col gap-px bg-[color:var(--line)] rounded-sm overflow-hidden"
+      className="mb-12"
       aria-labelledby="chapters-label"
     >
       <div
         id="chapters-label"
-        className="bg-[color:var(--bg)] px-4 pt-3 pb-2 text-xs text-[color:var(--fg-faint)] tracking-label font-medium"
+        className="pb-2 text-xs text-[color:var(--fg-faint)] tracking-label font-medium"
       >
         UNITS
       </div>
 
-      <ul className="flex flex-col gap-px bg-[color:var(--line)]">
+      <ul className="border-t border-[color:var(--line)]">
         {sortedRows.map(({ chapter, summary, dueCount }) => {
           const percent = mounted ? Math.round(summary.ratio * 100) : 0;
           const intensity = mounted ? ratioToIntensity(summary.ratio) : 0;
@@ -172,10 +172,10 @@ export function ChapterMastery({
           const mastered = mounted && memberCount > 0 && summary.ratio >= 0.95;
 
           return (
-            <li key={chapter.id}>
+            <li key={chapter.id} className="border-b border-[color:var(--line)]">
               <Link
                 href={`/chapters/${chapter.id}`}
-                className="bg-[color:var(--bg)] flex items-center px-4 py-2.5 gap-2 min-[380px]:gap-3 min-h-[44px] hover:bg-[color:var(--bg-deep)] transition-colors"
+                className="flex items-center py-2.5 gap-2 min-[380px]:gap-3 min-h-[44px] hover:bg-[color:var(--bg-deep)] transition-colors"
                 aria-label={`${chapter.name} — ${
                   mastered ? "달성, " : ""
                 }마스터리 ${percent}퍼센트, ${summary.masteredCount} / ${memberCount} 카드${
@@ -200,7 +200,7 @@ export function ChapterMastery({
                         className="ml-2 whitespace-nowrap text-tiny tabular-nums tracking-wide text-[color:var(--accent-progress-text)] font-medium"
                         aria-hidden="true"
                       >
-                        ・{dueCount}
+                        복습 {dueCount}
                       </span>
                     )}
                   </span>

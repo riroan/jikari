@@ -100,7 +100,7 @@ export function ChapterQuizDeck({
   if (members.length === 0 || !current) {
     return (
       <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
-        이 챕터에 카드가 없습니다.{" "}
+        이 단원에 카드가 없어요.{" "}
         <Link
           href={`/chapters/${chapterId}`}
           // py/-my는 줄 높이는 그대로 두고 터치 영역만 44px 가까이 넓힌다.
@@ -139,7 +139,7 @@ export function ChapterQuizDeck({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between text-caption text-[color:var(--fg-faint)] tracking-label font-medium">
+      <div className="flex items-center justify-between text-caption tabular-nums text-[color:var(--fg-faint)]">
         {run.retrying ? (
           <span>틀린 것 다시</span>
         ) : (
@@ -148,7 +148,7 @@ export function ChapterQuizDeck({
               {index + 1} / {deck.length}
             </span>
             <span className="tabular-nums">
-              ◯ {stats.correct} ・ ✕ {stats.wrong}
+              ◯ {stats.correct} · ✕ {stats.wrong}
             </span>
           </>
         )}
@@ -190,7 +190,7 @@ export function ChapterQuizDeck({
                 : "blank" in c
                   ? [c.sentence, c.blank]
                   : c.type === "pattern"
-                    ? [c.pattern, c.meaningKo]
+                    ? [c.pattern, c.koreanStructure]
                     : [c.particles.join(" / "), c.rule];
           // 요약에서 들려줄 일본어: 단어는 읽기, 문장은 채운 문장, 표현은 그대로 (한자 한 글자·문형은 없음)
           const speakText =

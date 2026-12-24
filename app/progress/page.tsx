@@ -46,7 +46,6 @@ const RATED_SUBJECTS: readonly { ko: string; jp: string; key: string }[] = [
 ];
 
 const WEAK_LIMIT = 5;
-const WEAK_COLLAPSED = 3;
 
 interface WeakRow {
   id: string;
@@ -167,7 +166,6 @@ export default function ProgressPage() {
   return (
     <ModePageShell title="進捗" headerMarginPx={40} desktopWidth="wide">
       {/* 데스크톱(lg)에서는 요약 섹션들을 두 칸으로, 히트맵·한자 격자는 전체 폭으로 */}
-      <div className="lg:grid lg:grid-cols-2 lg:gap-x-16 lg:items-start">
       <section className="mb-8">
         <div className="grid grid-cols-2 gap-4">
           <div>
@@ -213,6 +211,57 @@ export default function ProgressPage() {
         </div>
       </section>
 
+      <section className="mb-8" aria-labelledby="progress-year-heading">
+        <div
+          id="progress-year-heading"
+          className="text-xs text-[color:var(--fg-faint)] tracking-label mb-2.5 font-medium"
+        >
+          26 WEEKS
+        </div>
+        {/* 26 weeks (half year) keeps cells ≥ 10px on a 390px viewport so
+            individual days stay tappable / readable. Home keeps the
+            tighter 7-week view; progress is the zoom-out. */}
+        {mounted ? (
+          <div className="lg:max-w-[600px]">
+            <Heatmap data={heatmap} weeks={26} />
+          </div>
+        ) : (
+          <div style={{ height: "14px" }} />
+        )}
+      </section>
+
+      <div className="lg:grid lg:grid-cols-2 lg:gap-x-16 lg:items-start">
+      <section className="mb-8" aria-labelledby="progress-forecast-heading">
+        <div
+          id="progress-forecast-heading"
+          className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
+        >
+          FORECAST
+        </div>
+        <div className="pt-3 pb-3 border-t border-[color:var(--line)]">
+          <ForecastBars days={forecast} now={now ?? 0} />
+        </div>
+        <div
+          className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
+          style={{ minHeight: 44 }}
+        >
+          <span className="text-body text-[color:var(--fg)]">7일 내</span>
+          <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{forecastWeek}장</span>
+        </div>
+      </section>
+
+      {trend && (
+        <section className="mb-8" aria-labelledby="progress-accuracy-heading">
+          <div
+            id="progress-accuracy-heading"
+            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
+          >
+            ACCURACY · 30 DAYS
+          </div>
+          <AccuracyTrend trend={trend} recent={recent} />
+        </section>
+      )}
+
       {subjects.length > 0 && (
         <section className="mb-8" aria-labelledby="progress-subjects-heading">
           <div
@@ -243,7 +292,7 @@ export default function ProgressPage() {
                   className="mt-1.5 flex h-[3px] overflow-hidden rounded-[1px]"
                   style={{ background: "color-mix(in oklab, var(--fg) 5%, transparent)" }}
                 >
-                  <span style={{ width: `${(s.mastered / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 65%, transparent)" }} />
+                  <span style={{ width: `${(s.mastered / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 85%, transparent)" }} />
                   <span style={{ width: `${(s.learning / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 25%, transparent)" }} />
                 </div>
                 <div className="mt-1 flex items-center justify-between gap-3 text-caption text-[color:var(--fg-faint)] tabular-nums">
@@ -265,68 +314,6 @@ export default function ProgressPage() {
           </ul>
         </section>
       )}
-
-      {recent && (
-        // 최근 7일 답변 기록(기기 로컬 로그) — 선택형과 타이핑을 나눠 본다.
-        <section className="mb-8" aria-labelledby="progress-recent-heading">
-          <div
-            id="progress-recent-heading"
-            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
-          >
-            LAST 7 DAYS
-          </div>
-          <ul role="list">
-            {(
-              [
-                ["답변", `${recent.answers}개 · 하루 ${recent.perDay}개`],
-                ["정답률", `${recent.accuracy}%`],
-                ["선택형", recent.choice.n ? `${recent.choice.accuracy}% · ${recent.choice.n}개` : "—"],
-                ["타이핑", recent.typed.n ? `${recent.typed.accuracy}% · ${recent.typed.n}개` : "—"],
-              ] as const
-            ).map(([label, value]) => (
-              <li
-                key={label}
-                className="flex items-baseline justify-between py-2.5 border-t border-[color:var(--line)] text-body"
-                style={{ minHeight: 44 }}
-              >
-                <span className="text-[color:var(--fg)]">{label}</span>
-                <span className="tabular-nums text-[color:var(--fg-soft)]">{value}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {trend && (
-        <section className="mb-8" aria-labelledby="progress-accuracy-heading">
-          <div
-            id="progress-accuracy-heading"
-            className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
-          >
-            ACCURACY · 30 DAYS
-          </div>
-          <AccuracyTrend trend={trend} />
-        </section>
-      )}
-
-      <section className="mb-8" aria-labelledby="progress-forecast-heading">
-        <div
-          id="progress-forecast-heading"
-          className="text-xs text-[color:var(--fg-faint)] tracking-label mb-1 font-medium"
-        >
-          FORECAST
-        </div>
-        <div className="pt-3 pb-3 border-t border-[color:var(--line)]">
-          <ForecastBars days={forecast} now={now ?? 0} />
-        </div>
-        <div
-          className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
-          style={{ minHeight: 44 }}
-        >
-          <span className="text-body text-[color:var(--fg)]">7일 내</span>
-          <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{forecastWeek}장</span>
-        </div>
-      </section>
 
       {weak.length > 0 && (
         <section className="mb-8" aria-labelledby="progress-weak-heading">
@@ -353,34 +340,40 @@ export default function ProgressPage() {
                   약점 복습 →
                 </Link>
               </div>
-              <ul role="list">
-                {(weakOpen[w.mode] ? w.rows : w.rows.slice(0, WEAK_COLLAPSED)).map((r) => (
-                  <li
-                    key={r.id}
-                    className="flex items-baseline justify-between gap-4 min-h-[44px] py-2 border-t border-[color:var(--line)]"
-                  >
-                    <span
-                      lang="ja"
-                      className="text-em font-semibold shrink-0 max-w-[55%]"
-                      style={{ fontFamily: "var(--font-jp-serif)", color: "var(--fg)" }}
+              <button
+                type="button"
+                aria-expanded={!!weakOpen[w.mode]}
+                aria-label={`${w.ko} 약한 카드 ${weakOpen[w.mode] ? "접기" : "펼치기"}`}
+                onClick={() => setWeakOpen((o) => ({ ...o, [w.mode]: !o[w.mode] }))}
+                className="flex w-full items-center gap-3 min-h-[44px] -mt-2 pb-1 text-left text-[color:var(--fg-soft)] hover:text-[color:var(--fg)]"
+              >
+                <span lang="ja" className="min-w-0 flex-1 truncate text-meta" style={{ fontFamily: "var(--font-jp-serif)" }}>
+                  {w.rows.map((r) => r.front).join("　")}
+                </span>
+                <span aria-hidden className={`shrink-0 text-[color:var(--fg-faint)] transition-transform ${weakOpen[w.mode] ? "rotate-90" : ""}`}>
+                  ›
+                </span>
+              </button>
+              {weakOpen[w.mode] && (
+                <ul role="list">
+                  {w.rows.map((r) => (
+                    <li
+                      key={r.id}
+                      className="flex items-baseline justify-between gap-4 min-h-[44px] py-2 border-t border-[color:var(--line)]"
                     >
-                      {r.ruby ? <RubyText text={r.ruby} /> : r.front}
-                    </span>
-                    <span className="text-caption text-[color:var(--fg-soft)] text-right leading-snug">
-                      {r.answer}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              {w.rows.length > WEAK_COLLAPSED && (
-                <button
-                  type="button"
-                  aria-expanded={!!weakOpen[w.mode]}
-                  onClick={() => setWeakOpen((o) => ({ ...o, [w.mode]: !o[w.mode] }))}
-                  className="w-full min-h-[44px] border-t border-[color:var(--line)] text-caption tracking-wider text-[color:var(--fg-soft)] hover:text-[color:var(--fg)]"
-                >
-                  {weakOpen[w.mode] ? "접기" : `더 보기 (${w.rows.length - WEAK_COLLAPSED})`}
-                </button>
+                      <span
+                        lang="ja"
+                        className="text-em font-semibold shrink-0 max-w-[55%]"
+                        style={{ fontFamily: "var(--font-jp-serif)", color: "var(--fg)" }}
+                      >
+                        {r.ruby ? <RubyText text={r.ruby} /> : r.front}
+                      </span>
+                      <span className="text-caption text-[color:var(--fg-soft)] text-right leading-snug break-keep">
+                        {r.answer}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               )}
             </div>
           ))}
@@ -424,7 +417,7 @@ export default function ProgressPage() {
         >
           LEVEL
         </div>
-        <ul role="list">
+        <ul role="list" className="grid grid-cols-2 gap-x-6">
           {RATED_SUBJECTS.map(({ ko, jp, key }) => {
             // Pre-hydration the store still holds initialState, so every row
             // would read N5 — show the resting value rather than a wrong one.
@@ -432,12 +425,13 @@ export default function ProgressPage() {
             return (
               <li
                 key={`${key}:${ko}`}
-                className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
+                className="flex items-baseline justify-between gap-2 py-2.5 border-t border-[color:var(--line)]"
               >
-                <span className="flex items-baseline gap-2">
+                <span className="flex items-baseline gap-2 whitespace-nowrap">
                   <span className="text-body text-[color:var(--fg)]">{ko}</span>
                   <span
-                    className="text-caption text-[color:var(--fg-faint)]"
+                    // 두 단이라 휴대폰 폭에선 한국어만 — 같이 두면 「일상/표현」으로 갈라진다
+                    className="hidden lg:inline text-caption text-[color:var(--fg-faint)]"
                     style={{ fontFamily: "var(--font-jp-serif)" }}
                   >
                     {jp}
@@ -461,23 +455,6 @@ export default function ProgressPage() {
       </section>
 
       </div>
-
-      <section className="mb-8" aria-labelledby="progress-year-heading">
-        <div
-          id="progress-year-heading"
-          className="text-xs text-[color:var(--fg-faint)] tracking-label mb-2.5 font-medium"
-        >
-          26 WEEKS
-        </div>
-        {/* 26 weeks (half year) keeps cells ≥ 10px on a 390px viewport so
-            individual days stay tappable / readable. Home keeps the
-            tighter 7-week view; progress is the zoom-out. */}
-        {mounted ? (
-          <Heatmap data={heatmap} weeks={26} />
-        ) : (
-          <div style={{ height: "14px" }} />
-        )}
-      </section>
 
       <KanjiGrid
         cards={kanjiCards}
@@ -518,7 +495,7 @@ function KanjiGrid({ cards, levelOf }: { cards: readonly KanjiCard[]; levelOf: (
       >
         KANJI ({cards.length})
       </div>
-      <div role="group" aria-label="한자 보기" className="flex flex-wrap gap-2 mb-3">
+      <div role="group" aria-label="한자 보기" className="flex flex-wrap gap-1.5 mb-3">
         {GRID_FILTERS.map(({ key, label }) => (
           <button
             key={key}
@@ -528,7 +505,7 @@ function KanjiGrid({ cards, levelOf }: { cards: readonly KanjiCard[]; levelOf: (
               setFilter(key);
               setLimit(GRID_PAGE);
             }}
-            className={`hit-44 inline-flex items-center gap-1.5 min-h-[36px] px-3 border rounded-sm text-caption transition-colors ${
+            className={`hit-44 inline-flex items-center gap-1 min-h-[36px] px-2 border rounded-sm text-caption transition-colors ${
               filter === key
                 ? "border-[color:var(--fg)] text-[color:var(--fg)]"
                 : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"
@@ -578,11 +555,11 @@ function KanjiCell({
 }) {
   const bg =
     level === "mastered"
-      ? "color-mix(in oklab, var(--accent-progress) 65%, transparent)"
+      ? "color-mix(in oklab, var(--accent-progress) 85%, transparent)"
       : level === "learning"
       ? "color-mix(in oklab, var(--accent-progress) 25%, transparent)"
       : "color-mix(in oklab, var(--fg) 5%, transparent)";
-  const color = level === "new" ? "var(--fg-faint)" : "var(--fg)";
+  const color = level === "new" ? "var(--fg-faint)" : level === "mastered" ? "var(--on-progress)" : "var(--fg)";
   const meaning = card.meanings.slice(0, 2).join(", ");
   const ariaLabel = `${card.kanji}${meaning ? ` (${meaning})` : ""} — ${LEVEL_LABEL_KO[level]}`;
   return (

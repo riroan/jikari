@@ -18,6 +18,7 @@
 import { useEffect, useRef, useState } from "react";
 import { SpeakButton } from "./SpeakButton";
 import { ShadowButton } from "./ShadowButton";
+import { QUIET_LINK } from "./NextButton";
 import { CardNote } from "./CardNote";
 import { useStore, type UndoSnapshot } from "@/lib/store";
 import { cardKey, previewKnownDays } from "@/lib/srs";
@@ -208,7 +209,8 @@ export function StudyCard({
               자주 틀림 {leechCount}
             </Link>
           )}
-          <div className="flex items-center">
+          {/* 그림의 오른쪽 끝을 카드 글의 끝과 맞춘다. 마이크 안내문이 생겨도 그림은 제자리(items-start). */}
+          <div className="flex items-start -mr-2 [&>button]:mr-0!">
             {hideable && (
               <button
                 type="button"
@@ -281,7 +283,7 @@ export function StudyCard({
               type="button"
               onClick={dismissKnown}
               title="익힘으로 옮기고 6개월 뒤 복습 때까지 공부 목록에서 뺍니다"
-              className="inline-flex items-center justify-end min-h-[44px] px-1 text-right text-caption break-keep text-[color:var(--fg-faint)] underline-offset-4 decoration-[color:var(--line)] hover:underline hover:text-[color:var(--fg-soft)] transition-colors"
+              className={`${QUIET_LINK} px-1 text-right`}
             >
               이미 잘 알아요 · 다시 안 보기
             </button>

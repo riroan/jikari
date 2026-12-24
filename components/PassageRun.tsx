@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { QUIET_LINK } from "@/components/NextButton";
 import { QuizCard } from "@/components/QuizCard";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
@@ -16,6 +17,9 @@ import { useCardsStore } from "@/lib/cards-store";
 import { wordsInText } from "@/lib/passage-words";
 import { PASSAGE_GRAMMAR } from "@/lib/passage-grammar";
 import { ORDERED_PASSAGES, PASSAGE_LEVEL, saveScore } from "@/lib/passage-list";
+
+const PRIMARY =
+  "flex min-h-[52px] items-center justify-center rounded-sm bg-[color:var(--fg)] px-4 text-body font-semibold text-[color:var(--bg)] active:opacity-80 transition-opacity";
 
 /** 읽기: 글을 보고 푼다. 듣기: 글을 가리고 소리만 듣고 푼 뒤 글을 연다. */
 export type PassageMode = "read" | "listen";
@@ -39,13 +43,24 @@ export function PassageRun({ passage, onDone, doneLabel }: { passage: Passage; o
   const hidden = mode === "listen" && !finished;
   const next = ORDERED_PASSAGES[(ORDERED_PASSAGES.indexOf(passage) + 1) % ORDERED_PASSAGES.length];
 
+  const question = q && (
+    <p className="text-body leading-relaxed text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]">
+      <span className="mr-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
+        {qi + 1}/{passage.questions.length}
+      </span>
+      {q.q}
+    </p>
+  );
+
   return (
     <>
-      <div className="mb-2 flex items-baseline justify-between gap-3">
-        <h2 className="text-body font-medium text-[color:var(--fg)]">{passage.title}</h2>
-        <span className="shrink-0 text-label text-[color:var(--fg-faint)]">
+      <div className="flex min-h-11 items-center gap-3">
+        <h2 className="min-w-0 text-body font-medium text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]">{passage.title}</h2>
+        <span className="ml-auto shrink-0 text-label text-[color:var(--fg-faint)]">
           {passage.kind} · {PASSAGE_LEVEL[passage.level]}
         </span>
+        {/* 본문 옆에 두면 모든 줄이 44px씩 좁아져 「て。」만 다음 줄로 밀린다 */}
+        {!hidden && <SpeakButton text={spoken} />}
       </div>
       {hidden ? (
         <section aria-label="듣기" className="mb-6 flex flex-col gap-3 border-y border-[color:var(--line)] py-4">
@@ -54,14 +69,14 @@ export function PassageRun({ passage, onDone, doneLabel }: { passage: Passage; o
             <button
               type="button"
               onClick={() => speak(spoken)}
-              className="min-h-11 rounded-sm border border-[color:var(--fg)] px-5 text-small text-[color:var(--fg)]"
+              className="min-h-12 rounded-sm bg-[color:var(--fg)] px-6 text-small font-semibold text-[color:var(--bg)]"
             >
               듣기
             </button>
             <button
               type="button"
               onClick={() => speakSlow(spoken)}
-              className="min-h-11 rounded-sm border border-[color:var(--line)] px-5 text-small text-[color:var(--fg-soft)]"
+              className="min-h-12 rounded-sm border border-[color:var(--line)] px-5 text-small text-[color:var(--fg-soft)]"
             >
               천천히
             </button>
@@ -69,8 +84,7 @@ export function PassageRun({ passage, onDone, doneLabel }: { passage: Passage; o
         </section>
       ) : (
         <section aria-label="본문" className="mb-6 border-y border-[color:var(--line)] py-3">
-          <div className="flex items-start gap-2">
-            <div className="flex min-w-0 flex-1 flex-col gap-2">
+            <div className="flex flex-col gap-2">
               {passage.lines.map(([jp, ko, who], i) => (
                 <p key={i} className="flex gap-3">
                   {/* 대화문이면 말하는 사람 (점원 · 손님) */}
@@ -90,28 +104,20 @@ export function PassageRun({ passage, onDone, doneLabel }: { passage: Passage; o
                 </p>
               ))}
             </div>
-            <SpeakButton text={spoken} />
-          </div>
         </section>
       )}
 
       {!finished && q && (
         <QuizCard
           key={`${passage.id}:${qi}:${seed}`}
-          question={
-            <p className="text-body leading-relaxed text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]">
-              <span className="mr-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
-                {qi + 1}/{passage.questions.length}
-              </span>
-              {q.q}
-            </p>
-          }
+          question={question}
           minQuestionHeight={0}
           input={{ mode: "choice", ...generateChoices(q.a, q.wrong, seed + qi) }}
           back={
             // 답의 근거가 된 문장 — 어디를 읽으면 되는지 짚는다
-            <div className="flex flex-col gap-1 border-t border-[color:var(--line)] pt-3">
-              <span className="text-label text-[color:var(--fg-faint)]">근거</span>
+            <div className="flex flex-col gap-1">
+              {question}
+              <span className="mt-3 text-label text-[color:var(--fg-faint)]">근거</span>
               <span lang="ja" className="text-meta leading-loose text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                 <RubyText text={passage.lines[q.at][0]} />
               </span>
@@ -133,13 +139,17 @@ export function PassageRun({ passage, onDone, doneLabel }: { passage: Passage; o
           <p className="text-body text-[color:var(--fg)]">
             {passage.questions.length}문제 중 <span className="tabular-nums font-medium">{correct}</span>개 맞혔어요.
           </p>
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => setShowKo((s) => !s)}
-              className="min-h-11 rounded-sm border border-[color:var(--line)] px-4 text-small text-[color:var(--fg)]"
-              aria-pressed={showKo}
-            >
+          {onDone ? (
+            <button type="button" onClick={onDone} className={PRIMARY}>
+              {doneLabel}
+            </button>
+          ) : (
+            <Link href={`/passages?id=${next.id}`} className={PRIMARY}>
+              다음 글 →
+            </Link>
+          )}
+          <div className="-mt-2 flex flex-wrap gap-x-6">
+            <button type="button" onClick={() => setShowKo((v) => !v)} className={QUIET_LINK} aria-pressed={showKo}>
               {showKo ? "해석 숨기기" : "해석 보기"}
             </button>
             <button
@@ -148,28 +158,12 @@ export function PassageRun({ passage, onDone, doneLabel }: { passage: Passage; o
                 setQi(0);
                 setCorrect(0);
                 setShowKo(false);
-                setSeed((s) => s + 7);
+                setSeed((v) => v + 7);
               }}
-              className="min-h-11 rounded-sm border border-[color:var(--line)] px-4 text-small text-[color:var(--fg)]"
+              className={QUIET_LINK}
             >
               다시 풀기
             </button>
-            {onDone ? (
-              <button
-                type="button"
-                onClick={onDone}
-                className="inline-flex min-h-11 items-center rounded-sm bg-[color:var(--fg)] px-4 text-small text-[color:var(--bg)]"
-              >
-                {doneLabel}
-              </button>
-            ) : (
-              <Link
-                href={`/passages?id=${next.id}`}
-                className="inline-flex min-h-11 items-center rounded-sm bg-[color:var(--fg)] px-4 text-small text-[color:var(--bg)]"
-              >
-                다음 글 →
-              </Link>
-            )}
           </div>
           <PassageGrammar passage={passage} />
           <PassageWords passage={passage} />

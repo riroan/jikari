@@ -5,6 +5,9 @@ import Link from "next/link";
 import { MixedScript } from "@/components/MixedScript";
 import { SpeakButton } from "@/components/SpeakButton";
 import { CardNote } from "@/components/CardNote";
+import { withBreaks } from "@/components/Furigana";
+import { phraseBreaks } from "@/lib/phrase-breaks";
+import { QUIET_LINK } from "@/components/NextButton";
 import { useMemos } from "@/lib/use-memos";
 import { usePathname } from "next/navigation";
 import { SUBJECTS } from "@/lib/subjects";
@@ -52,8 +55,42 @@ function XpLine({ from }: { from: number }) {
   );
 }
 
-const btn =
-  "inline-flex items-center justify-center px-4 text-caption tracking-tab border rounded-sm transition-colors";
+const primary =
+  "inline-flex items-center justify-center min-h-[52px] px-4 text-body font-semibold rounded-sm bg-[color:var(--fg)] text-[color:var(--bg)] active:opacity-80 transition-opacity";
+const secondary =
+  "inline-flex items-center justify-center min-h-[48px] px-4 text-small rounded-sm border border-[color:var(--line)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)] transition-colors";
+
+type SummaryAction = { label: string } & ({ href: string } | { onClick: () => void });
+
+/** 빈칸에 답을 채운 문장. 줄바꿈 자리는 채운 글 전체를 보고 정한다. */
+function FilledSentence({ front, answer }: { front: string; answer: string }) {
+  const [before, ...rest] = front.split("＿＿＿");
+  const after = rest.join("＿＿＿");
+  const breaks = phraseBreaks(before + answer + after);
+  return (
+    <span
+      lang="ja"
+      className="min-w-0 text-meta leading-relaxed text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
+      style={{ fontFamily: "var(--font-jp-sans)" }}
+    >
+      {withBreaks(before, breaks, 0)}
+      <span className="font-semibold text-[color:var(--accent-progress-text)]">{withBreaks(answer, breaks, before.length)}</span>
+      {withBreaks(after, breaks, before.length + answer.length)}
+    </span>
+  );
+}
+
+function Action({ className, ...a }: SummaryAction & { className: string }) {
+  return "href" in a ? (
+    <Link href={a.href} className={className}>
+      {a.label}
+    </Link>
+  ) : (
+    <button type="button" onClick={a.onClick} className={className}>
+      {a.label}
+    </button>
+  );
+}
 
 export function SessionSummary({
   summary,
@@ -98,6 +135,22 @@ export function SessionSummary({
   const memos = useMemos();
   const [noteOpen, setNoteOpen] = useState<string | null>(null);
   const memoBtns = useRef(new Map<string, HTMLButtonElement>());
+  // 갈 곳은 하나만 크게: 맨 앞이 채운 버튼, 다음이 테두리, 나머지는 글자 링크.
+  const home: SummaryAction = { label: "홈으로", href: "/" };
+  const retry: SummaryAction[] = missed.length > 0 ? [{ label: "틀린 것만 다시", onClick: onRetry }] : [];
+  const actions: SummaryAction[] = nextLabel
+    ? [{ label: nextLabel, onClick: onNext }, ...retry]
+    : [
+        ...(reached ? [home] : []),
+        ...(nextSubject && top ? [{ label: `다음 복습: ${nextSubject.ko} ${top.count}장 →`, href: nextSubject.base }] : []),
+        ...retry,
+        { label: reached ? "더 풀기" : "계속하기", onClick: onNext },
+        // 10문제로 끝나는 게 아쉬우면 여기서 바로 무한으로 (설정 › 한 판 문제 수와 같은 값).
+        ...(runPref === "10"
+          ? [{ label: "끝없이 풀기", onClick: () => { setRunPref("endless"); onNext(); } }]
+          : []),
+        ...(reached ? [] : [home]),
+      ];
   useEffect(() => ref.current?.focus({ preventScroll: true }), []);
   return (
     <section
@@ -145,13 +198,20 @@ export function SessionSummary({
                 <li key={m.id} className="border-b border-[color:var(--line)]">
                   <div className="flex items-center gap-2">
                     <div className="flex-1 min-w-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                      {/* 한 줄에 한국어·일본어가 섞이므로(食べる て형) 일본어 부분만 일본어 폰트 */}
-                      <span className="text-body text-[color:var(--fg)] break-words min-w-0">
-                        <MixedScript text={m.front} />
-                      </span>
-                      <span className="text-body text-right ml-auto text-[color:var(--accent-progress-text)] break-words min-w-0">
-                        <MixedScript text={m.back} />
-                      </span>
+                      {m.front.includes("＿＿＿") ? (
+                        // 빈칸 문장은 답을 빈칸 자리에 채워 한 번에 읽히게
+                        <FilledSentence front={m.front} answer={m.back} />
+                      ) : (
+                        <>
+                          {/* 한 줄에 한국어·일본어가 섞이므로(食べる て형) 일본어 부분만 일본어 폰트 */}
+                          <span className="text-body text-[color:var(--fg)] break-words min-w-0">
+                            <MixedScript text={m.front} />
+                          </span>
+                          <span className="text-body text-right ml-auto text-[color:var(--accent-progress-text)] break-words break-keep min-w-0">
+                            <MixedScript text={m.back} />
+                          </span>
+                        </>
+                      )}
                     </div>
                     {k && !hasNote && !open && (
                       <button
@@ -192,88 +252,15 @@ export function SessionSummary({
       )}
 
       <div className="flex flex-col gap-2 pb-[max(0rem,var(--safe-bottom))]">
-        {nextLabel && (
-          <button
-            type="button"
-            onClick={onNext}
-            style={{ minHeight: 44 }}
-            className={`${btn} border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
-          >
-            {nextLabel}
-          </button>
-        )}
-        {!nextLabel && reached && (
-          <Link
-            href="/"
-            style={{ minHeight: 44 }}
-            className={`${btn} border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
-          >
-            홈으로
-          </Link>
-        )}
-        {!nextLabel && nextSubject && top && (
-          <Link
-            href={nextSubject.base}
-            style={{ minHeight: 44 }}
-            className={`${btn} ${
-              reached
-                ? "border-[color:var(--line)] text-[color:var(--fg-soft)]"
-                : "border-[color:var(--fg)] text-[color:var(--fg)]"
-            } hover:bg-[color:var(--bg-deep)]`}
-          >
-            다음 복습: {nextSubject.ko} {top.count}장 →
-          </Link>
-        )}
-        {missed.length > 0 && (
-          <button
-            type="button"
-            onClick={onRetry}
-            style={{ minHeight: 44 }}
-            className={`${btn} ${
-              nextLabel || nextSubject || reached
-                ? "border-[color:var(--line)] text-[color:var(--fg-soft)]"
-                : "border-[color:var(--fg)] text-[color:var(--fg)]"
-            } hover:bg-[color:var(--bg-deep)]`}
-          >
-            틀린 것만 다시
-          </button>
-        )}
-        {!nextLabel && (
-          <button
-            type="button"
-            onClick={onNext}
-            style={{ minHeight: 44 }}
-            className={`${btn} ${
-              reached
-                ? "border-transparent text-[color:var(--fg-faint)] hover:text-[color:var(--fg)]"
-                : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"
-            }`}
-          >
-            {reached ? "더 풀기" : "계속하기"}
-          </button>
-        )}
-        {!nextLabel && runPref === "10" && (
-          // 10문제로 끝나는 게 아쉬우면 여기서 바로 무한으로 (설정 › 한 판 문제 수와 같은 값).
-          <button
-            type="button"
-            onClick={() => {
-              setRunPref("endless");
-              onNext();
-            }}
-            style={{ minHeight: 44 }}
-            className="text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4 hover:text-[color:var(--fg)]"
-          >
-            끝없이 풀기
-          </button>
-        )}
-        {!nextLabel && !reached && (
-          <Link
-            href="/"
-            style={{ minHeight: 44 }}
-            className={`${btn} border-transparent text-[color:var(--fg-faint)] hover:text-[color:var(--fg)]`}
-          >
-            홈으로
-          </Link>
+        {actions.slice(0, 2).map((x, i) => (
+          <Action key={x.label} {...x} className={i === 0 ? primary : secondary} />
+        ))}
+        {actions.length > 2 && (
+          <div className="mt-1 flex flex-wrap items-center gap-x-6">
+            {actions.slice(2).map((x) => (
+              <Action key={x.label} {...x} className={QUIET_LINK} />
+            ))}
+          </div>
         )}
         {now !== null && (
           <p className="mt-1 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline justify-between gap-x-4 text-caption tabular-nums text-[color:var(--fg-faint)]">

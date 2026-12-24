@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { NextButton } from "@/components/NextButton";
 import { AnswerFeedback } from "./AnswerFeedback";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
@@ -36,14 +37,17 @@ export function DictationCard({
   return (
     <div className="flex flex-col gap-6">
       {prompt}
-      <TypingInput
-        ariaLabel="들은 말 입력"
-        lang="ja"
-        disabled={!!answer}
-        onSubmit={(input) => setAnswer({ input, res: checkDictation(input, reading, item.markup) })}
-        hintAnswer={reading}
-        onHintUsed={() => setHinted(true)}
-      />
+      {/* 틀리면 아래에 「입력: …」이 나오므로 칸은 숨긴다 */}
+      <div hidden={!!res && !res.correct}>
+        <TypingInput
+          ariaLabel="들은 말 입력"
+          lang="ja"
+          disabled={!!answer}
+          onSubmit={(input) => setAnswer({ input, res: checkDictation(input, reading, item.markup) })}
+          hintAnswer={reading}
+          onHintUsed={() => setHinted(true)}
+        />
+      </div>
       <div role="status">
         {res && <AnswerFeedback correct={res.correct} />}
       </div>
@@ -93,23 +97,16 @@ export function DictationCard({
               {item.ko}
             </div>
           </div>
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-between gap-1">
             <SpeakButton text={item.markup} slow />
-            <button
-              ref={nextRef}
-              type="button"
-              onClick={() => onResolved(res.correct && !hinted)}
-              aria-label="다음 문제"
-              className="px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
-              style={{ minHeight: 44 }}
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(res.correct && !hinted)} />
           </div>
           {/* 틀린 받아쓰기 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다. hinted는 유지.
               버튼 줄 아래에 둔다 (한 줄에 넣으면 좁은 화면·큰 글자에서 「다음 →」이 접힌다). */}
-          {!res.correct && <UndoMisTap onUndo={() => setAnswer(null)} className="-mt-2 self-start" />}
-          {memoKey && <CardNote cardKey={memoKey} />}
+          <div className="flex flex-wrap items-center gap-x-6">
+            {!res.correct && <UndoMisTap onUndo={() => setAnswer(null)} />}
+            {memoKey && <CardNote cardKey={memoKey} />}
+          </div>
         </div>
       )}
     </div>

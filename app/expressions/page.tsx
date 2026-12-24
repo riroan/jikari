@@ -84,7 +84,7 @@ function ExpressionsPageInner() {
     [weakIds, mode, seed, epoch, expressionIds, getBox, expressionById, ratingTier, resting],
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
 
   const advance = () => {
@@ -199,7 +199,7 @@ function ExpressionsPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="expression" dueKey="expression" title="表現" titleVariant="subdued" afterHeader={<RegisterChips />}>
+    <ModePageShell statKey="expression" dueKey="expression" title="表現" afterHeader={<RegisterChips />}>
       {children}
     </ModePageShell>
   );
@@ -230,7 +230,7 @@ function RegisterChips() {
     return qs ? `/expressions?${qs}` : "/expressions";
   };
   return (
-    <nav aria-label="말투" className="-mt-2 mb-5 flex flex-wrap gap-1.5">
+    <nav aria-label="말투" className="-mt-2 mb-4 flex flex-wrap gap-1.5">
       {REGISTER_FILTERS.filter((r) => r === "all" || counts[r] > 0).map((r) => (
         <Link
           key={r}

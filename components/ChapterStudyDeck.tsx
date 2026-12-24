@@ -1,7 +1,8 @@
 "use client";
 
-import { JpNote } from "@/components/JpNote";
 import { useMemo, useState } from "react";
+import { PatternTitle } from "@/components/PatternTitle";
+import { JpNote } from "@/components/JpNote";
 import { StudyCard } from "@/components/StudyCard";
 import { RubyText } from "@/components/Furigana";
 import { ExpressionBack } from "@/components/ExpressionParts";
@@ -15,7 +16,6 @@ import { useCardsStore } from "@/lib/cards-store";
 import { findExamples, getExampleIndex } from "@/lib/examples";
 import { fitFontSize } from "@/lib/fit-text";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
-import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import type {
   ChapterMember,
   ExpressionCard,
@@ -132,20 +132,15 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
       const isPattern = g.type === "pattern";
       return (
         <div className="flex flex-col gap-5" style={{ containerType: "inline-size" }}>
-          <div
-            lang="ja"
-            className="font-semibold leading-[1.3] text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
-            style={{
-              fontFamily: "var(--font-jp-serif)",
-              fontSize: isPattern
-                ? fitFontSize(32, stripMarkup(parseMarkup(g.pattern)), 22)
-                : "32px",
-            }}
-          >
-            {isPattern ? <RubyText text={g.pattern} /> : `${g.particles[0]} vs ${g.particles[1]}`}
-          </div>
+          {isPattern ? (
+            <PatternTitle pattern={g.pattern} />
+          ) : (
+            <div lang="ja" className="text-[32px] font-semibold leading-[1.3] text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              {g.particles[0]} vs {g.particles[1]}
+            </div>
+          )}
           <div className="text-body text-[color:var(--accent-korean)] font-medium leading-relaxed break-keep [overflow-wrap:anywhere]">
-            {isPattern ? g.koreanStructure : g.rule}
+            {isPattern ? g.koreanStructure : <JpNote text={g.rule} />}
           </div>
           {isPattern && <GrammarConnection id={g.id} />}
           {isPattern && (

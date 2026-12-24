@@ -199,10 +199,10 @@ describe("TypedChallengeCard (활용) — 오답 되돌리기", () => {
     fireEvent.click(undoBtn()!);
     expect(onResolved).not.toHaveBeenCalled();
     expect(input.disabled).toBe(false);
-    expect(screen.queryByText("次へ")).toBeNull();
+    expect(screen.queryByText("다음 →")).toBeNull();
     fireEvent.change(input, { target: { value: "たべて" } });
     fireEvent.click(screen.getByRole("button", { name: "제출" }));
-    fireEvent.click(screen.getByText("次へ"));
+    fireEvent.click(screen.getByText("다음 →"));
     expect(onResolved).toHaveBeenCalledTimes(1);
     expect(onResolved).toHaveBeenCalledWith(true);
   });

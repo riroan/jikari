@@ -2,6 +2,7 @@
 
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { ModePageShell } from "@/components/ModePageShell";
+import { Toggle } from "@/components/Toggle";
 import { useStore, exportState } from "@/lib/store";
 import { markReplaceNext } from "@/lib/remote-storage";
 import { summarizeBackup } from "@/lib/backup-summary";
@@ -220,6 +221,234 @@ export default function SettingsPage() {
     <ModePageShell title="設定" headerMarginPx={48}>
       <section className="mb-10">
         <h2 className="text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium">
+          표시
+        </h2>
+
+        {/* div, not label: a label would forward clicks on "테마" to the first radio */}
+        <div className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">테마</span>
+          <ThemeChoice
+            value={settings.theme}
+            onChange={(theme) => updateSettings({ theme })}
+          />
+        </div>
+
+        <label className="flex justify-between items-center text-small min-h-[44px]">
+          <span className="text-[color:var(--fg-soft)]">후리가나 (한자 위 읽기)</span>
+          <Toggle
+            checked={settings.showFurigana}
+            onChange={(checked) => updateSettings({ showFurigana: checked })}
+            ariaLabel="후리가나 표시"
+          />
+        </label>
+        {settings.showFurigana && (
+          <label className="flex justify-between items-center text-small py-2 gap-4">
+            <span className="text-[color:var(--fg-soft)]">
+              아는 한자는 후리가나 숨기기
+              <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+                4단계 이상 익힌 한자로 읽히는 말은 읽기를 빼요 (
+                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>今日</span>처럼 특별한 읽기는 남김, 이 기기만)
+              </span>
+            </span>
+            <Toggle
+            checked={furiganaAdaptive === "on"}
+            onChange={(v) => setFuriganaAdaptive(v ? "on" : "off")}
+            ariaLabel="아는 한자는 후리가나 숨기기"
+          />
+          </label>
+        )}
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium">
+          학습
+        </h2>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            타이핑 시작 박스
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              이 박스부터 4지선다 대신 직접 입력
+            </span>
+          </span>
+          <select
+            value={settings.typingThresholdBox}
+            onChange={(e) =>
+              updateSettings({
+                typingThresholdBox: Number(e.target.value) as 0 | 2 | 3 | 4 | 5,
+              })
+            }
+            aria-label="타이핑 시작 박스"
+            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+            style={{ minHeight: 44, minWidth: 64 }}
+          >
+            <option value={0}>사용 안 함</option>
+            <option value={2}>2 (공격적)</option>
+            <option value={3}>3</option>
+            <option value={4}>4 (기본)</option>
+            <option value={5}>5 (보수적)</option>
+          </select>
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            하루 목표
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              하루에 풀 카드 수. 오늘의 한 판의 복습과 새 카드도 여기에 맞춰요
+            </span>
+          </span>
+          <select
+            value={settings.dailyGoal}
+            onChange={(e) =>
+              updateSettings({ dailyGoal: normalizeDailyGoal(Number(e.target.value)) })
+            }
+            aria-label="하루 목표"
+            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+            style={{ minHeight: 44, minWidth: 64 }}
+          >
+            {DAILY_GOALS.map((n) => (
+              <option key={n} value={n}>
+                {n}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            한 판 문제 수
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              무한이면 「그만하기」를 누를 때까지 계속 (믹스 제외, 이 기기만)
+            </span>
+          </span>
+          <select
+            value={runLength}
+            onChange={(e) => setRunLength(e.target.value as RunLengthPref)}
+            aria-label="한 판 문제 수"
+            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+            style={{ minHeight: 44, minWidth: 64 }}
+          >
+            <option value="10">10문제</option>
+            <option value="endless">무한</option>
+          </select>
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            틀린 문제 다시 묻기
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              틀린 문제를 같은 판에서 3문제 뒤에 한 번 더
+            </span>
+          </span>
+          <Toggle
+            checked={relearn === "on"}
+            onChange={(v) => setRelearn(v ? "on" : "off")}
+            ariaLabel="틀린 문제 다시 묻기"
+          />
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            복습·새 카드에 한자 넣기
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              끄면 한자는 단어 속에서만 익혀요. 한자 퀴즈에는 그대로 나와요 (이 기기만)
+            </span>
+          </span>
+          <Toggle
+            checked={reviewKanji === "on"}
+            onChange={(v) => setReviewKanji(v ? "on" : "off")}
+            ariaLabel="복습·새 카드에 한자 넣기"
+          />
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            맞히면 자동으로 다음
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              틀린 문제는 확인할 수 있게 기다려요
+            </span>
+          </span>
+          <Toggle
+            checked={autoNext === "on"}
+            onChange={(v) => setAutoNext(v ? "on" : "off")}
+            ariaLabel="맞히면 자동으로 다음"
+          />
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            공부 카드 자동 발음
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              카드를 넘길 때마다 발음을 한 번 들려줘요
+            </span>
+          </span>
+          <Toggle
+            checked={studyAutoplay === "on"}
+            onChange={(v) => setStudyAutoplay(v ? "on" : "off")}
+            ariaLabel="공부 카드 자동 발음"
+          />
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            발음 속도
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              이 기기에서 모든 발음 듣기에 적용
+            </span>
+          </span>
+          <select
+            value={speed}
+            onChange={(e) => {
+              const next = e.target.value as SpeechSpeed;
+              setSpeed(next);
+              speak("ありがとう", SPEED_RATES[next]);
+            }}
+            aria-label="발음 속도"
+            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
+            style={{ minHeight: 44, minWidth: 64 }}
+          >
+            <option value="normal">보통</option>
+            <option value="slow">느리게</option>
+          </select>
+        </label>
+        <label className="flex justify-between items-center text-small py-2 gap-4">
+          <span className="text-[color:var(--fg-soft)]">
+            문장 듣기 먼저
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              3단계 이상 문장 카드는 소리부터 (이 기기만)
+            </span>
+          </span>
+          <Toggle
+            checked={audioFirst === "on"}
+            onChange={(v) => setAudioFirst(v ? "on" : "off")}
+            ariaLabel="문장 듣기 먼저"
+          />
+        </label>
+        <div id="backlog" className="flex justify-between items-center text-small py-2 gap-4 scroll-mt-4">
+          <span className="text-[color:var(--fg-soft)]">
+            밀린 복습 정리
+            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
+              밀린 카드를 며칠에 나눠 배치 (단계·기록은 그대로)
+            </span>
+          </span>
+          <button
+            onClick={() => respaceDialogRef.current?.showModal()}
+            className="px-3 text-small border border-[color:var(--line)] rounded-sm text-[color:var(--fg)] shrink-0"
+            style={{ minHeight: 44 }}
+          >
+            정리
+          </button>
+        </div>
+        {undo && Object.keys(planUndo(learningStates, undo)).length > 0 && (
+          <div className="flex justify-between items-center text-caption text-[color:var(--fg-faint)] gap-4">
+            <span>
+              {new Date(undo.appliedAt).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}에 {undo.entries.length}장 정리함
+            </span>
+            <button
+              onClick={undoRespace}
+              className="px-3 text-small border border-[color:var(--line)] rounded-sm text-[color:var(--fg)] shrink-0"
+              style={{ minHeight: 44 }}
+            >
+              되돌리기
+            </button>
+          </div>
+        )}
+      </section>
+
+      <section className="mb-10">
+        <h2 className="text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium">
           백업 / 복원
         </h2>
         <p className="text-caption text-[color:var(--fg-soft)] leading-relaxed break-keep mb-4">
@@ -274,264 +503,6 @@ export default function SettingsPage() {
           <p className="mt-3 text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep">
             아직 이 브라우저에서 백업한 적이 없습니다.
           </p>
-        )}
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium">
-          표시
-        </h2>
-
-        {/* div, not label: a label would forward clicks on "테마" to the first radio */}
-        <div className="flex justify-between items-center text-small py-2 gap-4">
-          <span className="text-[color:var(--fg-soft)]">테마</span>
-          <ThemeChoice
-            value={settings.theme}
-            onChange={(theme) => updateSettings({ theme })}
-          />
-        </div>
-
-        <label className="flex justify-between items-center text-small min-h-[44px]">
-          <span className="text-[color:var(--fg-soft)]">후리가나 (한자 위 읽기)</span>
-          <Toggle
-            checked={settings.showFurigana}
-            onChange={(checked) => updateSettings({ showFurigana: checked })}
-            ariaLabel="후리가나 표시"
-          />
-        </label>
-        {settings.showFurigana && (
-          <label className="flex justify-between items-center text-small py-2 gap-4">
-            <span className="text-[color:var(--fg-soft)]">
-              아는 한자는 후리가나 숨기기
-              <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-                4단계 이상 익힌 한자로 읽히는 말은 읽기를 빼요 (
-                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>今日</span>처럼 특별한 읽기는 남김, 이 기기만)
-              </span>
-            </span>
-            <select
-              value={furiganaAdaptive}
-              onChange={(e) => setFuriganaAdaptive(e.target.value as "on" | "off")}
-              aria-label="아는 한자는 후리가나 숨기기"
-              className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-              style={{ minHeight: 44, minWidth: 64 }}
-            >
-              <option value="off">끔</option>
-              <option value="on">켬</option>
-            </select>
-          </label>
-        )}
-      </section>
-
-      <section className="mb-10">
-        <h2 className="text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium">
-          학습
-        </h2>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            타이핑 시작 박스
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              이 박스부터 4지선다 대신 직접 입력
-            </span>
-          </span>
-          <select
-            value={settings.typingThresholdBox}
-            onChange={(e) =>
-              updateSettings({
-                typingThresholdBox: Number(e.target.value) as 0 | 2 | 3 | 4 | 5,
-              })
-            }
-            aria-label="타이핑 시작 박스"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value={0}>사용 안 함</option>
-            <option value={2}>2 (공격적)</option>
-            <option value={3}>3</option>
-            <option value={4}>4 (기본)</option>
-            <option value={5}>5 (보수적)</option>
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            하루 목표
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              홈의 진행선이 채워지는 복습 수
-            </span>
-          </span>
-          <select
-            value={settings.dailyGoal}
-            onChange={(e) =>
-              updateSettings({ dailyGoal: normalizeDailyGoal(Number(e.target.value)) })
-            }
-            aria-label="하루 목표"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            {DAILY_GOALS.map((n) => (
-              <option key={n} value={n}>
-                {n}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            한 판 문제 수
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              무한이면 「그만하기」를 누를 때까지 계속 (믹스 제외, 이 기기만)
-            </span>
-          </span>
-          <select
-            value={runLength}
-            onChange={(e) => setRunLength(e.target.value as RunLengthPref)}
-            aria-label="한 판 문제 수"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value="10">10문제</option>
-            <option value="endless">무한</option>
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            틀린 문제 다시 묻기
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              틀린 문제를 같은 판에서 3문제 뒤에 한 번 더
-            </span>
-          </span>
-          <select
-            value={relearn}
-            onChange={(e) => setRelearn(e.target.value as "on" | "off")}
-            aria-label="틀린 문제 다시 묻기"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value="on">켬</option>
-            <option value="off">끔</option>
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            오늘의 복습에 한자 카드
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              단어로 외우고 한자는 단어 속에서 익힐 때 빼요. 한자 퀴즈에는 그대로 나와요 (이 기기만)
-            </span>
-          </span>
-          <select
-            value={reviewKanji}
-            onChange={(e) => setReviewKanji(e.target.value as "on" | "off")}
-            aria-label="오늘의 복습에 한자 카드"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value="on">넣기</option>
-            <option value="off">빼기</option>
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            맞히면 자동으로 다음
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              틀린 문제는 확인할 수 있게 기다려요
-            </span>
-          </span>
-          <select
-            value={autoNext}
-            onChange={(e) => setAutoNext(e.target.value as "on" | "off")}
-            aria-label="맞히면 자동으로 다음"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value="off">끔</option>
-            <option value="on">켬</option>
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            공부 카드 자동 발음
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              카드를 넘길 때마다 발음을 한 번 들려줘요
-            </span>
-          </span>
-          <select
-            value={studyAutoplay}
-            onChange={(e) => setStudyAutoplay(e.target.value as "on" | "off")}
-            aria-label="공부 카드 자동 발음"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value="off">끔</option>
-            <option value="on">켬</option>
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2">
-          <span className="text-[color:var(--fg-soft)]">
-            발음 속도
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              이 기기에서 모든 발음 듣기에 적용
-            </span>
-          </span>
-          <select
-            value={speed}
-            onChange={(e) => {
-              const next = e.target.value as SpeechSpeed;
-              setSpeed(next);
-              speak("ありがとう", SPEED_RATES[next]);
-            }}
-            aria-label="발음 속도"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value="normal">보통</option>
-            <option value="slow">느리게</option>
-          </select>
-        </label>
-        <label className="flex justify-between items-center text-small py-2 gap-4">
-          <span className="text-[color:var(--fg-soft)]">
-            문장 듣기 먼저
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              3단계 이상 문장 카드는 소리부터 (이 기기만)
-            </span>
-          </span>
-          <select
-            value={audioFirst}
-            onChange={(e) => setAudioFirst(e.target.value as "on" | "off")}
-            aria-label="문장 듣기 먼저"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
-          >
-            <option value="off">끔</option>
-            <option value="on">켬</option>
-          </select>
-        </label>
-        <div id="backlog" className="flex justify-between items-center text-small py-2 gap-4 scroll-mt-4">
-          <span className="text-[color:var(--fg-soft)]">
-            밀린 복습 정리
-            <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              밀린 카드를 며칠에 나눠 배치 (단계·기록은 그대로)
-            </span>
-          </span>
-          <button
-            onClick={() => respaceDialogRef.current?.showModal()}
-            className="px-3 text-small border border-[color:var(--line)] rounded-sm text-[color:var(--fg)] shrink-0"
-            style={{ minHeight: 44 }}
-          >
-            정리
-          </button>
-        </div>
-        {undo && Object.keys(planUndo(learningStates, undo)).length > 0 && (
-          <div className="flex justify-between items-center text-caption text-[color:var(--fg-faint)] gap-4">
-            <span>
-              {new Date(undo.appliedAt).toLocaleDateString("ko-KR", { month: "numeric", day: "numeric" })}에 {undo.entries.length}장 정리함
-            </span>
-            <button
-              onClick={undoRespace}
-              className="px-3 text-small border border-[color:var(--line)] rounded-sm text-[color:var(--fg)] shrink-0"
-              style={{ minHeight: 44 }}
-            >
-              되돌리기
-            </button>
-          </div>
         )}
       </section>
 
@@ -918,40 +889,5 @@ function ThemeChoice({
         );
       })}
     </div>
-  );
-}
-
-function Toggle({
-  checked,
-  onChange,
-  ariaLabel,
-}: {
-  checked: boolean;
-  onChange: (next: boolean) => void;
-  ariaLabel: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={ariaLabel}
-      onClick={() => onChange(!checked)}
-      // 스위치는 24px 높이 그대로 두고 터치 영역만 위아래로 44px까지 넓힌다.
-      className="relative inline-flex h-6 w-11 items-center rounded-full transition-colors border border-[color:var(--line)] before:absolute before:inset-x-0 before:-inset-y-2.5 before:content-['']"
-      style={{
-        background: checked
-          ? "color-mix(in oklab, var(--accent-progress) 85%, transparent)"
-          : "var(--bg-deep)",
-      }}
-    >
-      <span
-        className="inline-block h-4 w-4 rounded-full bg-[color:var(--bg)] transition-transform"
-        style={{
-          transform: checked ? "translateX(22px)" : "translateX(4px)",
-          boxShadow: "0 1px 2px rgba(0,0,0,0.1)",
-        }}
-      />
-    </button>
   );
 }

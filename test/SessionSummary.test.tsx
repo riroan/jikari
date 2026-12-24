@@ -67,6 +67,15 @@ describe("SessionSummary", () => {
     expect(onRetry).toHaveBeenCalled();
   });
 
+  it("shows a missed blank sentence filled in with its answer", () => {
+    const { container } = ui({
+      ...base,
+      missed: [{ id: "s", correct: false, front: "トイレに＿＿＿を置いた。", back: "香水" }],
+    });
+    expect(container.textContent).toContain("トイレに香水を置いた。");
+    expect(container.textContent).not.toContain("＿＿＿");
+  });
+
   it("perfect run: no missed list or retry button", () => {
     ui({ ...base, correct: 10, accuracy: 100, missed: [] });
     expect(screen.getByText("모두 맞혔어요.")).toBeTruthy();

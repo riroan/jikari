@@ -143,7 +143,7 @@ describe("ChapterOverview", () => {
         dueCountsByMode={noDue}
       />,
     );
-    expect(screen.getByText(/이 챕터 퀴즈 시작/)).toBeDefined();
+    expect(screen.getByText(/^퀴즈 시작/)).toBeDefined();
   });
 
   it("hides CTA + shows the empty notice when there are no members", () => {
@@ -156,13 +156,13 @@ describe("ChapterOverview", () => {
         dueCountsByMode={noDue}
       />,
     );
-    expect(screen.queryByText(/이 챕터 퀴즈 시작/)).toBeNull();
+    expect(screen.queryByText(/^퀴즈 시작/)).toBeNull();
     expect(
-      screen.getByText(/이 챕터에 사용 가능한 카드가 아직 없습니다/),
+      screen.getByText(/이 단원에 쓸 수 있는 카드가 아직 없어요/),
     ).toBeDefined();
   });
 
-  it("shows '・N 복습' next to a mode count when due > 0 for it", () => {
+  it("shows '복습 N' next to a mode count when due > 0 for it", () => {
     const members: ChapterMember[] = [
       { chapterId: "ch1", mode: "vocab", cardId: "v1" },
       { chapterId: "ch1", mode: "vocab", cardId: "v2" },
@@ -176,6 +176,6 @@ describe("ChapterOverview", () => {
         dueCountsByMode={{ ...noDue, vocab: 1 }}
       />,
     );
-    expect(screen.getByText(/・1 복습/)).toBeDefined();
+    expect(screen.getByText("복습 1")).toBeDefined();
   });
 });

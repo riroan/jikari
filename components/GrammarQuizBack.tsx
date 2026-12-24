@@ -1,5 +1,6 @@
 "use client";
 
+import { splitPattern } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
 import { RubyText } from "@/components/Furigana";
 import { GrammarConnection } from "./GrammarConnection";
@@ -37,7 +38,7 @@ export function GrammarQuizBack({
         <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--accent-korean)] break-keep [overflow-wrap:anywhere]">
           {/* 문형 이름 + 한국어 구조 — 빈칸에 들어간 꼴이 어느 문형인지 이름으로 묶어 기억한다 */}
           <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-            {card.pattern}
+            {splitPattern(card.pattern).jp}
           </span>
           <span>{card.koreanStructure}</span>
           <span className="basis-full">
@@ -55,7 +56,8 @@ export function GrammarQuizBack({
               .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())
               .join("  ·  ")}
           </div>
-          <JpNote text={card.rule} />
+          {/* flex 안에서 글 조각마다 줄이 갈라지지 않게 한 덩어리로 */}
+          <p><JpNote text={card.rule} /></p>
         </div>
       )}
     </div>

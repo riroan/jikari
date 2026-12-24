@@ -82,7 +82,7 @@ export function TypingInput({
 
     const scrollToInput = () => {
       if (document.activeElement === input) {
-        // Center the input + submit button together so 確認 stays above the keyboard.
+        // Center the input + submit button together so 확인 stays above the keyboard.
         (groupRef.current ?? input).scrollIntoView({ behavior: "smooth", block: "center" });
       }
     };
@@ -143,7 +143,7 @@ export function TypingInput({
         className="mb-2 text-tiny tracking-label text-[color:var(--fg-faint)]"
         aria-hidden="true"
       >
-        {lang === "ja" ? "日本語入力" : "한국어 입력"}
+        {lang === "ja" ? "일본어로 입력" : "한국어로 입력"}
       </div>
       <div className="flex flex-col gap-3 md:flex-row md:items-center">
         <input
@@ -190,16 +190,18 @@ export function TypingInput({
             outlineOffset: 2,
           }}
         />
-        <button
-          type="button"
-          onClick={submit}
-          disabled={!canSubmit}
-          className="w-full md:w-auto px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
-          style={{ minHeight: 44, minWidth: 60 }}
-          aria-label="제출"
-        >
-          確認
-        </button>
+        {/* 답한 뒤엔 할 일이 「다음 →」뿐이라 치운다 */}
+        {!disabled && (
+          <button
+            type="button"
+            onClick={submit}
+            disabled={!canSubmit}
+            className="w-full md:w-auto min-h-[48px] px-6 text-small font-semibold rounded-sm bg-[color:var(--fg)] text-[color:var(--bg)] active:opacity-80 transition-opacity border border-[color:var(--fg)] disabled:border-[color:var(--line)] disabled:bg-[color:var(--bg-deep)] disabled:text-[color:var(--fg-faint)] disabled:cursor-not-allowed"
+            aria-label="제출"
+          >
+            확인
+          </button>
+        )}
       </div>
       {hintAnswer && !disabled && (
         <div className="mt-2 flex items-center gap-3">

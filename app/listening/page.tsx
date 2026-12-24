@@ -1,7 +1,7 @@
 "use client";
 
 import { fitFontSize } from "@/lib/fit-text";
-import { Suspense, useCallback, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -476,7 +476,7 @@ function Dictation() {
   const record = useListenRecord();
   const shell = (children?: React.ReactNode) => (
     <Shell active="dictation">
-      <div role="tablist" aria-label="받아쓰기 출처" className="flex gap-2 -mt-4 mb-6">
+      <div role="tablist" aria-label="받아쓰기 출처" className="flex gap-2 mb-6">
         {(Object.keys(DICT_SOURCE_LABEL) as DictSource[]).map((k) => (
           <button
             key={k}
@@ -623,11 +623,19 @@ const TAB_LABEL: Record<Kind, string> = {
 
 function KindTabs({ active }: { active: Kind }) {
   const due = useDueByTab();
+  const ref = useRef<HTMLDivElement>(null);
+  // 넘칠 때(좁은 폭)는 고른 탭이 보이게 옆으로만 민다 — scrollIntoView는 세로로도 움직인다.
+  useEffect(() => {
+    const box = ref.current;
+    const tab = box?.querySelector<HTMLElement>('[aria-selected="true"]');
+    if (box && tab) box.scrollLeft = tab.offsetLeft - box.offsetLeft - (box.clientWidth - tab.offsetWidth) / 2;
+  }, [active]);
   return (
     <div
+      ref={ref}
       role="tablist"
       aria-label="듣기 종류"
-      className="flex gap-3 sm:gap-4 mb-8 border-b border-[color:var(--line)] overflow-x-auto pr-6 max-[389px]:[mask-image:linear-gradient(to_right,black_82%,transparent)]"
+      className="flex gap-2 sm:gap-4 mb-8 border-b border-[color:var(--line)] overflow-x-auto"
     >
       {KINDS.map((k) => (
         <Link
