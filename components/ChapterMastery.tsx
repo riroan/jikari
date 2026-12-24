@@ -1,8 +1,8 @@
 "use client";
 
-import { MixedScript } from "@/components/MixedScript";
 import { useMemo } from "react";
 import Link from "next/link";
+import { MixedScript } from "@/components/MixedScript";
 import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
 import { aggregateChapterMastery } from "@/lib/chapter-mastery";
@@ -200,7 +200,7 @@ export function ChapterMastery({
                         className="ml-2 whitespace-nowrap text-tiny tabular-nums tracking-wide text-[color:var(--accent-progress-text)] font-medium"
                         aria-hidden="true"
                       >
-                        ・{dueCount}
+                        복습 {dueCount}
                       </span>
                     )}
                   </span>

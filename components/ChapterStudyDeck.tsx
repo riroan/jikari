@@ -1,8 +1,8 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import { PatternTitle } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
-import { useMemo, useState } from "react";
 import { StudyCard } from "@/components/StudyCard";
 import { RubyText } from "@/components/Furigana";
 import { ExpressionBack } from "@/components/ExpressionParts";

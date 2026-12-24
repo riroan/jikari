@@ -1,8 +1,8 @@
 "use client";
 
+import { Suspense, useMemo, useState } from "react";
 import { JpNote } from "@/components/JpNote";
 import { explainParticleChoice } from "@/components/explain-grammar-choice";
-import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";

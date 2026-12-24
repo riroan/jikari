@@ -1,8 +1,8 @@
 "use client";
 
-import { QUIET_LINK } from "@/components/NextButton";
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { QUIET_LINK } from "@/components/NextButton";
 import { QuizCard } from "@/components/QuizCard";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";

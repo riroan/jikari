@@ -1,7 +1,7 @@
 "use client";
 
-import { NextButton } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { NextButton } from "@/components/NextButton";
 import { useRecognizer } from "@/lib/use-recognizer";
 import { useCardsStore } from "@/lib/cards-store";
 import { dictationReading } from "@/lib/dictation";

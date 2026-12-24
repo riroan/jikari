@@ -1,7 +1,7 @@
 "use client";
 
-import { NextButton } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { NextButton } from "@/components/NextButton";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
 import { dictationReading } from "@/lib/dictation";

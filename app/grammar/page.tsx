@@ -1,10 +1,10 @@
 "use client";
 
+import { Suspense, useMemo, useState } from "react";
 import { PatternTitle, splitPattern } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
 import { explainGrammarChoice } from "@/components/explain-grammar-choice";
 import { GrammarQuizBack } from "@/components/GrammarQuizBack";
-import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";

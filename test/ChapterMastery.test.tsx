@@ -225,8 +225,8 @@ describe("ChapterMastery — populated state", () => {
     });
 
     render(<ChapterMastery />);
-    // The "・1" chip carries the single due card (only v1 is past nextDue).
-    expect(screen.getByText("・1")).toBeDefined();
+    // The "복습 1" chip carries the single due card (only v1 is past nextDue).
+    expect(screen.getByText("복습 1")).toBeDefined();
   });
 
   it("sort='mastery-asc' lists weakest chapter first", () => {
@@ -377,7 +377,7 @@ describe("ChapterMastery — populated state", () => {
     });
     render(<ChapterMastery />);
     expect(screen.queryByText("達")).toBeNull();
-    expect(screen.getByText("・1")).toBeDefined();
+    expect(screen.getByText("복습 1")).toBeDefined();
   });
 
   it("hides 達 below the 95% threshold", () => {
@@ -438,7 +438,7 @@ describe("ChapterMastery — populated state", () => {
       },
     });
     render(<ChapterMastery />);
-    expect(screen.queryByText(/^・\d+/)).toBeNull();
+    expect(screen.queryByText(/^복습 \d+/)).toBeNull();
   });
 
   it("shows em dash when chapter has 0 valid members (all stale)", () => {

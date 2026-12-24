@@ -1,7 +1,7 @@
 "use client";
 
-import { InfoRow } from "@/components/InfoRow";
 import { useEffect, useState } from "react";
+import { InfoRow } from "@/components/InfoRow";
 import { loadStrokes, strokeStart } from "@/lib/kanji-strokes";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { isOnOffPref } from "@/lib/use-quiz-run";

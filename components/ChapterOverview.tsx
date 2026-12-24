@@ -1,7 +1,7 @@
 "use client";
 
-import { MixedScript } from "@/components/MixedScript";
 import Link from "next/link";
+import { MixedScript } from "@/components/MixedScript";
 import { intensityBg, ratioToIntensity } from "@/lib/intensity";
 import type {
   CardMode,
@@ -182,7 +182,7 @@ export function ChapterOverview({
                       {counts[m]}장
                       {due > 0 && (
                         <span className="ml-2 text-[color:var(--accent-progress-text)] font-medium">
-                          ・{due} 복습
+                          복습 {due}
                         </span>
                       )}
                     </span>

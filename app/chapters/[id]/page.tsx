@@ -1,7 +1,7 @@
 "use client";
 
-import { MixedScript } from "@/components/MixedScript";
 import { Suspense, use, useMemo } from "react";
+import { MixedScript } from "@/components/MixedScript";
 import { useIsClient, useClientNow } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";

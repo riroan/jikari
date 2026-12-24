@@ -1,7 +1,7 @@
 "use client";
 
-import { NextButton } from "@/components/NextButton";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { NextButton } from "@/components/NextButton";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
 import { UndoMisTap } from "./UndoMisTap";

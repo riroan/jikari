@@ -1,8 +1,8 @@
 "use client";
 
-import { InfoRow } from "@/components/InfoRow";
 import { Fragment, useState } from "react";
 import Link from "next/link";
+import { InfoRow } from "@/components/InfoRow";
 import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
 import { useCardsStore } from "@/lib/cards-store";
