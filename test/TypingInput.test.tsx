@@ -72,7 +72,7 @@ describe("TypingInput", () => {
     expect(onSubmit).not.toHaveBeenCalled();
   });
 
-  it("disabled prop disables input and submit", () => {
+  it("disabled prop disables input and removes submit", () => {
     render(
       <TypingInput
         ariaLabel="읽기 입력"
@@ -82,9 +82,9 @@ describe("TypingInput", () => {
       />,
     );
     const input = screen.getByLabelText("읽기 입력") as HTMLInputElement;
-    const btn = screen.getByRole("button", { name: "제출" }) as HTMLButtonElement;
     expect(input.disabled).toBe(true);
-    expect(btn.disabled).toBe(true);
+    // 답한 뒤엔 「다음 →」만 남는다
+    expect(screen.queryByRole("button", { name: "제출" })).toBeNull();
   });
 
   it("lang='ja' sets lang attribute on input", () => {

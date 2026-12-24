@@ -86,6 +86,18 @@
 }
 
 /*
+ * 일본어 줄바꿈: 지원하는 브라우저에서는 문절 단위로(「くださ/い」가 아니라 「/ください」),
+ * 마지막 줄에 한두 글자만 남지 않게. 모르는 브라우저는 그냥 지나친다.
+ */
+:lang(ja) {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+p {
+  text-wrap: pretty;
+}
+
+/*
  * Mobile hero — the quiz back face stacks 한자 + 읽기 + 선지 + 다음 버튼, and all
  * four have to land on one screen without scrolling. At 148px the 한자 alone
  * pushes the back face ~40px past a 664px viewport, so it shrinks below md.

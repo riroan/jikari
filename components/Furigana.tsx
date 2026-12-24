@@ -118,10 +118,12 @@ function renderSegments(
       );
     }
     // highlight — <mark> with token color (see components/PatternHighlight)
+    // 짧은 문형(だろう)은 줄 끝에서 갈라지지 않게 통째로 다음 줄로 보낸다.
+    const short = stripMarkup(seg.children).length <= 8;
     return (
       <mark
         key={idx}
-        className="jp-highlight"
+        className={short ? "jp-highlight whitespace-nowrap" : "jp-highlight"}
       >
         {renderSegments(seg.children, showRuby, rtClassName, known)}
       </mark>

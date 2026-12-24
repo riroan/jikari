@@ -226,7 +226,7 @@ function NotFound({ id }: { id: string }) {
   return (
     <div className="flex flex-col gap-3 pt-4">
       <p className="text-meta text-[color:var(--fg)]">
-        챕터를 찾을 수 없습니다: <code className="text-label">{id}</code>
+        단원을 찾을 수 없어요: <code className="text-label">{id}</code>
       </p>
       <Link
         href="/chapters"

@@ -299,11 +299,11 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
       </div>
 
       {/* Conjugation table */}
-      <div className="flex flex-col gap-px bg-[color:var(--line)] rounded-sm overflow-hidden mt-2">
+      <div className="mt-2 border-t border-[color:var(--line)]">
         {rows.map(({ form, answer }) => (
           <div
             key={form}
-            className="flex flex-wrap items-baseline justify-between gap-x-4 bg-[color:var(--bg)] px-4 py-2.5"
+            className="flex flex-wrap items-baseline justify-between gap-x-4 border-b last:border-b-0 border-[color:var(--line)] py-2.5"
           >
             <span
               className="text-label text-[color:var(--fg-faint)] tracking-tab font-medium min-w-[56px]"
@@ -317,7 +317,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
             >
               <span data-answer>{answer}</span>
               {answer !== "—" && (
-                <span className="inline-block align-middle -my-3 -mr-3 ml-1">
+                <span className="inline-block align-middle -my-3 ml-1">
                   <SpeakButton text={answer} />
                 </span>
               )}

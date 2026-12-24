@@ -209,7 +209,8 @@ export function StudyCard({
               자주 틀림 {leechCount}
             </Link>
           )}
-          <div className="flex items-center">
+          {/* 그림의 오른쪽 끝을 카드 글의 끝과 맞춘다. 마이크 안내문이 생겨도 그림은 제자리(items-start). */}
+          <div className="flex items-start -mr-2 [&>button]:mr-0!">
             {hideable && (
               <button
                 type="button"

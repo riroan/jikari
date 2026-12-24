@@ -9,7 +9,8 @@ export function SpeakButton({ text, slow = false }: { text: string; slow?: boole
       type="button"
       onClick={() => speak(text)}
       aria-label="발음 듣기"
-      className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[color:var(--fg-faint)] hover:text-[color:var(--fg)] transition-colors"
+      // 줄 맨 끝에 놓이면 44px 안쪽 여백만큼 당겨, 그림의 오른쪽 끝이 구분선 끝과 맞게
+      className="inline-flex shrink-0 items-center justify-center min-w-[44px] min-h-[44px] last:-mr-3 text-[color:var(--fg-faint)] hover:text-[color:var(--fg)] transition-colors"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path

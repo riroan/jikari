@@ -91,13 +91,13 @@ export function MixRun({ entries, onExit, nextLabel }: {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center justify-between text-caption text-[color:var(--fg-faint)] tracking-label font-medium">
+      <div className="flex items-center justify-between text-caption tabular-nums text-[color:var(--fg-faint)]">
         {run.retrying ? (
           <span>틀린 것 다시</span>
         ) : (
           <>
             <span>{index + 1} / {entries.length} · {ko(e.subject)}</span>
-            <span className="tabular-nums">◯ {stats.correct} ・ ✕ {stats.wrong}</span>
+            <span className="tabular-nums">◯ {stats.correct} · ✕ {stats.wrong}</span>
           </>
         )}
       </div>

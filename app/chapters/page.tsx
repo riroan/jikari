@@ -50,7 +50,7 @@ function SortChoice({
   return (
     <div
       role="radiogroup"
-      aria-label="챕터 정렬"
+      aria-label="단원 정렬"
       className="mb-4 flex border border-[color:var(--line)] rounded-sm overflow-hidden"
     >
       {SORT_OPTIONS.map((o, i) => {

@@ -142,7 +142,7 @@ export function ShadowButton() {
           </button>
         )}
       </div>
-      <span role="status" aria-live="polite" className="text-label text-[color:var(--fg-faint)] min-h-[1.25em]">
+      <span role="status" aria-live="polite" className="text-label text-[color:var(--fg-faint)]">
         {msg}
       </span>
     </div>

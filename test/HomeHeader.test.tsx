@@ -79,20 +79,7 @@ describe("HomeHeader — hydrated, not studied yet", () => {
   });
 });
 
-describe("HomeHeader — due chip", () => {
-  it("renders 復習 N when dueCount > 0", () => {
-    render(
-      <HomeHeader
-        hydrated={true}
-        studiedToday={true}
-        weekDays={1}
-        todayCount={1}
-        dueCount={12}
-      />,
-    );
-    expect(screen.getByText(/復習\s*12/)).toBeDefined();
-  });
-
+describe("HomeHeader — due count", () => {
   it("appends ', 복습 대기 N장' to aria-label when due > 0", () => {
     const { container } = render(
       <HomeHeader
@@ -107,17 +94,11 @@ describe("HomeHeader — due chip", () => {
     expect(labelHost?.getAttribute("aria-label")).toContain("복습 대기 12장");
   });
 
-  it("hides 復習 chip when dueCount is 0", () => {
+  it("leaves the visible count to the buttons below (no chip in the header)", () => {
     render(
-      <HomeHeader
-        hydrated={true}
-        studiedToday={true}
-        weekDays={1}
-        todayCount={1}
-        dueCount={0}
-      />,
+      <HomeHeader hydrated={true} studiedToday={true} weekDays={1} todayCount={1} dueCount={12} />,
     );
-    expect(screen.queryByText(/復習/)).toBeNull();
+    expect(screen.queryByText(/12/)).toBeNull();
   });
 });
 

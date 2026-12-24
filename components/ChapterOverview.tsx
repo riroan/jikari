@@ -93,13 +93,48 @@ export function ChapterOverview({
         </div>
       </section>
 
+      {/* Quiz button — label reflects review backlog when there is one. */}
+      {members.length > 0 &&
+        (() => {
+          const totalDue = Object.values(dueCountsByMode).reduce(
+            (a, b) => a + b,
+            0,
+          );
+          // When there's a backlog the CTA goes "live" — accent-progress fill
+          // signals "this is the action to take right now". Otherwise the
+          // same ink fill as every other "go" button.
+          const live = totalDue > 0;
+          return (
+            <section className="flex gap-2">
+              <Link
+                href={`/chapters/${chapter.id}?mode=study`}
+                className="flex items-center justify-center text-body font-medium px-5 py-3 rounded-sm min-h-[52px] border border-[color:var(--line)] text-[color:var(--fg-soft)] hover:text-[color:var(--fg)] transition-colors"
+              >
+                공부
+              </Link>
+              <Link
+                href={`/chapters/${chapter.id}?mode=quiz`}
+                className={`flex-1 flex items-center justify-center text-body font-semibold px-4 py-3 rounded-sm transition-colors min-h-[52px] ${
+                  live
+                    ? "bg-[color:var(--accent-progress)] text-[color:var(--on-progress)] hover:opacity-90"
+                    : "bg-[color:var(--fg)] text-[color:var(--bg)] active:opacity-80"
+                }`}
+              >
+                {live
+                  ? `복습 ${totalDue}장 시작 →`
+                  : "퀴즈 시작 →"}
+              </Link>
+            </section>
+          );
+        })()}
+
       {/* Intro */}
       {chapter.intro && (
         <section>
           <div className="text-xs text-[color:var(--fg-faint)] tracking-label mb-2 font-medium">
             ABOUT
           </div>
-          <p className="text-meta text-[color:var(--fg-soft)] leading-relaxed">
+          <p className="text-meta text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {/* *강조* 는 굵게, 일본어는 일본어 폰트로 */}
             {chapter.intro.split(/\*([^*]+)\*/).map((part, i) =>
               i % 2 ? (
@@ -119,7 +154,7 @@ export function ChapterOverview({
         <div className="text-xs text-[color:var(--fg-faint)] tracking-label mb-2 font-medium">
           CARDS
         </div>
-        <ul className="flex flex-col gap-px bg-[color:var(--line)] rounded-sm overflow-hidden">
+        <ul className="flex flex-col gap-6">
           {(
             [
               ["vocab", "단어 / 単語"],
@@ -138,9 +173,8 @@ export function ChapterOverview({
               return (
                 <li
                   key={m}
-                  className="bg-[color:var(--bg)]"
                 >
-                  <div className="flex items-baseline justify-between px-4 py-2.5">
+                  <div className="flex items-baseline justify-between pb-2">
                     <span className="text-small text-[color:var(--fg)]">
                       {label}
                     </span>
@@ -160,45 +194,9 @@ export function ChapterOverview({
         </ul>
       </section>
 
-      {/* Quiz button — label reflects review backlog when there is one. */}
-      {members.length > 0 &&
-        (() => {
-          const totalDue = Object.values(dueCountsByMode).reduce(
-            (a, b) => a + b,
-            0,
-          );
-          // When there's a backlog the CTA goes "live" — accent-progress fill
-          // signals "this is the action to take right now". Otherwise the
-          // muted bg-deep keeps the page calm.
-          const live = totalDue > 0;
-          return (
-            <section className="flex gap-2">
-              <Link
-                href={`/chapters/${chapter.id}?mode=study`}
-                className="flex items-center justify-center text-body font-medium px-5 py-3 rounded-sm min-h-[44px] border border-[color:var(--line)] text-[color:var(--fg-soft)] hover:text-[color:var(--fg)] transition-colors"
-              >
-                공부
-              </Link>
-              <Link
-                href={`/chapters/${chapter.id}?mode=quiz`}
-                className={`flex-1 flex items-center justify-center text-body font-medium px-4 py-3 rounded-sm transition-colors min-h-[44px] ${
-                  live
-                    ? "bg-[color:var(--accent-progress)] text-[color:var(--on-progress)] hover:opacity-90"
-                    : "bg-[color:var(--bg-deep)] text-[color:var(--fg)] hover:bg-[color:var(--accent-korean)] hover:text-[color:var(--bg)]"
-                }`}
-              >
-                {live
-                  ? `복습 ${totalDue}장 시작 →`
-                  : "이 챕터 퀴즈 시작 →"}
-              </Link>
-            </section>
-          );
-        })()}
-
       {members.length === 0 && (
         <section className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
-          이 챕터에 사용 가능한 카드가 아직 없습니다. 콘텐츠 시드를 더 추가하면
-          자동으로 채워져요.
+          이 단원에 쓸 수 있는 카드가 아직 없어요.
         </section>
       )}
     </div>
@@ -211,7 +209,7 @@ function PreviewRows({ mode, cards }: { mode: CardMode; cards: AnyCard[] }) {
     return (
       <div
         lang="ja"
-        className="border-t border-[color:var(--line)] px-4 py-2 flex gap-5 text-[28px] leading-tight text-[color:var(--fg)]"
+        className="border-t border-[color:var(--line)] py-2.5 flex gap-5 text-[28px] leading-tight text-[color:var(--fg)]"
         style={{ fontFamily: "var(--font-jp-serif)" }}
       >
         {(cards as KanjiCard[]).map((c) => (
@@ -243,7 +241,7 @@ function PreviewRows({ mode, cards }: { mode: CardMode; cards: AnyCard[] }) {
         return (
           <li
             key={card.id}
-            className="border-t border-[color:var(--line)] px-4 py-2 flex items-baseline justify-between gap-3"
+            className="border-t border-[color:var(--line)] py-2.5 flex items-baseline justify-between gap-3"
           >
             <span
               lang="ja"
