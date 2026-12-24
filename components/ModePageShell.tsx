@@ -91,7 +91,8 @@ export function ModePageShell({
   // 홈의 「이어서」: 과목 화면이면 마지막 방문으로 기록 (이 기기만)
   useEffect(() => recordVisit(pathname, window.location.search), [pathname]);
   const activeRun = useActiveRun();
-  const relearning = useRelearning();
+  // 오늘의 한 판·복습·종합 퀴즈는 제 진행 줄에 「틀린 것 다시」를 띄우므로 과목 화면에서만
+  const relearning = useRelearning() && !!activeRun;
   const dueCount = dueKey ? dueByKey[dueKey] ?? 0 : 0;
   const hasStat = useStore((s) => {
     const st = statKey && s.quizStats[statKey];
@@ -156,17 +157,16 @@ export function ModePageShell({
           </h1>
         </header>
         {afterHeader}
-        {relearning && (
-          <p className="-mt-2 mb-3 text-caption tracking-wide text-[color:var(--accent-korean)]">
-            ↻ 아까 틀린 문제
-          </p>
-        )}
-        {(hasStat || dueCount > 0 || progress) && (
+        {(hasStat || dueCount > 0 || progress || relearning) && (
           // 머리글엔 돌아가기와 제목만. 기록·복습 수·진행은 그 아래 한 줄에 — 왼쪽은 쌓인 것, 오른쪽은 지금 판.
           <div className="-mt-1 mb-4 flex min-h-5 items-center justify-between gap-3 text-caption tabular-nums text-[color:var(--fg-faint)]">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 whitespace-nowrap">
               {statKey && <QuizStats statKey={statKey} />}
-              {dueCount > 0 && (
+              {relearning && (
+                // 복습 수 자리에 잠깐 들어간다 — 줄을 따로 두면 이 카드에서만 화면이 밀린다
+                <span className="text-[color:var(--accent-korean)]">↻ 아까 틀린 문제</span>
+              )}
+              {!relearning && dueCount > 0 && (
                 <span className="text-[color:var(--accent-progress-text)]" aria-label={`복습 ${dueCount}장 대기`}>
                   복습 {dueCount}
                 </span>

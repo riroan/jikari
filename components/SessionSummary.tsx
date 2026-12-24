@@ -5,6 +5,8 @@ import Link from "next/link";
 import { MixedScript } from "@/components/MixedScript";
 import { SpeakButton } from "@/components/SpeakButton";
 import { CardNote } from "@/components/CardNote";
+import { withBreaks } from "@/components/Furigana";
+import { phraseBreaks } from "@/lib/phrase-breaks";
 import { QUIET_LINK } from "@/components/NextButton";
 import { useMemos } from "@/lib/use-memos";
 import { usePathname } from "next/navigation";
@@ -59,6 +61,24 @@ const secondary =
   "inline-flex items-center justify-center min-h-[48px] px-4 text-small rounded-sm border border-[color:var(--line)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)] transition-colors";
 
 type SummaryAction = { label: string } & ({ href: string } | { onClick: () => void });
+
+/** 빈칸에 답을 채운 문장. 줄바꿈 자리는 채운 글 전체를 보고 정한다. */
+function FilledSentence({ front, answer }: { front: string; answer: string }) {
+  const [before, ...rest] = front.split("＿＿＿");
+  const after = rest.join("＿＿＿");
+  const breaks = phraseBreaks(before + answer + after);
+  return (
+    <span
+      lang="ja"
+      className="min-w-0 text-meta leading-relaxed text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
+      style={{ fontFamily: "var(--font-jp-sans)" }}
+    >
+      {withBreaks(before, breaks, 0)}
+      <span className="font-semibold text-[color:var(--accent-progress-text)]">{withBreaks(answer, breaks, before.length)}</span>
+      {withBreaks(after, breaks, before.length + answer.length)}
+    </span>
+  );
+}
 
 function Action({ className, ...a }: SummaryAction & { className: string }) {
   return "href" in a ? (
@@ -180,11 +200,7 @@ export function SessionSummary({
                     <div className="flex-1 min-w-0 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
                       {m.front.includes("＿＿＿") ? (
                         // 빈칸 문장은 답을 빈칸 자리에 채워 한 번에 읽히게
-                        <span lang="ja" className="min-w-0 text-meta leading-relaxed text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-                          {m.front.split("＿＿＿")[0]}
-                          <span className="font-semibold text-[color:var(--accent-progress-text)]">{m.back}</span>
-                          {m.front.split("＿＿＿").slice(1).join("＿＿＿")}
-                        </span>
+                        <FilledSentence front={m.front} answer={m.back} />
                       ) : (
                         <>
                           {/* 한 줄에 한국어·일본어가 섞이므로(食べる て형) 일본어 부분만 일본어 폰트 */}

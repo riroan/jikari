@@ -170,7 +170,7 @@ export function BuildCard({
           type="button"
           onClick={check}
           disabled={placed.length === 0}
-          className="inline-flex min-h-[52px] items-center justify-center rounded-sm bg-[color:var(--fg)] text-body font-semibold text-[color:var(--bg)] active:opacity-80 transition-opacity disabled:bg-[color:var(--bg-deep)] disabled:text-[color:var(--fg-faint)] disabled:cursor-default"
+          className="inline-flex min-h-[52px] items-center justify-center rounded-sm bg-[color:var(--fg)] text-body font-semibold text-[color:var(--bg)] active:opacity-80 transition-opacity border border-[color:var(--fg)] disabled:border-[color:var(--line)] disabled:bg-[color:var(--bg-deep)] disabled:text-[color:var(--fg-faint)] disabled:cursor-default"
         >
           확인
         </button>

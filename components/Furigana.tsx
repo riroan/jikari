@@ -97,7 +97,7 @@ export function keepBlanks(text: string): React.ReactNode {
 const NO_BREAKS: ReadonlySet<number> = new Set();
 
 /** 글 조각을 어절 머리마다 <wbr>로 잇는다. */
-function withBreaks(text: string, breaks: ReadonlySet<number>, start: number): React.ReactNode {
+export function withBreaks(text: string, breaks: ReadonlySet<number>, start: number): React.ReactNode {
   const parts: string[] = [""];
   for (let i = 0; i < text.length; i++) {
     if (breaks.has(start + i)) parts.push("");

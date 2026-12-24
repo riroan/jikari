@@ -1,7 +1,7 @@
 "use client";
 
 import { InfoRow } from "@/components/InfoRow";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
@@ -180,7 +180,13 @@ function ReadingRow({
         {rest.length > 0 && (
           <span className="text-[color:var(--fg-faint)]">
             {" ・ "}
-            {rest.join(" ・ ")}
+            {/* 읽기 하나가 「なご/む」로 갈라지지 않게 */}
+            {rest.map((r, i) => (
+              <Fragment key={r}>
+                {i > 0 && " ・ "}
+                <span className="whitespace-nowrap">{r}</span>
+              </Fragment>
+            ))}
           </span>
         )}
       </span>

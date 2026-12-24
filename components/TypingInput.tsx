@@ -196,7 +196,7 @@ export function TypingInput({
             type="button"
             onClick={submit}
             disabled={!canSubmit}
-            className="w-full md:w-auto min-h-[48px] px-6 text-small font-semibold rounded-sm bg-[color:var(--fg)] text-[color:var(--bg)] active:opacity-80 transition-opacity disabled:bg-[color:var(--bg-deep)] disabled:text-[color:var(--fg-faint)] disabled:cursor-not-allowed"
+            className="w-full md:w-auto min-h-[48px] px-6 text-small font-semibold rounded-sm bg-[color:var(--fg)] text-[color:var(--bg)] active:opacity-80 transition-opacity border border-[color:var(--fg)] disabled:border-[color:var(--line)] disabled:bg-[color:var(--bg-deep)] disabled:text-[color:var(--fg-faint)] disabled:cursor-not-allowed"
             aria-label="제출"
           >
             확인
