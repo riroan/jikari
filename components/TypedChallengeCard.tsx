@@ -197,15 +197,18 @@ export function TypedChallengeCard({
         </div>
       </div>
 
-      <TypingInput
-        ariaLabel="活用形 입력"
-        lang="ja"
-        disabled={disabled}
-        onSubmit={handleSubmit}
-        hintAnswer={kanaAnswers[0] ?? primaryAnswer}
-        onHintUsed={() => setHinted(true)}
-        ruleHint={rule}
-      />
+      {/* 틀리면 아래에 「입력: …」이 나오므로 칸은 숨긴다. 떼지 않아야 되돌렸을 때 본 힌트가 그대로다. */}
+      <div hidden={result === "wrong"}>
+        <TypingInput
+          ariaLabel="活用形 입력"
+          lang="ja"
+          disabled={disabled}
+          onSubmit={handleSubmit}
+          hintAnswer={kanaAnswers[0] ?? primaryAnswer}
+          onHintUsed={() => setHinted(true)}
+          ruleHint={rule}
+        />
+      </div>
 
         {result === "wrong" && (
           <div

@@ -49,17 +49,17 @@ export default function ProfilePage() {
         <div className={`frame-${frame} w-32 h-32 shrink-0 rounded-sm bg-[color:var(--bg)]`}>
           <RankEmblem index={rank.index} name={rank.name} />
         </div>
-        <dl className="flex flex-col gap-1 text-small">
-          <div className="flex gap-3">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-small">
+          <div className="contents">
             <dt className="text-[color:var(--fg-faint)]">연속</dt>
             <dd className="tabular-nums text-[color:var(--fg)]">{streak}일</dd>
           </div>
-          <div className="flex gap-3">
+          <div className="contents">
             <dt className="text-[color:var(--fg-faint)]">포인트</dt>
             <dd className="tabular-nums text-[color:var(--fg)]">{fmt(points)}pt</dd>
           </div>
           {rank.next && (
-            <div className="flex gap-3">
+            <div className="contents">
               <dt className="text-[color:var(--fg-faint)]">다음</dt>
               <dd className="tabular-nums text-[color:var(--fg)]">
                 {rank.next.name}까지 {fmt(rank.next.xp - p.xp)}

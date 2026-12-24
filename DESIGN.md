@@ -200,7 +200,7 @@ xxl  56-80px  메이저 구분
 ```
 
 - CSS: `ruby-position: over; font-size: 1em; rt { font-size: 0.5em; letter-spacing: 0.05em; }`
-- 빈칸 `＿＿＿`은 줄 끝에서 갈라지지 않는다 (`keepBlanks`). 마지막 줄에 한두 글자만 남지 않게 `text-wrap-style: pretty` (축약형 `text-wrap`은 `nowrap`까지 풀어 버리므로 금지).
+- 빈칸 `＿＿＿`은 줄 끝에서 갈라지지 않는다 (`keepBlanks`). 일본어 문장은 어절 머리와 구두점 뒤에서만 줄을 바꾼다 (`lib/phrase-breaks`, `RubyText`가 알아서 한다). 그 밖의 글은 `text-wrap-style: pretty` (축약형 `text-wrap`은 `nowrap`까지 풀어 버리므로 금지).
 - 한자 위에 작은 히라가나 — 힌트 모드에서만 표시 (디폴트 OFF).
 
 ### Heatmap (주 × 요일 격자)
