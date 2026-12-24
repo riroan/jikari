@@ -162,7 +162,7 @@ describe("ChapterOverview", () => {
     ).toBeDefined();
   });
 
-  it("shows '・N 복습' next to a mode count when due > 0 for it", () => {
+  it("shows '복습 N' next to a mode count when due > 0 for it", () => {
     const members: ChapterMember[] = [
       { chapterId: "ch1", mode: "vocab", cardId: "v1" },
       { chapterId: "ch1", mode: "vocab", cardId: "v2" },
@@ -176,6 +176,6 @@ describe("ChapterOverview", () => {
         dueCountsByMode={{ ...noDue, vocab: 1 }}
       />,
     );
-    expect(screen.getByText(/・1 복습/)).toBeDefined();
+    expect(screen.getByText("복습 1")).toBeDefined();
   });
 });

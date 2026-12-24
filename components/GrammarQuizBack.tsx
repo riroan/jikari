@@ -56,7 +56,8 @@ export function GrammarQuizBack({
               .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())
               .join("  ·  ")}
           </div>
-          <JpNote text={card.rule} />
+          {/* flex 안에서 글 조각마다 줄이 갈라지지 않게 한 덩어리로 */}
+          <p><JpNote text={card.rule} /></p>
         </div>
       )}
     </div>

@@ -140,7 +140,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
             </div>
           )}
           <div className="text-body text-[color:var(--accent-korean)] font-medium leading-relaxed break-keep [overflow-wrap:anywhere]">
-            {isPattern ? g.koreanStructure : g.rule}
+            {isPattern ? g.koreanStructure : <JpNote text={g.rule} />}
           </div>
           {isPattern && <GrammarConnection id={g.id} />}
           {isPattern && (
