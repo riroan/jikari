@@ -271,7 +271,7 @@ export function TypedChallengeCard({
               </div>
             )}
             <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
-            <UndoMisTap onUndo={undoWrong} className="" />
+            <UndoMisTap onUndo={undoWrong} />
             <div className="ml-auto flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
             <NextButton ref={nextRef} onClick={handleNext} />

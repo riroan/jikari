@@ -294,12 +294,14 @@ export function SpeakingCard({
               </span>
             </div>
           )}
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-between gap-1">
             <SpeakButton text={card.ruby ?? card.expression_jp} slow />
             <NextButton ref={nextRef} onClick={() => onResolved(ok, heardOk)} />
           </div>
-          {tappedMiss && <UndoMisTap onUndo={undoMiss} className="-mt-2 self-start" />}
-          {memoKey && <CardNote cardKey={memoKey} />}
+          <div className="flex flex-wrap items-center gap-x-6">
+            {tappedMiss && <UndoMisTap onUndo={undoMiss} />}
+            {memoKey && <CardNote cardKey={memoKey} />}
+          </div>
         </div>
       )}
     </div>

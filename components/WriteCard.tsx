@@ -1,6 +1,6 @@
 "use client";
 
-import { NextButton } from "@/components/NextButton";
+import { NextButton, QUIET_LINK } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnswerFeedback } from "@/components/AnswerFeedback";
 import { RubyText } from "@/components/Furigana";
@@ -74,7 +74,7 @@ export function WriteCard({
         <button
           type="button"
           onClick={() => setJudge({ tier: "miss", closest: plain })}
-          className="-mt-3 self-start min-h-[44px] px-1 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4"
+          className={`-mt-3 self-start ${QUIET_LINK}`}
         >
           모르겠어요 · 정답 보기
         </button>
@@ -113,7 +113,7 @@ export function WriteCard({
                 <button
                   type="button"
                   onClick={() => setOverridden(true)}
-                  className="min-h-[44px] px-2 text-caption tracking-wide text-[color:var(--fg-faint)] underline underline-offset-4"
+                  className={QUIET_LINK}
                 >
                   내 답도 맞아요
                 </button>
@@ -123,17 +123,18 @@ export function WriteCard({
           </div>
           {/* 잘못 친 답 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다.
               「모르겠어요」(answer === null)로 연 정답은 일부러 본 것이라 주지 않는다. 힌트(assisted)는 유지. */}
-          {!ok && answer !== null && (
-            <UndoMisTap
-              onUndo={() => {
-                setJudge(null);
-                setAnswer(null);
-                setOverridden(false);
-              }}
-              className="-mt-1 self-start"
-            />
-          )}
-          {memoKey && <CardNote cardKey={memoKey} />}
+          <div className="flex flex-wrap items-center gap-x-6">
+            {!ok && answer !== null && (
+              <UndoMisTap
+                onUndo={() => {
+                  setJudge(null);
+                  setAnswer(null);
+                  setOverridden(false);
+                }}
+              />
+            )}
+            {memoKey && <CardNote cardKey={memoKey} />}
+          </div>
         </div>
       )}
     </div>

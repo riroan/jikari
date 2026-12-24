@@ -7,6 +7,8 @@
  * 없으면 작은 글자 「메모 쓰기」 하나만. 누르면 그 자리에 입력란이 열린다 (모달 없음).
  * 저장 / 취소, 비운 채 저장하면 지운다. Esc = 취소, ⌘/Ctrl+Enter = 저장.
  *
+ * 되돌리기 같은 글자 링크와 한 줄(flex-wrap)에 놓아도 된다 — 메모가 있거나 열리면 w-full이라 제 줄로 내려간다.
+ *
  * `editing` / `onEditingChange`를 주면 열림 상태를 부모가 쥔다 (퀴즈: 쓰는 동안 자동 넘김을 멈추고,
  * "자주 틀리는 카드" 안내에서 바로 연다). 안 주면 스스로 쥔다.
  */
@@ -15,7 +17,6 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { QUIET_LINK } from "@/components/NextButton";
 import { MEMO_MAX, cleanMemoText, setMemo } from "@/lib/memos";
 import { useMemos } from "@/lib/use-memos";
-
 
 export function CardNote({
   cardKey,
@@ -80,7 +81,7 @@ export function CardNote({
     return (
       <form
         data-testid="card-note"
-        className={`flex flex-col gap-1.5 ${className}`}
+        className={`w-full flex flex-col gap-1.5 ${className}`}
         onSubmit={(e) => {
           e.preventDefault();
           save();
@@ -149,7 +150,7 @@ export function CardNote({
   }
 
   return (
-    <div data-testid="card-note" className={`flex flex-col gap-0.5 ${className}`}>
+    <div data-testid="card-note" className={`w-full flex flex-col gap-0.5 ${className}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-caption tracking-label font-medium text-[color:var(--fg-faint)]">내 메모</span>
         <button ref={toggle} type="button" onClick={() => setEditing(true)} className={QUIET_LINK}>

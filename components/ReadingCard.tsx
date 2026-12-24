@@ -173,7 +173,7 @@ export function ReadingCard({
                 setRevealed(true);
               }}
               style={{ minHeight: 56 }}
-              className={`${btn} flex-1 border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
+              className={`${btn} flex-1 border-[color:var(--fg)] bg-[color:var(--fg)] font-semibold text-[color:var(--bg)] active:opacity-80`}
             >
               정답 확인
             </button>
@@ -218,7 +218,7 @@ export function ReadingCard({
                 ref={nextRef}
                 onClick={() => onResolved(true, false, judge?.tier === "exact")}
                 style={{ minHeight: 56 }}
-                className={`${btn} flex-1 border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
+                className={`${btn} flex-1 border-[color:var(--fg)] bg-[color:var(--fg)] font-semibold text-[color:var(--bg)] active:opacity-80`}
               >
                 맞았어요
               </button>

@@ -94,14 +94,16 @@ export function DictationCard({
               {item.ko}
             </div>
           </div>
-          <div className="flex items-center justify-end gap-1">
+          <div className="flex items-center justify-between gap-1">
             <SpeakButton text={item.markup} slow />
             <NextButton ref={nextRef} onClick={() => onResolved(res.correct && !hinted)} />
           </div>
           {/* 틀린 받아쓰기 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다. hinted는 유지.
               버튼 줄 아래에 둔다 (한 줄에 넣으면 좁은 화면·큰 글자에서 「다음 →」이 접힌다). */}
-          {!res.correct && <UndoMisTap onUndo={() => setAnswer(null)} className="-mt-2 self-start" />}
-          {memoKey && <CardNote cardKey={memoKey} />}
+          <div className="flex flex-wrap items-center gap-x-6">
+            {!res.correct && <UndoMisTap onUndo={() => setAnswer(null)} />}
+            {memoKey && <CardNote cardKey={memoKey} />}
+          </div>
         </div>
       )}
     </div>

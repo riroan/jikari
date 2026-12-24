@@ -25,7 +25,7 @@ export function SpeakButton({ text, slow = false }: { text: string; slow?: boole
   );
   if (!slow) return main;
   return (
-    <span className="inline-flex items-center">
+    <span className="inline-flex items-center -ml-3">
       {main}
       <button
         type="button"

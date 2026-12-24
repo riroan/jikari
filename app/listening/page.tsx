@@ -476,7 +476,7 @@ function Dictation() {
   const record = useListenRecord();
   const shell = (children?: React.ReactNode) => (
     <Shell active="dictation">
-      <div role="tablist" aria-label="받아쓰기 출처" className="flex gap-2 -mt-4 mb-6">
+      <div role="tablist" aria-label="받아쓰기 출처" className="flex gap-2 mb-6">
         {(Object.keys(DICT_SOURCE_LABEL) as DictSource[]).map((k) => (
           <button
             key={k}

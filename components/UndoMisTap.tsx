@@ -12,10 +12,10 @@ import { QUIET_LINK } from "@/components/NextButton";
  */
 export function UndoMisTap({
   onUndo,
-  className = "-mt-4 self-start",
+  className = "",
 }: {
   onUndo: () => void;
-  /** 놓일 자리 (여백·정렬). 기본은 버튼 줄 바로 아래 왼쪽. */
+  /** 놓일 자리 (여백·정렬). 메모와 한 줄에 놓는 게 기본. */
   className?: string;
 }) {
   return (

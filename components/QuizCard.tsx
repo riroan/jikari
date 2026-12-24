@@ -414,7 +414,6 @@ export function QuizCard({
                   cardKey={memoKey}
                   editing={noteOpen}
                   onEditingChange={setNoteOpen}
-                  className={memo || noteOpen ? "basis-full" : ""}
                 />
               )}
             </div>
