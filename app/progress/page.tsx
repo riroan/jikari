@@ -292,7 +292,7 @@ export default function ProgressPage() {
                   className="mt-1.5 flex h-[3px] overflow-hidden rounded-[1px]"
                   style={{ background: "color-mix(in oklab, var(--fg) 5%, transparent)" }}
                 >
-                  <span style={{ width: `${(s.mastered / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 65%, transparent)" }} />
+                  <span style={{ width: `${(s.mastered / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 85%, transparent)" }} />
                   <span style={{ width: `${(s.learning / s.total) * 100}%`, background: "color-mix(in oklab, var(--accent-progress) 25%, transparent)" }} />
                 </div>
                 <div className="mt-1 flex items-center justify-between gap-3 text-caption text-[color:var(--fg-faint)] tabular-nums">
@@ -425,12 +425,13 @@ export default function ProgressPage() {
             return (
               <li
                 key={`${key}:${ko}`}
-                className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
+                className="flex items-baseline justify-between gap-2 py-2.5 border-t border-[color:var(--line)]"
               >
-                <span className="flex items-baseline gap-2">
+                <span className="flex items-baseline gap-2 whitespace-nowrap">
                   <span className="text-body text-[color:var(--fg)]">{ko}</span>
                   <span
-                    className="text-caption text-[color:var(--fg-faint)]"
+                    // 두 단이라 휴대폰 폭에선 한국어만 — 같이 두면 「일상/표현」으로 갈라진다
+                    className="hidden lg:inline text-caption text-[color:var(--fg-faint)]"
                     style={{ fontFamily: "var(--font-jp-serif)" }}
                   >
                     {jp}
@@ -494,7 +495,7 @@ function KanjiGrid({ cards, levelOf }: { cards: readonly KanjiCard[]; levelOf: (
       >
         KANJI ({cards.length})
       </div>
-      <div role="group" aria-label="한자 보기" className="flex flex-wrap gap-2 mb-3">
+      <div role="group" aria-label="한자 보기" className="flex flex-wrap gap-1.5 mb-3">
         {GRID_FILTERS.map(({ key, label }) => (
           <button
             key={key}
@@ -504,7 +505,7 @@ function KanjiGrid({ cards, levelOf }: { cards: readonly KanjiCard[]; levelOf: (
               setFilter(key);
               setLimit(GRID_PAGE);
             }}
-            className={`hit-44 inline-flex items-center gap-1.5 min-h-[36px] px-3 border rounded-sm text-caption transition-colors ${
+            className={`hit-44 inline-flex items-center gap-1 min-h-[36px] px-2 border rounded-sm text-caption transition-colors ${
               filter === key
                 ? "border-[color:var(--fg)] text-[color:var(--fg)]"
                 : "border-[color:var(--line)] text-[color:var(--fg-soft)] hover:bg-[color:var(--bg-deep)]"
@@ -554,11 +555,11 @@ function KanjiCell({
 }) {
   const bg =
     level === "mastered"
-      ? "color-mix(in oklab, var(--accent-progress) 65%, transparent)"
+      ? "color-mix(in oklab, var(--accent-progress) 85%, transparent)"
       : level === "learning"
       ? "color-mix(in oklab, var(--accent-progress) 25%, transparent)"
       : "color-mix(in oklab, var(--fg) 5%, transparent)";
-  const color = level === "new" ? "var(--fg-faint)" : "var(--fg)";
+  const color = level === "new" ? "var(--fg-faint)" : level === "mastered" ? "var(--on-progress)" : "var(--fg)";
   const meaning = card.meanings.slice(0, 2).join(", ");
   const ariaLabel = `${card.kanji}${meaning ? ` (${meaning})` : ""} — ${LEVEL_LABEL_KO[level]}`;
   return (

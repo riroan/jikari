@@ -75,7 +75,8 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                   href={`/search?q=${encodeURIComponent(g.ch)}`}
                   onClick={(e) => e.stopPropagation()}
                   lang="ja"
-                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
                   style={{ fontFamily: "var(--font-jp-serif)" }}
                 >
                   {g.ch}
@@ -113,7 +114,8 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
                   lang="ja"
-                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
                   style={{ fontFamily: "var(--font-jp-serif)" }}
                 >
                   {w.word}
@@ -140,7 +142,8 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
                   lang="ja"
-                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
                   style={{ fontFamily: "var(--font-jp-serif)" }}
                 >
                   {w.word}
@@ -182,7 +185,8 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
                   lang="ja"
-                  className="text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
+                  // 줄 사이가 좁아 44px은 못 주지만 글자보다 넉넉히
+                  className="-mx-1.5 -my-1 inline-block px-1.5 py-1 text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4"
                   style={{ fontFamily: "var(--font-jp-serif)" }}
                 >
                   {w.word}

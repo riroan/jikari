@@ -121,12 +121,13 @@ function renderSegments(
     // 짧은 문형(だろう)은 줄 끝에서 갈라지지 않게 통째로 다음 줄로 보낸다.
     const short = stripMarkup(seg.children).length <= 8;
     return (
-      <mark
-        key={idx}
-        className={short ? "jp-highlight whitespace-nowrap" : "jp-highlight"}
-      >
-        {renderSegments(seg.children, showRuby, rtClassName, known)}
-      </mark>
+      <React.Fragment key={idx}>
+        {/* 강조 바로 앞에서 줄을 바꿀 수 있게 — 문절 줄바꿈에선 이 자리가 없으면 밖으로 넘친다 */}
+        {short && <wbr />}
+        <mark className={short ? "jp-highlight whitespace-nowrap" : "jp-highlight"}>
+          {renderSegments(seg.children, showRuby, rtClassName, known)}
+        </mark>
+      </React.Fragment>
     );
   });
 }

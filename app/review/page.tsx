@@ -37,7 +37,7 @@ function Session() {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/vocab?mode=study"
-            className="inline-flex items-center min-h-[48px] px-4 rounded-sm border border-[color:var(--fg)] text-body font-medium text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]"
+            className="inline-flex items-center min-h-[48px] px-4 rounded-sm bg-[color:var(--fg)] text-body font-semibold text-[color:var(--bg)] active:opacity-80"
           >
             단어 공부하기 →
           </Link>

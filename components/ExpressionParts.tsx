@@ -136,7 +136,7 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
     <div className="flex flex-col gap-5">
       <div className="flex items-start justify-between gap-3">
         <div
-          className="text-h2 leading-[1.6] font-medium"
+          className="min-w-0 text-h2 leading-[1.6] font-medium [overflow-wrap:anywhere]"
           style={{
             fontFamily: "var(--font-jp-serif)",
             color: "var(--fg)",

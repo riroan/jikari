@@ -1,6 +1,6 @@
 "use client";
 
-import { PatternTitle } from "@/components/PatternTitle";
+import { PatternTitle, splitPattern } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
 import { explainGrammarChoice } from "@/components/explain-grammar-choice";
 import { GrammarQuizBack } from "@/components/GrammarQuizBack";
@@ -366,7 +366,8 @@ function InPassages({ card }: { card: GrammarPatternCard }) {
         <Link
           key={p.id}
           href={`/passages?id=${p.id}`}
-          className="flex min-h-[44px] items-baseline gap-3 text-left"
+          // 긴 문형 이름(「〜なきゃ / 〜なくちゃ (← …)」)이면 뜻이 다음 줄로
+          className="flex min-h-[44px] flex-wrap content-center items-baseline gap-x-3 gap-y-0.5 py-1.5 text-left"
         >
           <span className="text-meta text-[color:var(--fg)] underline decoration-[color:var(--line)] underline-offset-4">{p.title}</span>
           <span className="text-caption text-[color:var(--fg-faint)]">
@@ -415,8 +416,8 @@ function RelatedPatterns({ card, onJump }: { card: GrammarPatternCard; onJump?: 
           className="flex min-h-[44px] items-baseline gap-3 text-left"
           aria-label={`${p.pattern} 카드로 이동`}
         >
-          <span lang="ja" className="shrink-0 text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
-            {p.pattern}
+          <span lang="ja" className="max-w-full text-meta text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+            {splitPattern(p.pattern).jp}
           </span>
           <span className="min-w-0 text-caption text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{p.koreanStructure}</span>
         </button>

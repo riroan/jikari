@@ -103,7 +103,7 @@ export function WordPager({ words }: { words: readonly VocabCard[] }) {
   const pages = Math.ceil(words.length / WORDS_PER_PAGE);
   const shown = words.slice(page * WORDS_PER_PAGE, page * WORDS_PER_PAGE + WORDS_PER_PAGE);
   const arrow =
-    "inline-flex items-center justify-center min-w-[44px] min-h-[36px] text-[color:var(--fg-soft)] disabled:opacity-30";
+    "inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[color:var(--fg-soft)] disabled:opacity-30";
   return (
     <div className="border border-[color:var(--line)] rounded-sm">
       {pages > 1 && (
