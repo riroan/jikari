@@ -7,6 +7,7 @@ import { SpeakButton } from "@/components/SpeakButton";
 import { CardNote } from "@/components/CardNote";
 import { dictationReading } from "@/lib/dictation";
 import { parseMarkup, type Segment } from "@/lib/jp-markup";
+import { phraseBreaks } from "@/lib/phrase-breaks";
 import type { ReadingItem } from "@/lib/reading";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
 import { acceptableForms } from "@/lib/write-grade";
@@ -18,6 +19,36 @@ const btn =
 /** highlight는 읽기 연습에 무의미한 단서라 벗겨서 평평하게 편다. */
 function flatten(segs: Segment[]): Exclude<Segment, { kind: "highlight" }>[] {
   return segs.flatMap((s) => (s.kind === "highlight" ? flatten(s.children) : [s]));
+}
+
+/** 어절 하나를 이루는 조각들. seg는 눌러서 읽기를 볼 한자어의 segs 번호, 가나 글이면 null. */
+type Piece = { seg: number | null; text: string };
+
+/** 문장을 어절로 묶는다 — 어절 머리(phraseBreaks)와 구두점 뒤에서 나눈다. */
+function toPhrases(segs: Segment[], plain: string): Piece[][] {
+  const breaks = phraseBreaks(plain);
+  const starts = (i: number) => i === 0 || breaks.has(i) || /[、。！？!?]/.test(plain[i - 1]);
+  const out: Piece[][] = [];
+  let at = 0;
+  segs.forEach((s, seg) => {
+    if (s.kind === "ruby") {
+      if (starts(at)) out.push([]);
+      out[out.length - 1].push({ seg, text: s.base });
+      at += s.base.length;
+    } else if (s.kind === "text") {
+      let piece: Piece | null = null;
+      for (const ch of s.text.split("")) {
+        if (starts(at)) {
+          out.push([]);
+          piece = null;
+        }
+        if (!piece) out[out.length - 1].push((piece = { seg: null, text: "" }));
+        piece.text += ch;
+        at++;
+      }
+    }
+  });
+  return out;
 }
 
 /**
@@ -41,6 +72,7 @@ export function ReadingCard({
   const nextRef = useRef<HTMLButtonElement>(null);
   const missed = peeked.size > 0;
   const plainText = segs.map((s) => (s.kind === "ruby" ? s.base : s.kind === "text" ? s.text : "")).join("");
+  const phrases = useMemo(() => toPhrases(segs, plainText), [segs, plainText]);
   // 「{お疲|つか}れ」처럼 후리가나에서 빠진 앞뒤 가나는 dictationReading이 채운다.
   const kanaText =
     dictationReading(item.markup) ??
@@ -92,36 +124,39 @@ export function ReadingCard({
 
       {!revealed ? (
         <p
-          className="text-h2 leading-[2.2] font-medium text-[color:var(--fg)]"
+          className="text-h2 leading-[2.2] font-medium text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]"
           style={{ fontFamily: "var(--font-jp-serif)" }}
           lang="ja"
         >
-          {segs.map((s, i) => {
-            if (s.kind === "text") return <span key={i}>{s.text}</span>;
-            if (s.kind !== "ruby") return null;
-            if (peeked.has(i))
-              return (
-                <ruby key={i} className="text-[color:var(--fg-soft)]">
-                  {s.base}
-                  <rt style={{ fontSize: "0.4em", fontWeight: 400, fontFamily: "var(--font-jp-sans)" }}>
-                    {s.furigana}
-                  </rt>
-                </ruby>
-              );
-            return (
-              <button
-                key={i}
-                type="button"
-                aria-label={`읽기 보기 ${s.base}`}
-                onClick={() => setPeeked((p) => new Set(p).add(i))}
-                // 한 글자 단어(服·乾)는 폭이 20px뿐이라 누르기 어렵다. 글자 배치는 그대로 두고
-                // ::before로 터치 영역만 가로 최소 44px까지 넓힌다 (넓으면 min()이 0이 돼 그대로).
-                className="relative inline-block min-h-[44px] align-baseline underline decoration-dotted decoration-[color:var(--fg-faint)] underline-offset-[6px] before:absolute before:inset-y-0 before:left-[min(0px,calc((100%-44px)/2))] before:right-[min(0px,calc((100%-44px)/2))] before:content-['']"
-              >
-                {s.base}
-              </button>
-            );
-          })}
+          {phrases.map((phrase, pi) => (
+            // 버튼은 앞뒤에서 줄이 끊겨 「中止/になって」가 된다 — 어절째로 묶어 둔다
+            <span key={pi} className="inline-block max-w-full">
+              {phrase.map(({ seg, text }, k) =>
+                seg === null ? (
+                  <span key={k}>{text}</span>
+                ) : peeked.has(seg) ? (
+                  <ruby key={k} className="text-[color:var(--fg-soft)]">
+                    {text}
+                    <rt style={{ fontSize: "0.4em", fontWeight: 400, fontFamily: "var(--font-jp-sans)" }}>
+                      {(segs[seg] as Extract<Segment, { kind: "ruby" }>).furigana}
+                    </rt>
+                  </ruby>
+                ) : (
+                  <button
+                    key={k}
+                    type="button"
+                    aria-label={`읽기 보기 ${text}`}
+                    onClick={() => setPeeked((p) => new Set(p).add(seg))}
+                    // 한 글자 단어(服·乾)는 폭이 20px뿐이라 누르기 어렵다. 글자 배치는 그대로 두고
+                    // ::before로 터치 영역만 최소 44×44px까지 넓힌다 (넓으면 min()이 0이 돼 그대로).
+                    className="relative underline decoration-dotted decoration-[color:var(--fg-faint)] underline-offset-[6px] before:absolute before:top-1/2 before:h-11 before:-translate-y-1/2 before:left-[min(0px,calc((100%-44px)/2))] before:right-[min(0px,calc((100%-44px)/2))] before:content-['']"
+                  >
+                    {text}
+                  </button>
+                ),
+              )}
+            </span>
+          ))}
         </p>
       ) : (
         <div

@@ -51,7 +51,7 @@ function Inner() {
   if (!mounted) return <ModePageShell title="読解" />;
   if (passage)
     return (
-      <ModePageShell title="読解" backHref="/passages" backLabel="← 목록">
+      <ModePageShell title="読解" backHref={`/passages?level=${passage.level}`} backLabel="← 목록">
         <PassageRun key={passage.id} passage={passage} />
       </ModePageShell>
     );
@@ -63,7 +63,11 @@ function PassageList() {
   // 쉬운 레벨부터 아직 안 읽은 첫 글 — 하나라도 읽었을 때만 보인다 (처음엔 목록 맨 위가 곧 시작점)
   const started = Object.keys(scores).length > 0;
   const nextUp = started ? ORDERED_PASSAGES.find((p) => scores[p.id] === undefined) : undefined;
-  const [level, setLevel] = useState<Passage["level"]>(nextUp?.level ?? 5);
+  // 글에서 돌아올 땐 읽던 레벨로
+  const from = Number(useSearchParams().get("level"));
+  const [level, setLevel] = useState<Passage["level"]>(
+    () => PASSAGE_LEVELS.find((l) => l === from) ?? nextUp?.level ?? 5,
+  );
   return (
     <ModePageShell title="読解">
       <p className="mb-6 text-small leading-relaxed text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">

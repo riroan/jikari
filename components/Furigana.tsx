@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useMemo } from "react";
 import { parseMarkup, stripMarkup, type Segment } from "@/lib/jp-markup";
-import { phraseBreaks } from "@/lib/phrase-breaks";
+import { JOINER, needsJoin, phraseBreaks } from "@/lib/phrase-breaks";
 import { readingIsKnown, type KnownKanji } from "@/lib/furigana-known";
 
 /**
@@ -67,7 +67,10 @@ export function RubyText({
 
   const segments = useMemo(() => parseMarkup(text), [text]);
   const isJa = JA_RE.test(text);
-  const breaks = useMemo(() => (isJa ? phraseBreaks(stripMarkup(segments)) : NO_BREAKS), [isJa, segments]);
+  const flow = useMemo<Flow>(() => {
+    const plain = stripMarkup(segments);
+    return isJa ? { plain, breaks: phraseBreaks(plain) } : NO_FLOW;
+  }, [isJa, segments]);
 
   return (
     // 어절 머리(<wbr>)와 구두점 뒤에서만 줄을 바꾼다. 한 어절이 줄보다 길면 그 안에서 끊는다.
@@ -75,7 +78,7 @@ export function RubyText({
       className={isJa ? `break-keep [overflow-wrap:anywhere] ${className ?? ""}` : className}
       lang={isJa ? "ja" : undefined}
     >
-      {renderSegments(segments, show, rtClassName, known, breaks)}
+      {renderSegments(segments, show, rtClassName, known, flow)}
     </span>
   );
 }
@@ -94,7 +97,9 @@ export function keepBlanks(text: string): React.ReactNode {
   );
 }
 
-const NO_BREAKS: ReadonlySet<number> = new Set();
+/** 줄바꿈 자리를 정하는 데 쓰는 글 전체(루비 뺀)와 그 자리들 */
+type Flow = { plain: string; breaks: ReadonlySet<number> };
+const NO_FLOW: Flow = { plain: "", breaks: new Set() };
 
 /** 글 조각을 어절 머리마다 <wbr>로 잇는다. */
 export function withBreaks(text: string, breaks: ReadonlySet<number>, start: number): React.ReactNode {
@@ -118,10 +123,11 @@ function renderSegments(
   showRuby: boolean,
   rtClassName?: string,
   known: KnownKanji | null = null,
-  breaks: ReadonlySet<number> = NO_BREAKS,
+  flow: Flow = NO_FLOW,
   /** 이 조각들이 글 전체(루비 뺀)의 몇 번째 글자에서 시작하는지 */
   start = 0,
 ): React.ReactNode {
+  const { plain, breaks } = flow;
   let next = start;
   return segments.map((seg, idx) => {
     const at = next;
@@ -136,6 +142,7 @@ function renderSegments(
       return (
         <React.Fragment key={idx}>
         {wbr}
+        {needsJoin(plain, at, breaks) && JOINER}
         <ruby style={{ rubyPosition: "over" }}>
           {seg.base}
           <rt
@@ -149,6 +156,7 @@ function renderSegments(
             {seg.furigana}
           </rt>
         </ruby>
+        {needsJoin(plain, next, breaks) && JOINER}
         </React.Fragment>
       );
     }
@@ -160,7 +168,7 @@ function renderSegments(
         {/* 강조 바로 앞에서 줄을 바꿀 수 있게 — break-keep 안에서는 이 자리가 없으면 밖으로 넘친다 */}
         {short && <wbr />}
         <mark className={short ? "jp-highlight whitespace-nowrap" : "jp-highlight"}>
-          {renderSegments(seg.children, showRuby, rtClassName, known, breaks, at)}
+          {renderSegments(seg.children, showRuby, rtClassName, known, flow, at)}
         </mark>
       </React.Fragment>
     );

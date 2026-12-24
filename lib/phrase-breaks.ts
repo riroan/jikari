@@ -34,3 +34,15 @@ export function phraseBreaks(plain: string): Set<number> {
   }
   return out;
 }
+
+/** 보이지 않는 이음 문자(U+2060). */
+export const JOINER = "\u2060";
+
+/**
+ * 루비가 닿은 자리(i 앞)를 이어 붙여야 하는가. 브라우저는 word-break와 상관없이 <ruby> 앞뒤에서
+ * 줄을 바꿔 「お/願い」 「読/めません」이 된다 — 어절 머리가 아닌 자리에는 JOINER를 넣어 막는다.
+ */
+export function needsJoin(plain: string, i: number, breaks: ReadonlySet<number>): boolean {
+  if (i <= 0 || i >= plain.length || breaks.has(i)) return false;
+  return (HEAD.test(plain[i]) && HIRAGANA.test(plain[i - 1])) || (HIRAGANA.test(plain[i]) && HEAD.test(plain[i - 1]));
+}
