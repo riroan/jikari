@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useMemo } from "react";
 import { parseMarkup, stripMarkup, type Segment } from "@/lib/jp-markup";
+import { phraseBreaks } from "@/lib/phrase-breaks";
 import { readingIsKnown, type KnownKanji } from "@/lib/furigana-known";
 
 /**
@@ -65,10 +66,16 @@ export function RubyText({
   const known = forceShow ? null : contextKnown;
 
   const segments = useMemo(() => parseMarkup(text), [text]);
+  const isJa = JA_RE.test(text);
+  const breaks = useMemo(() => (isJa ? phraseBreaks(stripMarkup(segments)) : NO_BREAKS), [isJa, segments]);
 
   return (
-    <span className={className} lang={JA_RE.test(text) ? "ja" : undefined}>
-      {renderSegments(segments, show, rtClassName, known)}
+    // 어절 머리(<wbr>)와 구두점 뒤에서만 줄을 바꾼다. 한 어절이 줄보다 길면 그 안에서 끊는다.
+    <span
+      className={isJa ? `break-keep [overflow-wrap:anywhere] ${className ?? ""}` : className}
+      lang={isJa ? "ja" : undefined}
+    >
+      {renderSegments(segments, show, rtClassName, known, breaks)}
     </span>
   );
 }
@@ -87,22 +94,49 @@ export function keepBlanks(text: string): React.ReactNode {
   );
 }
 
+const NO_BREAKS: ReadonlySet<number> = new Set();
+
+/** 글 조각을 어절 머리마다 <wbr>로 잇는다. */
+function withBreaks(text: string, breaks: ReadonlySet<number>, start: number): React.ReactNode {
+  const parts: string[] = [""];
+  for (let i = 0; i < text.length; i++) {
+    if (breaks.has(start + i)) parts.push("");
+    parts[parts.length - 1] += text[i];
+  }
+  if (parts.length === 1) return keepBlanks(text);
+  return parts.map((part, i) => (
+    <React.Fragment key={i}>
+      {i > 0 && <wbr />}
+      {keepBlanks(part)}
+    </React.Fragment>
+  ));
+}
+
 /** Internal renderer. Walks the Segment tree and emits React nodes. */
 function renderSegments(
   segments: Segment[],
   showRuby: boolean,
   rtClassName?: string,
   known: KnownKanji | null = null,
+  breaks: ReadonlySet<number> = NO_BREAKS,
+  /** 이 조각들이 글 전체(루비 뺀)의 몇 번째 글자에서 시작하는지 */
+  start = 0,
 ): React.ReactNode {
+  let next = start;
   return segments.map((seg, idx) => {
+    const at = next;
+    next += stripMarkup([seg]).length;
+    const wbr = breaks.has(at) ? <wbr /> : null;
     if (seg.kind === "text") {
-      return <span key={idx}>{keepBlanks(seg.text)}</span>;
+      return <span key={idx}>{withBreaks(seg.text, breaks, at)}</span>;
     }
     if (seg.kind === "ruby") {
       if (!showRuby || (known && readingIsKnown(seg.base, seg.furigana, known)))
-        return <span key={idx}>{seg.base}</span>;
+        return <span key={idx}>{wbr}{seg.base}</span>;
       return (
-        <ruby key={idx} style={{ rubyPosition: "over" }}>
+        <React.Fragment key={idx}>
+        {wbr}
+        <ruby style={{ rubyPosition: "over" }}>
           {seg.base}
           <rt
             className={rtClassName}
@@ -115,6 +149,7 @@ function renderSegments(
             {seg.furigana}
           </rt>
         </ruby>
+        </React.Fragment>
       );
     }
     // highlight — <mark> with token color (see components/PatternHighlight)
@@ -122,10 +157,10 @@ function renderSegments(
     const short = stripMarkup(seg.children).length <= 8;
     return (
       <React.Fragment key={idx}>
-        {/* 강조 바로 앞에서 줄을 바꿀 수 있게 — 문절 줄바꿈에선 이 자리가 없으면 밖으로 넘친다 */}
+        {/* 강조 바로 앞에서 줄을 바꿀 수 있게 — break-keep 안에서는 이 자리가 없으면 밖으로 넘친다 */}
         {short && <wbr />}
         <mark className={short ? "jp-highlight whitespace-nowrap" : "jp-highlight"}>
-          {renderSegments(seg.children, showRuby, rtClassName, known)}
+          {renderSegments(seg.children, showRuby, rtClassName, known, breaks, at)}
         </mark>
       </React.Fragment>
     );

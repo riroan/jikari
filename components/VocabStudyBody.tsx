@@ -103,7 +103,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
           // 자동사·타동사 짝 (閉まる ↔ 閉める) — 한국어로는 한 단어라 헷갈리기 쉬워 나란히 본다
           <InfoRow label="짝 동사">
             {pairs.map((w) => (
-              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={w.id} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 {/* 타동사는 〜を, 자동사는 〜が — 짝 안에서 무엇을 쓰는지가 요점 (窓が開く / 窓を開ける) */}
                 {particleFrame(w, card) && (
                   <span lang="ja" className="text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
@@ -137,7 +137,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
           // 같은 소리 다른 단어 (暑い · 熱い · 厚い) — 들어서는 못 가르고 쓸 때는 한자를 골라야 한다
           <InfoRow label="같은 소리" testId="homophones">
             {homophones.map((w) => (
-              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={w.id} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 <Link
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}
@@ -167,7 +167,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
             }
           >
             {counter.items.map(({ n, reading }) => (
-              <span key={n} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={n} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 <span className="tabular-nums text-[color:var(--fg-faint)]">{n}</span>
                 <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                   {reading}
@@ -180,7 +180,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
           // 같은 한자를 쓰는 다른 단어 — 아는 단어에 걸어 기억한다. 누르면 그 단어를 검색으로 본다.
           <InfoRow label="같은 한자">
             {related.map((w) => (
-              <span key={w.id} className="inline-flex items-baseline gap-1 whitespace-nowrap">
+              <span key={w.id} className="inline-flex max-w-full items-baseline gap-1 [&>:first-child]:shrink-0 break-keep">
                 <Link
                   href={`/search?q=${encodeURIComponent(w.word)}`}
                   onClick={(e) => e.stopPropagation()}

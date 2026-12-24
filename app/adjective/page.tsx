@@ -287,12 +287,12 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
               <MixedScript text={ADJ_FORM_LABELS_KO[form]} />
             </span>
             <span
-              className="ml-auto text-em text-[color:var(--fg)] text-right whitespace-nowrap"
+              className="ml-auto flex max-w-full items-center text-em text-[color:var(--fg)] text-right"
               style={{ fontFamily: "var(--font-jp-sans)" }}
             >
-              <span data-answer>{answer}</span>
+              <span data-answer className="min-w-0 [overflow-wrap:anywhere]">{answer}</span>
               {answer !== "—" && (
-                <span className="inline-block align-middle -my-3 ml-1">
+                <span className="-my-3 ml-1 shrink-0">
                   <SpeakButton text={answer} />
                 </span>
               )}
