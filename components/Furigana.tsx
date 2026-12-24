@@ -73,6 +73,20 @@ export function RubyText({
   );
 }
 
+/** 빈칸 「＿＿＿」이 줄 끝에서 둘로 갈라지지 않게 — 갈라지면 빈칸이 두 개로 보인다. */
+function keepBlanks(text: string): React.ReactNode {
+  if (!text.includes("＿＿")) return text;
+  return text.split(/(＿{2,})/).map((part, i) =>
+    i % 2 ? (
+      <span key={i} className="whitespace-nowrap">
+        {part}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
+
 /** Internal renderer. Walks the Segment tree and emits React nodes. */
 function renderSegments(
   segments: Segment[],
@@ -82,7 +96,7 @@ function renderSegments(
 ): React.ReactNode {
   return segments.map((seg, idx) => {
     if (seg.kind === "text") {
-      return <span key={idx}>{seg.text}</span>;
+      return <span key={idx}>{keepBlanks(seg.text)}</span>;
     }
     if (seg.kind === "ruby") {
       if (!showRuby || (known && readingIsKnown(seg.base, seg.furigana, known)))

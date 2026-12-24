@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import { InfoRow } from "@/components/InfoRow";
 import { useCardsStore } from "@/lib/cards-store";
 import { passageById, PASSAGES } from "@/lib/passages";
 import { passagesByWord } from "@/lib/passage-words";
@@ -16,17 +17,16 @@ export function WordInPassages({ card }: { card: VocabCard }) {
   );
   if (!passages.length) return null;
   return (
-    <div data-answer className="flex flex-wrap items-baseline gap-x-3 text-caption" data-testid="word-in-passages">
-      <span className="text-[color:var(--fg-faint)]">글에서 보기</span>
+    <InfoRow answer label="글에서" testId="word-in-passages">
       {passages.map((p) => (
         <Link
           key={p.id}
           href={`/passages?id=${p.id}`}
-          className="inline-flex min-h-[44px] items-center text-[color:var(--fg-soft)] underline decoration-[color:var(--line)] underline-offset-4"
+          className="hit-44 underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
         >
           {p.title}
         </Link>
       ))}
-    </div>
+    </InfoRow>
   );
 }

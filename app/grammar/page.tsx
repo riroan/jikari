@@ -105,7 +105,7 @@ function GrammarPageInner() {
     [mode, seed, epoch, ids, getBox, boxPrefix, grammarById, ratingTier],
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
     setJumpId(null);

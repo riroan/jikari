@@ -30,7 +30,7 @@ describe("AccuracyTrend", () => {
     const { container } = render(<AccuracyTrend trend={trend} />);
     const rows = [...container.querySelectorAll("li")].map((li) => li.textContent);
     expect(rows).toEqual([
-      "정답률78% · 23개",
+      "30일 정답률78% · 23개",
       "한자90% · 10개",
       "단어60% · 10개",
       "새 카드 · 1–2단계60% · 10개",

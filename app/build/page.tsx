@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ToggleMark } from "@/components/Toggle";
 import { ModePageShell } from "@/components/ModePageShell";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
 import { BuildCard } from "@/components/BuildCard";
@@ -180,9 +181,7 @@ function Start({
         <span className="block text-body text-[color:var(--fg)]">{title}</span>
         <span className="block text-caption text-[color:var(--fg-faint)]">{desc}</span>
       </span>
-      <span className={`shrink-0 whitespace-nowrap text-caption tracking-wide ${on ? "text-[color:var(--fg)]" : "text-[color:var(--fg-faint)]"}`}>
-        {on ? "켜짐" : "꺼짐"}
-      </span>
+      <ToggleMark checked={on} />
     </button>
   );
   return (

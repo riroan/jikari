@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo } from "react";
+import { InfoRow } from "@/components/InfoRow";
 import { useCardsStore } from "@/lib/cards-store";
 import { compoundParts } from "@/lib/compound-verbs";
 import type { VocabCard } from "@/lib/types";
@@ -13,11 +14,12 @@ export function CompoundLine({ card }: { card: VocabCard }) {
   const parts = useMemo(() => compoundParts(card, vocab), [card, vocab]);
   if (!parts) return null;
   return (
-    <div data-answer className="text-[13px] text-[color:var(--fg-soft)] leading-relaxed">
-      <span className="text-[color:var(--fg-faint)]">짜임 </span>
-      <span lang="ja" style={jpSans}>{parts.head.word}</span> {parts.head.koreanMeanings[0]}
-      {" + "}
-      <span lang="ja" style={jpSans}>{parts.suffix}</span> {parts.gloss}
-    </div>
+    <InfoRow answer label="짜임">
+      <span>
+        <span lang="ja" style={jpSans}>{parts.head.word}</span> {parts.head.koreanMeanings[0]}
+        {" + "}
+        <span lang="ja" style={jpSans}>{parts.suffix}</span> {parts.gloss}
+      </span>
+    </InfoRow>
   );
 }

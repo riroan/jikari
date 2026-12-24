@@ -91,7 +91,7 @@ function SentencePageInner() {
     [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known, resting]
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
 
   const advance = () => {

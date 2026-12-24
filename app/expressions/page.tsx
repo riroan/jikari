@@ -84,7 +84,7 @@ function ExpressionsPageInner() {
     [weakIds, mode, seed, epoch, expressionIds, getBox, expressionById, ratingTier, resting],
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
 
   const advance = () => {

@@ -1,4 +1,4 @@
-import type { AccuracyTrend as Trend } from "@/lib/review-log";
+import type { AccuracyTrend as Trend, RecentStats } from "@/lib/review-log";
 
 /** cardKey의 mode → 진도 페이지와 같은 한국어 라벨. 조사는 문장 mode를 함께 쓴다. */
 export const MODE_LABELS_KO: Readonly<Record<string, string>> = {
@@ -50,7 +50,7 @@ function Row({ label, value, pct }: { label: string; value: string; pct?: number
  * 최근 30일 정답률 (WaniKani·Anki 통계처럼, 조용하게). 하루 한 칸 — 높이가 그날 정답률,
  * 답이 없던 날은 머리카락 선. 오늘 칸만 진하게. 아래는 과목별·단계별.
  */
-export function AccuracyTrend({ trend }: { trend: Trend }) {
+export function AccuracyTrend({ trend, recent = null }: { trend: Trend; recent?: RecentStats | null }) {
   const { days, start } = trend;
   const last = days.length - 1;
   const answered = days
@@ -100,7 +100,11 @@ export function AccuracyTrend({ trend }: { trend: Trend }) {
         </div>
       </div>
       <ul role="list">
-        <Row label="정답률" value={`${trend.accuracy}% · ${trend.answers}개`} />
+        <Row label="30일 정답률" value={`${trend.accuracy}% · ${trend.answers}개`} />
+        {recent && <Row label="최근 7일" value={`${recent.accuracy}% · 하루 ${recent.perDay}개`} />}
+        {recent && recent.typed.n > 0 && recent.choice.n > 0 && (
+          <Row label="고르기 / 쓰기 (7일)" value={`${recent.choice.accuracy}% / ${recent.typed.accuracy}%`} />
+        )}
         {modes.map((m) => (
           <Row key={m.mode} label={MODE_LABELS_KO[m.mode]} value={`${m.accuracy}% · ${m.n}개`} pct={m.accuracy} />
         ))}

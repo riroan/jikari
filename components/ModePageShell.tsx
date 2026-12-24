@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { recordVisit } from "@/lib/last-visit";
 import { QuizStats } from "./QuizStats";
+import { useStore } from "@/lib/store";
 import { useDueByKey } from "@/lib/use-due-by-key";
 import { useActiveRun, useRelearning } from "@/lib/active-run";
 import type { QuizStatKey } from "@/lib/types";
@@ -23,6 +24,11 @@ const TITLE_KO: Record<string, string> = {
   音読: "문장 읽기",
   読解: "짧은 글 읽기",
   単元: "단원",
+  進捗: "진도",
+  設定: "설정",
+  検索: "검색",
+  級段: "급단",
+  商店: "상점",
 };
 
 /**
@@ -48,7 +54,7 @@ export interface ModePageShellProps {
    * Subject key into the per-mode due-count map (see lib/due.ts).
    * Pages with a 1:1 SRS mode pass the mode name; sentence/particle pages
    * pass "sentence_vocab"/"sentence_particle" to disambiguate the shared mode.
-   * When provided + > 0, a small 復習 N chip appears next to QuizStats.
+   * When provided + > 0, a small 복습 N appears next to QuizStats in the row under the header.
    */
   dueKey?: string;
   /**
@@ -89,6 +95,30 @@ export function ModePageShell({
   const activeRun = useActiveRun();
   const relearning = useRelearning();
   const dueCount = dueKey ? dueByKey[dueKey] ?? 0 : 0;
+  const hasStat = useStore((s) => {
+    const st = statKey && s.quizStats[statKey];
+    return !!st && st.correct + st.wrong > 0;
+  });
+  const progress = !activeRun ? null : activeRun.total !== null ? (
+    <span
+      className="shrink-0"
+      aria-label={`${activeRun.total}문제 중 ${Math.min(activeRun.count + 1, activeRun.total)}번째`}
+    >
+      {Math.min(activeRun.count + 1, activeRun.total)} / {activeRun.total}
+    </span>
+  ) : activeRun.count > 0 ? (
+    // 무한 판: 끝이 없으니 여기서 멈추고 요약을 본다.
+    <span className="flex shrink-0 items-center gap-2">
+      <span>∞ {activeRun.count}문제</span>
+      <button
+        type="button"
+        onClick={activeRun.finish}
+        className="hit-44 px-1 underline underline-offset-4 hover:text-[color:var(--fg)]"
+      >
+        그만하기
+      </button>
+    </span>
+  ) : null;
   const titleClass =
     titleVariant === "subdued"
       ? "text-meta tracking-tab text-[color:var(--fg-soft)]"
@@ -115,18 +145,6 @@ export function ModePageShell({
           >
             {backLabel}
           </Link>
-          {/* 좁은 폭(Safari 확대 ≈322px)에서는 통계와 復習이 두 줄로 나뉘되, 각 항목은 쪼개지지 않는다. */}
-          <div className="min-w-0 flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5 whitespace-nowrap">
-            {statKey && <QuizStats statKey={statKey} />}
-            {dueCount > 0 && (
-              <span
-                className="text-[12px] tracking-tab tabular-nums text-[color:var(--accent-progress-text)] font-medium"
-                aria-label={`복습 ${dueCount}장 대기`}
-              >
-                復習 {dueCount}
-              </span>
-            )}
-          </div>
           <h1
             className={`${titleClass} shrink-0 whitespace-nowrap`}
             style={{ fontFamily: "var(--font-jp-serif)" }}
@@ -149,26 +167,18 @@ export function ModePageShell({
             ↻ 아까 틀린 문제
           </p>
         )}
-        {activeRun && activeRun.total !== null && (
-          <p
-            className="-mt-2 mb-3 text-right text-caption tabular-nums text-[color:var(--fg-faint)]"
-            aria-label={`${activeRun.total}문제 중 ${Math.min(activeRun.count + 1, activeRun.total)}번째`}
-          >
-            {Math.min(activeRun.count + 1, activeRun.total)} / {activeRun.total}
-          </p>
-        )}
-        {activeRun && activeRun.total === null && activeRun.count > 0 && (
-          // 무한 판: 끝이 없으니 여기서 멈추고 요약을 본다.
-          <div className="-mt-2 mb-3 flex items-center justify-end gap-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
-            <span>∞ {activeRun.count}문제</span>
-            <span aria-hidden>·</span>
-            <button
-              type="button"
-              onClick={activeRun.finish}
-              className="min-h-[44px] px-1 underline underline-offset-4 hover:text-[color:var(--fg)]"
-            >
-              그만하기
-            </button>
+        {(hasStat || dueCount > 0 || progress) && (
+          // 머리글엔 돌아가기와 제목만. 기록·복습 수·진행은 그 아래 한 줄에 — 왼쪽은 쌓인 것, 오른쪽은 지금 판.
+          <div className="-mt-1 mb-3 flex min-h-5 items-center justify-between gap-3 text-caption tabular-nums text-[color:var(--fg-faint)]">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-3 whitespace-nowrap">
+              {statKey && <QuizStats statKey={statKey} />}
+              {dueCount > 0 && (
+                <span className="text-[color:var(--accent-progress-text)]" aria-label={`복습 ${dueCount}장 대기`}>
+                  복습 {dueCount}
+                </span>
+              )}
+            </div>
+            {progress}
           </div>
         )}
         {children}

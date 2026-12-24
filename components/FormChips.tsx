@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { MixedScript } from "./MixedScript";
 
 /** ?form=으로 바로 들어와도 고른 칩이 가로 스크롤 밖에 숨지 않게 (페이지는 안 움직인다). */
-function keepInView(el: HTMLAnchorElement | null) {
+export function keepInView(el: HTMLAnchorElement | null) {
   const row = el?.parentElement;
   if (!el || !row) return;
   const left = el.offsetLeft - row.offsetLeft;

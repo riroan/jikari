@@ -82,7 +82,7 @@ function AdjectivePageInner() {
     [seed, epoch, adjIds],
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
     setIndex((i) => {

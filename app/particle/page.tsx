@@ -70,7 +70,7 @@ function ParticlePageInner() {
     [mode, seed, epoch, particleIds, getBox, sentenceById, ratingTier]
   );
 
-  const run = useQuizRun(deck.length);
+  const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
     setIndex((i) => {

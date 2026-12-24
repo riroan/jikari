@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { MixRun, type MixEntry } from "@/components/MixRun";
+import { ToggleMark } from "@/components/Toggle";
 import { ModePageShell } from "@/components/ModePageShell";
 import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
@@ -200,9 +201,7 @@ function Start({ initial, onStart }: { initial: Config | null; onStart: (c: Conf
             못 맞힌 카드와 낮은 단계 위주로 골라요
           </span>
         </span>
-        <span className={`text-caption tracking-wide ${weakFirst ? "text-[color:var(--fg)]" : "text-[color:var(--fg-faint)]"}`}>
-          {weakFirst ? "켜짐" : "꺼짐"}
-        </span>
+        <ToggleMark checked={weakFirst} />
       </button>
 
       <div>

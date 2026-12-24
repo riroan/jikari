@@ -21,6 +21,9 @@ import { useTodayGlance } from "@/lib/today-build";
 import { useLiveMisses } from "@/lib/use-misses";
 import { DEFAULT_PROGRESSION, pointsOf, rankOf } from "@/lib/progression";
 
+const quietLink =
+  "inline-flex items-center min-h-11 whitespace-nowrap underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]";
+
 /** 급단 한 줄 — 오늘 목표 진행선과 같은 형식. 누르면 褒美(보상) 페이지. */
 function RankLine() {
   const p = useStore((s) => s.progression ?? DEFAULT_PROGRESSION);
@@ -194,21 +197,30 @@ export default function Home() {
           <p className="mb-3 text-small text-[color:var(--fg-soft)]">오늘의 한 판을 마쳤어요.</p>
         )}
 
-        {nextReview && (
-          <p className="-mt-1 mb-3 flex flex-wrap items-center gap-x-2 text-caption tabular-nums text-[color:var(--fg-faint)]">
-            <Link
-              href={nextReview.mixed ? "/review" : nextReview.subject.base}
-              className="inline-flex items-center min-h-11 underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
-            >
-              복습만 {dueToday}장 →
-            </Link>
-            {backlog > 0 && <span>밀린 복습 {backlog}장</span>}
-            {dueCount > DAILY_GOAL * 8 && (
-              <Link href="/settings#backlog" className="inline-flex items-center min-h-11 underline decoration-[color:var(--line)] underline-offset-4">
-                정리하기 →
+        {hydrated && (nextReview || lastLabel) && (
+          // 한 판 말고 다른 길 — 채운 버튼과 다투지 않게 글자 링크 한 줄로
+          <div className="-mt-1 mb-3 flex flex-wrap items-center gap-x-5 text-caption tabular-nums text-[color:var(--fg-soft)]">
+            {nextReview && (
+              <Link href={nextReview.mixed ? "/review" : nextReview.subject.base} className={quietLink}>
+                복습만 {dueToday}장 →
               </Link>
             )}
-          </p>
+            {lastLabel && (
+              <Link href={lastVisit} className={quietLink}>
+                이어서 {lastLabel} →
+              </Link>
+            )}
+            {backlog > 0 && (
+              <span className="basis-full text-tiny tracking-wide text-[color:var(--fg-faint)]">
+                밀린 복습 {backlog}장
+                {dueCount > DAILY_GOAL * 8 && (
+                  <Link href="/settings#backlog" className="hit-44 ml-2 underline decoration-[color:var(--line)] underline-offset-4">
+                    정리하기 →
+                  </Link>
+                )}
+              </span>
+            )}
+          </div>
         )}
 
         {todayDone && !nextReview && nextNew && (
@@ -227,23 +239,13 @@ export default function Home() {
           </Link>
         )}
 
-        {hydrated && lastLabel && (
-          <Link
-            href={lastVisit}
-            className="-mt-1 mb-3 inline-flex items-center self-start min-h-[44px] text-caption tracking-wide text-[color:var(--fg-soft)] hover:text-[color:var(--fg)]"
-          >
-            이어서 · {lastLabel} →
-          </Link>
-        )}
-
-        {/*
-          보조 진입점. 예전엔 떨어진 테두리 상자 5개라 좁은 폭(≈322px)에서 과목 행이
-          첫 화면 밖으로 밀렸다. DESIGN.md의 EntryRow 어휘대로 과목 목록과 같은
-          "구분선으로 나뉜 행 묶음" 하나로 그린다.
-        */}
+        {/* 두 목록 모두 DESIGN.md의 EntryRow: 상자 없이 구분선만, 왼쪽 끝은 화면의 다른 글과 맞춘다. */}
+        <h2 className="mt-8 mb-1 text-xs tracking-label font-medium text-[color:var(--fg-faint)]">
+          PRACTICE
+        </h2>
         <nav
           aria-label="더 공부하기"
-          className="flex flex-col gap-px bg-[color:var(--line)] border border-[color:var(--line)] rounded-sm overflow-hidden mb-8"
+          className="border-t border-[color:var(--line)] mb-10"
         >
           {[
             { href: "/chapters", ko: "단원", jp: "単元" },
@@ -263,10 +265,13 @@ export default function Home() {
         </div>
 
         {/* Subject rows — one per subject with 공부 / 퀴즈 actions */}
-        <section className="flex flex-col gap-px bg-[color:var(--line)] rounded-sm overflow-hidden mb-12 lg:col-start-2 lg:row-start-1 lg:row-span-2">
-          {SUBJECTS.map((s) => (
-            <SubjectRow key={s.base} {...s} />
-          ))}
+        <section className="mb-12 lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <h2 className="mb-1 text-xs tracking-label font-medium text-[color:var(--fg-faint)]">SUBJECTS</h2>
+          <div className="border-t border-[color:var(--line)]">
+            {SUBJECTS.map((s) => (
+              <SubjectRow key={s.base} {...s} />
+            ))}
+          </div>
         </section>
 
         <div className="lg:col-start-1">
@@ -275,13 +280,9 @@ export default function Home() {
         {/* Heatmap */}
         <section className="mb-8">
           <div className="text-xs text-[color:var(--fg-faint)] tracking-label mb-2.5 font-medium">
-            7 WEEKS
+            14 WEEKS
           </div>
-          {hydrated ? (
-            <div className="max-w-[210px]">
-              <Heatmap data={heatmap} />
-            </div>
-          ) : <div style={{ height: "14px" }} />}
+          {hydrated ? <Heatmap data={heatmap} /> : <div style={{ height: "14px" }} />}
         </section>
         </div>
 
@@ -292,7 +293,7 @@ export default function Home() {
 
 function SubjectRow({ ko, jp, base }: { ko: string; jp: string; base: string }) {
   return (
-    <div className="relative bg-[color:var(--bg)] flex items-center px-4 py-4 active:bg-[color:var(--bg-deep)] transition-colors">
+    <div className="relative flex items-center py-1 border-b border-[color:var(--line)] active:bg-[color:var(--bg-deep)] transition-colors">
       <div className="flex-1 min-w-0">
         <div className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-body font-medium text-[color:var(--fg)]">
@@ -307,7 +308,7 @@ function SubjectRow({ ko, jp, base }: { ko: string; jp: string; base: string }) 
           </span>
         </div>
       </div>
-      <div className="flex items-center gap-1 shrink-0">
+      <div className="flex items-center gap-1 shrink-0 -mr-3">
         {base !== "/listening" && (
           <ActionLink href={`${base}?mode=study`} label="공부" subject={ko} />
         )}
@@ -357,7 +358,7 @@ function EntryRow({
   return (
     <Link
       href={href}
-      className="flex items-center justify-between bg-[color:var(--bg)] px-4 py-3 min-h-[44px] hover:bg-[color:var(--bg-deep)] active:bg-[color:var(--bg-deep)] transition-colors"
+      className="flex items-center justify-between py-3 min-h-[52px] border-b border-[color:var(--line)] active:bg-[color:var(--bg-deep)] transition-colors"
     >
       <span className="flex items-baseline gap-3">
         <span className="text-body font-medium text-[color:var(--fg)]">{ko}</span>

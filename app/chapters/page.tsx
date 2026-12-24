@@ -31,7 +31,7 @@ export default function ChaptersPage() {
     <ModePageShell title="単元">
       {hasChapters && <SortChoice value={sort} onChange={setSort} />}
       {hasChapters && sort === "recommended" && (
-        <p className="-mt-1 mb-4 text-caption text-[color:var(--fg-faint)]">
+        <p className="-mt-1 mb-4 text-caption leading-relaxed text-[color:var(--fg-faint)] break-keep">
           처음이라면 위에서부터 차례로 하면 돼요. 인사·숫자·음식처럼 쉬운 생활 기초가 먼저 나와요.
         </p>
       )}
@@ -51,7 +51,7 @@ function SortChoice({
     <div
       role="radiogroup"
       aria-label="챕터 정렬"
-      className="mb-4 inline-flex border border-[color:var(--line)] rounded-sm overflow-hidden"
+      className="mb-4 flex border border-[color:var(--line)] rounded-sm overflow-hidden"
     >
       {SORT_OPTIONS.map((o, i) => {
         const active = value === o.id;
@@ -62,7 +62,7 @@ function SortChoice({
             role="radio"
             aria-checked={active}
             onClick={() => onChange(o.id)}
-            className={`px-3 py-1.5 text-caption tracking-wide min-h-11 transition-colors ${
+            className={`flex-1 whitespace-nowrap px-1 py-1.5 text-caption min-h-11 transition-colors ${
               i > 0 ? "border-l border-[color:var(--line)]" : ""
             } ${
               active
