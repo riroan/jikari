@@ -542,15 +542,18 @@ function TypedPanel({
   const canonicalAnswer = input.acceptableAnswers[0];
   return (
     <div className="flex flex-col gap-3">
-      <TypingInput
-        ariaLabel={ariaLabel}
-        placeholder={input.placeholder}
-        lang={input.lang}
-        disabled={disabled}
-        onSubmit={onSubmit}
-        hintAnswer={hintText}
-        onHintUsed={onHintUsed}
-      />
+      {/* 틀리면 아래에 「입력: …」이 나오므로 칸은 숨긴다 */}
+      <div hidden={result === "wrong"}>
+        <TypingInput
+          ariaLabel={ariaLabel}
+          placeholder={input.placeholder}
+          lang={input.lang}
+          disabled={disabled}
+          onSubmit={onSubmit}
+          hintAnswer={hintText}
+          onHintUsed={onHintUsed}
+        />
+      </div>
       {disabled && result === "wrong" && userAnswer !== null && (
         <div className="flex flex-col gap-1 text-caption text-[color:var(--fg-faint)]">
           <div>

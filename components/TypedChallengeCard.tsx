@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { NextButton } from "@/components/NextButton";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
@@ -162,7 +162,8 @@ export function TypedChallengeCard({
     ));
   // Kana form first: one definite reading for TTS (never rendered before answering).
   const speakText = kanaAnswers[0] ?? primaryAnswer;
-  const otherAnswers = acceptableAnswers.filter((x) => x !== primaryAnswer);
+  // 내 답과 가장 가까운 것을 앞에
+  const otherAnswers = [...new Set([...(diffTarget ? [diffTarget] : []), ...acceptableAnswers])].filter((x) => x !== primaryAnswer);
 
   return (
     <div className="flex flex-col gap-8">
@@ -245,17 +246,18 @@ export function TypedChallengeCard({
               {diffTarget === primaryAnswer ? renderDiff(primaryAnswer) : primaryAnswer}
             </div>
             {meaningKo && <div className="text-small text-[color:var(--fg-soft)]">{meaningKo}</div>}
-            {(otherAnswers.length > 0 || diffTarget) && (
+            {otherAnswers.length > 0 && (
               <div
                 className="text-caption text-[color:var(--fg-faint)]"
                 style={{ fontFamily: "var(--font-jp-sans)" }}
               >
-                {diffTarget && diffTarget !== primaryAnswer
-                  ? renderDiff(diffTarget)
-                  : otherAnswers.join(" · ")}
-                {diffTarget && diffTarget !== primaryAnswer && otherAnswers.length > 1
-                  ? " · " + otherAnswers.filter((x) => x !== diffTarget).join(" · ")
-                  : ""}
+                {/* 답 하나가 줄 끝에서 갈라지지 않게 통째로 다음 줄로 */}
+                {otherAnswers.map((x, i) => (
+                  <Fragment key={x}>
+                    {i > 0 && " · "}
+                    <span className="inline-block max-w-full">{x === diffTarget ? renderDiff(x) : x}</span>
+                  </Fragment>
+                ))}
               </div>
             )}
             <div className="text-caption text-[color:var(--fg-soft)] tracking-wide">

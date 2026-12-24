@@ -37,14 +37,17 @@ export function DictationCard({
   return (
     <div className="flex flex-col gap-6">
       {prompt}
-      <TypingInput
-        ariaLabel="들은 말 입력"
-        lang="ja"
-        disabled={!!answer}
-        onSubmit={(input) => setAnswer({ input, res: checkDictation(input, reading, item.markup) })}
-        hintAnswer={reading}
-        onHintUsed={() => setHinted(true)}
-      />
+      {/* 틀리면 아래에 「입력: …」이 나오므로 칸은 숨긴다 */}
+      <div hidden={!!res && !res.correct}>
+        <TypingInput
+          ariaLabel="들은 말 입력"
+          lang="ja"
+          disabled={!!answer}
+          onSubmit={(input) => setAnswer({ input, res: checkDictation(input, reading, item.markup) })}
+          hintAnswer={reading}
+          onHintUsed={() => setHinted(true)}
+        />
+      </div>
       <div role="status">
         {res && <AnswerFeedback correct={res.correct} />}
       </div>

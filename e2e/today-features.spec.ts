@@ -46,7 +46,7 @@ test("listening dictation: type kana, see feedback with meaning", async ({ page 
   await page.getByRole("textbox").fill("x");
   await page.getByRole("textbox").press("Enter");
   await expect(page.getByRole("button", { name: "다음 문제" })).toBeVisible();
-  await expect(page.locator("main ruby, main [lang=ja]").first()).toBeVisible();
+  await expect(page.locator("main ruby:visible, main [lang=ja]:visible").first()).toBeVisible();
   expect(await noOverflow(page)).toBe(true);
 });
 
