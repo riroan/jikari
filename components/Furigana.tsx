@@ -74,7 +74,7 @@ export function RubyText({
 }
 
 /** 빈칸 「＿＿＿」이 줄 끝에서 둘로 갈라지지 않게 — 갈라지면 빈칸이 두 개로 보인다. */
-function keepBlanks(text: string): React.ReactNode {
+export function keepBlanks(text: string): React.ReactNode {
   if (!text.includes("＿＿")) return text;
   return text.split(/(＿{2,})/).map((part, i) =>
     i % 2 ? (

@@ -6,11 +6,14 @@ export function InfoRow({
   label,
   answer = false,
   testId,
+  className = "",
   children,
 }: {
   label: React.ReactNode;
   answer?: boolean;
   testId?: string;
+  /** 줄 안 내용의 글자 크기 등 (한자 부품처럼 큰 글자를 놓는 줄). */
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
@@ -20,7 +23,7 @@ export function InfoRow({
       className="grid grid-cols-[4.25rem_minmax(0,1fr)] items-baseline gap-x-2 text-caption text-[color:var(--fg-soft)]"
     >
       <span className="whitespace-nowrap text-[color:var(--fg-faint)]">{label}</span>
-      <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1.5">{children}</div>
+      <div className={`flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1.5 ${className}`}>{children}</div>
     </div>
   );
 }

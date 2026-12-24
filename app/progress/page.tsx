@@ -222,7 +222,9 @@ export default function ProgressPage() {
             individual days stay tappable / readable. Home keeps the
             tighter 7-week view; progress is the zoom-out. */}
         {mounted ? (
-          <Heatmap data={heatmap} weeks={26} />
+          <div className="lg:max-w-[600px]">
+            <Heatmap data={heatmap} weeks={26} />
+          </div>
         ) : (
           <div style={{ height: "14px" }} />
         )}

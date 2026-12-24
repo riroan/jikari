@@ -66,7 +66,7 @@ function Scenes() {
             익힘 {learned} / {total}
           </span>
         </div>
-        <ul className="flex flex-col gap-px bg-[color:var(--line)] border border-[color:var(--line)] rounded-sm overflow-hidden">
+        <ul className="border-t border-[color:var(--line)] [&>li]:border-b [&>li]:border-[color:var(--line)]">
           {rows.map(({ scene, total, seen, learned }) => {
             const pct = Math.round((learned / total) * 100);
             return (
@@ -74,7 +74,7 @@ function Scenes() {
                 <Link
                   href={scene.id === "repair" ? "/quick" : `/quick?set=scene:${scene.id}`}
                   aria-label={`${scene.ko} — 익힘 ${learned}/${total}, 본 것 ${seen}. 말하기 연습`}
-                  className="bg-[color:var(--bg)] flex items-center gap-3 px-4 py-3 min-h-[52px] hover:bg-[color:var(--bg-deep)] transition-colors"
+                  className="flex items-center gap-3 py-3 min-h-[52px] active:bg-[color:var(--bg-deep)] transition-colors"
                 >
                   <span className="flex-1 min-w-0 text-small text-[color:var(--fg)]">
                     {scene.ko}{" "}
@@ -103,7 +103,7 @@ function Scenes() {
 
       <section className="flex flex-col gap-3" aria-label="함께 하면 좋은 연습">
         <h2 className="text-tiny tracking-[0.18em] text-[color:var(--fg-faint)] font-medium">함께 하면 좋은 연습</h2>
-        <ul className="flex flex-col gap-px bg-[color:var(--line)] border border-[color:var(--line)] rounded-sm overflow-hidden">
+        <ul className="border-t border-[color:var(--line)] [&>li]:border-b [&>li]:border-[color:var(--line)]">
           {[
             { href: "/scenes/show", ko: "보여 주는 카드", note: "말이 막힐 때 화면째 보여 주기 · 주소·알레르기" },
             { href: "/quick?set=reply", ko: "점원 말 듣고 대답하기", note: "계산대·식당에서 되풀이되는 질문" },
@@ -115,7 +115,7 @@ function Scenes() {
             <li key={it.href}>
               <Link
                 href={it.href}
-                className="bg-[color:var(--bg)] flex items-center justify-between gap-3 px-4 py-3 min-h-[52px] hover:bg-[color:var(--bg-deep)] transition-colors"
+                className="flex items-center justify-between gap-3 py-3 min-h-[52px] active:bg-[color:var(--bg-deep)] transition-colors"
               >
                 <span className="min-w-0">
                   <span className="block text-small text-[color:var(--fg)]">{it.ko}</span>

@@ -31,7 +31,7 @@ const frontBack = (c: Plain): [string, string] =>
   : "kanji" in c ? [c.kanji, [...c.onReadings, ...c.kunReadings][0] ?? ""]
   : "word" in c ? [c.word, c.koreanMeanings[0] ?? ""]
   : "blank" in c ? [c.sentence, c.blank]
-  : c.type === "pattern" ? [c.pattern, c.meaningKo]
+  : c.type === "pattern" ? [c.pattern, c.koreanStructure]
   : [c.particles.join(" / "), c.rule];
 
 const ko = (s: MixSubject) => MIX_SUBJECTS.find((m) => m.id === s)!.ko;

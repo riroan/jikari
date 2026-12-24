@@ -1,3 +1,4 @@
+import { InfoRow } from "@/components/InfoRow";
 import { sinoKoreanHint } from "@/lib/sino-korean";
 
 /**
@@ -14,15 +15,13 @@ export function SinoKoreanHint({
   const hint = sinoKoreanHint(koreanSound, onReadings);
   if (!hint) return null;
   return (
-    <div
-      className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]"
-      style={{ fontFamily: "var(--font-kr-sans)" }}
-      data-testid="sino-korean-hint"
-    >
-      받침 {hint.batchim} → <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>{hint.endings.join("·")}</span>
-      <span className="ml-2">
+    <InfoRow label="소리 규칙" testId="sino-korean-hint">
+      <span style={{ fontFamily: "var(--font-kr-sans)" }}>
+        받침 {hint.batchim} → <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>{hint.endings.join("·")}</span>
+        <span className="ml-2">
         {hint.sound} → <span lang="ja" style={{ fontFamily: "var(--font-jp-sans)" }}>{hint.reading}</span>
+        </span>
       </span>
-    </div>
+    </InfoRow>
   );
 }

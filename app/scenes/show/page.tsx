@@ -104,13 +104,13 @@ function Show() {
         </label>
       </div>
 
-      <ul className="flex flex-col gap-px bg-[color:var(--line)] border border-[color:var(--line)] rounded-sm overflow-hidden">
+      <ul className="border-t border-[color:var(--line)] [&>li]:border-b [&>li]:border-[color:var(--line)]">
         {CARDS.map((c) => (
-          <li key={c.id} className="bg-[color:var(--bg)] flex items-center gap-2 pr-2">
+          <li key={c.id} className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setOpen(c)}
-              className="flex-1 min-w-0 text-left px-4 py-3 min-h-[56px] hover:bg-[color:var(--bg-deep)] transition-colors"
+              className="flex-1 min-w-0 text-left py-3 min-h-[56px]"
             >
               <span className="block text-small text-[color:var(--fg)]">{c.ko}</span>
               <span lang="ja" className="block text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>

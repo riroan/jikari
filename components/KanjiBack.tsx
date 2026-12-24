@@ -1,5 +1,6 @@
 "use client";
 
+import { InfoRow } from "@/components/InfoRow";
 import { useState } from "react";
 import Link from "next/link";
 import { KanjiStrokes } from "@/components/KanjiStrokes";
@@ -28,11 +29,8 @@ export function KanjiPartsRow({ kanji }: { kanji: string }) {
   if (parts.length === 0) return null;
   const serif = { fontFamily: "var(--font-jp-serif)" } as const;
   return (
-    <div className="flex flex-col gap-1.5">
-      <div className="flex items-baseline gap-3">
-        <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-tiny text-[color:var(--fg-faint)]">
-          구성
-        </span>
+    <>
+      <InfoRow label="구성">
         <span className="flex flex-wrap items-baseline gap-x-1 text-body text-[color:var(--fg)]">
           {parts.map((p, i) => {
             // 부품의 뜻: 한자 카드가 있으면 그 훈음, 없으면 부수 이름
@@ -49,46 +47,40 @@ export function KanjiPartsRow({ kanji }: { kanji: string }) {
             );
           })}
         </span>
-      </div>
+      </InfoRow>
       {kin.length > 0 && (
-        <div className="flex items-baseline gap-3">
-          <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] text-tiny text-[color:var(--fg-faint)]">
-            같은 부품
-          </span>
-          <span lang="ja" className="flex flex-wrap gap-x-1 text-body text-[color:var(--fg-soft)]" style={serif}>
+        <InfoRow label="같은 부품">
+          <span lang="ja" className="flex flex-wrap gap-x-4 text-body text-[color:var(--fg-soft)]" style={serif}>
             {kin.map((k) => (
               // 눌러서 그 한자를 검색으로 바로 본다
               <Link
                 key={k}
                 href={`/search?q=${encodeURIComponent(k)}`}
                 onClick={(e) => e.stopPropagation()}
-                className="hit-44 inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+                className="hit-44 underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
               >
                 {k}
               </Link>
             ))}
           </span>
-        </div>
+        </InfoRow>
       )}
       {series.length > 0 && (
         // 소리 부품 계열 — 같은 부품·같은 음독 (晴 → せい 青·清·精). 처음 보는 한자의 음을 짐작하는 단서.
-        <div data-answer className="flex items-baseline gap-3">
-          <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] text-tiny text-[color:var(--fg-faint)]">
-            같은 소리
-          </span>
+        <InfoRow answer label="같은 소리">
           <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             {series.map((g) => (
               <span key={g.reading} className="inline-flex items-baseline gap-1.5">
                 <span lang="ja" className="text-caption text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                   {g.reading}
                 </span>
-                <span lang="ja" className="flex flex-wrap gap-x-1 text-body text-[color:var(--fg-soft)]" style={serif}>
+                <span lang="ja" className="flex flex-wrap gap-x-4 text-body text-[color:var(--fg-soft)]" style={serif}>
                   {g.kanji.map((k) => (
                     <Link
                       key={k}
                       href={`/search?q=${encodeURIComponent(k)}`}
                       onClick={(e) => e.stopPropagation()}
-                      className="hit-44 inline-flex items-center justify-center min-w-[32px] min-h-[32px] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
+                      className="hit-44 underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]"
                     >
                       {k}
                     </Link>
@@ -97,9 +89,9 @@ export function KanjiPartsRow({ kanji }: { kanji: string }) {
               </span>
             ))}
           </span>
-        </div>
+        </InfoRow>
       )}
-    </div>
+    </>
   );
 }
 
@@ -182,10 +174,7 @@ function ReadingRow({
   if (readings.length === 0) return null;
   const [primary, ...rest] = readings;
   return (
-    <div className="flex gap-3.5 items-baseline">
-      <span className="text-caption text-[color:var(--fg-faint)] tracking-label w-14 shrink-0 font-medium">
-        {label}
-      </span>
+    <InfoRow label={label}>
       <span className="text-body">
         <span className="text-[color:var(--fg)]">{primary}</span>
         {rest.length > 0 && (
@@ -195,7 +184,7 @@ function ReadingRow({
           </span>
         )}
       </span>
-    </div>
+    </InfoRow>
   );
 }
 
@@ -218,16 +207,16 @@ export function KanjiBack({ card }: { card: KanjiCard }) {
       >
         {card.kanji}
       </div>
-      <div className="flex flex-col gap-1.5">
-        <ReadingRow label="音 음독" readings={card.onReadings} />
-        <ReadingRow label="訓 훈독" readings={card.kunReadings} />
-        <div className="mt-2 pt-2 border-t border-dashed border-[color:var(--line)] flex gap-2.5 items-baseline">
-          <span
-            className="text-xs font-semibold tracking-[0.1em] text-[color:var(--accent-korean)]"
-            style={{ fontFamily: "var(--font-jp-serif)" }}
-          >
-            韓
-          </span>
+      <div className="flex flex-col gap-2">
+        <ReadingRow label="음독" readings={card.onReadings} />
+        <ReadingRow label="훈독" readings={card.kunReadings} />
+        <InfoRow
+          label={
+            <span className="font-semibold text-[color:var(--accent-korean)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              韓
+            </span>
+          }
+        >
           <span className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">
             {card.koreanMeaning} {card.koreanSound[0]}
             {card.koreanSound.length > 1 && (
@@ -241,12 +230,10 @@ export function KanjiBack({ card }: { card: KanjiCard }) {
               </span>
             )}
           </span>
-        </div>
+        </InfoRow>
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
-        <div className="mt-2 flex flex-col gap-2">
-          <KanjiPartsRow kanji={card.kanji} />
-          <KanjiStrokes kanji={card.kanji} />
-        </div>
+        <KanjiPartsRow kanji={card.kanji} />
+        <KanjiStrokes kanji={card.kanji} />
         {words.length > 0 && (
           <div className="mt-2">
             <WordPager words={words} />

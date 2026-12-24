@@ -1,5 +1,6 @@
 "use client";
 
+import { InfoRow } from "@/components/InfoRow";
 import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { KanjiPartsRow, WordPager } from "@/components/KanjiBack";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
@@ -34,8 +35,10 @@ export function KanjiStudyBody({ card }: { card: KanjiCard }) {
         <ReadingChips label="훈독" kanji={card.kanji} readings={card.kunReadings} okurigana />
         <SinoKoreanHint koreanSound={card.koreanSound} onReadings={card.onReadings} />
       </div>
-      <KanjiPartsRow kanji={card.kanji} />
-      <KanjiStrokes kanji={card.kanji} />
+      <div className="flex flex-col gap-2 empty:hidden">
+        <KanjiPartsRow kanji={card.kanji} />
+        <KanjiStrokes kanji={card.kanji} />
+      </div>
       {words.length > 0 && <WordPager words={words} />}
     </div>
   );
@@ -55,10 +58,7 @@ function ReadingChips({
 }) {
   if (readings.length === 0) return null;
   return (
-    <div className="flex items-baseline gap-3">
-      <span className="shrink-0 px-1.5 py-0.5 rounded-sm border border-[color:var(--line)] bg-[color:var(--bg-deep)] text-tiny text-[color:var(--fg-faint)]">
-        {label}
-      </span>
+    <InfoRow label={label}>
       <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
         {readings.map((r, i) => {
           const [stem, okuri] = okurigana ? splitOkurigana(kanji, r) : [r, ""];
@@ -73,7 +73,7 @@ function ReadingChips({
                   speak(r);
                 }}
                 aria-label={`${r} 발음 듣기`}
-                className="hit-44 min-h-[32px] underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
+                className="hit-44 underline decoration-[color:var(--line)] decoration-dotted underline-offset-4 hover:decoration-[color:var(--fg-soft)]"
               >
                 {stem}
                 {okuri && <span className="text-[color:var(--fg-faint)]">{okuri}</span>}
@@ -82,6 +82,6 @@ function ReadingChips({
           );
         })}
       </span>
-    </div>
+    </InfoRow>
   );
 }

@@ -11,8 +11,12 @@ export function ToggleMark({ checked }: { checked: boolean }) {
       }}
     >
       <span
-        className="inline-block h-4 w-4 rounded-full border border-[color:var(--line)] bg-[color:var(--bg)] transition-transform"
-        style={{ transform: checked ? "translateX(22px)" : "translateX(4px)" }}
+        className="inline-block h-4 w-4 rounded-full transition-transform"
+        // 꺼졌을 때 손잡이가 바탕에 묻히지 않게 (다크에서 특히)
+        style={{
+          transform: checked ? "translateX(23px)" : "translateX(3px)",
+          background: checked ? "var(--bg)" : "var(--fg-faint)",
+        }}
       />
     </span>
   );

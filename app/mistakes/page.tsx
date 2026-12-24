@@ -85,8 +85,7 @@ export default function MistakesPage() {
               <button
                 type="button"
                 onClick={() => setRun(items.slice(0, 20))}
-                style={{ minHeight: 44 }}
-                className="inline-flex items-center justify-center px-4 text-caption tracking-tab border rounded-sm border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)] transition-colors"
+                className="inline-flex items-center justify-center min-h-[52px] px-4 text-body font-semibold rounded-sm bg-[color:var(--fg)] text-[color:var(--bg)] active:opacity-80 transition-opacity"
               >
                 틀린 것만 다시
               </button>
