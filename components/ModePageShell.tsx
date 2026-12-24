@@ -38,8 +38,6 @@ const TITLE_KO: Record<string, string> = {
  * header change lands in one place.
  *
  * Variants:
- *   titleVariant="default"  → 22px serif, used by 漢字/単語/文法/etc.
- *   titleVariant="subdued"  → 15px soft, used by /expressions.
  *   statKey                  → omit for pages without a quiz stats tally
  *                              (/progress, /settings, /chapters).
  *   headerMarginPx           → override the 32px default for utility pages
@@ -65,7 +63,6 @@ export interface ModePageShellProps {
    */
   backHref?: string;
   backLabel?: string;
-  titleVariant?: "default" | "subdued";
   headerMarginPx?: number;
   afterHeader?: React.ReactNode;
   /**
@@ -82,7 +79,6 @@ export function ModePageShell({
   dueKey,
   backHref = "/",
   backLabel = "← HOME",
-  titleVariant = "default",
   headerMarginPx = 32,
   afterHeader,
   desktopWidth = "default",
@@ -119,10 +115,6 @@ export function ModePageShell({
       </button>
     </span>
   ) : null;
-  const titleClass =
-    titleVariant === "subdued"
-      ? "text-meta tracking-tab text-[color:var(--fg-soft)]"
-      : "text-title leading-none font-semibold tracking-tab text-[color:var(--fg)]";
 
   return (
     // 좌우 안전 영역은 화면 가장자리 기준이라 바깥 main에 둔다. 가운데 정렬된
@@ -146,7 +138,7 @@ export function ModePageShell({
             {backLabel}
           </Link>
           <h1
-            className={`${titleClass} shrink-0 whitespace-nowrap`}
+            className="shrink-0 whitespace-nowrap text-title leading-none font-semibold tracking-tab text-[color:var(--fg)]"
             style={{ fontFamily: "var(--font-jp-serif)" }}
           >
             {typeof title === "string" && TITLE_KO[title] ? <span>{title}</span> : title}
@@ -169,7 +161,7 @@ export function ModePageShell({
         )}
         {(hasStat || dueCount > 0 || progress) && (
           // 머리글엔 돌아가기와 제목만. 기록·복습 수·진행은 그 아래 한 줄에 — 왼쪽은 쌓인 것, 오른쪽은 지금 판.
-          <div className="-mt-1 mb-3 flex min-h-5 items-center justify-between gap-3 text-caption tabular-nums text-[color:var(--fg-faint)]">
+          <div className="-mt-1 mb-4 flex min-h-5 items-center justify-between gap-3 text-caption tabular-nums text-[color:var(--fg-faint)]">
             <div className="flex min-w-0 flex-wrap items-center gap-x-3 whitespace-nowrap">
               {statKey && <QuizStats statKey={statKey} />}
               {dueCount > 0 && (

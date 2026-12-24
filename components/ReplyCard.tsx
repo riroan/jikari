@@ -1,5 +1,6 @@
 "use client";
 
+import { NextButton } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RubyText } from "./Furigana";
 import { SpeakButton } from "./SpeakButton";
@@ -217,16 +218,7 @@ export function ReplyCard({
             </div>
           )}
           <div className="flex justify-end">
-            <button
-              ref={nextRef}
-              type="button"
-              onClick={() => onResolved(ok, heardOk)}
-              aria-label="다음 문제"
-              className={ghost}
-              style={{ minHeight: 44 }}
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(ok, heardOk)} />
           </div>
         </div>
       )}

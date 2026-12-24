@@ -218,7 +218,7 @@ export function KanjiBack({ card }: { card: KanjiCard }) {
       >
         {card.kanji}
       </div>
-      <div className="flex flex-col gap-1.5 pl-1">
+      <div className="flex flex-col gap-1.5">
         <ReadingRow label="音 음독" readings={card.onReadings} />
         <ReadingRow label="訓 훈독" readings={card.kunReadings} />
         <div className="mt-2 pt-2 border-t border-dashed border-[color:var(--line)] flex gap-2.5 items-baseline">

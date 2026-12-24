@@ -17,7 +17,7 @@ export function KanjiStudyBody({ card }: { card: KanjiCard }) {
   const words = wordsWithKanji(card.kanji, vocab, 30);
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-col items-center gap-1 pt-2">
+      <div className="flex flex-col items-start gap-1 pt-2">
         <div
           lang="ja"
           className="text-[96px] leading-none font-semibold text-[color:var(--fg)]"

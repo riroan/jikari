@@ -1,5 +1,6 @@
 "use client";
 
+import { NextButton } from "@/components/NextButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
@@ -172,7 +173,7 @@ export function TypedChallengeCard({
         {categoryLabel} · <MixedScript text={formLabelKo} />으로
       </div>
 
-      <div className="text-center" style={{ containerType: "inline-size" }}>
+      <div style={{ containerType: "inline-size" }}>
         <div
           className="leading-none font-semibold"
           style={{
@@ -255,13 +256,12 @@ export function TypedChallengeCard({
               </div>
             )}
             <div className="text-caption text-[color:var(--fg-soft)] tracking-wide">
-              <span style={{ fontFamily: "var(--font-jp-sans)" }}>─ </span>
               <span style={{ fontFamily: "var(--font-kr-sans)" }}>
                 {groupLabelKo}
               </span>
               <span className="mx-1">·</span>
               <span style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {groupLabelJp} · {formLabelJp} ─
+                {groupLabelJp} · {formLabelJp}
               </span>
             </div>
             {rule && (
@@ -274,14 +274,7 @@ export function TypedChallengeCard({
             <UndoMisTap onUndo={undoWrong} className="" />
             <div className="ml-auto flex items-center gap-1">
             {speakText && <SpeakButton text={speakText} />}
-            <button
-              ref={nextRef}
-              onClick={handleNext}
-              className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
-              style={{ minHeight: 44 }}
-            >
-              次へ
-            </button>
+            <NextButton ref={nextRef} onClick={handleNext} />
             </div>
             </div>
           </div>
@@ -320,14 +313,7 @@ export function TypedChallengeCard({
             <div className="flex flex-col items-end gap-1">
             <div className="flex items-center gap-1">
               {speakText && <SpeakButton text={speakText} />}
-              <button
-                ref={nextRef}
-                onClick={handleNext}
-                className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
-                style={{ minHeight: 44 }}
-              >
-                次へ
-              </button>
+              <NextButton ref={nextRef} onClick={handleNext} />
             </div>
             </div>
           </div>

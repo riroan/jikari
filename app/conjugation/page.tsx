@@ -256,7 +256,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
   return (
     <div className="flex flex-col gap-5">
       {/* Hero */}
-      <div className="text-center" style={{ containerType: "inline-size" }}>
+      <div style={{ containerType: "inline-size" }}>
         <div
           className="leading-none font-semibold"
           style={{

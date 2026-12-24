@@ -1,5 +1,6 @@
 "use client";
 
+import { NextButton } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
@@ -201,16 +202,7 @@ export function ReadingCard({
             )}
           </div>
           {missed ? (
-            <button
-              type="button"
-              ref={nextRef}
-              onClick={() => onResolved(false, true, false)}
-              style={{ minHeight: 56 }}
-              aria-label="다음 문제"
-              className={`${btn} scroll-mb-[calc(var(--safe-bottom)+1rem)] border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)]`}
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(false, true, false)} />
           ) : (
             <div className="flex gap-3 scroll-mb-[calc(var(--safe-bottom)+1rem)]">
               <button

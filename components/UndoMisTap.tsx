@@ -1,5 +1,7 @@
 "use client";
 
+import { QUIET_LINK } from "@/components/NextButton";
+
 /**
  * 틀린 답을 "실수로 눌렀을 때" 되돌리는 조용한 텍스트 버튼 (Anki undo · Bunpro "oops").
  *
@@ -22,7 +24,7 @@ export function UndoMisTap({
       onClick={onUndo}
       data-testid="undo-mistap"
       aria-label="실수로 눌렀어요, 답 되돌리기"
-      className={`anim-fade-in ${className} inline-flex items-center min-h-[44px] -ml-1 px-1 text-caption text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)] underline-offset-4 hover:underline transition-colors`}
+      className={`anim-fade-in ${className} ${QUIET_LINK}`}
     >
       실수로 눌렀어요 · 되돌리기
     </button>

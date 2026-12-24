@@ -15,12 +15,6 @@ const REGISTER_MEANING: Record<Register, string> = {
   humble: "경어",
 };
 
-const REGISTER_COLOR: Record<Register, string> = {
-  casual: "var(--fg-soft)",
-  polite: "var(--accent-korean)",
-  humble: "var(--accent-progress-text)",
-};
-
 // ──────────────────────────────────────────────────────────────
 // Quiz front — direction-dependent
 // ──────────────────────────────────────────────────────────────
@@ -196,29 +190,9 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
 }
 
 function RegisterPill({ register }: { register: Register }) {
-  const color = REGISTER_COLOR[register];
   return (
-    <span
-      className="shrink-0 inline-flex items-center gap-1 text-[10px] tracking-wider font-medium uppercase px-1.5 py-0.5 rounded-sm border"
-      style={{
-        color,
-        // 60% border (was 40%): 10px badge + 4.5:1 AA target was borderline
-        // in light mode against paper. Higher mix is safer in both palettes.
-        borderColor: `color-mix(in srgb, ${color} 60%, transparent)`,
-      }}
-    >
-      <span>{register}</span>
-      <span
-        aria-hidden="true"
-        className="text-[color:var(--fg-faint)] normal-case tracking-normal"
-      >
-        ·
-      </span>
-      <span
-        className="text-[color:var(--fg-soft)] normal-case tracking-normal"
-      >
-        {REGISTER_MEANING[register]}
-      </span>
+    <span className="shrink-0 rounded-sm border border-[color:var(--line)] px-1.5 py-0.5 text-tiny text-[color:var(--fg-soft)]">
+      {REGISTER_MEANING[register]}
     </span>
   );
 }

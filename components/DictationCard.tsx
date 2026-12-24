@@ -1,5 +1,6 @@
 "use client";
 
+import { NextButton } from "@/components/NextButton";
 import { useEffect, useRef, useState } from "react";
 import { AnswerFeedback } from "./AnswerFeedback";
 import { RubyText } from "./Furigana";
@@ -95,16 +96,7 @@ export function DictationCard({
           </div>
           <div className="flex items-center justify-end gap-1">
             <SpeakButton text={item.markup} slow />
-            <button
-              ref={nextRef}
-              type="button"
-              onClick={() => onResolved(res.correct && !hinted)}
-              aria-label="다음 문제"
-              className="px-4 py-2 text-caption tracking-tab text-[color:var(--fg-soft)] border border-[color:var(--line)] rounded-sm hover:bg-[color:var(--bg-deep)] transition-colors"
-              style={{ minHeight: 44 }}
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(res.correct && !hinted)} />
           </div>
           {/* 틀린 받아쓰기 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다. hinted는 유지.
               버튼 줄 아래에 둔다 (한 줄에 넣으면 좁은 화면·큰 글자에서 「다음 →」이 접힌다). */}

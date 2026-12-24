@@ -58,7 +58,7 @@ test("/review draws every due subject, answers update their boxes, no overflow a
       await page.locator("div.flex.flex-col.gap-2 > button").first().click();
     }
     expect(await noOverflow(page)).toBe(true);
-    await page.getByRole("button", { name: /^(다음 문제|次へ)$/ }).click();
+    await page.getByRole("button", { name: "다음 문제" }).click();
   }
   expect([...seen].sort()).toEqual(["일상표현", "조사", "형용사", "동사활용", "문법", "문장", "단어", "한자"].sort());
 

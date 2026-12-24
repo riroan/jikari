@@ -1,5 +1,6 @@
 "use client";
 
+import { NextButton } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnswerFeedback } from "@/components/AnswerFeedback";
 import { RubyText } from "@/components/Furigana";
@@ -182,16 +183,7 @@ export function BuildCard({
           </div>
           <div className="flex items-center justify-between gap-3">
             <SpeakButton text={item.markup} slow />
-            <button
-              type="button"
-              onClick={() => onResolved(result, assisted)}
-              ref={nextRef}
-              style={{ minHeight: 56 }}
-              className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-8 text-body font-medium rounded-sm border border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)] transition-colors"
-              aria-label="다음 문제"
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(result, assisted)} />
           </div>
           {/* 잘못 누른 「확인」 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다.
               놓은 조각은 그대로 두어 어긋난 한 조각만 고칠 수 있게. 힌트(assisted)는 유지. */}

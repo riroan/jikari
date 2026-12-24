@@ -1,5 +1,6 @@
 "use client";
 
+import { NextButton } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnswerFeedback } from "@/components/AnswerFeedback";
 import { RubyText } from "@/components/Furigana";
@@ -118,16 +119,7 @@ export function WriteCard({
                 </button>
               )}
             </div>
-            <button
-              type="button"
-              onClick={() => onResolved(ok, assisted)}
-              ref={nextRef}
-              style={{ minHeight: 56 }}
-              className="scroll-mb-[calc(var(--safe-bottom)+1rem)] px-8 text-body font-medium rounded-sm border border-[color:var(--fg)] text-[color:var(--fg)] hover:bg-[color:var(--bg-deep)] transition-colors"
-              aria-label="다음 문제"
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(ok, assisted)} />
           </div>
           {/* 잘못 친 답 되돌리기 — 기록은 「다음 →」(onResolved) 때만이라 되돌릴 것이 없다.
               「모르겠어요」(answer === null)로 연 정답은 일부러 본 것이라 주지 않는다. 힌트(assisted)는 유지. */}

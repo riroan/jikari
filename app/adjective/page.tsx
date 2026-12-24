@@ -237,7 +237,7 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="text-center" style={{ containerType: "inline-size" }}>
+      <div style={{ containerType: "inline-size" }}>
         <div
           className="leading-none font-semibold"
           style={{

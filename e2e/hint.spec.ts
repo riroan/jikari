@@ -62,7 +62,7 @@ test("힌트: 단계별 공개, 쓰면 정답이어도 승급 없음", async ({ 
 
   await input.pressSequentially(answer);
   await input.press("Enter");
-  await page.getByRole("button", { name: "次へ" }).click();
+  await page.getByRole("button", { name: "다음 문제" }).click();
   // 첫 PUT은 빈 상태 동기화일 수 있다 — 이 카드의 기록(box)이 실린 저장까지 기다린다
   await expect.poll(() => puts.join("")).toContain('"box"');
   const body = puts.join("");

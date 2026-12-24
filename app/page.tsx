@@ -5,6 +5,7 @@ import { useClientNow } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
+import { QUIET_LINK } from "@/components/NextButton";
 import { Heatmap } from "@/components/Heatmap";
 import { HomeHeader } from "@/components/HomeHeader";
 import { daysSinceLastStudy, daysStudiedInLast, toLocalDateKey } from "@/lib/heatmap";
@@ -20,9 +21,6 @@ import { DailyPhrase } from "@/components/DailyPhrase";
 import { useTodayGlance } from "@/lib/today-build";
 import { useLiveMisses } from "@/lib/use-misses";
 import { DEFAULT_PROGRESSION, pointsOf, rankOf } from "@/lib/progression";
-
-const quietLink =
-  "inline-flex items-center min-h-11 whitespace-nowrap underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)]";
 
 /** 급단 한 줄 — 오늘 목표 진행선과 같은 형식. 누르면 褒美(보상) 페이지. */
 function RankLine() {
@@ -201,12 +199,12 @@ export default function Home() {
           // 한 판 말고 다른 길 — 채운 버튼과 다투지 않게 글자 링크 한 줄로
           <div className="-mt-1 mb-3 flex flex-wrap items-center gap-x-5 text-caption tabular-nums text-[color:var(--fg-soft)]">
             {nextReview && (
-              <Link href={nextReview.mixed ? "/review" : nextReview.subject.base} className={quietLink}>
+              <Link href={nextReview.mixed ? "/review" : nextReview.subject.base} className={`${QUIET_LINK} whitespace-nowrap`}>
                 복습만 {dueToday}장 →
               </Link>
             )}
             {lastLabel && (
-              <Link href={lastVisit} className={quietLink}>
+              <Link href={lastVisit} className={`${QUIET_LINK} whitespace-nowrap`}>
                 이어서 {lastLabel} →
               </Link>
             )}

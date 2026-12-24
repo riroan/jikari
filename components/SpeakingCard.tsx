@@ -1,5 +1,6 @@
 "use client";
 
+import { NextButton } from "@/components/NextButton";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRecognizer } from "@/lib/use-recognizer";
 import { useCardsStore } from "@/lib/cards-store";
@@ -295,16 +296,7 @@ export function SpeakingCard({
           )}
           <div className="flex items-center justify-end gap-1">
             <SpeakButton text={card.ruby ?? card.expression_jp} slow />
-            <button
-              ref={nextRef}
-              type="button"
-              onClick={() => onResolved(ok, heardOk)}
-              aria-label="다음 문제"
-              className={ghost}
-              style={{ minHeight: 44 }}
-            >
-              다음 →
-            </button>
+            <NextButton ref={nextRef} onClick={() => onResolved(ok, heardOk)} />
           </div>
           {tappedMiss && <UndoMisTap onUndo={undoMiss} className="-mt-2 self-start" />}
           {memoKey && <CardNote cardKey={memoKey} />}

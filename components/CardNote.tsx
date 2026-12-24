@@ -12,11 +12,10 @@
  */
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
+import { QUIET_LINK } from "@/components/NextButton";
 import { MEMO_MAX, cleanMemoText, setMemo } from "@/lib/memos";
 import { useMemos } from "@/lib/use-memos";
 
-const action =
-  "hit-44 inline-flex items-center min-h-[32px] px-1 text-caption break-keep text-[color:var(--fg-faint)] underline decoration-[color:var(--line)] underline-offset-4 hover:text-[color:var(--fg)] transition-colors";
 
 export function CardNote({
   cardKey,
@@ -142,8 +141,7 @@ export function CardNote({
   if (!note) {
     return (
       <div data-testid="card-note" className={`flex ${className}`}>
-        {/* -ml-1: px-1 안쪽 여백만큼 당겨 글자가 위 줄들(되돌리기·설명)과 같은 왼쪽 선에 선다 */}
-        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={`${action} -ml-1`}>
+        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={QUIET_LINK}>
           메모 쓰기
         </button>
       </div>
@@ -154,7 +152,7 @@ export function CardNote({
     <div data-testid="card-note" className={`flex flex-col gap-0.5 ${className}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-caption tracking-label font-medium text-[color:var(--fg-faint)]">내 메모</span>
-        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={`${action} -mr-1`}>
+        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={QUIET_LINK}>
           메모 고치기
         </button>
       </div>
