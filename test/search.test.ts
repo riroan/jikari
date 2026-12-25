@@ -51,6 +51,17 @@ describe("search", () => {
     const k = keys("먹");
     expect(k).toEqual(expect.arrayContaining(["vocab:v1", "sentence:s1", "expression:e1", "kanji:k1"]));
   });
+  it("한글 검색은 뜻이 같은 카드가 음만 같은 한자보다 먼저다", () => {
+    const k = (id: string, kanji: string, koreanMeaning: string) => ({
+      ...src.kanji[0], id, kanji, koreanHanja: kanji, koreanSound: ["약"], koreanMeaning,
+    });
+    const i = buildIndex({
+      ...src,
+      kanji: [k("a", "弱", "약할"), k("b", "薬", "약")],
+      vocab: [{ ...src.vocab[0], id: "c", word: "薬", reading: "くすり", koreanMeanings: ["약"], ruby: undefined }],
+    });
+    expect(search(i, "약").hits.map((h) => h.key)).toEqual(["kanji:b", "vocab:c", "kanji:a"]);
+  });
   it("finds sentences by reading and strips pattern tilde", () => {
     expect(keys("ぱんをたべる")).toContain("sentence:s1");
     expect(keys("たい")).toContain("grammar:g1");

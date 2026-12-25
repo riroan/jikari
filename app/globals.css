@@ -274,7 +274,7 @@
 
   --font-jp-serif: var(--font-jp-serif);
   --font-jp-sans:  var(--font-jp-sans);
-  --font-kr-sans:  "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --font-kr-sans:  "Pretendard Variable", Pretendard, var(--font-jp-sans), sans-serif;
 
   /* Type scale utilities — text-hero, text-title, text-label, … */
   --text-hero:    var(--type-hero);
@@ -310,7 +310,8 @@ html, body {
   text-size-adjust: 100%;
   /* Block Tailwind preflight system-ui fallback from leaking into the cascade.
      DESIGN.md § 2 bans system-ui — Pretendard is the only Korean/UI font. */
-  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  /* 한국어 글 속 한자가 lang=ko 시스템 폰트의 한국식·중국식 자형으로 나오지 않게 Noto JP를 잇는다. */
+  font-family: "Pretendard Variable", Pretendard, var(--font-jp-sans), sans-serif;
 }
 
 /* iOS: no rubber-band past the page. html ONLY: the viewport scrolls through

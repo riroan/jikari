@@ -14,12 +14,15 @@ import "./globals.css";
  */
 const themeBootScript = `(function(){try{var t=localStorage.getItem('jikari-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t);}}catch(e){}})();`;
 
+// fallback: Noto JP에는 한글이 없다 — 섞인 한글이 시스템 폰트로 떨어지지 않게 Pretendard를 잇는다.
+// (next/font는 리터럴만 받아서 상수로 뺄 수 없다)
 const notoSerifJP = Noto_Serif_JP({
   variable: "--font-jp-serif",
   subsets: ["latin"],
   weight: ["400", "600"],
   display: "swap",
   preload: false, // CJK-only; not needed for first paint (Korean UI is Pretendard)
+  fallback: ["Pretendard Variable", "Pretendard"],
 });
 
 const notoSansJP = Noto_Sans_JP({
@@ -28,6 +31,7 @@ const notoSansJP = Noto_Sans_JP({
   weight: ["400", "500", "700"],
   display: "swap",
   preload: false,
+  fallback: ["Pretendard Variable", "Pretendard"],
 });
 
 export const metadata: Metadata = {

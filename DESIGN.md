@@ -52,6 +52,7 @@
 - ❌ 시스템 폰트 금지 (`system-ui`, `-apple-system`, Arial, Helvetica)
 - ❌ Inter, Roboto 금지 (AI 슬롭의 시작)
 - ✅ Google Fonts 무료 (`Noto Serif JP`, `Noto Sans JP`), Pretendard는 jsDelivr CDN
+- 글꼴 목록은 서로를 잇는다: Noto JP → Pretendard, Pretendard → Noto Sans JP. 섞인 한글이 시스템 폰트로, 한국어 글 속 한자가 한국식 자형으로 떨어지지 않는다
 - ✅ 서브셋팅은 v1.1로 미룸. v1은 full weight set 로드.
 ### 타입 스케일
 
@@ -200,7 +201,7 @@ xxl  56-80px  메이저 구분
 ```
 
 - CSS: `ruby-position: over; font-size: 1em; rt { font-size: 0.5em; letter-spacing: 0.05em; }`
-- 빈칸 `＿＿＿`은 줄 끝에서 갈라지지 않는다 (`keepBlanks`). 일본어 문장은 어절 머리와 구두점 뒤에서만 줄을 바꾼다 (`lib/phrase-breaks`, `RubyText`가 루비 든 어절을 `.jp-phrase`로 묶는다 — 사파리는 `<ruby>` 앞뒤에서 멋대로 끊는다). 그 밖의 글은 `text-wrap-style: pretty` (축약형 `text-wrap`은 `nowrap`까지 풀어 버리므로 금지).
+- 빈칸 `＿＿＿`은 줄 끝에서 갈라지지 않는다 (`keepBlanks`). 일본어 문장은 어절 머리와 구두점 뒤에서만 줄을 바꾼다 (`lib/phrase-breaks`, `RubyText`가 루비 든 어절을 `.jp-phrase`로 묶는다 — 사파리는 `<ruby>` 앞뒤에서 멋대로 끊는다). 한국어는 띄어쓰기에서만 끊는다 (`body`의 `keep-all`). 그 밖의 글은 `text-wrap-style: pretty` (축약형 `text-wrap`은 `nowrap`까지 풀어 버리므로 금지).
 - 한자 위에 작은 히라가나 — 힌트 모드에서만 표시 (디폴트 OFF).
 
 ### Heatmap (주 × 요일 격자)
