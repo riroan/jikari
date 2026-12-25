@@ -3,6 +3,7 @@
 
 import { preferredFor } from "@/lib/confusion";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ChapterQuizDeck } from "@/components/ChapterQuizDeck";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -76,6 +77,11 @@ export default function MistakesPage() {
           {items.length === 0 ? (
             <p className="text-caption text-[color:var(--fg-faint)] leading-relaxed">
               {undo ? "" : "틀린 카드가 없어요. 퀴즈에서 틀리면 여기에 모여요."}
+              {!undo && (
+                <Link href="/mix" className="hit-44 mt-3 block w-fit text-small text-[color:var(--accent-progress-text)] underline underline-offset-4">
+                  종합 퀴즈로 →
+                </Link>
+              )}
             </p>
           ) : (
             <>

@@ -240,8 +240,9 @@
  * 선지 스킨 — <html data-skin>. QuizCard 선지 버튼(.quiz-choice)의 data-state가
  * idle일 때만 바탕을 바꾸고, 정답/오답 표시는 기본 색 그대로 둔다 (상태가 스킨에 묻히지 않게).
  */
+/* bg-deep은 다크에서 바탕과 거의 같아 칸이 사라진다 — 글자색을 옅게 깐다 */
 [data-skin="washi"] .quiz-choice[data-state="idle"] {
-  background: var(--bg-deep);
+  background: color-mix(in oklab, var(--fg) 7%, transparent);
   border-color: transparent;
 }
 [data-skin="sen"] .quiz-choice {
@@ -252,12 +253,13 @@
   border-radius: 0;
   border-top-width: 3px;
 }
-[data-skin="sumi"] .quiz-choice[data-state="idle"] {
+/* 답한 뒤(disabled)에는 먹색을 뺀다 — 고르지 않은 보기가 정답보다 진하면 눈이 그리로 간다 */
+[data-skin="sumi"] .quiz-choice[data-state="idle"]:not(:disabled) {
   background: var(--fg);
   border-color: var(--fg);
   color: var(--bg);
 }
-[data-skin="sumi"] .quiz-choice[data-state="idle"] * { color: inherit; }
+[data-skin="sumi"] .quiz-choice[data-state="idle"]:not(:disabled) * { color: inherit; }
 [data-skin="sumi"] .quiz-choice[data-state="idle"]:hover:not(:disabled) { opacity: 0.88; }
 
 /* Tailwind 4 theme tokens — exposes CSS vars as Tailwind utilities */
