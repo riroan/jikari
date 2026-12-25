@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { PatternTitle } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
 import { StudyCard } from "@/components/StudyCard";
