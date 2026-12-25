@@ -50,7 +50,7 @@ export const GRAMMAR_CONNECTION: Record<string, string | null> = {
   "pattern-juu-chuu": "기간·장소 명사 + 中(じゅう) / 동작 명사 + 中(ちゅう) / 기한 명사 + 中に",
   "pattern-me-ordinal": "수량 명사(수 + 조수사) + 目",
   "pattern-noun-bakari": "명사 + ばかり",
-  "pattern-suuryou-mo": "수량 명사(수 + 조수사) + も (一 + 조수사 + も + 부정형은 '하나도 ~않다')",
+  "pattern-suuryou-mo": "수량 명사(수 + 조수사) + も (一 + 조수사 + も + 부정형은 '하나도 〜않다')",
   "pattern-rashii-typical": "명사 + らしい (부정 らしくない, 부사형 らしく)",
   "pattern-wa-mochiron": "명사 + はもちろん (뒤는 〜も·〜まで)",
   "pattern-to-iu-koto-da": "보통형 + ということだ / 보통형 + ってこと (명사·な형용사는 だ 없이도)",

@@ -7,18 +7,18 @@ import type { VocabCard } from "@/lib/types";
  * 뒷동사가 아래 목록에 있고 앞부분이 실제 단어 카드의 ます형 어간일 때만 나눈다.
  */
 export const COMPOUND_SUFFIXES: readonly { suffix: string; reading: string; gloss: string }[] = [
-  { suffix: "合う", reading: "あう", gloss: "서로 ~하다" },
-  { suffix: "出す", reading: "だす", gloss: "~하기 시작하다 · 밖으로 ~하다" },
-  { suffix: "直す", reading: "なおす", gloss: "다시 ~하다" },
-  { suffix: "切る", reading: "きる", gloss: "끝까지 ~하다" },
-  { suffix: "続ける", reading: "つづける", gloss: "계속 ~하다" },
-  { suffix: "かける", reading: "かける", gloss: "~하다 말다 · 상대에게 ~하다" },
-  { suffix: "込む", reading: "こむ", gloss: "안으로 ~하다" },
-  { suffix: "換える", reading: "かえる", gloss: "바꿔 ~하다" },
-  { suffix: "過ぎる", reading: "すぎる", gloss: "지나쳐 ~하다" },
-  { suffix: "切れる", reading: "きれる", gloss: "다 ~되어 없다" },
-  { suffix: "遅れる", reading: "おくれる", gloss: "~할 때를 놓치다" },
-  { suffix: "忘れる", reading: "わすれる", gloss: "~하는 것을 깜빡하다" },
+  { suffix: "合う", reading: "あう", gloss: "서로 〜하다" },
+  { suffix: "出す", reading: "だす", gloss: "〜하기 시작하다 · 밖으로 〜하다" },
+  { suffix: "直す", reading: "なおす", gloss: "다시 〜하다" },
+  { suffix: "切る", reading: "きる", gloss: "끝까지 〜하다" },
+  { suffix: "続ける", reading: "つづける", gloss: "계속 〜하다" },
+  { suffix: "かける", reading: "かける", gloss: "〜하다 말다 · 상대에게 〜하다" },
+  { suffix: "込む", reading: "こむ", gloss: "안으로 〜하다" },
+  { suffix: "換える", reading: "かえる", gloss: "바꿔 〜하다" },
+  { suffix: "過ぎる", reading: "すぎる", gloss: "지나쳐 〜하다" },
+  { suffix: "切れる", reading: "きれる", gloss: "다 〜되어 없다" },
+  { suffix: "遅れる", reading: "おくれる", gloss: "〜할 때를 놓치다" },
+  { suffix: "忘れる", reading: "わすれる", gloss: "〜하는 것을 깜빡하다" },
 ];
 
 /** 뒷동사 모양은 같지만 복합동사로 읽으면 틀리는 단어 (出かける = 외출하다). */

@@ -45,6 +45,19 @@ describe("splitPhrases", () => {
     expect(phrases("ご{親切|しんせつ}にありがとうございます。")).toEqual(["ご親切に", "ありがとう", "ございます。"]);
     expect(phrases("{教|おし}えてください")).toEqual(["教えて", "ください"]);
   });
+  it("breaks after まで only when a new word follows", () => {
+    expect(phrases("{最後|さいご}まであきらめない")).toEqual(["最後まで", "あきらめない"]);
+    expect(phrases("お{疲|つか}れさまです")).toEqual(["お疲れさまです"]);
+    expect(phrases("{駅|えき}までは")).toEqual(["駅までは"]);
+  });
+  it("breaks before common kana words after a particle", () => {
+    expect(phrases("どちらからいらっしゃいましたか")).toEqual(["どちらから", "いらっしゃいましたか"]);
+    expect(phrases("{来月|らいげつ}{結婚|けっこん}することになりました")).toEqual(["来月結婚することに", "なりました"]);
+    expect(phrases("わかめなどのスープ")).toEqual(["わかめなどの", "スープ"]);
+  });
+  it("breaks before an opening paren, not after it", () => {
+    expect(phrases("ように{見|み}える(雲が見える)")).toEqual(["ように", "見える", "(雲が", "見える)"]);
+  });
   it("loses nothing", () => {
     const m = "この[[{前|まえ}の{日|ひ}に{行|い}ったことがある]]{店|みせ}";
     expect(phrases(m).join("")).toBe(stripMarkup(parseMarkup(m)));

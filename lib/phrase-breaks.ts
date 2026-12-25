@@ -13,7 +13,7 @@ const HEAD = /[一-鿿々〆ァ-ヺ0-9０-９A-Za-z＿「『（]/;
 const HIRAGANA = /[ぁ-ゖ]/;
 /** お米·ご飯의 お/ご는 뒤 글자에 붙인다. 앞이 조사처럼 끝날 때만 — 「りんご」의 ご는 아니다. */
 const HONORIFIC = /[おご]/;
-const PARTICLE_END = /[はがをにへとでもやかのて]/;
+const PARTICLE_END = /[はがをにへとでもやかのてく]/;
 
 const COUNTER = /[月所国年条]/;
 const NUMBER = /[0-9０-９一二三四五六七八九十百何数]/;
@@ -25,8 +25,13 @@ const STEM = /[一-鿿][きしちみりぎじびえけせねめれげぜべ]$/;
 const STEM_I = /[使言思買追払会合吸洗習違扱添拾縫]い$/;
 const NOT_STEM = /(少し|同じ)$/;
 
-/** 히라가나로만 쓰지만 어절 머리인 말 — 없으면 「ありがとうございます」가 아무 데서나 끊긴다. */
-const KANA_HEAD = /(?<=[ぁ-ゖ])(?:ありがとう|ございま|ください|くださ[るっ]|いただ[きけいく]|よろし|ちょっと)/g;
+/** 히라가나로만 쓰지만 어절 머리인 말 — 없으면 「ありがとうございます」가 아무 데서나 끊긴다.
+ *  「まで」 뒤에 조사가 아닌 가나가 오면 새 말이다 (最後まで/あきらめない). */
+const KANA_HEAD = /(?<=[ぁ-ゖ])(?:ありがとう|ございま|ください|くださ[るっ]|いただ[きけいく]|よろし|ちょっと)|(?<=まで)[ぁ-ゖ](?<![もにはのがをでだしかよねとじなさす])/g;
+
+/** 조사 뒤에서만 어절 머리로 보는 말. 앞을 안 보면 「などの」 「ほどこす」도 걸린다. */
+const KANA_WORD =
+  /(?<=[はがをにでもら＿])(?:いらっしゃ|おっしゃ|とても|どこ|だれ|どの|どう|たくさん|いっぱい|おいし[いくかそ]|わか[らりっる]|かかり|あり[まが]|あいさつ|うれし|きれい)|(?<=(?:こと|よう)に)[しな](?=[てたまなるっりけいよ])|(?<=[てで])しま[いっうえわ]|(?<=[たるいな])(?:ほうが|おそれ|わけに)/g;
 
 /** 줄을 바꿔도 되는 위치(그 글자 앞) 모음. `plain`은 루비를 뺀 글. */
 export function phraseBreaks(plain: string): Set<number> {
@@ -36,7 +41,8 @@ export function phraseBreaks(plain: string): Set<number> {
     if (plain[i - 1] === "か" && COUNTER.test(plain[i]) && NUMBER.test(plain[i - 2] ?? "")) continue; // 一か月
     const before2 = plain.slice(Math.max(0, i - 2), i);
     if (KANJI.test(plain[i]) && (STEM.test(before2) || STEM_I.test(before2)) && !NOT_STEM.test(before2)) continue;
-    if (/[こそあど]の/.test(before2)) continue; // この前·その日
+    // この前·その日. 「などの」 「ほどの」 「ねこの」는 아니다
+    if (/[こそあど]の/.test(before2) && !/[なほね]/.test(plain[i - 3] ?? "")) continue;
     if (HONORIFIC.test(plain[i - 1])) {
       const before = plain[i - 2];
       if (before === undefined || !HIRAGANA.test(before)) continue; // 글머리·한자 뒤의 お
@@ -47,7 +53,7 @@ export function phraseBreaks(plain: string): Set<number> {
     }
     out.add(i);
   }
-  for (const m of plain.matchAll(KANA_HEAD)) out.add(m.index);
+  for (const re of [KANA_HEAD, KANA_WORD]) for (const m of plain.matchAll(re)) out.add(m.index);
   return out;
 }
 
@@ -59,7 +65,8 @@ export function phraseStarts(plain: string): Set<number> {
     const prev = plain[i - 1];
     if (/\s/.test(prev) !== /\s/.test(plain[i])) out.add(i);
     else if (/[、。！？!?…·・]/.test(prev) && !/[、。！？!?…」』）)·・]/.test(plain[i])) out.add(i);
-    else if (/[」』）]/.test(prev) && HEAD.test(plain[i])) out.add(i);
+    else if (/[(（]/.test(plain[i]) && /[ぁ-ヺ一-鿿々]/.test(prev)) out.add(i); // 見える(怒って…
+    else if (/[」』）)]/.test(prev) && HEAD.test(plain[i])) out.add(i);
   }
   return out;
 }

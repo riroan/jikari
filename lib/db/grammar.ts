@@ -15,6 +15,9 @@ type ParticlePayload = Omit<
   "id" | "type" | "jlpt_level" | "jlptLevel"
 >;
 
+/** 「~하다」와 「〜하다」가 데이터에 섞여 있다. 시드를 고쳐도 이미 있는 행은 바뀌지 않아 읽을 때 맞춘다. */
+const withWave = <T,>(v: T): T => JSON.parse(JSON.stringify(v).replace(/(?<![0-9])~(?=\s?[가-힣(])/g, "〜")) as T;
+
 /**
  * Read all grammar cards. Shape varies by `type`; we unpack the JSON payload
  * and merge it with the columnar fields (id/type/jlpt_level).
@@ -40,14 +43,14 @@ export async function getAllGrammar(): Promise<GrammarCard[]> {
         console.warn(`[grammar] skipping pattern card ${id}: invalid payload`);
         continue;
       }
-      out.push({ id, type, jlptLevel, ...payload } as GrammarPatternCard);
+      out.push({ id, type, jlptLevel, ...withWave(payload) } as GrammarPatternCard);
     } else if (type === "particle_contrast") {
       const payload = parseJson<ParticlePayload | null>(r.payload, null);
       if (!payload) {
         console.warn(`[grammar] skipping particle card ${id}: invalid payload`);
         continue;
       }
-      out.push({ id, type, jlptLevel, ...payload } as ParticleContrastCard);
+      out.push({ id, type, jlptLevel, ...withWave(payload) } as ParticleContrastCard);
     } else {
       console.warn(`[grammar] unknown card type "${type}" for id ${id}`);
     }

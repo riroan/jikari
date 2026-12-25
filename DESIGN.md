@@ -201,6 +201,7 @@ xxl  56-80px  메이저 구분
 ```
 
 - CSS: `ruby-position: over; font-size: 1em; rt { font-size: 0.5em; letter-spacing: 0.05em; }`
+- 문형의 빈자리는 한국어에서도 `〜`로 쓴다 (〜てみる · 〜해 보다). 반각 `~`는 숫자 범위(1~10)에만.
 - 빈칸 `＿＿＿`은 줄 끝에서 갈라지지 않는다 (`keepBlanks`). 일본어 문장은 어절 머리와 구두점 뒤에서만 줄을 바꾼다 (`lib/phrase-breaks`, `RubyText`가 루비 든 어절을 `.jp-phrase`로 묶는다 — 사파리는 `<ruby>` 앞뒤에서 멋대로 끊는다). 한국어는 띄어쓰기에서만 끊는다 (`body`의 `keep-all`). 그 밖의 글은 `text-wrap-style: pretty` (축약형 `text-wrap`은 `nowrap`까지 풀어 버리므로 금지).
 - 한자 위에 작은 히라가나 — 힌트 모드에서만 표시 (디폴트 OFF).
 
