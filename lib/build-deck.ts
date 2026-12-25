@@ -45,6 +45,23 @@ const endParticle = (c: string) => {
   return PARTICLES.includes(last) ? last : "";
 };
 
+interface Tile {
+  chunk: string;
+  text: string;
+  particle: string;
+}
+const pools = new WeakMap<readonly BuildItem[], Tile[]>();
+/** 모든 카드의 조각 (겹친 것 빼고, 정렬해서). 문제마다 다시 만들지 않게 덱별로 한 번만. */
+function tilePool(all: readonly BuildItem[]): Tile[] {
+  let pool = pools.get(all);
+  if (!pool) {
+    pool = [...new Set(all.flatMap((o) => o.chunks))].sort().map((chunk) => ({ chunk, text: plain(chunk), particle: endParticle(chunk) }));
+    pools.set(all, pool);
+  }
+  return pool;
+}
+const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+
 /**
  * 어려움 모드용 함정 조각: 다른 카드의 청크 중, 정답 문장의 조사 청크와 "다른 조사"로 끝나는 것을 우선한다.
  * 문장 안 어떤 청크와도 글자가 같거나 문장 속에 들어 있지 않다 (그러면 대신 써도 정답이 될 수 있다). 같은 seed면 같은 결과.
@@ -52,24 +69,26 @@ const endParticle = (c: string) => {
 export function pickDistractors(item: BuildItem, all: readonly BuildItem[], seed: number): string[] {
   const own = new Set(item.chunks.map(plain));
   const whole = plain(item.markup);
-  const pool = [...new Set(all.filter((o) => o.id !== item.id).flatMap((o) => o.chunks))]
-    .filter((c) => !own.has(plain(c)) && !whole.includes(plain(c)))
-    .sort();
-  const shuffled = shuffleIds(pool, seed);
+  const pool = tilePool(all);
   const want = item.chunks.length >= 5 ? 2 : 1;
   const ownParticles = new Set(item.chunks.map(endParticle).filter(Boolean));
-  const out: string[] = [];
-  const take = (ok: (c: string) => boolean) => {
-    for (const c of shuffled) {
-      if (out.length >= want) return;
-      if (!out.includes(c) && !out.some((o) => plain(o) === plain(c)) && ok(c)) out.push(c);
+  const out: Tile[] = [];
+  // 섞는 대신 seed로 정한 자리에서 풀 크기와 서로소인 걸음으로 돈다 — 필요한 만큼만 보면 된다
+  const n = pool.length;
+  const start = n && Math.abs(seed * 7919 + 13) % n;
+  let step = n && 1 + (Math.abs(seed * 104729 + 31) % n);
+  while (n && gcd(step, n) !== 1) step++;
+  const take = (ok: (t: Tile) => boolean) => {
+    for (let k = 0; k < n && out.length < want; k++) {
+      const t = pool[(start + k * step) % n];
+      if (ok(t) && !own.has(t.text) && !whole.includes(t.text) && !out.some((o) => o.text === t.text)) out.push(t);
     }
   };
   // 1순위: 정답에 없는 조사로 끝나는 조각 (은/를 자리에 が 같은 헷갈림), 2순위: 아무 조사 조각, 3순위: 아무거나.
-  take((c) => !!endParticle(c) && !ownParticles.has(endParticle(c)));
-  take((c) => !!endParticle(c));
+  take((t) => !!t.particle && !ownParticles.has(t.particle));
+  take((t) => !!t.particle);
   take(() => true);
-  return out;
+  return out.map((t) => t.chunk);
 }
 
 // ─────────────────────────────────────────────────────────────
