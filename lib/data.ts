@@ -59,6 +59,8 @@ export function getExpression(id: string): ExpressionCard | undefined {
  *   3. Fall back to the word as-is (no ruby).
  */
 function wordToRuby(word: string): string {
+  // 단어 카드에 없는 선지는 시드에 후리가나를 직접 적어 둔다 ("{満月|まんげつ}")
+  if (word.includes("{")) return word;
   const byWord = cards().vocabByWord;
 
   const direct = byWord.get(word);

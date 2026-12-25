@@ -32,5 +32,6 @@ describe("sentence seed distractors fit the blank's place", () => {
     expect(samePlace("心配", "遠い", k)).toBe(true);
     expect(samePlace("心配", "食べる", k)).toBe(false);
     expect(samePlace("感謝", "遠い", k)).toBe(false);
+    expect(samePlace("心配", "{食|た}べる", k)).toBe(false); // 후리가나를 단 선지도 같은 단어로 본다
   });
 });

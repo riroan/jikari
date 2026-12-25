@@ -29,7 +29,8 @@ export function posOf(word: string, known: ReadonlyMap<string, Pos>): Pos {
  * - な형용사 어간은 명사처럼도(心配の·心配する) 형용사처럼도(〜です) 쓰여 명사·い형용사 양쪽과 맞는다.
  * - 단어 DB에 없어 어미로 짐작한 품사는 믿기 어렵다(助け合い·疑い가 い형용사로 잡힌다) — 동사인지만 본다.
  */
-export function samePlace(a: string, b: string, known: ReadonlyMap<string, Pos>): boolean {
+export function samePlace(a: string, bRaw: string, known: ReadonlyMap<string, Pos>): boolean {
+  const b = bRaw.replace(/\{([^|}]+)\|[^}]*\}/g, "$1"); // 선지는 후리가나를 달고 올 수 있다
   const pa = posOf(a, known);
   const pb = posOf(b, known);
   if (!known.has(a) || !known.has(b)) return (pa === "v") === (pb === "v");
