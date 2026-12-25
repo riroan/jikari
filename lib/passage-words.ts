@@ -1,4 +1,5 @@
 import { inflectionsOf } from "./inflect";
+import { headOf, readsAs, unpackRuby } from "./ruby-reading";
 import type { VocabCard } from "./types";
 
 /*
@@ -10,19 +11,6 @@ import type { VocabCard } from "./types";
 const KANJI = /[一-鿿々]/;
 // 一·二 같은 수사 하나짜리는 어디에나 걸려서 뺀다 (一日·三日 같은 날짜 단어는 남는다)
 const BARE_NUMBER = /^[一二三四五六七八九十百千万]+$/;
-
-/** {今日中|きょうじゅう} 마크업을 벗기고, 여러 글자 루비 묶음의 위치를 남긴다 (그 안의 中은 なか가 아니다). */
-function unpackRuby(markup: string): { text: string; units: [number, number][] } {
-  const units: [number, number][] = [];
-  let text = "";
-  for (const m of markup.matchAll(/\{([^|}]*)\|[^}]*\}|[^{]+|\{/g)) {
-    if (m[1] !== undefined) {
-      if (m[1].length > 1) units.push([text.length, m[1].length]);
-      text += m[1];
-    } else text += m[0];
-  }
-  return { text, units };
-}
 
 // 단어마다 활용 꼴 계산은 비싸서 카드 객체별로 한 번만 한다 (글 여러 편을 훑을 때)
 const surfaceCache = new WeakMap<VocabCard, string[]>();
@@ -43,9 +31,12 @@ export function wordsInText(markup: string, vocab: readonly VocabCard[], limit =
   for (const c of vocab) {
     if (!KANJI.test(c.word) || BARE_NUMBER.test(c.word) || seen.has(c.word)) continue;
     const surfaces = surfacesOf(c);
+    let head: ReturnType<typeof headOf> | undefined; // 글에 나온 단어만 계산한다
+    // 글의 루비와 읽기가 다르면 다른 단어다 — 行った(いった)는 行う(おこなう)가 아니다
     let best: { at: number; len: number } | null = null;
     for (const s of surfaces) {
-      const at = text.indexOf(s);
+      let at = text.indexOf(s);
+      while (at >= 0 && !readsAs((head ??= headOf(c)), text, units, at)) at = text.indexOf(s, at + 1);
       if (at >= 0 && (!best || at < best.at || (at === best.at && s.length > best.len))) best = { at, len: s.length };
     }
     if (best) {
@@ -54,7 +45,7 @@ export function wordsInText(markup: string, vocab: readonly VocabCard[], limit =
     }
   }
   return hits
-    .filter((h) => !units.some(([at, len]) => len > h.len && at <= h.at && h.at + h.len <= at + len))
+    .filter((h) => !units.some(({ at, len }) => len > h.len && at <= h.at && h.at + h.len <= at + len))
     .filter((h) => !hits.some((o) => o !== h && o.len > h.len && o.at <= h.at && h.at + h.len <= o.at + o.len))
     .sort((a, b) => a.at - b.at)
     .slice(0, limit)

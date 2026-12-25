@@ -27,6 +27,11 @@ describe("wordsInText", () => {
     expect(wordsInText("{今日中|きょうじゅう}に{帰|かえ}ります", vocab2).map((c) => c.word)).toEqual(["帰る"]);
     expect(wordsInText("{箱|はこ}の{中|なか}", vocab2).map((c) => c.word)).toEqual(["中"]);
   });
+  it("같은 글자라도 후리가나가 다르면 다른 단어다", () => {
+    const vocab3 = [v("行う", "おこなう", { verbGroup: "godan" }), v("行く", "いく", { verbGroup: "godan" }), v("十分", "じゅうぶん")];
+    expect(wordsInText("{昨日|きのう}{行|い}った。{十分|じゅっぷん}", vocab3).map((c) => c.word)).toEqual(["行く"]);
+    expect(wordsInText("{会議|かいぎ}を{行|おこな}った", vocab3).map((c) => c.word)).toEqual(["行う"]);
+  });
 });
 
 describe("passagesByWord", () => {

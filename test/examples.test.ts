@@ -27,6 +27,18 @@ describe("findExamples", () => {
     expect(w("食べる", { verbGroup: "ichidan" })).toEqual(["ご飯を食べました。"]);
     expect(w("飲む", { verbGroup: "godan" })).toHaveLength(1);
   });
+  it("skips a sentence where the furigana says it is a different word", () => {
+    const idx = buildExampleIndex([], [
+      { id: "a", expression_jp: "", ruby: "{病院|びょういん}に{行|い}った", translation_ko: "", situation_ko: "", register: "polite" },
+      { id: "b", expression_jp: "", ruby: "{会議|かいぎ}を{行|おこな}った", translation_ko: "", situation_ko: "", register: "polite" },
+      { id: "c", expression_jp: "", ruby: "もう{品切|しなぎ}れです", translation_ko: "", situation_ko: "", register: "polite" },
+    ]);
+    const plainOf = (word: string, reading: string, verbGroup?: "godan") =>
+      findExamples({ word, reading, verbGroup }, idx).map((e) => e.plain);
+    expect(plainOf("行う", "おこなう", "godan")).toEqual(["会議を行った"]);
+    expect(plainOf("行く", "いく", "godan")).toEqual(["病院に行った"]);
+    expect(plainOf("品切", "しなぎれ")).toEqual(["もう品切れです"]);
+  });
   it("1-char stem needs kana after and no kanji before (no 銀行)", () => {
     expect(w("行く", { verbGroup: "godan" })).toEqual(["日本に行きます。"]);
   });
