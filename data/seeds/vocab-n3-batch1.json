@@ -6,7 +6,7 @@
     "meanings": ["voice"],
     "koreanMeanings": ["목소리"],
     "ruby": "{声|こえ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -17,7 +17,7 @@
     "meanings": ["sad"],
     "koreanMeanings": ["슬프다"],
     "ruby": "{悲|かな}しい",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -28,7 +28,7 @@
     "meanings": ["laugh", "smile"],
     "koreanMeanings": ["웃다"],
     "ruby": "{笑|わら}う",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -39,7 +39,7 @@
     "meanings": ["cry", "weep"],
     "koreanMeanings": ["울다"],
     "ruby": "{泣|な}く",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -50,7 +50,7 @@
     "meanings": ["forget"],
     "koreanMeanings": ["잊다"],
     "ruby": "{忘|わす}れる",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -72,7 +72,7 @@
     "meanings": ["picture", "drawing"],
     "koreanMeanings": ["그림"],
     "ruby": "{絵|え}",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -94,7 +94,7 @@
     "meanings": ["feel"],
     "koreanMeanings": ["느끼다"],
     "ruby": "{感|かん}じる",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -116,7 +116,7 @@
     "meanings": ["learn"],
     "koreanMeanings": ["배우다"],
     "ruby": "{習|なら}う",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -127,7 +127,7 @@
     "meanings": ["practice"],
     "koreanMeanings": ["연습"],
     "ruby": "{練習|れんしゅう}",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -138,7 +138,7 @@
     "meanings": ["marriage"],
     "koreanMeanings": ["결혼"],
     "ruby": "{結婚|けっこん}",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -149,7 +149,7 @@
     "meanings": ["choose", "select"],
     "koreanMeanings": ["고르다", "선택하다"],
     "ruby": "{選|えら}ぶ",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -160,7 +160,7 @@
     "meanings": ["decide"],
     "koreanMeanings": ["정하다", "결정하다"],
     "ruby": "{決|き}める",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -171,7 +171,7 @@
     "meanings": ["change (intransitive)"],
     "koreanMeanings": ["변하다", "바뀌다"],
     "ruby": "{変|か}わる",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -182,7 +182,7 @@
     "meanings": ["change (transitive)"],
     "koreanMeanings": ["바꾸다"],
     "ruby": "{変|か}える",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -193,7 +193,7 @@
     "meanings": ["pass through"],
     "koreanMeanings": ["지나가다", "통하다"],
     "ruby": "{通|とお}る",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -204,7 +204,7 @@
     "meanings": ["move"],
     "koreanMeanings": ["움직이다"],
     "ruby": "{動|うご}く",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -215,7 +215,7 @@
     "meanings": ["stop (intransitive)"],
     "koreanMeanings": ["멈추다", "서다"],
     "ruby": "{止|と}まる",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -226,7 +226,7 @@
     "meanings": ["pull", "subtract"],
     "koreanMeanings": ["당기다", "끌다"],
     "ruby": "{引|ひ}く",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -248,7 +248,7 @@
     "meanings": ["smiling face", "smile"],
     "koreanMeanings": ["미소"],
     "ruby": "{笑顔|えがお}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -259,7 +259,7 @@
     "meanings": ["important", "precious"],
     "koreanMeanings": ["소중하다", "중요하다"],
     "ruby": "{大切|たいせつ}",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },
@@ -270,7 +270,7 @@
     "meanings": ["quiet"],
     "koreanMeanings": ["조용하다"],
     "ruby": "{静|しず}か",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   }

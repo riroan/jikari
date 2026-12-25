@@ -102,7 +102,7 @@
       "땀"
     ],
     "ruby": "{汗|あせ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -208,7 +208,7 @@
       "다다미"
     ],
     "ruby": "{畳|たたみ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -254,7 +254,7 @@
       "벽"
     ],
     "ruby": "{壁|かべ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -269,7 +269,7 @@
       "선반"
     ],
     "ruby": "{棚|たな}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -284,7 +284,7 @@
       "선물하다"
     ],
     "ruby": "{贈|おく}る",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },

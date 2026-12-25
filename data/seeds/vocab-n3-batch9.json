@@ -27,7 +27,7 @@
       "보살핌"
     ],
     "ruby": "{世話|せわ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -44,7 +44,7 @@
       "상대"
     ],
     "ruby": "{相手|あいて}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -107,7 +107,7 @@
       "즐기다"
     ],
     "ruby": "{楽|たの}しむ",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -206,7 +206,7 @@
       "거들기"
     ],
     "ruby": "{手伝|てつだ}い",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -666,7 +666,7 @@
       "도착"
     ],
     "ruby": "{到着|とうちゃく}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   }

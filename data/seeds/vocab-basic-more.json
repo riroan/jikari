@@ -1110,7 +1110,7 @@
       "올라가다"
     ],
     "ruby": "{上|のぼ}る",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -2215,7 +2215,7 @@
       "상당히"
     ],
     "ruby": "{大分|だいぶ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2880,7 +2880,7 @@
       "주유소"
     ],
     "ruby": "ガソリンスタンド",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -3173,7 +3173,7 @@
       "고무줄"
     ],
     "ruby": "ゴム",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -3805,7 +3805,7 @@
       "테이프"
     ],
     "ruby": "テープ",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -4063,7 +4063,7 @@
       "버터"
     ],
     "ruby": "バター",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -4559,7 +4559,7 @@
       "우편함"
     ],
     "ruby": "ポスト",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -4955,7 +4955,7 @@
       "와이셔츠"
     ],
     "ruby": "ワイシャツ",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

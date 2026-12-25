@@ -197,7 +197,7 @@
       "삼촌"
     ],
     "ruby": "おじさん",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -215,7 +215,7 @@
       "고모"
     ],
     "ruby": "おばさん",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -682,7 +682,7 @@
       "전혀"
     ],
     "ruby": "ちっとも",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -699,7 +699,7 @@
       "그렇구나"
     ],
     "ruby": "なるほど",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1195,7 +1195,7 @@
       "수다"
     ],
     "ruby": "おしゃべり",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1362,7 +1362,7 @@
       "수염"
     ],
     "ruby": "ひげ",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1437,7 +1437,7 @@
       "양배추"
     ],
     "ruby": "キャベツ",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

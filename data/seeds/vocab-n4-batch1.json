@@ -6,7 +6,7 @@
     "meanings": ["doctor"],
     "koreanMeanings": ["의사"],
     "ruby": "{医者|いしゃ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -17,7 +17,7 @@
     "meanings": ["song"],
     "koreanMeanings": ["노래"],
     "ruby": "{歌|うた}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -28,7 +28,7 @@
     "meanings": ["sing"],
     "koreanMeanings": ["노래하다"],
     "ruby": "{歌|うた}う",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -39,7 +39,7 @@
     "meanings": ["movie"],
     "koreanMeanings": ["영화"],
     "ruby": "{映画|えいが}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -50,7 +50,7 @@
     "meanings": ["map"],
     "koreanMeanings": ["지도"],
     "ruby": "{地図|ちず}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -61,7 +61,7 @@
     "meanings": ["library"],
     "koreanMeanings": ["도서관"],
     "ruby": "{図書館|としょかん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -72,7 +72,7 @@
     "meanings": ["music"],
     "koreanMeanings": ["음악"],
     "ruby": "{音楽|おんがく}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -83,7 +83,7 @@
     "meanings": ["cooking", "dish"],
     "koreanMeanings": ["요리"],
     "ruby": "{料理|りょうり}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -94,7 +94,7 @@
     "meanings": ["work", "job"],
     "koreanMeanings": ["일", "직업"],
     "ruby": "{仕事|しごと}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -105,7 +105,7 @@
     "meanings": ["travel", "trip"],
     "koreanMeanings": ["여행"],
     "ruby": "{旅行|りょこう}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -116,7 +116,7 @@
     "meanings": ["kitchen"],
     "koreanMeanings": ["부엌"],
     "ruby": "{台所|だいどころ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -138,7 +138,7 @@
     "meanings": ["ticket"],
     "koreanMeanings": ["표"],
     "ruby": "{切符|きっぷ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -149,7 +149,7 @@
     "meanings": ["beef"],
     "koreanMeanings": ["쇠고기"],
     "ruby": "{牛肉|ぎゅうにく}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -182,7 +182,7 @@
     "meanings": ["kanji", "Chinese character"],
     "koreanMeanings": ["한자"],
     "ruby": "{漢字|かんじ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -193,7 +193,7 @@
     "meanings": ["question"],
     "koreanMeanings": ["질문"],
     "ruby": "{質問|しつもん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -204,7 +204,7 @@
     "meanings": ["meaning"],
     "koreanMeanings": ["의미", "뜻"],
     "ruby": "{意味|いみ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -215,7 +215,7 @@
     "meanings": ["problem", "issue"],
     "koreanMeanings": ["문제"],
     "ruby": "{問題|もんだい}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -248,7 +248,7 @@
     "meanings": ["wear"],
     "koreanMeanings": ["입다"],
     "ruby": "{着|き}る",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -270,7 +270,7 @@
     "meanings": ["begin (intransitive)"],
     "koreanMeanings": ["시작되다"],
     "ruby": "{始|はじ}まる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   }

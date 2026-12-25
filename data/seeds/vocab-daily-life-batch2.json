@@ -40,7 +40,7 @@
       "걸다"
     ],
     "ruby": "{掛|か}ける",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -55,7 +55,7 @@
       "붙여 놓다"
     ],
     "ruby": "{貼|は}る",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -71,7 +71,7 @@
       "칠하다"
     ],
     "ruby": "{塗|ぬ}る",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -193,7 +193,7 @@
       "불다"
     ],
     "ruby": "{吹|ふ}く",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },

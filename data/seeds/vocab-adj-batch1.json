@@ -74,7 +74,7 @@
       "뚱뚱하다"
     ],
     "ruby": "{太|ふと}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -92,7 +92,7 @@
       "싱겁다"
     ],
     "ruby": "{薄|うす}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -107,7 +107,7 @@
       "두껍다"
     ],
     "ruby": "{厚|あつ}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -122,7 +122,7 @@
       "뜨겁다"
     ],
     "ruby": "{熱|あつ}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -138,7 +138,7 @@
       "지저분하다"
     ],
     "ruby": "{汚|きたな}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -170,7 +170,7 @@
       "원하다"
     ],
     "ruby": "{欲|ほ}しい",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -349,7 +349,7 @@
       "혹독하다"
     ],
     "ruby": "{厳|きび}しい",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -383,7 +383,7 @@
       "신기하다"
     ],
     "ruby": "{珍|めずら}しい",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -417,7 +417,7 @@
       "세세하다"
     ],
     "ruby": "{細|こま}かい",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -432,7 +432,7 @@
       "얕다"
     ],
     "ruby": "{浅|あさ}い",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -483,7 +483,7 @@
       "말랑하다"
     ],
     "ruby": "{柔|やわ}らかい",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -917,7 +917,7 @@
       "열성적이다"
     ],
     "ruby": "{熱心|ねっしん}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },

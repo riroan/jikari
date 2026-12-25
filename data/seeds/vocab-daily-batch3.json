@@ -106,7 +106,7 @@
       "놓다"
     ],
     "ruby": "{置|お}く",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -122,7 +122,7 @@
       "넘겨주다"
     ],
     "ruby": "{渡|わた}す",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -202,7 +202,7 @@
       "닦다"
     ],
     "ruby": "{磨|みが}く",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -296,7 +296,7 @@
       "구부러지다"
     ],
     "ruby": "{曲|ま}がる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -311,7 +311,7 @@
       "건너다"
     ],
     "ruby": "{渡|わた}る",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -343,7 +343,7 @@
       "늘어서다"
     ],
     "ruby": "{並|なら}ぶ",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -391,7 +391,7 @@
       "켜다"
     ],
     "ruby": "{弾|ひ}く",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -564,7 +564,7 @@
       "포장하다"
     ],
     "ruby": "{包|つつ}む",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -581,7 +581,7 @@
       "기도하다"
     ],
     "ruby": "{祈|いの}る",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -597,7 +597,7 @@
       "미끄러지다"
     ],
     "ruby": "{滑|すべ}る",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -628,7 +628,7 @@
       "나란히 놓다"
     ],
     "ruby": "{並|なら}べる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -707,7 +707,7 @@
       "꺼지다"
     ],
     "ruby": "{消|き}える",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -723,7 +723,7 @@
       "켜다",
       "붙이다"
     ],
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -740,7 +740,7 @@
       "뒤집어쓰다"
     ],
     "ruby": "{浴|あ}びる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -897,7 +897,7 @@
       "닮다"
     ],
     "ruby": "{似|に}る",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -913,7 +913,7 @@
       "식다"
     ],
     "ruby": "{冷|ひ}える",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -958,7 +958,7 @@
       "요리하다"
     ],
     "ruby": "{料理|りょうり}する",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -973,7 +973,7 @@
       "빨래하다"
     ],
     "ruby": "{洗濯|せんたく}する",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -988,7 +988,7 @@
       "연습하다"
     ],
     "ruby": "{練習|れんしゅう}する",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -1003,7 +1003,7 @@
       "결혼하다"
     ],
     "ruby": "{結婚|けっこん}する",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -1051,7 +1051,7 @@
       "저녁밥"
     ],
     "ruby": "{夕飯|ゆうはん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1082,7 +1082,7 @@
       "여름휴가"
     ],
     "ruby": "{夏休|なつやす}み",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1142,7 +1142,7 @@
       "흐림"
     ],
     "ruby": "{曇|くも}り",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1157,7 +1157,7 @@
       "기온"
     ],
     "ruby": "{気温|きおん}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1172,7 +1172,7 @@
       "현관"
     ],
     "ruby": "{玄関|げんかん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1187,7 +1187,7 @@
       "냉장고"
     ],
     "ruby": "{冷蔵庫|れいぞうこ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1217,7 +1217,7 @@
       "청소기"
     ],
     "ruby": "{掃除機|そうじき}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1398,7 +1398,7 @@
       "소금"
     ],
     "ruby": "{塩|しお}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1413,7 +1413,7 @@
       "설탕"
     ],
     "ruby": "{砂糖|さとう}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1443,7 +1443,7 @@
       "돼지고기"
     ],
     "ruby": "{豚肉|ぶたにく}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1458,7 +1458,7 @@
       "닭고기"
     ],
     "ruby": "{鶏肉|とりにく}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1474,7 +1474,7 @@
       "과자"
     ],
     "ruby": "お{菓子|かし}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1868,7 +1868,7 @@
       "어깨"
     ],
     "ruby": "{肩|かた}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2213,7 +2213,7 @@
       "사거리"
     ],
     "ruby": "{交差点|こうさてん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

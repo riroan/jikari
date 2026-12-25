@@ -204,7 +204,7 @@
     "meanings": ["body"],
     "koreanMeanings": ["몸"],
     "ruby": "{体|からだ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -523,7 +523,7 @@
     "meanings": ["arrive"],
     "koreanMeanings": ["도착하다"],
     "ruby": "{着|つ}く",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -534,7 +534,7 @@
     "meanings": ["be in trouble"],
     "koreanMeanings": ["곤란하다"],
     "ruby": "{困|こま}る",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -556,7 +556,7 @@
     "meanings": ["differ", "be wrong"],
     "koreanMeanings": ["다르다", "틀리다"],
     "ruby": "{違|ちが}う",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -578,7 +578,7 @@
     "meanings": ["ask (a favor)", "order"],
     "koreanMeanings": ["부탁하다"],
     "ruby": "{頼|たの}む",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -589,7 +589,7 @@
     "meanings": ["take off (clothes)"],
     "koreanMeanings": ["벗다"],
     "ruby": "{脱|ぬ}ぐ",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -600,7 +600,7 @@
     "meanings": ["push", "press"],
     "koreanMeanings": ["누르다", "밀다"],
     "ruby": "{押|お}す",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -611,7 +611,7 @@
     "meanings": ["get tired"],
     "koreanMeanings": ["피곤하다", "지치다"],
     "ruby": "{疲|つか}れる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -622,7 +622,7 @@
     "meanings": ["go out"],
     "koreanMeanings": ["외출하다"],
     "ruby": "{出|で}かける",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -633,7 +633,7 @@
     "meanings": ["remember", "memorize"],
     "koreanMeanings": ["외우다", "기억하다"],
     "ruby": "{覚|おぼ}える",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -688,7 +688,7 @@
     "meanings": ["young"],
     "koreanMeanings": ["젊다"],
     "ruby": "{若|わか}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -795,7 +795,7 @@
     "meanings": ["sturdy", "healthy"],
     "koreanMeanings": ["튼튼하다"],
     "ruby": "{丈夫|じょうぶ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   }

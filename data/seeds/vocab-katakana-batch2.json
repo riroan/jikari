@@ -420,7 +420,7 @@
       "룰"
     ],
     "ruby": "ルール",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -454,7 +454,7 @@
       "시간제 근무"
     ],
     "ruby": "パート",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -677,7 +677,7 @@
       "유형"
     ],
     "ruby": "タイプ",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

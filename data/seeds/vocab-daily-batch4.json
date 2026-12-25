@@ -40,7 +40,7 @@
       "널어 말리다"
     ],
     "ruby": "{干|ほ}す",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -55,7 +55,7 @@
       "닦아 내다"
     ],
     "ruby": "{拭|ふ}く",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -85,7 +85,7 @@
       "마르다"
     ],
     "ruby": "{乾|かわ}く",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -176,7 +176,7 @@
       "향하다"
     ],
     "ruby": "{向|む}かう",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -346,7 +346,7 @@
       "차게 하다"
     ],
     "ruby": "{冷|ひ}やす",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -392,7 +392,7 @@
       "데우다"
     ],
     "ruby": "{温|あたた}める",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -439,7 +439,7 @@
       "더러워지다"
     ],
     "ruby": "{汚|よご}れる",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -501,7 +501,7 @@
       "묻다"
     ],
     "ruby": "{尋|たず}ねる",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -516,7 +516,7 @@
       "맡기다"
     ],
     "ruby": "{預|あず}ける",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -576,7 +576,7 @@
       "질문하다"
     ],
     "ruby": "{質問|しつもん}する",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -606,7 +606,7 @@
       "이용하다"
     ],
     "ruby": "{利用|りよう}する",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -651,7 +651,7 @@
       "도착하다"
     ],
     "ruby": "{到着|とうちゃく}する",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -682,7 +682,7 @@
       "의논하다"
     ],
     "ruby": "{相談|そうだん}する",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -1055,7 +1055,7 @@
     "koreanMeanings": [
       "그저께"
     ],
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1069,7 +1069,7 @@
     "koreanMeanings": [
       "모레"
     ],
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1218,7 +1218,7 @@
       "모퉁이"
     ],
     "ruby": "{角|かど}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2087,7 +2087,7 @@
       "복도"
     ],
     "ruby": "{廊下|ろうか}",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2147,7 +2147,7 @@
       "난방"
     ],
     "ruby": "{暖房|だんぼう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2162,7 +2162,7 @@
       "냉방"
     ],
     "ruby": "{冷房|れいぼう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2233,7 +2233,7 @@
       "비누"
     ],
     "ruby": "{石|せっ}けん",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2470,7 +2470,7 @@
       "편지 봉투"
     ],
     "ruby": "{封筒|ふうとう}",
-    "jlptLevel": 3,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2696,7 +2696,7 @@
       "도둑"
     ],
     "ruby": "{泥棒|どろぼう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2773,7 +2773,7 @@
       "떨어뜨린 물건"
     ],
     "ruby": "{落|お}とし{物|もの}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -2880,7 +2880,7 @@
       "카페"
     ],
     "ruby": "{喫茶店|きっさてん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -3009,7 +3009,7 @@
     "koreanMeanings": [
       "간장"
     ],
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -3069,7 +3069,7 @@
       "양파"
     ],
     "ruby": "{玉|たま}ねぎ",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -3246,7 +3246,7 @@
       "관습"
     ],
     "ruby": "{習慣|しゅうかん}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   }

@@ -61,7 +61,7 @@
       "번거로움"
     ],
     "ruby": "{面倒|めんどう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },
@@ -232,7 +232,7 @@
       "이용"
     ],
     "ruby": "{利用|りよう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -341,7 +341,7 @@
       "끌어내다"
     ],
     "ruby": "{引|ひ}き{出|だ}す",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -371,7 +371,7 @@
       "젖다"
     ],
     "ruby": "ぬれる",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -558,7 +558,7 @@
       "훔치다"
     ],
     "ruby": "{盗|ぬす}む",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },

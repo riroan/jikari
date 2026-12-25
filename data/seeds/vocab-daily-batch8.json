@@ -116,7 +116,7 @@
       "마을"
     ],
     "ruby": "{村|むら}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -251,7 +251,7 @@
       "대문"
     ],
     "ruby": "{門|もん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -404,7 +404,7 @@
       "정원"
     ],
     "ruby": "{庭|にわ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -494,7 +494,7 @@
       "다리"
     ],
     "ruby": "{橋|はし}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -644,7 +644,7 @@
       "풀"
     ],
     "ruby": "{草|くさ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -690,7 +690,7 @@
       "갑절"
     ],
     "ruby": "{倍|ばい}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -783,7 +783,7 @@
       "때리다"
     ],
     "ruby": "{打|う}つ",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -904,7 +904,7 @@
       "태양"
     ],
     "ruby": "{太陽|たいよう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -994,7 +994,7 @@
       "옷"
     ],
     "ruby": "{洋服|ようふく}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1009,7 +1009,7 @@
       "원인"
     ],
     "ruby": "{原因|げんいん}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

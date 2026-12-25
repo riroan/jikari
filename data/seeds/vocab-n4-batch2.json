@@ -6,7 +6,7 @@
     "meanings": ["lunch"],
     "koreanMeanings": ["점심밥", "점심"],
     "ruby": "{昼|ひる}ご{飯|はん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -17,7 +17,7 @@
     "meanings": ["dinner"],
     "koreanMeanings": ["저녁밥", "저녁"],
     "ruby": "{晩|ばん}ご{飯|はん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -28,7 +28,7 @@
     "meanings": ["morning", "AM"],
     "koreanMeanings": ["오전"],
     "ruby": "{午前|ごぜん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -39,7 +39,7 @@
     "meanings": ["afternoon", "PM"],
     "koreanMeanings": ["오후"],
     "ruby": "{午後|ごご}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -50,7 +50,7 @@
     "meanings": ["spring"],
     "koreanMeanings": ["봄"],
     "ruby": "{春|はる}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -61,7 +61,7 @@
     "meanings": ["summer"],
     "koreanMeanings": ["여름"],
     "ruby": "{夏|なつ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -72,7 +72,7 @@
     "meanings": ["autumn"],
     "koreanMeanings": ["가을"],
     "ruby": "{秋|あき}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -83,7 +83,7 @@
     "meanings": ["winter"],
     "koreanMeanings": ["겨울"],
     "ruby": "{冬|ふゆ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -94,7 +94,7 @@
     "meanings": ["color"],
     "koreanMeanings": ["색", "색깔"],
     "ruby": "{色|いろ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -105,7 +105,7 @@
     "meanings": ["red"],
     "koreanMeanings": ["빨갛다"],
     "ruby": "{赤|あか}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -116,7 +116,7 @@
     "meanings": ["blue"],
     "koreanMeanings": ["파랗다"],
     "ruby": "{青|あお}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -127,7 +127,7 @@
     "meanings": ["yellow"],
     "koreanMeanings": ["노랗다"],
     "ruby": "{黄色|きいろ}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -138,7 +138,7 @@
     "meanings": ["black"],
     "koreanMeanings": ["검다"],
     "ruby": "{黒|くろ}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -149,7 +149,7 @@
     "meanings": ["white"],
     "koreanMeanings": ["하얗다", "희다"],
     "ruby": "{白|しろ}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -160,7 +160,7 @@
     "meanings": ["flower"],
     "koreanMeanings": ["꽃"],
     "ruby": "{花|はな}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -171,7 +171,7 @@
     "meanings": ["subway"],
     "koreanMeanings": ["지하철"],
     "ruby": "{地下鉄|ちかてつ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -193,7 +193,7 @@
     "meanings": ["airplane"],
     "koreanMeanings": ["비행기"],
     "ruby": "{飛行機|ひこうき}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -204,7 +204,7 @@
     "meanings": ["building"],
     "koreanMeanings": ["건물"],
     "ruby": "{建物|たてもの}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -215,7 +215,7 @@
     "meanings": ["animal"],
     "koreanMeanings": ["동물"],
     "ruby": "{動物|どうぶつ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -237,7 +237,7 @@
     "meanings": ["photograph"],
     "koreanMeanings": ["사진"],
     "ruby": "{写真|しゃしん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -248,7 +248,7 @@
     "meanings": ["bicycle"],
     "koreanMeanings": ["자전거"],
     "ruby": "{自転車|じてんしゃ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -270,7 +270,7 @@
     "meanings": ["number"],
     "koreanMeanings": ["번호"],
     "ruby": "{番号|ばんごう}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   }
