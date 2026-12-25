@@ -41,6 +41,10 @@ describe("splitPhrases", () => {
     expect(phrases("{漢字|かんじ} 읽기")).toEqual(["漢字", " ", "읽기"]);
     expect(phrases("{寝|ね}[[なさい]]、{早|はや}く")).toEqual(["寝なさい、", "早く"]);
   });
+  it("finds the heads of kana-only phrases", () => {
+    expect(phrases("ご{親切|しんせつ}にありがとうございます。")).toEqual(["ご親切に", "ありがとう", "ございます。"]);
+    expect(phrases("{教|おし}えてください")).toEqual(["教えて", "ください"]);
+  });
   it("loses nothing", () => {
     const m = "この[[{前|まえ}の{日|ひ}に{行|い}ったことがある]]{店|みせ}";
     expect(phrases(m).join("")).toBe(stripMarkup(parseMarkup(m)));

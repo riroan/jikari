@@ -6,7 +6,7 @@ import { stripMarkup, type Segment } from "./jp-markup";
  * 브라우저는 일본어를 아무 글자 사이에서나 끊어 「つもりで/す」가 된다. 한자·가타카나·숫자는
  * 대개 어절의 머리에 오므로, 히라가나 바로 뒤에 그런 글자가 오는 자리만 허용해도 거의
  * 「週末は/友達と/山へ/紅葉を/見に/行くつもりです」로 끊긴다. 사전도 라이브러리도 필요 없다.
- * 구두점 뒤는 브라우저가 알아서 끊으므로 여기 넣지 않는다.
+ * 구두점 뒤는 phraseStarts에서 더한다 — 사파리는 break-keep이면 「、」 뒤에서도 끊지 않는다.
  */
 
 const HEAD = /[一-鿿々〆ァ-ヺ0-9０-９A-Za-z＿「『（]/;
@@ -24,6 +24,9 @@ const STEM = /[一-鿿][きしちみりぎじびえけせねめれげぜべ]$/;
 /** い는 형용사(高い枕)가 훨씬 많으므로 う동사 어간만: 使い切る·思い出す·買い物 */
 const STEM_I = /[使言思買追払会合吸洗習違扱添拾縫]い$/;
 const NOT_STEM = /(少し|同じ)$/;
+
+/** 히라가나로만 쓰지만 어절 머리인 말 — 없으면 「ありがとうございます」가 아무 데서나 끊긴다. */
+const KANA_HEAD = /(?<=[ぁ-ゖ])(?:ありがとう|ございま|ください|くださ[るっ]|いただ[きけいく]|よろし|ちょっと)/g;
 
 /** 줄을 바꿔도 되는 위치(그 글자 앞) 모음. `plain`은 루비를 뺀 글. */
 export function phraseBreaks(plain: string): Set<number> {
@@ -44,17 +47,18 @@ export function phraseBreaks(plain: string): Set<number> {
     }
     out.add(i);
   }
+  for (const m of plain.matchAll(KANA_HEAD)) out.add(m.index);
   return out;
 }
 
 /** 구두점 뒤·띄어쓰기 앞뒤까지 더한, 어절이 시작되는 모든 자리(0 포함). */
-function phraseStarts(plain: string): Set<number> {
+export function phraseStarts(plain: string): Set<number> {
   const out = phraseBreaks(plain);
   out.add(0);
   for (let i = 1; i < plain.length; i++) {
     const prev = plain[i - 1];
     if (/\s/.test(prev) !== /\s/.test(plain[i])) out.add(i);
-    else if (/[、。！？!?…]/.test(prev) && !/[、。！？!?…」』）)]/.test(plain[i])) out.add(i);
+    else if (/[、。！？!?…·・]/.test(prev) && !/[、。！？!?…」』）)·・]/.test(plain[i])) out.add(i);
     else if (/[」』）]/.test(prev) && HEAD.test(plain[i])) out.add(i);
   }
   return out;

@@ -444,7 +444,7 @@ export default function ProgressPage() {
                   >
                     {Math.round(rating)}
                   </span>
-                  <span className="text-caption tracking-label text-[color:var(--fg-faint)] w-[18px] text-right">
+                  <span className="text-caption tracking-label text-[color:var(--fg-faint)] min-w-[18px] whitespace-nowrap text-right">
                     N{ratingBand(rating)}
                   </span>
                 </span>

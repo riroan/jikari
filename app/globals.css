@@ -91,9 +91,14 @@
  * 「磨きま/す」처럼 더 나쁘게 끊거나 화면 밖으로 넘친다.
  */
 @layer base {
+  /* 한국어는 띄어쓰기에서만 줄을 바꾼다. 줄보다 긴 말만 그 안에서 끊는다.
+     anywhere가 아닌 break-word — anywhere는 좁은 칸의 숫자를 「12/90」처럼 글자 단위로 줄인다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* text-wrap(축약형)는 안 된다 — nowrap까지 되돌려 한 줄 말줄임(truncate)이 전부 풀린다. */
   :lang(ja) {
-    overflow-wrap: break-word;
     /* 어절 단위로 끊으므로 pretty가 필요 없다 — 사파리의 pretty는 줄을 너무 일찍 바꾼다 */
     text-wrap-style: auto;
   }

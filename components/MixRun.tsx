@@ -56,8 +56,8 @@ export function MixRun({ entries, onExit, nextLabel }: {
   const breakdown = useMemo(
     () =>
       MIX_SUBJECTS.filter((m) => tally[m.id])
-        .map((m) => `${m.ko} ${tally[m.id]![0]}/${tally[m.id]![1]}`)
-        .join(" · "),
+        .map((m) => `${m.ko}\u00a0${tally[m.id]![0]}/${tally[m.id]![1]}`)
+        .join("\u00a0· "),
     [tally],
   );
 

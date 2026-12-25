@@ -229,7 +229,7 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
       title="瞬発"
       afterHeader={
         <>
-          <div role="tablist" aria-label="표현 묶음" className="flex gap-4 min-[380px]:gap-5 mb-8 border-b border-[color:var(--line)]">
+          <div role="tablist" aria-label="표현 묶음" className="flex gap-4 min-[380px]:gap-5 mb-8 border-b border-[color:var(--line)] overflow-x-auto overflow-y-hidden [scrollbar-width:none]">
             {(
               [
                 ["survival", "/quick", "생존 표현"],
@@ -244,7 +244,7 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
                 role="tab"
                 aria-selected={active === kind}
                 href={href}
-                className={`hit-44 inline-flex items-center min-h-[44px] py-2 -mb-px border-b-2 text-small tracking-wide ${
+                className={`hit-44 shrink-0 whitespace-nowrap inline-flex items-center min-h-[44px] py-2 -mb-px border-b-2 text-small tracking-wide ${
                   active === kind
                     ? "text-[color:var(--fg)] border-[color:var(--accent-korean)]"
                     : "text-[color:var(--fg-faint)] border-transparent hover:text-[color:var(--fg-soft)]"

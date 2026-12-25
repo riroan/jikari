@@ -226,7 +226,7 @@ export function ChapterMastery({
                 </div>
 
                 <span
-                  className="shrink-0 text-caption text-[color:var(--fg-faint)] tabular-nums w-14 text-right"
+                  className="shrink-0 text-caption text-[color:var(--fg-faint)] tabular-nums min-w-14 whitespace-nowrap text-right"
                   aria-hidden="true"
                 >
                   {memberCount > 0 ? `${percent}% · ${memberCount}` : "—"}

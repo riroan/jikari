@@ -53,11 +53,14 @@ export function RubyText({
   rtClassName,
   /** Force show regardless of context (rare — e.g., answer reveal card back) */
   forceShow,
+  markProps,
 }: {
   text: string;
   className?: string;
   rtClassName?: string;
   forceShow?: boolean;
+  /** 강조를 <mark> 대신 이 속성의 <span>으로 그린다 (FilledSentence) */
+  markProps?: MarkProps;
 }) {
   const contextShow = useContext(FuriganaContext);
   const contextKnown = useContext(KnownKanjiContext);
@@ -76,16 +79,41 @@ export function RubyText({
       lang={isJa ? "ja" : undefined}
     >
       {phrases.map((phrase, i) => {
-        const nodes = renderSegments(phrase, show, rtClassName, known);
+        const nodes = renderSegments(phrase, show, rtClassName, known, markProps);
         return (
           <React.Fragment key={i}>
             {i > 0 && <wbr />}
-            {/* 루비 앞뒤에서 줄이 끊기지 않게 어절째 묶는다 (lib/phrase-breaks) */}
-            {show && phrases.length > 1 && hasRuby(phrase) ? <span className="jp-phrase">{nodes}</span> : nodes}
+            {/* 루비·강조 앞뒤에서 줄이 끊기지 않게 어절째 묶는다 (lib/phrase-breaks) */}
+            {phrases.length > 1 && phrase.some((s) => s.kind === "highlight" || (show && s.kind === "ruby")) ? <span className="jp-phrase">{nodes}</span> : nodes}
           </React.Fragment>
         );
       })}
     </span>
+  );
+}
+
+type MarkProps = { className: string; "data-answer"?: true };
+
+/** 빈칸에 답을 채운 문장. 앞·답·뒤를 따로 그리면 「牛乳/が」처럼 이음매에서 줄이 바뀌므로 한 글로 그린다. */
+export function FilledSentence({
+  text,
+  answer,
+  hideable,
+}: {
+  /** 「＿＿＿」이 든 문장 (마크업 가능) */
+  text: string;
+  answer: string;
+  /** 답 가리기를 켜면 답을 흐린다 */
+  hideable?: boolean;
+}) {
+  return (
+    <RubyText
+      text={text.replace("＿＿＿", () => `[[${answer}]]`)}
+      markProps={{
+        className: "text-[color:var(--accent-progress-text)] font-semibold",
+        ...(hideable ? { "data-answer": true } : {}),
+      }}
+    />
   );
 }
 
@@ -103,14 +131,11 @@ export function keepBlanks(text: string): React.ReactNode {
   );
 }
 
-const hasRuby = (segs: Segment[]): boolean =>
-  segs.some((s) => s.kind === "ruby" || (s.kind === "highlight" && hasRuby(s.children)));
-
 /** 글 조각을 어절 머리마다 <wbr>로 잇는다. */
 export function withBreaks(text: string, breaks: ReadonlySet<number>, start: number): React.ReactNode {
   const parts: string[] = [""];
   for (let i = 0; i < text.length; i++) {
-    if (breaks.has(start + i)) parts.push("");
+    if (breaks.has(start + i) && !/\s/.test(text[i]) && !/\s/.test(text[i - 1] ?? "")) parts.push("");
     parts[parts.length - 1] += text[i];
   }
   if (parts.length === 1) return keepBlanks(text);
@@ -128,6 +153,7 @@ function renderSegments(
   showRuby: boolean,
   rtClassName?: string,
   known: KnownKanji | null = null,
+  markProps?: MarkProps,
 ): React.ReactNode {
   return segments.map((seg, idx) => {
     if (seg.kind === "text") {
@@ -156,12 +182,14 @@ function renderSegments(
     // highlight — <mark> with token color (see components/PatternHighlight)
     // 짧은 문형(だろう)은 줄 끝에서 갈라지지 않게 통째로 다음 줄로 보낸다.
     const short = stripMarkup(seg.children).length <= SHORT_MARK;
+    const children = renderSegments(seg.children, showRuby, rtClassName, known);
+    if (markProps) return <span key={idx} {...markProps}>{children}</span>;
     return (
       <React.Fragment key={idx}>
         {/* 강조 바로 앞에서 줄을 바꿀 수 있게 — break-keep 안에서는 이 자리가 없으면 밖으로 넘친다 */}
         {short && <wbr />}
         <mark className={short ? "jp-highlight whitespace-nowrap" : "jp-highlight"}>
-          {renderSegments(seg.children, showRuby, rtClassName, known)}
+          {children}
         </mark>
       </React.Fragment>
     );
