@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildExampleIndex, findExamples } from "@/lib/examples";
+import { buildExampleIndex, findExamples, findExtraExample } from "@/lib/examples";
 import type { ExpressionCard, SentenceCard } from "@/lib/types";
 
 const s = (sentence: string, blank: string, sentenceRuby?: string): SentenceCard =>
@@ -99,5 +99,18 @@ describe("godan te/ta forms", () => {
     expect(findExamples({ word: "しかる", verbGroup: "godan" }, kx)).toEqual([]);
     expect(findExamples({ word: "なくす", verbGroup: "godan" }, kx).map((e) => e.plain)).toEqual(["財布をなくしてしまった。"]);
     expect(findExamples({ word: "つける", verbGroup: "ichidan" }, kx).map((e) => e.plain)).toEqual(["電気をつけてください。"]);
+  });
+});
+
+describe("findExtraExample", () => {
+  const grammar = [
+    { id: "g", type: "pattern", pattern: "〜一方だ", examples: [{ jp: "{物価|ぶっか}は{上|あ}がる[[{一方|いっぽう}だ]]", ko: "" }] },
+  ] as never;
+  const passages = [{ lines: [["それにしても{暑|あつ}い", ""]] }];
+  const f = (word: string, reading: string) => findExtraExample({ word, reading }, grammar, passages).map((e) => e.plain);
+  it("문법 예문·짧은 글에서 찾되, 단어가 곧 문형이거나 가나뿐이면 뺀다", () => {
+    expect(f("物価", "ぶっか")).toEqual(["物価は上がる一方だ"]);
+    expect(f("一方", "いっぽう")).toEqual([]);
+    expect(f("それに", "それに")).toEqual([]);
   });
 });

@@ -1,6 +1,6 @@
 import { parseMarkup, stripMarkup } from "./jp-markup";
 import { headOf, readsAs, unpackRuby } from "./ruby-reading";
-import type { ExpressionCard, SentenceCard, VocabCard } from "./types";
+import type { ExpressionCard, GrammarCard, SentenceCard, VocabCard } from "./types";
 
 export interface Example {
   ruby: string; // with furigana markup (or plain)
@@ -128,4 +128,30 @@ export function findExamples(
     }
   }
   return res;
+}
+
+let extraCache: { g: readonly GrammarCard[]; idx: Example[] } | null = null;
+/**
+ * 문장·표현에 예문이 없는 단어를 문법 예문과 짧은 글에서 하나 채운다.
+ * 가나뿐인 접속사는 다른 말 속에 걸리고(それに ⊂ それにしても), 문형에 쓰이는 단어는
+ * 뜻이 달라서(一方 한편 ≠ 〜一方だ ~하기만 한다) 뺀다.
+ */
+export function findExtraExample(
+  vocab: Parameters<typeof findExamples>[0],
+  grammar: readonly GrammarCard[],
+  passages: readonly { lines: readonly (readonly string[])[] }[],
+): Example[] {
+  if (!KANJI.test(vocab.word)) return [];
+  if (grammar.some((g) => g.type === "pattern" && g.pattern.includes(vocab.word))) return [];
+  if (extraCache?.g !== grammar) {
+    const rows = [...grammar.flatMap((g) => g.examples.map((e) => [e.jp, e.ko])), ...passages.flatMap((p) => p.lines)];
+    extraCache = {
+      g: grammar,
+      idx: rows.map(([jp, ko]) => {
+        const ruby = jp.replace(/\[\[|\]\]/g, ""); // [[강조]]는 그 문형을 위한 것
+        return { ruby, ko, plain: plain(ruby) };
+      }),
+    };
+  }
+  return findExamples(vocab, extraCache.idx, 1);
 }
