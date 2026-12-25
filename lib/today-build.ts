@@ -11,6 +11,7 @@ import { toLocalDateKey } from "./heatmap";
 import { KNOWN_KANJI_BOX, knownKanjiDifficulty } from "./known-kanji";
 import { mixStateKey } from "./mix-deck";
 import { ORDERED_PASSAGES, loadScores } from "./passage-list";
+import { PASSAGE_GRAMMAR } from "./passage-grammar";
 import { wordsInText } from "./passage-words";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
 import { isPhrase, phraseInSentence } from "./phrase";
@@ -20,7 +21,7 @@ import { loadReviewLog, recentStats } from "./review-log";
 import { useStore } from "./store";
 import type { VocabCard } from "./types";
 import {
-  TODAY_KEY, bundleFor, fillBundles, freshAllowance, freshWords, leftCounts, parsePlan, pickPassage, todayLeft,
+  TODAY_KEY, bundleFor, fillBundles, freshAllowance, freshWords, leftCounts, parsePlan, pickPassage, pickPattern, todayLeft,
   type BundleSource, type FreshBundle, type TodayPlan, type WordInfo,
 } from "./today";
 
@@ -112,12 +113,23 @@ function createPlan(now: number): TodayPlan {
     ORDERED_PASSAGES, loadScores(), ratings.vocab ?? INITIAL_RATING, wordsOfPassage, learningStates,
   );
   const inPassage = new Set(passage ? wordsOfPassage(passage).map((w) => w.id) : []);
-  const fresh = count > 0 ? fillBundles(candidates(day, inPassage), count, learningStates, bundleSource()) : [];
+  const { grammar } = useCardsStore.getState();
+  const patterns = grammar.flatMap((g) => (g.type === "pattern" ? [{ id: g.id, difficulty: jlptDifficulty(g) }] : []));
+  const byId = new Map(patterns.map((p) => [p.id, p]));
+  const pattern = pickPattern(
+    shuffleIds(patterns, hashSeed(day, 1)).map((p) => byId.get(p.id)!),
+    learningStates,
+    ratings.grammar ?? INITIAL_RATING,
+    new Set(passage ? PASSAGE_GRAMMAR[passage] : []),
+    count,
+  );
+  const fresh = count > 0 ? fillBundles(candidates(day, inPassage), pattern ? count - 1 : count, learningStates, bundleSource()) : [];
   return {
     day,
     at: now,
     review: pickReview().map((r) => ({ ...r, key: reviewKey(r) })),
     fresh,
+    pattern,
     passage,
     note,
     skipped: [],
@@ -159,6 +171,17 @@ export function replacementFor(plan: TodayPlan): FreshBundle | null {
   // 두 장까지만 — 치운 단어 한 장 자리에 세 장이 들어오지 않게
   const used = new Set(plan.fresh.flatMap((b) => (b.kanji ? [b.kanji] : [])));
   return next ? bundleFor(next, useStore.getState().learningStates, bundleSource(), 2, used) : null;
+}
+
+/** 「더 배우기」 한 번에 더하는 새 카드 수. */
+export const MORE_CARDS = 6;
+
+/** 오늘 몫을 마친 뒤 더 배우고 싶을 때 이어 붙일 새 카드. 남은 단어가 없으면 빈 배열. */
+export function moreFresh(plan: TodayPlan): FreshBundle[] {
+  const inPlan = new Set(plan.fresh.map((b) => b.word));
+  const inPassage = new Set(plan.passage ? wordsOfPassage(plan.passage).map((w) => w.id) : []);
+  const words = candidates(plan.day, inPassage).filter((w) => !inPlan.has(w.id));
+  return fillBundles(words, MORE_CARDS, useStore.getState().learningStates, bundleSource());
 }
 
 export interface TodayGlance {

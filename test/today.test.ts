@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import {
-  bundleFor, fillBundles, freshAllowance, freshWords, leftCounts, parsePlan, pickPassage, todayLeft,
+  bundleFor, fillBundles, freshAllowance, freshWords, leftCounts, parsePlan, pickPassage, pickPattern, todayLeft,
   type BundleSource, type TodayPlan,
 } from "@/lib/today";
 import type { CardMode, LearningState } from "@/lib/types";
@@ -87,6 +87,36 @@ describe("새 카드 묶음", () => {
       { word: "w2" },
     ]);
     expect(fillBundles([w1], 0, {}, src)).toEqual([]);
+  });
+});
+
+describe("오늘의 문형", () => {
+  const pats = [
+    { id: "n3", difficulty: 1500 },
+    { id: "n5", difficulty: 1000 },
+    { id: "글n4", difficulty: 1250 },
+    { id: "글n2", difficulty: 1750 },
+  ];
+  const inText = new Set(["글n4", "글n2"]);
+  test("읽을 글에 쓰인 것 먼저, 너무 어려우면 실력에 가까운 것", () => {
+    expect(pickPattern(pats, {}, 1000, inText, 5)).toBe("글n4");
+    expect(pickPattern(pats, states(st("grammar", "pattern:글n4")), 1000, inText, 5)).toBe("n5");
+    expect(pickPattern(pats, {}, 1500, new Set(), 5)).toBe("n3");
+  });
+  test("새 카드가 적은 날과 다 배운 뒤에는 넣지 않는다", () => {
+    expect(pickPattern(pats, {}, 1000, inText, 2)).toBeNull();
+    expect(pickPattern([], {}, 1000, inText, 5)).toBeNull();
+  });
+  test("읽고 나면 문제만 남고, 답하면 끝난다. 둘을 합쳐 한 장으로 센다", () => {
+    const p: TodayPlan = { day: "d", at: NOW, note: "", skipped: [], passage: null, review: [], fresh: [], pattern: "x" };
+    const a = todayLeft(p, {}, {}, NOW);
+    expect(a.study).toEqual([{ mode: "grammar", id: "x" }]);
+    expect(leftCounts(a).fresh).toBe(1);
+    const b = todayLeft({ ...p, patternRead: true }, {}, {}, NOW);
+    expect(b.study).toEqual([]);
+    expect(b.pattern).toBe("x");
+    expect(leftCounts(b).fresh).toBe(1);
+    expect(leftCounts(todayLeft({ ...p, patternRead: true }, states(st("grammar", "pattern:x")), {}, NOW)).fresh).toBe(0);
   });
 });
 
