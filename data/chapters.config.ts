@@ -1194,4 +1194,14 @@ export const CHAPTERS: ChapterDef[] = [
       sentenceIds: ["sfalse001", "sfalse002", "sfalse003", "sfalse004", "sfalse005", "sfalse006", "sfalse007"],
     },
   },
+  {
+    id: "e38-grammar-talk",
+    name: "회화에서 자주 듣는 문형",
+    intro:
+      "お待ちください·〜たつもり·〜そうになった·〜ってば처럼 교과서 뒤쪽에 숨어 있지만 매일 들리는 문형. 비슷한 짝(〜ないで와 〜なくて, 〜つもり와 〜たつもり)을 견줘 가며 봐요.",
+    sortOrder: 700,
+    match: {
+      grammarIds: ["pattern-o-kudasai", "pattern-nakute", "pattern-tochuu-de", "pattern-temo-shou-ga-nai", "pattern-ta-tsumori", "pattern-sou-ni-naru", "pattern-wasureru", "pattern-nai-kana", "pattern-to-iu-ka", "pattern-datte", "pattern-tteba", "pattern-makuru", "pattern-to-omottara", "pattern-janai-desu-ka", "pattern-you-ni-natte-iru"],
+    },
+  },
 ];
