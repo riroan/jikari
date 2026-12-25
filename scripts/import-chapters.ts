@@ -13,7 +13,8 @@
  */
 import mysql from "mysql2/promise";
 import { CHAPTERS, type ChapterDef } from "../data/chapters.config";
-import type { CardMode } from "../lib/types";
+import { blankSurfaces, meaningHasKeyword } from "../lib/chapter-match";
+import type { CardMode, VocabCard } from "../lib/types";
 import { loadJikariEnv } from "./_env";
 
 loadJikariEnv();
@@ -26,11 +27,13 @@ if (!DB_HOST || !DB_PORT || !DB_USER || !DB_PASSWORD || !DB_NAME) {
 
 const dryRun = process.argv.includes("--dry-run");
 
+type ChapterVocab = Pick<VocabCard, "id" | "word" | "reading" | "koreanMeanings" | "verbGroup" | "adjGroup">;
+
 interface CardIndex {
-  vocab: Map<string, { id: string; word: string; koreanMeanings: string[] }>;
+  vocab: Map<string, ChapterVocab>;
   kanji: Map<string, { id: string; kanji: string; koreanMeaning: string }>;
   /** category="vocab" sentences (verb/adjective blanks) */
-  sentence: Array<{ id: string; sentence: string; translation: string }>;
+  sentence: Array<{ id: string; blank: string }>;
   /** category="particle" sentences */
   particle: Array<{ id: string; blank: string; sentence: string }>;
   grammar: Set<string>;
@@ -39,13 +42,13 @@ interface CardIndex {
 
 async function loadCardIndex(conn: mysql.Connection): Promise<CardIndex> {
   const [vocabRows] = await conn.query<mysql.RowDataPacket[]>(
-    "SELECT id, word, korean_meanings FROM vocab_cards",
+    "SELECT id, word, reading, korean_meanings, verb_group, adj_group FROM vocab_cards",
   );
   const [kanjiRows] = await conn.query<mysql.RowDataPacket[]>(
     "SELECT id, kanji, korean_meaning FROM kanji_cards",
   );
   const [sentRows] = await conn.query<mysql.RowDataPacket[]>(
-    "SELECT id, sentence, translation, blank, category FROM sentence_cards",
+    "SELECT id, sentence, blank, category FROM sentence_cards",
   );
   const [grammarRows] = await conn.query<mysql.RowDataPacket[]>(
     "SELECT id FROM grammar_cards",
@@ -55,7 +58,7 @@ async function loadCardIndex(conn: mysql.Connection): Promise<CardIndex> {
     "SELECT id FROM expression_cards",
   );
 
-  const vocab = new Map<string, { id: string; word: string; koreanMeanings: string[] }>();
+  const vocab = new Map<string, ChapterVocab>();
   for (const r of vocabRows) {
     let kms: string[] = [];
     try {
@@ -68,7 +71,10 @@ async function loadCardIndex(conn: mysql.Connection): Promise<CardIndex> {
     vocab.set(r.id as string, {
       id: r.id as string,
       word: r.word as string,
+      reading: r.reading as string,
       koreanMeanings: kms,
+      verbGroup: r.verb_group as VocabCard["verbGroup"],
+      adjGroup: r.adj_group as VocabCard["adjGroup"],
     });
   }
 
@@ -93,8 +99,7 @@ async function loadCardIndex(conn: mysql.Connection): Promise<CardIndex> {
     } else {
       sentence.push({
         id: r.id as string,
-        sentence: r.sentence as string,
-        translation: r.translation as string,
+        blank: r.blank as string,
       });
     }
   }
@@ -133,20 +138,20 @@ function matchChapter(def: ChapterDef, idx: CardIndex): MatchResult {
     }
   }
 
-  // vocab + sentence: keyword match against koreanMeanings / translation
+  // vocab + sentence: keyword match against koreanMeanings (낱말 단위)
   const keywords = m.keywords ?? [];
   if (keywords.length > 0) {
     for (const v of idx.vocab.values()) {
-      if (v.koreanMeanings.some((km) => keywords.some((k) => km.includes(k)))) {
+      if (v.koreanMeanings.some((km) => keywords.some((k) => meaningHasKeyword(km, k)))) {
         add("vocab", v.id);
       }
     }
-    for (const s of idx.sentence) {
-      if (keywords.some((k) => s.translation.includes(k))) {
-        add("sentence", s.id);
-      }
-    }
   }
+
+  // sentence: 빈칸이 이 단원 단어(활용형 포함)인 문장
+  const picked = [...members.values()].flatMap((x) => (x.mode === "vocab" ? [idx.vocab.get(x.cardId)!] : []));
+  const surfaces = blankSurfaces(picked as VocabCard[]);
+  for (const s of idx.sentence) if (surfaces.has(s.blank)) add("sentence", s.id);
 
   // kanji: explicit list
   const unmatchedKanji: string[] = [];

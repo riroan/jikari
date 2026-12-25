@@ -5,7 +5,8 @@
  * Consumer: scripts/import-chapters.ts → 0009/0010 DB tables
  *
  * Auto-mapping rules:
- *   vocab/sentence  → koreanMeanings 또는 키워드 매칭
+ *   vocab           → 단어 명시 또는 한국어 뜻의 키워드(낱말 단위, lib/chapter-match)
+ *   sentence        → 빈칸이 그 단원 단어인 문장 + sentenceIds 명시
  *   particle        → blank 입자 매칭
  *   grammar         → grammarIds 명시
  *   kanji           → kanji 글자 명시
@@ -20,7 +21,7 @@ export interface ChapterDef {
   sortOrder: number;
   /** Per-mode matching rules. Empty rule = no auto-pull from that mode. */
   match: {
-    /** Match vocab/sentence cards if any koreanMeanings or sentence text contains a keyword. */
+    /** Match vocab cards whose koreanMeanings contain a keyword as a word. */
     keywords?: string[];
     /** Match vocab cards by exact word (Japanese). */
     vocabWords?: string[];
@@ -50,7 +51,7 @@ export const CHAPTERS: ChapterDef[] = [
         "ご飯", "肉", "魚", "野菜", "果物", "パン", "牛乳", "卵", "お酒",
         "料理", "牛肉", "お弁当", "昼ご飯", "晩ご飯", "お茶",
       ],
-      keywords: ["밥", "고기", "생선", "물고기", "야채", "채소", "과일", "빵", "우유", "달걀", "술", "요리", "쇠고기", "도시락", "점심", "저녁", "차"],
+      keywords: ["밥", "고기", "생선", "물고기", "야채", "채소", "과일", "빵", "우유", "달걀", "술", "요리", "쇠고기", "도시락", "점심", "저녁"],
     },
   },
   {
