@@ -54,6 +54,14 @@ export const SUBJECT_LABEL: Record<SearchSubject, string> = {
 
 const raw = (s: string) => s.normalize("NFC").toLowerCase().replace(/\s+/g, "");
 const norm = (s: string) => toHiragana(raw(s));
+/**
+ * 카드 쪽 열쇠. toHiragana는 느려서(카드 만 장 + 활용형 4만 개) 바꿀 것이 있는 가타카나에만 쓴다 —
+ * 영어 뜻을 가나로 바꾼 꼴(eat → えあt)은 아무도 찾지 않는다.
+ */
+const cardKeys = (s: string): string[] => {
+  const r = raw(s);
+  return /[ァ-ヶー]/.test(r) ? [toHiragana(r), r] : [r];
+};
 
 function reading(segs: Segment[]): string {
   return segs
@@ -74,7 +82,7 @@ function entry(
   return {
     ...e,
     speak: e.speak ?? plain(e.ruby),
-    keys: [...new Set(keys.filter(Boolean).flatMap((k) => [norm(k), raw(k)]))],
+    keys: [...new Set(keys.filter(Boolean).flatMap(cardKeys))],
   };
 }
 
@@ -118,7 +126,7 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
       ),
     );
     const forms = [c, ...(spelled ? [{ ...c, word: spelled }] : [])].flatMap(inflectionsOf).map((i) => i.surface);
-    if (forms.length) out[out.length - 1].forms = [...new Set(forms.flatMap((f) => [norm(f), raw(f)]))];
+    if (forms.length) out[out.length - 1].forms = [...new Set(forms.flatMap(cardKeys))];
   }
   for (const c of src.sentences) {
     const blank = /＿+/;
