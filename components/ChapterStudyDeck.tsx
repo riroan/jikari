@@ -1,20 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { PatternTitle } from "@/components/PatternTitle";
-import { JpNote } from "@/components/JpNote";
-import { StudyCard } from "@/components/StudyCard";
-import { FilledSentence, RubyText } from "@/components/Furigana";
 import { ExpressionBack } from "@/components/ExpressionParts";
-import { SpeakButton } from "@/components/SpeakButton";
-import { CompoundLine } from "@/components/CompoundLine";
-import { WordInPassages } from "@/components/WordInPassages";
-import { ConfusableNote } from "@/components/ConfusableNote";
-import { GrammarConnection } from "@/components/GrammarConnection";
-import { meaningWithoutFormula } from "@/lib/grammar-connection";
-import { useVocabExamples } from "@/lib/use-vocab-examples";
-import { fitFontSize } from "@/lib/fit-text";
-import { SinoKoreanHint } from "@/components/SinoKoreanHint";
+import { GrammarStudyBody } from "@/components/GrammarStudyBody";
+import { KanjiStudyBody } from "@/components/KanjiStudyBody";
+import { SentenceFilled } from "@/components/SentenceFilled";
+import { StudyCard } from "@/components/StudyCard";
+import { VocabStudyBody } from "@/components/VocabStudyBody";
 import type {
   ChapterMember,
   ExpressionCard,
@@ -29,8 +21,8 @@ const BLANK = "＿＿＿";
 
 /**
  * /chapters/[id]?mode=study body — read-only walk through the chapter's cards.
- * Never touches SRS (no store writes). Bodies are deliberately simpler than the
- * per-mode study pages (those live inside page.tsx and can't be imported).
+ * Never touches SRS (no store writes). 본문은 낱개 공부 모드와 같은 컴포넌트를 쓴다 —
+ * 활용·짝 동사·뜻 주의 같은 줄이 단원에서도 똑같이 보인다.
  */
 export function ChapterStudyDeck({
   members,
@@ -48,6 +40,7 @@ export function ChapterStudyDeck({
       key={`${member.mode}:${member.cardId}`}
       body={<Body mode={member.mode} card={card} />}
       speak={speakText(member.mode, card)}
+      hideable
       position={(i % n) + 1}
       total={n}
       onPrev={() => step(-1)}
@@ -57,7 +50,7 @@ export function ChapterStudyDeck({
 }
 
 function speakText(mode: string, card: AnyCard): string | undefined {
-  if (mode === "vocab") return (card as VocabCard).word;
+  if (mode === "vocab") return (card as VocabCard).reading;
   if (mode === "sentence") {
     const s = card as SentenceCard;
     return s.sentence.replace(BLANK, s.blank);
@@ -71,148 +64,17 @@ function speakText(mode: string, card: AnyCard): string | undefined {
 
 function Body({ mode, card }: { mode: string; card: AnyCard }) {
   switch (mode) {
-    case "kanji": {
-      const k = card as KanjiCard;
-      return (
-        <div className="flex flex-col gap-4" style={{ fontFamily: "var(--font-jp-sans)" }}>
-          <div
-            lang="ja"
-            className="text-hero leading-none font-semibold text-[color:var(--fg)]"
-            style={{ fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em" }}
-          >
-            {k.kanji}
-          </div>
-          <div className="text-body text-[color:var(--fg-soft)]">
-            {k.onReadings.length > 0 && <div>音 {k.onReadings.join(" ・ ")}</div>}
-            {k.kunReadings.length > 0 && <div>訓 {k.kunReadings.join(" ・ ")}</div>}
-          </div>
-          <div className="pt-2 border-t border-dashed border-[color:var(--line)] text-small text-[color:var(--fg-soft)]">
-            <span
-              className="mr-2.5 text-xs font-semibold text-[color:var(--accent-korean)]"
-              style={{ fontFamily: "var(--font-jp-serif)" }}
-            >
-              韓
-            </span>
-            {k.koreanMeaning} {k.koreanSound.join("·")}
-          </div>
-          <SinoKoreanHint koreanSound={k.koreanSound} onReadings={k.onReadings} />
-        </div>
-      );
-    }
+    case "kanji":
+      return <KanjiStudyBody card={card as KanjiCard} />;
     case "vocab":
-      return <VocabBody card={card as VocabCard} />;
-    case "sentence": {
-      const s = card as SentenceCard;
-      return (
-        <div className="flex flex-col gap-4">
-          <div
-            lang="ja"
-            className="text-h2 leading-[1.8] font-medium text-[color:var(--fg)]"
-            style={{ fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.01em" }}
-          >
-            <FilledSentence text={s.sentenceRuby ?? s.sentence} answer={s.blankRuby ?? s.blank} />
-          </div>
-          <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
-            {s.translation}
-          </div>
-        </div>
-      );
-    }
-    case "grammar": {
-      const g = card as GrammarCard;
-      const isPattern = g.type === "pattern";
-      return (
-        <div className="flex flex-col gap-5" style={{ containerType: "inline-size" }}>
-          {isPattern ? (
-            <PatternTitle pattern={g.pattern} />
-          ) : (
-            <div lang="ja" className="text-[32px] font-semibold leading-[1.3] text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
-              {g.particles[0]} vs {g.particles[1]}
-            </div>
-          )}
-          <div className="text-body text-[color:var(--accent-korean)] font-medium leading-relaxed break-keep [overflow-wrap:anywhere]">
-            {isPattern ? g.koreanStructure : <JpNote text={g.rule} />}
-          </div>
-          {isPattern && <GrammarConnection id={g.id} />}
-          {isPattern && (
-            <div className="text-meta text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]"><JpNote text={meaningWithoutFormula(g.id, g.meaningKo)} /></div>
-          )}
-          <ul className="border-t border-[color:var(--line)]">
-            {g.examples.slice(0, 2).map((ex, idx) => (
-              <li key={idx} className="py-3 border-b border-[color:var(--line)] flex flex-col gap-1">
-                <span
-                  lang="ja"
-                  className="text-[16px] leading-[1.8] text-[color:var(--fg)]"
-                  style={{ fontFamily: "var(--font-jp-serif)" }}
-                >
-                  <RubyText text={ex.jp} />
-                </span>
-                <span className="text-caption text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      );
-    }
+      return <VocabStudyBody card={card as VocabCard} />;
+    case "sentence":
+      return <SentenceFilled card={card as SentenceCard} />;
+    case "grammar":
+      return <GrammarStudyBody card={card as GrammarCard} />;
     case "expression":
       return <ExpressionBack card={card as ExpressionCard} />;
     default:
       return null;
   }
-}
-
-function VocabBody({ card }: { card: VocabCard }) {
-  const examples = useVocabExamples(card);
-  return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-3">
-        <div style={{ containerType: "inline-size" }}>
-          <div
-            lang="ja"
-            className="leading-tight font-semibold text-[color:var(--fg)]"
-            style={{ fontSize: fitFontSize(56, card.word, 28), fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.02em" }}
-          >
-            {card.ruby ? <RubyText text={card.ruby} /> : card.word}
-          </div>
-        </div>
-        {!card.ruby && card.reading !== card.word && (
-          <div
-            lang="ja"
-            className="text-[16px] text-[color:var(--fg-faint)]"
-            style={{ fontFamily: "var(--font-jp-sans)" }}
-          >
-            {card.reading}
-          </div>
-        )}
-        <div className="text-em text-[color:var(--fg)] leading-relaxed font-medium mt-1 break-keep [overflow-wrap:anywhere]">
-          {card.koreanMeanings.join(", ")}
-        </div>
-        <CompoundLine card={card} />
-        <WordInPassages card={card} />
-        <ConfusableNote kind="vocab" refId={card.word} />
-      </div>
-      {examples.length > 0 && (
-        <ul className="border-t border-[color:var(--line)]">
-          {examples.map((ex, i) => (
-            <li
-              key={`${ex.plain}:${i}`}
-              className="flex items-center gap-2 py-3 border-b border-[color:var(--line)]"
-            >
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span
-                  lang="ja"
-                  className="text-[18px] leading-loose text-[color:var(--fg)]"
-                  style={{ fontFamily: "var(--font-jp-sans)" }}
-                >
-                  <RubyText text={ex.ruby} />
-                </span>
-                <span className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
-              </div>
-              <SpeakButton text={ex.plain} />
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
 }
