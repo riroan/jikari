@@ -130,6 +130,21 @@ export const PASSAGE_GRAMMAR: Record<string, string[]> = {
   rd128: ["pattern-dokoro-ja-nai", "pattern-kkonai", "pattern-kara-to-itte", "pattern-to-ieba"],
   rd129: ["pattern-mono-no", "pattern-zu-ni-wa-irarenai", "pattern-ni-kagiru", "pattern-to-iu-yori"],
   rd130: ["pattern-mono-dakara", "pattern-osore-ga-aru", "pattern-sei-de", "pattern-ni-yoru-to"],
+  rd131: ["pattern-ni-tomonatte", "pattern-ni-tsuki", "pattern-sai-ni", "pattern-ni-kansuru"],
+  rd132: ["pattern-o-towazu", "pattern-ni-oujite", "pattern-ni-kakawarazu", "pattern-sashitsukae-nai"],
+  rd133: ["pattern-kaneru", "pattern-ue-de", "pattern-ni-motozuite", "pattern-sai-ni"],
+  rd134: ["pattern-ageku", "pattern-bakari-ni", "pattern-tsutsu-mo", "pattern-wa-tomokaku"],
+  rd135: ["pattern-hanmen", "pattern-kanenai", "pattern-to-iu-mono-dewa-nai", "pattern-ippou-de"],
+  rd136: ["pattern-tsutsu-aru", "pattern-ni-oite", "pattern-koto-kara", "pattern-o-kikkake-ni"],
+  rd137: ["pattern-te-irarenai", "pattern-mono-nara", "pattern-zaru-o-enai", "pattern-made-mo-nai"],
+  rd138: ["pattern-o-moto-ni", "pattern-dake-atte", "pattern-gatai", "pattern-ni-hanshite"],
+  rd139: ["pattern-o-komete", "pattern-nuku", "pattern-to-tomo-ni", "pattern-koto-naku"],
+  rd140: ["pattern-kara-suru-to", "pattern-ni-kakete-wa", "pattern-kiri", "pattern-yara-yara"],
+  rd141: ["pattern-sue-ni", "pattern-ijou-wa", "pattern-ni-atatte", "pattern-nai-koto-niwa"],
+  rd142: ["pattern-ni-sotte", "pattern-o-tsuujite", "pattern-ni-kuwaete", "pattern-bakari-ka"],
+  rd143: ["pattern-eru", "pattern-nimo-kakawarazu", "pattern-made-mo-nai", "pattern-ue-de"],
+  rd144: ["pattern-hanmen", "pattern-nai-koto-niwa", "pattern-ni-oujite", "pattern-wa-tomokaku"],
+  rd145: ["pattern-tsutsu-mo", "pattern-to-iu-mono-dewa-nai", "pattern-ni-oujite", "pattern-to-tomo-ni"],
 };
 
 /** 이 문형이 쓰인 글 id (글 순서대로) — 문법 카드에서 읽기로 건너간다. */
