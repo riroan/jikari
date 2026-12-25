@@ -7,6 +7,8 @@ export interface Inflection {
   surface: string;
   /** 「과거형」처럼 사람이 읽는 형 이름 */
   label: string;
+  /** 수동형·사역형을 한 번 더 활용한 꼴이면 그 수동형·사역형 (裏切られて → 裏切られる) */
+  via?: string;
 }
 
 /**
@@ -32,6 +34,12 @@ export function inflectionsOf(c: VocabCard): Inflection[] {
           out.push({ surface: x.replace(/ます$/, "ました"), label: "정중 과거" });
           out.push({ surface: x.replace(/ます$/, "ません"), label: "정중 부정" });
           out.push({ surface: x.replace(/ます$/, "ませんでした"), label: "정중 과거부정" });
+        }
+        if (f === "passive" || f === "causative") {
+          // 1단·来る는 가능형과 수동형이 같다 (食べられない)
+          const both = f === "passive" && (g === "ichidan" || /[来こ]られる$/.test(x));
+          for (const [end, name] of [["て", "て형"], ["た", "과거"], ["ない", "부정"], ["ます", "정중"], ["ました", "정중 과거"]])
+            out.push({ surface: x.replace(/る$/, end), label: `${both ? "가능·수동형" : FORM_LABELS_KO[f]} ${name}`, via: x });
         }
         if (f === "te") {
           out.push({ surface: x + "いる", label: "진행·상태(〜ている)" });
@@ -60,10 +68,13 @@ function indexFor(vocab: readonly VocabCard[]) {
   let idx = cache.get(vocab);
   if (!idx) {
     const all = new Map<string, Inflected[]>();
+    const words = new Set(vocab.flatMap((c) => [c.word, c.reading]));
     for (const c of vocab)
       for (const inf of inflectionsOf(c)) {
         // 명령형은 드물고 다른 말의 어간과 겹친다(入れ: 入る의 명령형? 入れる의 어간?)
         if (inf.label === FORM_LABELS_KO.imperative) continue;
+        // 生まれて는 生まれる의 て형이지 生む의 수동형이 아니다
+        if (inf.via && words.has(inf.via)) continue;
         const list = all.get(inf.surface);
         if (!list) all.set(inf.surface, [{ card: c, label: inf.label }]);
         else if (!list.some((x) => x.card.id === c.id)) list.push({ card: c, label: inf.label });

@@ -46,4 +46,12 @@ describe("dictionaryFormOf — words that are dictionary forms themselves", () =
     expect(dictionaryFormOf("開ける", vocab)).toBeNull();
     expect(dictionaryFormOf("開けて", vocab)?.card).toMatchObject({ id: "akeru" });
   });
+
+  it("수동형·사역형을 다시 활용한 꼴도 원형으로 되돌린다", () => {
+    const vs = [v("uragiru", "裏切る", "うらぎる", { verbGroup: "godan" }), v("umu", "生む", "うむ", { verbGroup: "godan" }), v("umareru", "生まれる", "うまれる", { verbGroup: "ichidan" }), v("taberu", "食べる", "たべる", { verbGroup: "ichidan" })];
+    expect(dictionaryFormOf("裏切られて", vs)).toMatchObject({ card: { id: "uragiru" }, label: "수동형 て형" });
+    expect(dictionaryFormOf("食べられない", vs)?.label).toBe("가능·수동형 부정");
+    // 生まれて는 生む의 수동형이 아니라 生まれる
+    expect(dictionaryFormOf("生まれて", vs)).toMatchObject({ card: { id: "umareru" } });
+  });
 });
