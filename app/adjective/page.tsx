@@ -26,6 +26,7 @@ import {
   AdjectiveConjugationError,
   conjugateAdj,
 } from "@/lib/adjective";
+import { isPhrase } from "@/lib/phrase";
 import type { AdjGroup, VocabCard } from "@/lib/types";
 import { ADJ_FORMS_FOR, COMMON_ADJ_FORMS } from "@/lib/types";
 import {
@@ -41,7 +42,7 @@ type ConjugatableAdj = VocabCard & {
 };
 
 function isConjugatable(v: VocabCard): v is ConjugatableAdj {
-  return v.adjGroup === "i_adj" || v.adjGroup === "na_adj";
+  return (v.adjGroup === "i_adj" || v.adjGroup === "na_adj") && !isPhrase(v.word);
 }
 
 export default function AdjectivePage() {

@@ -16,6 +16,7 @@ import { partsOf } from "./kanji-parts";
 import { meaningKeys } from "./ko-meaning";
 import { normalizeKorean } from "./normalize";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
+import { isPhrase } from "./phrase";
 import { pairedSurface, verbPairsOf } from "./verb-pairs";
 import { parseMarkup, stripMarkup } from "./jp-markup";
 import { inflectedRuby } from "./inflected-ruby";
@@ -248,6 +249,7 @@ function levelScore(a: VocabCard, b: VocabCard): number {
 function samePosDistractors(
   byLabel: Map<string, VocabCard>,
   pos: string,
+  phrase: boolean,
   seed: number,
   shape: (label: string, card: VocabCard) => number,
   windowMult?: number,
@@ -260,7 +262,7 @@ function samePosDistractors(
       rest,
       3 - forced.length,
       seed,
-      (label) => (vocabPos(byLabel.get(label)!) === pos ? 3 : 0) + shape(label, byLabel.get(label)!),
+      (label) => (vocabPos(byLabel.get(label)!) === pos ? 3 : 0) + (isPhrase(byLabel.get(label)!.word) === phrase ? 3 : 0) + shape(label, byLabel.get(label)!),
       windowMult,
     ),
   ];
@@ -537,6 +539,7 @@ export function generateVocabChoices(
     const distractors = samePosDistractors(
       byLabel,
       vocabPos(card),
+      isPhrase(card.word),
       seed,
       (label, other) =>
         Math.min(2, shapeScore(card.word, other.word)) +
@@ -569,6 +572,7 @@ export function generateVocabChoices(
   const distractors = samePosDistractors(
     byMeaning,
     vocabPos(card),
+    isPhrase(card.word),
     seed,
     (label, other) => shapeScore(correct, label) + levelScore(card, other),
     windowForExpected(expected),
