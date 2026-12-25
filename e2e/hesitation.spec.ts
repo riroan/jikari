@@ -96,6 +96,8 @@ test("느린 정답에도 안내 문구는 없고 레이아웃을 밀지 않는�
     await page.evaluate(() => localStorage.clear());
     await page.goto("/vocab");
     await expect(choices).toHaveCount(4);
+    // 폰트가 늦게 들어오면 문제 글자 높이가 몇 px 달라진다 — 답한 뒤의 밀림만 잰다
+    await page.waitForFunction(() => document.fonts.status === "loaded");
     const firstTop = await choices.first().boundingBox();
     await page.clock.fastForward(12_000);
     await choices.nth(i).click();
