@@ -326,7 +326,7 @@
     ],
     "koreanMeanings": [
       "애초에",
-      "도대체가"
+      "원래"
     ],
     "ruby": "そもそも",
     "jlptLevel": 2,
@@ -573,7 +573,7 @@
     "adjGroup": "not_adj"
   },
   {
-    "id": "ぶらぶら",
+    "id": "ぶらぶら(様子)",
     "word": "ぶらぶら",
     "reading": "ぶらぶら",
     "meanings": [
@@ -1162,7 +1162,7 @@
     ],
     "koreanMeanings": [
       "가글",
-      "양치"
+      "입 헹구기"
     ],
     "ruby": "うがい",
     "jlptLevel": 3,
@@ -1624,7 +1624,7 @@
     "adjGroup": "not_adj"
   },
   {
-    "id": "からす",
+    "id": "からす(鳥)",
     "word": "からす",
     "reading": "からす",
     "meanings": [

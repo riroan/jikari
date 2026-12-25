@@ -29,6 +29,7 @@ export const STARTER_CHAPTERS = [
   "a17-daily-greetings",
   "a9-numbers-money",
   "e7-n5-numbers-time",
+  "e29-pointing-asking",
   "a2-food",
   "a11-time-dates",
   "a8-action-verbs",
