@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ExpressionBack } from "@/components/ExpressionParts";
 import { GrammarStudyBody } from "@/components/GrammarStudyBody";
 import { KanjiStudyBody } from "@/components/KanjiStudyBody";
 import { SentenceFilled } from "@/components/SentenceFilled";
 import { StudyCard } from "@/components/StudyCard";
 import { VocabStudyBody } from "@/components/VocabStudyBody";
+import { studySequence } from "@/lib/chapter-order";
 import type {
   ChapterMember,
   ExpressionCard,
@@ -25,10 +26,11 @@ const BLANK = "＿＿＿";
  * 활용·짝 동사·뜻 주의 같은 줄이 단원에서도 똑같이 보인다.
  */
 export function ChapterStudyDeck({
-  members,
+  members: unit,
 }: {
   members: Array<{ member: ChapterMember; card: AnyCard }>;
 }) {
+  const members = useMemo(() => studySequence(unit), [unit]);
   const [i, setI] = useState(0);
   const n = members.length;
   if (n === 0) return null;
