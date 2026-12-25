@@ -1,5 +1,6 @@
 import { parseMarkup, stripMarkup } from "./jp-markup";
-import type { ExpressionCard, SentenceCard, VocabCard } from "./types";
+import { headOf, readsAs, unpackRuby } from "./ruby-reading";
+import type { ExpressionCard, GrammarCard, SentenceCard, VocabCard } from "./types";
 
 export interface Example {
   ruby: string; // with furigana markup (or plain)
@@ -88,10 +89,11 @@ function needles(v: Pick<VocabCard, "word" | "verbGroup" | "adjGroup">): string[
   return out;
 }
 
-function found(text: string, n: string, isStem: boolean, conj = false): boolean {
+function found(text: string, n: string, isStem: boolean, conj: boolean, reads: (at: number) => boolean): boolean {
   // ponytail: kana-only words of 1-2 chars are too ambiguous (いる in はいる) — skipped.
   if (n.length === 0 || (KANA_ONLY.test(n) && n.length < 3)) return false;
   for (let i = text.indexOf(n); i !== -1; i = text.indexOf(n, i + 1)) {
+    if (!reads(i)) continue;
     // conjugated form of a 1-kanji verb (行った) must not sit inside a compound (銀行った).
     if (conj && KANJI.test(n[0]) && !KANJI.test(n[1]) && KANJI.test(text[i - 1] ?? "")) continue;
     if (n.length > 1) return true;
@@ -106,17 +108,50 @@ function found(text: string, n: string, isStem: boolean, conj = false): boolean 
 }
 
 export function findExamples(
-  vocab: Pick<VocabCard, "word" | "verbGroup" | "adjGroup">,
+  vocab: Pick<VocabCard, "word" | "verbGroup" | "adjGroup"> & { reading?: string },
   index: Example[],
   max = 2,
 ): Example[] {
   const ns = needles(vocab);
+  const head = vocab.reading && KANJI.test(vocab.word) ? headOf({ word: vocab.word, reading: vocab.reading }) : null;
   const res: Example[] = [];
   for (const ex of index) {
-    if (ex.blank === vocab.word || ns.some((n, i) => found(ex.plain, n, i === 1, i > 1))) {
+    // 후리가나가 다르면 다른 단어다 (루비는 걸린 문장에서만 푼다)
+    let units: ReturnType<typeof unpackRuby>["units"] | null = null;
+    const reads = (at: number) => readsAs(head, ex.plain, (units ??= unpackRuby(ex.ruby.replace(/\[\[|\]\]/g, "")).units), at);
+    if (
+      (ex.blank === vocab.word && reads(ex.plain.indexOf(vocab.word))) ||
+      ns.some((n, i) => found(ex.plain, n, i === 1, i > 1, reads))
+    ) {
       res.push(ex);
       if (res.length >= max) break;
     }
   }
   return res;
+}
+
+let extraCache: { g: readonly GrammarCard[]; idx: Example[] } | null = null;
+/**
+ * 문장·표현에 예문이 없는 단어를 문법 예문과 짧은 글에서 하나 채운다.
+ * 가나뿐인 접속사는 다른 말 속에 걸리고(それに ⊂ それにしても), 문형에 쓰이는 단어는
+ * 뜻이 달라서(一方 한편 ≠ 〜一方だ ~하기만 한다) 뺀다.
+ */
+export function findExtraExample(
+  vocab: Parameters<typeof findExamples>[0],
+  grammar: readonly GrammarCard[],
+  passages: readonly { lines: readonly (readonly string[])[] }[],
+): Example[] {
+  if (!KANJI.test(vocab.word)) return [];
+  if (grammar.some((g) => g.type === "pattern" && g.pattern.includes(vocab.word))) return [];
+  if (extraCache?.g !== grammar) {
+    const rows = [...grammar.flatMap((g) => g.examples.map((e) => [e.jp, e.ko])), ...passages.flatMap((p) => p.lines)];
+    extraCache = {
+      g: grammar,
+      idx: rows.map(([jp, ko]) => {
+        const ruby = jp.replace(/\[\[|\]\]/g, ""); // [[강조]]는 그 문형을 위한 것
+        return { ruby, ko, plain: plain(ruby) };
+      }),
+    };
+  }
+  return findExamples(vocab, extraCache.idx, 1);
 }

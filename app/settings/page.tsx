@@ -2,6 +2,7 @@
 
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { ModePageShell } from "@/components/ModePageShell";
+import { Select } from "@/components/Select";
 import { Toggle } from "@/components/Toggle";
 import { useStore, exportState } from "@/lib/store";
 import { markReplaceNext } from "@/lib/remote-storage";
@@ -270,7 +271,7 @@ export default function SettingsPage() {
               이 박스부터 4지선다 대신 직접 입력
             </span>
           </span>
-          <select
+          <Select
             value={settings.typingThresholdBox}
             onChange={(e) =>
               updateSettings({
@@ -278,15 +279,13 @@ export default function SettingsPage() {
               })
             }
             aria-label="타이핑 시작 박스"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             <option value={0}>사용 안 함</option>
             <option value={2}>2 (공격적)</option>
             <option value={3}>3</option>
             <option value={4}>4 (기본)</option>
             <option value={5}>5 (보수적)</option>
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">
@@ -295,21 +294,19 @@ export default function SettingsPage() {
               하루에 풀 카드 수. 오늘의 한 판의 복습과 새 카드도 여기에 맞춰요
             </span>
           </span>
-          <select
+          <Select
             value={settings.dailyGoal}
             onChange={(e) =>
               updateSettings({ dailyGoal: normalizeDailyGoal(Number(e.target.value)) })
             }
             aria-label="하루 목표"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             {DAILY_GOALS.map((n) => (
               <option key={n} value={n}>
                 {n}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">
@@ -318,16 +315,14 @@ export default function SettingsPage() {
               무한이면 「그만하기」를 누를 때까지 계속 (믹스 제외, 이 기기만)
             </span>
           </span>
-          <select
+          <Select
             value={runLength}
             onChange={(e) => setRunLength(e.target.value as RunLengthPref)}
             aria-label="한 판 문제 수"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             <option value="10">10문제</option>
             <option value="endless">무한</option>
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">
@@ -388,7 +383,7 @@ export default function SettingsPage() {
               이 기기에서 모든 발음 듣기에 적용
             </span>
           </span>
-          <select
+          <Select
             value={speed}
             onChange={(e) => {
               const next = e.target.value as SpeechSpeed;
@@ -396,12 +391,10 @@ export default function SettingsPage() {
               speak("ありがとう", SPEED_RATES[next]);
             }}
             aria-label="발음 속도"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             <option value="normal">보통</option>
             <option value="slow">느리게</option>
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">
@@ -555,7 +548,7 @@ export default function SettingsPage() {
 
       {message && (
         <div
-          className="p-3 text-caption rounded-sm"
+          className="mt-4 p-3 text-caption rounded-sm"
           style={{
             background:
               message.kind === "ok"
@@ -608,47 +601,54 @@ const RespaceDialog = forwardRef<
         밀린 복습 정리
       </h2>
       <p className="text-small text-[color:var(--fg-soft)] mb-3 break-keep">
-        밀린 카드 {plan.overdue}장 중 오래된 {plan.overdue - moved}장은 오늘 그대로 두고,
-        나머지 {moved}장의 복습일만 {days > 1 ? `내일부터 ${fmt(end)}까지` : "오늘"} 고르게 나눕니다.
-        단계·기록·연속일은 바뀌지 않습니다.
+        {moved === 0
+          ? plan.overdue === 0
+            ? "어제까지 밀린 카드가 없어요. 오늘 복습할 카드는 옮기지 않습니다."
+            : `어제까지 밀린 카드가 ${plan.overdue}장뿐이라 오늘 다 할 수 있어요. 나눌 것이 없습니다.`
+          : `어제까지 밀린 카드 ${plan.overdue}장 중 오래된 ${plan.overdue - moved}장은 오늘 그대로 두고, 나머지 ${moved}장의 복습일만 내일부터 ${fmt(end)}까지 고르게 나눕니다. 단계·기록·연속일은 바뀌지 않습니다.`}
       </p>
-      <div className="flex gap-2 mb-3" role="group" aria-label="기간">
-        {RESPACE_DAYS.map((n) => (
-          <button
-            key={n}
-            aria-pressed={days === n}
-            onClick={() => onDays(n)}
-            className={`${btn} flex-1 ${days === n ? "bg-[color:var(--fg)] text-[color:var(--bg)]" : ""}`}
-            style={{ minHeight: 44 }}
-          >
-            {n}일
-          </button>
-        ))}
-      </div>
-      <p className="text-caption text-[color:var(--fg-faint)] tabular-nums mb-3 break-keep">
-        하루 약 {Math.max(...plan.perDay.slice(1), 0)}장 · 오늘 {plan.perDay[0]}장
-      </p>
-      <div className="flex items-center justify-between gap-3 text-caption text-[color:var(--fg-faint)] mb-4">
-        <span>
-          {lastBackupMs ? `마지막 백업 ${formatRelative(t - lastBackupMs)}` : "먼저 백업을 권장합니다."}
-        </span>
-        <button type="button" onClick={onExport} className={`${btn} shrink-0`} style={{ minHeight: 44 }}>
-          먼저 백업 내보내기
-        </button>
-      </div>
+      {moved > 0 && (
+        <>
+          <div className="flex gap-2 mb-3" role="group" aria-label="기간">
+            {RESPACE_DAYS.map((n) => (
+              <button
+                key={n}
+                aria-pressed={days === n}
+                onClick={() => onDays(n)}
+                className={`${btn} flex-1 ${days === n ? "bg-[color:var(--fg)] text-[color:var(--bg)]" : ""}`}
+                style={{ minHeight: 44 }}
+              >
+                {n}일
+              </button>
+            ))}
+          </div>
+          <p className="text-caption text-[color:var(--fg-faint)] tabular-nums mb-3 break-keep">
+            하루 약 {Math.max(...plan.perDay.slice(1), 0)}장 · 오늘 {plan.perDay[0]}장
+          </p>
+          <div className="flex items-center justify-between gap-3 text-caption text-[color:var(--fg-faint)] mb-4">
+            <span>
+              {lastBackupMs ? `마지막 백업 ${formatRelative(t - lastBackupMs)}` : "먼저 백업을 권장합니다."}
+            </span>
+            <button type="button" onClick={onExport} className={`${btn} shrink-0`} style={{ minHeight: 44 }}>
+              먼저 백업 내보내기
+            </button>
+          </div>
+        </>
+      )}
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onCancel} className={btn} style={{ minHeight: 44 }}>
-          취소
+          {moved > 0 ? "취소" : "닫기"}
         </button>
-        <button
-          type="button"
-          onClick={onConfirm}
-          disabled={moved === 0}
-          className={`${btn} bg-[color:var(--fg)] text-[color:var(--bg)] disabled:opacity-40`}
-          style={{ minHeight: 44 }}
-        >
-          정리하기
-        </button>
+        {moved > 0 && (
+          <button
+            type="button"
+            onClick={onConfirm}
+            className={`${btn} bg-[color:var(--fg)] text-[color:var(--bg)]`}
+            style={{ minHeight: 44 }}
+          >
+            정리하기
+          </button>
+        )}
       </div>
     </dialog>
   );
@@ -695,8 +695,7 @@ function RestoreDialog({
     >
       <h2
         id="restore-dialog-title"
-        className="text-h2 font-semibold mb-3"
-        style={{ fontFamily: "var(--font-jp-serif)" }}
+        className="text-body font-semibold mb-2"
       >
         백업 복원
       </h2>
@@ -785,8 +784,7 @@ function ResetDialog({
     >
       <h2
         id="reset-dialog-title"
-        className="text-h2 font-semibold mb-3 text-[color:var(--accent-korean)]"
-        style={{ fontFamily: "var(--font-jp-serif)" }}
+        className="text-body font-semibold mb-2 text-[color:var(--accent-korean)]"
       >
         학습 기록 초기화
       </h2>
@@ -794,11 +792,11 @@ function ResetDialog({
         id="reset-dialog-body"
         className="text-caption text-[color:var(--fg-soft)] leading-relaxed mb-4 break-keep"
       >
-        Leitner 박스, 히트맵, 연속 일수, 통계가 모두 사라집니다.
+        카드 단계, 학습 달력, 연속 일수, 통계가 모두 사라집니다.
         되돌릴 수 없으니 먼저 JSON으로 내보내 두는 것을 권장합니다.
       </p>
       <p className="text-caption text-[color:var(--fg-faint)] leading-relaxed mb-2 break-keep">
-        계속하려면 <code className="text-[color:var(--fg)]">초기화</code>를 입력하세요.
+        계속하려면 <b className="font-semibold text-[color:var(--fg)]">초기화</b>를 입력하세요.
       </p>
       <input
         type="text"

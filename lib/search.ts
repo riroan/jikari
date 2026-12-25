@@ -180,7 +180,7 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
   return out;
 }
 
-/** 3 exact, 2 prefix, 1 contains, 0 miss — best across keys and query variants. */
+/** 3 exact (한자의 한국어 음은 search에서 2.5로 내린다), 2 prefix, 1 contains, 0 miss — best across keys and query variants. */
 function score(keys: string[], qs: string[]): number {
   let best = 0;
   for (const k of keys)
@@ -203,7 +203,9 @@ export function search(
   const qs = [...new Set([q, raw(query)])];
   const scored: { e: SearchEntry; s: number; i: number }[] = [];
   index.forEach((e, i) => {
-    const s = e.forms?.some((f) => qs.includes(f)) ? 3 : score(e.keys, qs);
+    let s = e.forms?.some((f) => qs.includes(f)) ? 3 : score(e.keys, qs);
+    // 「약」이면 뜻이 약인 薬가 음만 약인 弱·約·若보다 먼저다
+    if (s === 3 && e.subject === "kanji" && /^[가-힣]+$/.test(q) && raw(e.ko.split(" ")[0]) !== q) s = 2.5;
     if (s) scored.push({ e, s, i });
   });
   scored.sort((a, b) => b.s - a.s || a.i - b.i);

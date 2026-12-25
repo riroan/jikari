@@ -4,7 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { RubyText } from "@/components/Furigana";
-import { findExamples, getExampleIndex } from "@/lib/examples";
+import { useVocabExamples } from "@/lib/use-vocab-examples";
 import { KanjiStrokes } from "@/components/KanjiStrokes";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useCardsStore } from "@/lib/cards-store";
@@ -287,10 +287,7 @@ function CardActions({ srsKey, state, now }: { srsKey: string; state: LearningSt
 /** 펼친 단어 행: 이 단어가 쓰인 예문 둘 (문장·표현 카드에서). */
 function VocabExamples({ id }: { id: string }) {
   const card = useCardsStore((s) => s.vocabById.get(id));
-  const sentences = useCardsStore((s) => s.sentences);
-  const expressions = useCardsStore((s) => s.expressions);
-  if (!card) return null;
-  const examples = findExamples(card, getExampleIndex(sentences, expressions));
+  const examples = useVocabExamples(card);
   if (examples.length === 0) return null;
   return (
     <ul className="pb-3 flex flex-col gap-2">

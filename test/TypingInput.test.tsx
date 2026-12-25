@@ -116,7 +116,7 @@ describe("TypingInput", () => {
     const hint = screen.getByRole("button", { name: "힌트" });
     fireEvent.click(hint);
     expect(used).toHaveBeenCalledTimes(1);
-    expect(screen.getByText(/만드는 법/).parentElement?.textContent).toContain("る를 떼고 + た");
+    expect(screen.getByText(/만드는 법/).parentElement?.textContent?.replaceAll("\u00a0", " ")).toContain("る를 떼고 + た");
     expect(screen.queryByText("た＿＿")).toBeNull();
     fireEvent.click(hint);
     expect(screen.getByText("た＿＿")).toBeDefined();

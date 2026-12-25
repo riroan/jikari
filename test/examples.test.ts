@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildExampleIndex, findExamples } from "@/lib/examples";
+import { buildExampleIndex, findExamples, findExtraExample } from "@/lib/examples";
 import type { ExpressionCard, SentenceCard } from "@/lib/types";
 
 const s = (sentence: string, blank: string, sentenceRuby?: string): SentenceCard =>
@@ -26,6 +26,18 @@ describe("findExamples", () => {
   it("matches verb stems", () => {
     expect(w("食べる", { verbGroup: "ichidan" })).toEqual(["ご飯を食べました。"]);
     expect(w("飲む", { verbGroup: "godan" })).toHaveLength(1);
+  });
+  it("skips a sentence where the furigana says it is a different word", () => {
+    const idx = buildExampleIndex([], [
+      { id: "a", expression_jp: "", ruby: "{病院|びょういん}に{行|い}った", translation_ko: "", situation_ko: "", register: "polite" },
+      { id: "b", expression_jp: "", ruby: "{会議|かいぎ}を{行|おこな}った", translation_ko: "", situation_ko: "", register: "polite" },
+      { id: "c", expression_jp: "", ruby: "もう{品切|しなぎ}れです", translation_ko: "", situation_ko: "", register: "polite" },
+    ]);
+    const plainOf = (word: string, reading: string, verbGroup?: "godan") =>
+      findExamples({ word, reading, verbGroup }, idx).map((e) => e.plain);
+    expect(plainOf("行う", "おこなう", "godan")).toEqual(["会議を行った"]);
+    expect(plainOf("行く", "いく", "godan")).toEqual(["病院に行った"]);
+    expect(plainOf("品切", "しなぎれ")).toEqual(["もう品切れです"]);
   });
   it("1-char stem needs kana after and no kanji before (no 銀行)", () => {
     expect(w("行く", { verbGroup: "godan" })).toEqual(["日本に行きます。"]);
@@ -87,5 +99,18 @@ describe("godan te/ta forms", () => {
     expect(findExamples({ word: "しかる", verbGroup: "godan" }, kx)).toEqual([]);
     expect(findExamples({ word: "なくす", verbGroup: "godan" }, kx).map((e) => e.plain)).toEqual(["財布をなくしてしまった。"]);
     expect(findExamples({ word: "つける", verbGroup: "ichidan" }, kx).map((e) => e.plain)).toEqual(["電気をつけてください。"]);
+  });
+});
+
+describe("findExtraExample", () => {
+  const grammar = [
+    { id: "g", type: "pattern", pattern: "〜一方だ", examples: [{ jp: "{物価|ぶっか}は{上|あ}がる[[{一方|いっぽう}だ]]", ko: "" }] },
+  ] as never;
+  const passages = [{ lines: [["それにしても{暑|あつ}い", ""]] }];
+  const f = (word: string, reading: string) => findExtraExample({ word, reading }, grammar, passages).map((e) => e.plain);
+  it("문법 예문·짧은 글에서 찾되, 단어가 곧 문형이거나 가나뿐이면 뺀다", () => {
+    expect(f("物価", "ぶっか")).toEqual(["物価は上がる一方だ"]);
+    expect(f("一方", "いっぽう")).toEqual([]);
+    expect(f("それに", "それに")).toEqual([]);
   });
 });

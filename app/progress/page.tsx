@@ -238,16 +238,25 @@ export default function ProgressPage() {
         >
           FORECAST
         </div>
-        <div className="pt-3 pb-3 border-t border-[color:var(--line)]">
-          <ForecastBars days={forecast} now={now ?? 0} />
-        </div>
-        <div
-          className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
-          style={{ minHeight: 44 }}
-        >
-          <span className="text-body text-[color:var(--fg)]">7일 내</span>
-          <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{forecastWeek}장</span>
-        </div>
+        {mounted && forecastWeek === 0 ? (
+          // 0만 일곱 개인 그래프는 알려 주는 게 없다
+          <p className="py-3 border-t border-[color:var(--line)] text-small text-[color:var(--fg-soft)]">
+            7일 안에 예정된 복습이 없어요. 카드를 풀면 복습 날짜가 여기에 쌓여요.
+          </p>
+        ) : (
+          <>
+            <div className="pt-3 pb-3 border-t border-[color:var(--line)]">
+              <ForecastBars days={forecast} now={now ?? 0} />
+            </div>
+            <div
+              className="flex items-baseline justify-between gap-4 py-2.5 border-t border-[color:var(--line)]"
+              style={{ minHeight: 44 }}
+            >
+              <span className="text-body text-[color:var(--fg)]">7일 내</span>
+              <span className="text-body tabular-nums text-[color:var(--fg-soft)]">{forecastWeek}장</span>
+            </div>
+          </>
+        )}
       </section>
 
       {trend && (
@@ -444,7 +453,7 @@ export default function ProgressPage() {
                   >
                     {Math.round(rating)}
                   </span>
-                  <span className="text-caption tracking-label text-[color:var(--fg-faint)] w-[18px] text-right">
+                  <span className="text-caption tracking-label text-[color:var(--fg-faint)] min-w-[18px] whitespace-nowrap text-right">
                     N{ratingBand(rating)}
                   </span>
                 </span>

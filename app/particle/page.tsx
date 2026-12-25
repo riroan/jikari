@@ -9,7 +9,7 @@ import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
-import { RubyText } from "@/components/Furigana";
+import { FilledSentence, RubyText } from "@/components/Furigana";
 import { useStore } from "@/lib/store";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -257,10 +257,6 @@ function ParticleQuizBack({ card }: { card: SentenceCard }) {
 }
 
 function ParticleStudyBody({ card }: { card: SentenceCard }) {
-  const hasRuby = Boolean(card.sentenceRuby);
-  const sentenceSrc = card.sentenceRuby ?? card.sentence;
-  const answerSrc = card.blankRuby ?? card.blank;
-  const [before, after] = sentenceSrc.split(BLANK);
   const info = PARTICLE_INFO[card.blank];
 
   return (
@@ -278,12 +274,8 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
           letterSpacing: "-0.01em",
         }}
       >
-        {hasRuby ? <RubyText text={before ?? ""} /> : before}
         {/* 답 가리기: 조사 자리를 흐려 스스로 떠올려 보게 */}
-        <span data-answer className="text-[color:var(--accent-progress-text)] font-semibold">
-          {hasRuby ? <RubyText text={answerSrc} /> : answerSrc}
-        </span>
-        {after !== undefined && (hasRuby ? <RubyText text={after} /> : after)}
+        <FilledSentence text={card.sentenceRuby ?? card.sentence} answer={card.blankRuby ?? card.blank} hideable />
       </div>
       <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         {card.translation}

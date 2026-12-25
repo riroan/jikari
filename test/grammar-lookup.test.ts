@@ -8,8 +8,8 @@ const card = (id: string, pattern: string, meaningKo: string): GrammarCard => ({
 
 describe("grammar pattern lookup", () => {
   const index = buildPatternIndex([
-    card("a", "〜てもいい", "~해도 된다"),
-    card("b", "〜ば／〜たら", "~하면"),
+    card("a", "〜てもいい", "〜해도 된다"),
+    card("b", "〜ば／〜たら", "〜하면"),
     { id: "p", type: "particle_contrast", particles: ["は", "が"], rule: "", examples: [], quizzes: [], jlptLevel: 5 },
   ]);
 
@@ -66,7 +66,7 @@ describe("grammar pattern lookup", () => {
   });
 
   it("tells appearance そう from hearsay そうだ by what precedes it", () => {
-    const idx = buildPatternIndex([card("look", "〜そう(모양)", "~해 보인다"), card("hear", "〜そうだ (전문)", "~라고 한다")]);
+    const idx = buildPatternIndex([card("look", "〜そう(모양)", "〜해 보인다"), card("hear", "〜そうだ (전문)", "〜라고 한다")]);
     expect(lookupPattern(idx, "辛そうだ")?.id).toBe("look");
     expect(lookupPattern(idx, "降りそうです")?.id).toBe("look");
     expect(lookupPattern(idx, "降るそうだ")?.id).toBe("hear");
@@ -95,7 +95,7 @@ describe("grammar pattern lookup", () => {
       card("oku", "〜ておく", "준비"),
       card("shimau", "〜てしまう", "완료"),
       card("tai", "〜たい", "희망"),
-      card("mitai", "〜みたい", "~같다"),
+      card("mitai", "〜みたい", "〜같다"),
     ]);
     expect(lookupPattern(idx, "忘れてみた")?.id).toBe("miru");
     expect(lookupPattern(idx, "行っておこう")?.id).toBe("oku");

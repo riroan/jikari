@@ -23,17 +23,17 @@ describe("explainGrammarChoice", () => {
   });
   it("falls back to the particle when the choice is not a pattern", () => {
     const { container } = render(<>{explainGrammarChoice(all, all[0], "ので")}</>);
-    expect(container.textContent).toMatch(/^ので ~\(이\)라서/);
+    expect(container.textContent).toMatch(/^ので 〜\(이\)라서/);
   });
   it("lists at most two patterns that contain a bare core", () => {
     const set = [
-      pattern("x", "〜たばかり", "막 ~함"), pattern("y", "〜てばかりいる", "~만 함"),
+      pattern("x", "〜たばかり", "막 〜함"), pattern("y", "〜てばかりいる", "〜만 함"),
       pattern("c1", "〜ことができる", "가능"), pattern("c2", "〜ことにする", "결정"), pattern("c3", "〜ことになる", "결과"),
     ];
     const { container } = render(<>{explainGrammarChoice(set, set[2], "ばかりです")}</>);
-    expect(container.textContent).toBe("〜たばかり · 막 ~함 / 〜てばかりいる · ~만 함");
+    expect(container.textContent).toBe("〜たばかり · 막 〜함 / 〜てばかりいる · 〜만 함");
     // 세 문형에 걸치는 ことです는 목록 대신 조각 풀이 (충고의 ことだ)
-    expect(render(<>{explainGrammarChoice(set, set[0], "ことです")}</>).container.textContent).toBe("〜ことです · ~해야 합니다 (충고)");
+    expect(render(<>{explainGrammarChoice(set, set[0], "ことです")}</>).container.textContent).toBe("〜ことです · 〜해야 합니다 (충고)");
   });
   it("falls back to the word card for a plain word choice", () => {
     const v = (word: string, reading: string, ko: string, extra = {}) =>

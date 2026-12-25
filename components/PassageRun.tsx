@@ -86,10 +86,10 @@ export function PassageRun({ passage, onDone, doneLabel }: { passage: Passage; o
         <section aria-label="본문" className="mb-6 border-y border-[color:var(--line)] py-3">
             <div className="flex flex-col gap-2">
               {passage.lines.map(([jp, ko, who], i) => (
-                <p key={i} className="flex gap-3">
+                <p key={i} className="flex items-baseline gap-3">
                   {/* 대화문이면 말하는 사람 (점원 · 손님) */}
                   {who && (
-                    <span className="w-10 shrink-0 pt-[0.6em] text-label text-[color:var(--fg-faint)]">{who}</span>
+                    <span className="w-10 shrink-0 text-label text-[color:var(--fg-faint)]">{who}</span>
                   )}
                   <span className="flex min-w-0 flex-col gap-0.5">
                     <span

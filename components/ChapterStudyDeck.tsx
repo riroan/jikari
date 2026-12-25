@@ -1,10 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { PatternTitle } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
 import { StudyCard } from "@/components/StudyCard";
-import { RubyText } from "@/components/Furigana";
+import { FilledSentence, RubyText } from "@/components/Furigana";
 import { ExpressionBack } from "@/components/ExpressionParts";
 import { SpeakButton } from "@/components/SpeakButton";
 import { CompoundLine } from "@/components/CompoundLine";
@@ -12,8 +12,7 @@ import { WordInPassages } from "@/components/WordInPassages";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { GrammarConnection } from "@/components/GrammarConnection";
 import { meaningWithoutFormula } from "@/lib/grammar-connection";
-import { useCardsStore } from "@/lib/cards-store";
-import { findExamples, getExampleIndex } from "@/lib/examples";
+import { useVocabExamples } from "@/lib/use-vocab-examples";
 import { fitFontSize } from "@/lib/fit-text";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
 import type {
@@ -104,10 +103,6 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
       return <VocabBody card={card as VocabCard} />;
     case "sentence": {
       const s = card as SentenceCard;
-      const [before, after] = (s.sentenceRuby ?? s.sentence).split(BLANK);
-      const hasRuby = Boolean(s.sentenceRuby);
-      const ans = s.blankRuby ?? s.blank;
-      const r = (t: string) => (hasRuby ? <RubyText text={t} /> : t);
       return (
         <div className="flex flex-col gap-4">
           <div
@@ -115,11 +110,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
             className="text-h2 leading-[1.8] font-medium text-[color:var(--fg)]"
             style={{ fontFamily: "var(--font-jp-serif)", letterSpacing: "-0.01em" }}
           >
-            {r(before ?? "")}
-            <span className="text-[color:var(--accent-progress-text)] font-semibold">
-              {hasRuby ? <RubyText text={ans} /> : ans}
-            </span>
-            {after !== undefined && r(after)}
+            <FilledSentence text={s.sentenceRuby ?? s.sentence} answer={s.blankRuby ?? s.blank} />
           </div>
           <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
             {s.translation}
@@ -171,12 +162,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
 }
 
 function VocabBody({ card }: { card: VocabCard }) {
-  const sentences = useCardsStore((s) => s.sentences);
-  const expressions = useCardsStore((s) => s.expressions);
-  const examples = useMemo(
-    () => findExamples(card, getExampleIndex(sentences, expressions)),
-    [card, sentences, expressions],
-  );
+  const examples = useVocabExamples(card);
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">

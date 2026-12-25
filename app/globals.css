@@ -91,12 +91,18 @@
  * 「磨きま/す」처럼 더 나쁘게 끊거나 화면 밖으로 넘친다.
  */
 @layer base {
+  /* 한국어는 띄어쓰기에서만 줄을 바꾼다. 줄보다 긴 말만 그 안에서 끊는다.
+     anywhere가 아닌 break-word — anywhere는 좁은 칸의 숫자를 「12/90」처럼 글자 단위로 줄인다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* text-wrap(축약형)는 안 된다 — nowrap까지 되돌려 한 줄 말줄임(truncate)이 전부 풀린다. */
   :lang(ja) {
-    overflow-wrap: break-word;
-    text-wrap-style: pretty;
+    /* 어절 단위로 끊으므로 pretty가 필요 없다 — 사파리의 pretty는 줄을 너무 일찍 바꾼다 */
+    text-wrap-style: auto;
   }
-  p {
+  p:not(:lang(ja), :has(ruby)) {
     text-wrap-style: pretty;
   }
 }
@@ -234,8 +240,9 @@
  * 선지 스킨 — <html data-skin>. QuizCard 선지 버튼(.quiz-choice)의 data-state가
  * idle일 때만 바탕을 바꾸고, 정답/오답 표시는 기본 색 그대로 둔다 (상태가 스킨에 묻히지 않게).
  */
+/* bg-deep은 다크에서 바탕과 거의 같아 칸이 사라진다 — 글자색을 옅게 깐다 */
 [data-skin="washi"] .quiz-choice[data-state="idle"] {
-  background: var(--bg-deep);
+  background: color-mix(in oklab, var(--fg) 7%, transparent);
   border-color: transparent;
 }
 [data-skin="sen"] .quiz-choice {
@@ -246,12 +253,13 @@
   border-radius: 0;
   border-top-width: 3px;
 }
-[data-skin="sumi"] .quiz-choice[data-state="idle"] {
+/* 답한 뒤(disabled)에는 먹색을 뺀다 — 고르지 않은 보기가 정답보다 진하면 눈이 그리로 간다 */
+[data-skin="sumi"] .quiz-choice[data-state="idle"]:not(:disabled) {
   background: var(--fg);
   border-color: var(--fg);
   color: var(--bg);
 }
-[data-skin="sumi"] .quiz-choice[data-state="idle"] * { color: inherit; }
+[data-skin="sumi"] .quiz-choice[data-state="idle"]:not(:disabled) * { color: inherit; }
 [data-skin="sumi"] .quiz-choice[data-state="idle"]:hover:not(:disabled) { opacity: 0.88; }
 
 /* Tailwind 4 theme tokens — exposes CSS vars as Tailwind utilities */
@@ -268,7 +276,7 @@
 
   --font-jp-serif: var(--font-jp-serif);
   --font-jp-sans:  var(--font-jp-sans);
-  --font-kr-sans:  "Pretendard Variable", Pretendard, -apple-system, sans-serif;
+  --font-kr-sans:  "Pretendard Variable", Pretendard, var(--font-jp-sans), sans-serif;
 
   /* Type scale utilities — text-hero, text-title, text-label, … */
   --text-hero:    var(--type-hero);
@@ -304,7 +312,8 @@ html, body {
   text-size-adjust: 100%;
   /* Block Tailwind preflight system-ui fallback from leaking into the cascade.
      DESIGN.md § 2 bans system-ui — Pretendard is the only Korean/UI font. */
-  font-family: "Pretendard Variable", Pretendard, sans-serif;
+  /* 한국어 글 속 한자가 lang=ko 시스템 폰트의 한국식·중국식 자형으로 나오지 않게 Noto JP를 잇는다. */
+  font-family: "Pretendard Variable", Pretendard, var(--font-jp-sans), sans-serif;
 }
 
 /* iOS: no rubber-band past the page. html ONLY: the viewport scrolls through
@@ -475,6 +484,17 @@ mark.jp-highlight {
  * next to hero kanji at 148px.
  */
 ruby { ruby-position: over; }
+
+/*
+ * 어절 묶음 — 루비 앞뒤에서 줄이 끊기지 않게 한다 (components/Furigana.tsx).
+ * 사파리는 inline-block 안의 루비 자리를 줄 간격과 따로 더해 줄이 5px쯤 벌어진다. 그만큼 위를 당긴다.
+ */
+.jp-phrase {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.2;
+  margin-top: -0.2em;
+}
 ruby rt {
   font-size: 0.4em;
   letter-spacing: 0.04em;

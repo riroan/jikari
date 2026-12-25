@@ -23,11 +23,11 @@ describe("PARTICLE_INFO — schema sanity", () => {
     }
   });
 
-  it("Korean glosses use ~ as the binding placeholder (consistency)", () => {
+  it("Korean glosses use 〜 as the binding placeholder (consistency)", () => {
     for (const [particle, info] of Object.entries(PARTICLE_INFO)) {
       expect(
-        info.gloss.startsWith("~"),
-        `${particle} gloss "${info.gloss}" should start with ~`,
+        info.gloss.startsWith("〜"),
+        `${particle} gloss "${info.gloss}" should start with 〜`,
       ).toBe(true);
     }
   });
