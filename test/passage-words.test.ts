@@ -22,6 +22,20 @@ describe("wordsInText", () => {
     expect(wordsInText("日本語", vocab).map((c) => c.word)).toEqual(["日本語"]);
     expect(wordsInText("日本と日本語", vocab).map((c) => c.word)).toEqual(["日本", "日本語"]);
   });
+  it("이어진 글자가 우연히 다른 단어로 보이면 뺀다", () => {
+    const vocab4 = [
+      v("生む", "うむ", { verbGroup: "godan" }), v("生まれる", "うまれる", { verbGroup: "ichidan" }),
+      v("元気", "げんき", { adjGroup: "na_adj" }), v("気になる", "きになる", { verbGroup: "godan" }),
+      v("近い", "ちかい", { adjGroup: "i_adj" }), v("近く", "ちかく"),
+      v("急", "きゅう", { adjGroup: "na_adj" }), v("急に", "きゅうに"),
+    ];
+    const words = (t: string) => wordsInText(t, vocab4).map((c) => c.word);
+    expect(words("生まれた町")).toEqual(["生まれる"]);
+    expect(words("元気になりました")).toEqual(["元気"]);
+    expect(words("駅の近くにある")).toEqual(["近く"]);
+    expect(words("急に雨が降った")).toEqual(["急に"]);
+    expect(words("それが気になった")).toEqual(["気になる"]);
+  });
   it("reads furigana markup and skips a word hidden inside one ruby group (今日中 ≠ 中)", () => {
     const vocab2 = [...vocab, v("中", "なか")];
     expect(wordsInText("{今日中|きょうじゅう}に{帰|かえ}ります", vocab2).map((c) => c.word)).toEqual(["帰る"]);

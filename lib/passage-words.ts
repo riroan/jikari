@@ -23,10 +23,13 @@ function surfacesOf(c: VocabCard): string[] {
   return s;
 }
 
+/** 적힌 꼴이 사전형에 가까울수록 크다: 그대로면 무한대, 아니면 원형이 긴 쪽. */
+const plainness = (h: { card: VocabCard; exact: boolean }) => (h.exact ? Infinity : h.card.word.length);
+
 /** text는 후리가나 마크업이 있어도 된다 — 있으면 한 루비 묶음 안쪽만 걸린 짧은 단어는 뺀다. */
 export function wordsInText(markup: string, vocab: readonly VocabCard[], limit = 12): VocabCard[] {
   const { text, units } = unpackRuby(markup);
-  const hits: { card: VocabCard; at: number; len: number }[] = [];
+  const hits: { card: VocabCard; at: number; len: number; exact: boolean }[] = [];
   const seen = new Set<string>();
   for (const c of vocab) {
     if (!KANJI.test(c.word) || BARE_NUMBER.test(c.word) || seen.has(c.word)) continue;
@@ -41,12 +44,16 @@ export function wordsInText(markup: string, vocab: readonly VocabCard[], limit =
     }
     if (best) {
       seen.add(c.word);
-      hits.push({ card: c, ...best });
+      hits.push({ card: c, ...best, exact: text.slice(best.at, best.at + best.len) === c.word });
     }
   }
   return hits
     .filter((h) => !units.some(({ at, len }) => len > h.len && at <= h.at && h.at + h.len <= at + len))
     .filter((h) => !hits.some((o) => o !== h && o.len > h.len && o.at <= h.at && h.at + h.len <= o.at + o.len))
+    // 앞 단어 한가운데서 시작하면 우연히 이어진 글자다 (元気になる 속 気になる)
+    .filter((h) => !hits.some((o) => o.at < h.at && h.at < o.at + o.len))
+    // 같은 자리를 똑같이 덮으면 활용이 덜 된 쪽 (生まれた → 生む의 수동이 아니라 生まれる, 近く → 近い가 아니라 近く)
+    .filter((h) => !hits.some((o) => o.at === h.at && o.len === h.len && plainness(o) > plainness(h)))
     .sort((a, b) => a.at - b.at)
     .slice(0, limit)
     .map((h) => h.card);
