@@ -16,7 +16,8 @@ import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { generateKanjiChoices, generateKanjiFromPartsChoices, generateKanjiFromReadingChoices, getKanji, hashSeed } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
-import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
+import { adaptiveDeck } from "@/lib/adaptive-deck";
+import { shuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { pickMode, withoutResting } from "@/lib/srs";
 import { useRestingIds } from "@/lib/use-resting";
@@ -70,17 +71,17 @@ function KanjiPageInner() {
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
-        : mode === "study"
-        ? shuffleIds(withoutResting(kanjiIds, resting), seed + epoch * 7919)
-        : weightedShuffleIds(
-            withoutResting(kanjiIds, resting),
-            (id) => getBox("kanji", id),
-            seed + epoch * 7919,
-            {
-              difficultyOf: (id) => jlptDifficulty(kanjiById.get(id)),
-              rating: ratingTier,
-            },
-          ),
+        : adaptiveDeck({
+            mode: "kanji",
+            ids: withoutResting(kanjiIds, resting),
+            study: mode === "study",
+            seed: seed + epoch * 7919,
+            rating: ratingTier,
+            difficultyOf: (id) => jlptDifficulty(kanjiById.get(id)),
+            freqOf: (id) => kanjiById.get(id)?.freq,
+            getBox,
+            states: useStore.getState().learningStates,
+          }),
     // ratingTier, not rating: re-sample once the rating has actually moved.
     [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, ratingTier, resting]
   );

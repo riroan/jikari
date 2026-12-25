@@ -21,7 +21,8 @@ import {
   getExpression,
 } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
-import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
+import { adaptiveDeck } from "@/lib/adaptive-deck";
+import { shuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, quantizeRating, registerDifficulty } from "@/lib/rating";
 import type { ExpressionCard } from "@/lib/types";
 
@@ -69,17 +70,16 @@ function ExpressionsPageInner() {
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
-        : mode === "study"
-        ? shuffleIds(withoutResting(expressionIds, resting), seed + epoch * 7919)
-        : weightedShuffleIds(
-            withoutResting(expressionIds, resting),
-            (id) => getBox("expression", id),
-            seed + epoch * 7919,
-            {
-              difficultyOf: (id) => registerDifficulty(expressionById.get(id)),
-              rating: ratingTier,
-            },
-          ),
+        : adaptiveDeck({
+            mode: "expression",
+            ids: withoutResting(expressionIds, resting),
+            study: mode === "study",
+            difficultyOf: (id) => registerDifficulty(expressionById.get(id)),
+            seed: seed + epoch * 7919,
+            rating: ratingTier,
+            getBox,
+            states: useStore.getState().learningStates,
+          }),
     // ratingTier, not rating: re-sample once the rating has actually moved.
     [weakIds, mode, seed, epoch, expressionIds, getBox, expressionById, ratingTier, resting],
   );

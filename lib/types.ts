@@ -20,6 +20,8 @@ export interface KanjiCard {
   koreanSound: string[];
   /** 뜻 — Korean traditional meaning */
   koreanMeaning: string;
+  /** 실제 쓰이는 빈도 (lib/word-frequency.ts). DB가 아니라 서버가 얹는다. */
+  freq?: number;
 }
 
 /**
@@ -53,6 +55,8 @@ export interface VocabCard {
   verbGroup?: VerbGroup;
   /** Adjective group for adjective-conjugation quiz — undefined until backfilled. */
   adjGroup?: AdjGroup;
+  /** 실제 쓰이는 빈도 (Zipf × 10, lib/word-frequency.ts). DB가 아니라 서버가 얹는다. */
+  freq?: number;
 }
 
 /**

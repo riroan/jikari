@@ -42,6 +42,8 @@ export interface DifficultyWeighting {
   difficultyOf: (id: string) => number;
   /** The user's current rating for this mode. */
   rating: number;
+  /** 카드마다 뽑힐 확률에 곱하는 몫 (0–1). 처음 보는 드문 단어를 덜 내는 데 쓴다. */
+  shareOf?: (id: string) => number;
 }
 
 /**
@@ -128,7 +130,7 @@ export function weightedShuffleIds(
     // 덜 나오면 안 된다: N3 수준이 되면 남은 N5 미학습 단어가 판마다 17%로만 나와
     // 다 보기까지 오래 걸렸다. 어려운 쪽에는 걸지 않는다 (초보에게 N1 새 카드가 쏟아지면 안 됨).
     const floored = weighting && box === 1 && d <= weighting.rating ? Math.max(w, BOX1_FLOOR) : w;
-    const p = (1 / BOX_INTERVAL[box]) * floored;
+    const p = (1 / BOX_INTERVAL[box]) * floored * (weighting?.shareOf?.(id) ?? 1);
     if (hashSeedId(seed, id) / UINT32 < p) kept.push(id);
   }
   if (kept.length === 0) return shuffleIds(ids, seed);

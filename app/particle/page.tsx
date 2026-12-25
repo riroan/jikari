@@ -15,7 +15,7 @@ import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
-import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
+import { adaptiveDeck } from "@/lib/adaptive-deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
@@ -54,18 +54,17 @@ function ParticlePageInner() {
 
   const deck = useMemo(
     () =>
-      mode === "study"
-        ? shuffleIds(particleIds, seed + epoch * 7919)
-        : weightedShuffleIds(
-            particleIds,
-            // Particle review() also writes under mode 'sentence' — see onResolved.
-            (id) => getBox("sentence", id),
-            seed + epoch * 7919,
-            {
-              difficultyOf: (id) => jlptDifficulty(sentenceById.get(id)),
-              rating: ratingTier,
-            },
-          ),
+      adaptiveDeck({
+        mode: "sentence",
+        ids: particleIds,
+        study: mode === "study",
+        // Particle review() also writes under mode 'sentence' — see onResolved.
+        difficultyOf: (id) => jlptDifficulty(sentenceById.get(id)),
+        seed: seed + epoch * 7919,
+        rating: ratingTier,
+        getBox,
+        states: useStore.getState().learningStates,
+      }),
     // ratingTier, not rating: re-sample once the rating has actually moved.
     [mode, seed, epoch, particleIds, getBox, sentenceById, ratingTier]
   );

@@ -5,6 +5,7 @@
  * 학습 기록(learningStates)과 읽은 글 기록에서 그때그때 세므로 중간에 나갔다 와도,
  * 같은 카드를 다른 화면에서 풀고 와도 맞아떨어진다.
  */
+import { rarity } from "./word-frequency";
 import type { ReviewItem } from "./review-entries";
 import { isResting } from "./srs";
 import { ratingBand } from "./rating";
@@ -99,6 +100,8 @@ export interface WordInfo {
   id: string;
   word: string;
   difficulty: number;
+  /** 실제 쓰이는 빈도 (VocabCard.freq) */
+  freq?: number;
 }
 
 /** 글에 나오는 단어라도 실력보다 이만큼 넘게 어려우면 먼저 넣지 않는다 (JLPT 한 단계). */
@@ -106,7 +109,7 @@ const REACH = 250;
 
 /**
  * 아직 안 본 단어를 넣을 순서로: 오늘 읽을 글에 나오는 단어 먼저(배우고 바로 글에서 만난다),
- * 그다음 실력에 가까운 순. `words`는 미리 섞어서 준다 — 같은 거리면 준 순서를 지킨다.
+ * 그다음 실력에 가깝고 자주 쓰이는 순. `words`는 미리 섞어서 준다 — 같은 거리면 준 순서를 지킨다.
  */
 export function freshWords<T extends WordInfo>(
   words: readonly T[],
@@ -115,7 +118,7 @@ export function freshWords<T extends WordInfo>(
   inPassage: ReadonlySet<string>,
 ): T[] {
   const rank = (w: T) =>
-    inPassage.has(w.id) && w.difficulty <= rating + REACH ? -1 : Math.abs(w.difficulty - rating);
+    rarity(w.freq) + (inPassage.has(w.id) && w.difficulty <= rating + REACH ? -1000 : Math.abs(w.difficulty - rating));
   return words
     .filter((w) => !seen(states[`vocab:${w.id}`]))
     .map((w) => ({ w, r: rank(w) }))

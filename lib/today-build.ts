@@ -88,6 +88,7 @@ function candidates(day: string, passageWords: ReadonlySet<string>): WordInfo[] 
     id: v.id,
     word: v.word,
     difficulty: knownKanjiDifficulty(jlptDifficulty(v), v.word, known),
+    freq: v.freq,
   }));
   return freshWords(shuffleIds(words, hashSeed(day, 0)), learningStates, ratings.vocab ?? INITIAL_RATING, passageWords);
 }

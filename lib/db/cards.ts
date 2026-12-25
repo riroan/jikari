@@ -1,5 +1,7 @@
 import "server-only";
 import type { RowDataPacket } from "mysql2";
+import kanjiFreq from "@/data/kanji-freq.json";
+import vocabFreq from "@/data/vocab-freq.json";
 import { getPool } from "./client";
 import { parseJson } from "./util";
 import type {
@@ -26,6 +28,7 @@ export async function getAllKanji(): Promise<KanjiCard[]> {
     koreanHanja: r.korean_hanja as string,
     koreanSound: parseJson<string[]>(r.korean_sound, []),
     koreanMeaning: r.korean_meaning as string,
+    freq: (kanjiFreq as Record<string, number>)[r.kanji as string],
   }));
 }
 
@@ -66,6 +69,7 @@ export async function getAllVocab(): Promise<VocabCard[]> {
     jlptLevel: r.jlpt_level as JLPTLevel,
     verbGroup: parseVerbGroup(r.verb_group),
     adjGroup: parseAdjGroup(r.adj_group),
+    freq: (vocabFreq as Record<string, number>)[r.word as string],
   }));
 }
 

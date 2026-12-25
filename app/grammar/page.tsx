@@ -19,7 +19,7 @@ import {
   getGrammar,
 } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
-import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
+import { adaptiveDeck } from "@/lib/adaptive-deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import type {
   GrammarCard,
@@ -79,17 +79,17 @@ function GrammarPageInner() {
   const ratingTier = quantizeRating(rating);
   const deck = useMemo(
     () =>
-      mode === "study"
-        ? shuffleIds(ids, seed + epoch * 7919)
-        : weightedShuffleIds(
-            ids,
-            (id) => getBox("grammar", `${boxPrefix}:${id}`),
-            seed + epoch * 7919,
-            {
-              difficultyOf: (id) => jlptDifficulty(grammarById.get(id)),
-              rating: ratingTier,
-            },
-          ),
+      adaptiveDeck({
+        mode: "grammar",
+        ids,
+        study: mode === "study",
+        difficultyOf: (id) => jlptDifficulty(grammarById.get(id)),
+        cardIdOf: (id) => `${boxPrefix}:${id}`,
+        seed: seed + epoch * 7919,
+        rating: ratingTier,
+        getBox,
+        states: useStore.getState().learningStates,
+      }),
     // ratingTier, not rating: re-sample once the rating has actually moved.
     [mode, seed, epoch, ids, getBox, boxPrefix, grammarById, ratingTier],
   );
