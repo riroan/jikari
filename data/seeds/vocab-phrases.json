@@ -2322,5 +2322,36 @@
     "jlptLevel": 4,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
+  },
+  {
+    "id": "腹を立てる",
+    "word": "腹を立てる",
+    "reading": "はらをたてる",
+    "meanings": [
+      "get angry"
+    ],
+    "koreanMeanings": [
+      "화를 내다"
+    ],
+    "ruby": "{腹|はら}を{立|た}てる",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "思い切って",
+    "word": "思い切って",
+    "reading": "おもいきって",
+    "meanings": [
+      "take the plunge",
+      "boldly"
+    ],
+    "koreanMeanings": [
+      "큰맘 먹고"
+    ],
+    "ruby": "{思|おも}い{切|き}って",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
   }
 ]
