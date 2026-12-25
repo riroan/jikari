@@ -868,4 +868,164 @@ export const CHAPTERS: ChapterDef[] = [
       sentenceIds: ["sadv01", "sadv02", "sadv03", "sadv04", "sadv05", "sadv06", "sadv07", "sadv08", "sadv09", "sadv10", "sadv11", "sadv12", "sadv13", "sadv14", "sadv15", "sadv16", "sadv17", "sadv18", "sadv19", "sadv20", "sadv21", "sadv22", "sadv23", "sadv24", "sadv25", "sadv26", "sadv27", "sadv28", "sadv29", "sadv30", "sadv31", "sadv32", "sadv33", "sadw01", "sadw02", "sadw03", "sadw04", "sadw05", "sadw06", "sadw07", "sadw08", "sadw09", "sadw10", "sadw11", "sadw12", "sadw13", "sadw14", "sadw15", "sadw16", "sadw17", "sadw18", "sadw19", "sadw20", "sadw21", "sadw22", "sadw23", "sadw24", "sadw25", "sadw26", "sadw27", "sadw28", "sadw29", "sadw30", "sadw31", "sadw32"],
     },
   },
+
+  // ─── 문형: 어느 챕터에도 없던 것들 ─────────────────────────────────────
+  {
+    id: "c7-change-state",
+    name: "변화·상태",
+    intro:
+      "〜くなる·〜ようになる(저절로 바뀜)와 〜くする·〜ようにする(내가 바꿈), 〜てある·〜まま(그 상태 그대로). 자동사·타동사와 같은 짝이라, 누가 했는지를 기준으로 나란히 보면 덜 헷갈려요.",
+    sortOrder: 212,
+    match: {
+      grammarIds: ["pattern-ku-naru", "pattern-ku-suru", "pattern-you-ni-naru", "pattern-you-ni-suru", "pattern-te-aru", "pattern-mama", "pattern-te-iku-kuru", "pattern-uchi-ni", "pattern-tokoro", "pattern-te-bakari", "pattern-yasui-nikui"],
+    },
+  },
+  {
+    id: "c8-give-receive-passive",
+    name: "주고받기·수동·사역",
+    intro:
+      "〜てあげる·〜てくれる·〜てもらう는 누가 누구에게 해 주는지, 〜られる·〜させる는 누가 당하고 누가 시키는지. 한국어로는 「해 주다」「하게 하다」로 뭉뚱그려지는 방향을 하나씩 갈라 봐요.",
+    sortOrder: 214,
+    match: {
+      grammarIds: ["pattern-te-ageru", "pattern-te-kureru", "pattern-te-morau", "pattern-te-hoshii", "pattern-tagaru", "pattern-ukemi", "pattern-shieki"],
+    },
+  },
+  {
+    id: "c9-decide-reason",
+    name: "결정·확신·이유",
+    intro:
+      "〜ことにする(내가 정함)와 〜ことになる(그렇게 정해짐), 〜はずだ·〜はずがない(근거 있는 확신), 〜おかげで·〜せいで(덕분·탓). 뜻은 비슷해도 말하는 사람의 태도가 다른 문형이에요.",
+    sortOrder: 216,
+    match: {
+      grammarIds: ["pattern-koto-ni-suru", "pattern-koto-ni-naru", "pattern-hazu", "pattern-hazu-ga-nai", "pattern-okage-de", "pattern-sei-de", "pattern-noni", "pattern-temo", "pattern-nakutemo-ii", "pattern-ka-douka", "pattern-tari-tari", "pattern-sou-hearsay"],
+    },
+  },
+  {
+    id: "c10-relation",
+    name: "관계를 나타내는 문형",
+    intro:
+      "〜について·〜にとって·〜によって·〜として처럼 조사 に·と에 동사가 붙어 굳은 말과 〜たびに·〜ついでに. 명사 바로 뒤에 붙어서 문장의 중심을 잡아 줘요.",
+    sortOrder: 218,
+    match: {
+      grammarIds: ["pattern-ni-tsuite", "pattern-ni-totte", "pattern-ni-yotte", "pattern-to-shite", "pattern-tabi-ni", "pattern-tsuide-ni"],
+    },
+  },
+  {
+    id: "c11-connectives-adverbs",
+    name: "이어 주는 말·부사",
+    intro:
+      "だから·でも·それから·それに·ところで·それとも로 문장과 문장을 잇고, もう·まだ·やっと·ずっと·なかなか로 시간의 느낌을 더해요. 짧은 대화가 자연스러워지는 가장 빠른 길이에요.",
+    sortOrder: 219,
+    match: {
+      grammarIds: ["pattern-conj-dakara", "pattern-conj-demo", "pattern-conj-sorekara", "pattern-conj-soreni", "pattern-conj-tokorode", "pattern-conj-soretomo", "pattern-conj-jaa", "pattern-adv-zenzen", "pattern-adv-amari", "pattern-adv-nakanaka", "pattern-adv-yatto", "pattern-adv-zutto", "pattern-adv-kitto-tabun", "pattern-adv-mou-mada", "pattern-adv-sekkaku", "pattern-adv-sorosoro"],
+    },
+  },
+  {
+    id: "c12-n2-notice",
+    name: "N2 문형: 안내문·뉴스",
+    intro:
+      "〜につき·〜際に·〜に応じて·〜にかかわらず처럼 역의 안내문, 메일, 뉴스에서 만나는 문형. 말로 쓰기보다 읽고 알아듣는 게 먼저라 뜻과 붙는 꼴만 잡아 두면 돼요.",
+    sortOrder: 530,
+    match: {
+      grammarIds: ["pattern-ni-tsuki", "pattern-sai-ni", "pattern-ni-atatte", "pattern-ni-oite", "pattern-ni-kansuru", "pattern-ni-kuwaete", "pattern-ni-tomonatte", "pattern-ni-oujite", "pattern-ni-sotte", "pattern-ni-motozuite", "pattern-ni-hanshite", "pattern-ni-kakawarazu", "pattern-o-towazu", "pattern-sashitsukae-nai"],
+    },
+  },
+  {
+    id: "c13-n2-cause",
+    name: "N2 문형: 계기·이유·결과",
+    intro:
+      "〜をきっかけに·〜ことから·〜だけあって·〜ばかりに·〜あげく. 왜 그렇게 되었는지, 그 결과가 좋은지 나쁜지까지 문형 하나에 담겨요.",
+    sortOrder: 540,
+    match: {
+      grammarIds: ["pattern-o-kikkake-ni", "pattern-o-tsuujite", "pattern-o-moto-ni", "pattern-o-komete", "pattern-koto-kara", "pattern-dake-atte", "pattern-bakari-ni", "pattern-ijou-wa", "pattern-ageku", "pattern-sue-ni", "pattern-ue-de", "pattern-kiri", "pattern-to-tomo-ni", "pattern-tsutsu-aru"],
+    },
+  },
+  {
+    id: "c14-n2-attitude",
+    name: "N2 문형: 어쩔 수 없음·가능성",
+    intro:
+      "〜ざるを得ない(어쩔 수 없이)·〜かねない(그럴지도)·〜かねる(하기 어렵다)·〜がたい(믿기 어렵다). 비슷하게 생긴 부정형이 많아서 서로 견주며 외우는 게 좋아요.",
+    sortOrder: 550,
+    match: {
+      grammarIds: ["pattern-zaru-o-enai", "pattern-kanenai", "pattern-kaneru", "pattern-gatai", "pattern-eru", "pattern-mono-nara", "pattern-nai-koto-niwa", "pattern-te-irarenai", "pattern-made-mo-nai", "pattern-to-iu-mono-dewa-nai"],
+    },
+  },
+  {
+    id: "c15-n2-contrast",
+    name: "N2 문형: 대비·관점",
+    intro:
+      "〜一方で·〜反面·〜にもかかわらず·〜はともかく로 두 가지를 맞대어 보고, 〜から見ると·〜にかけては로 누구의 눈인지, 무엇에 관해서인지를 밝혀요.",
+    sortOrder: 560,
+    match: {
+      grammarIds: ["pattern-ippou-de", "pattern-hanmen", "pattern-nimo-kakawarazu", "pattern-wa-tomokaku", "pattern-bakari-ka", "pattern-tsutsu-mo", "pattern-koto-naku", "pattern-kara-suru-to", "pattern-ni-kakete-wa", "pattern-nuku", "pattern-yara-yara"],
+    },
+  },
+
+  // ─── 생활 어휘 (vocab-basic-gaps) ──────────────────────────────────────
+  {
+    id: "e17-school-events",
+    name: "생활 어휘: 학교·시험·배움",
+    intro:
+      "受験·点数·満点·不合格 같은 시험 말과 入学式·運動会·文化祭 같은 학교 행사. 드라마와 만화에 자주 나와서 귀에 먼저 익는 단어들이에요.",
+    sortOrder: 470,
+    match: {
+      vocabWords: ["教師", "担任", "教科書", "授業中", "中学", "体育館", "正門", "研究室", "入学式", "卒業式", "運動会", "文化祭", "受験", "点数", "満点", "不合格", "学習", "学力", "学費", "学者", "暗記", "解答", "算数", "化学", "語学", "実験", "論文", "専攻", "読書", "要約"],
+      sentenceIds: ["sbase367", "sbase191", "sbase075", "sbase370", "sbase198", "sbase371", "sbase162", "sbase011", "sbase369", "sbase368", "sbase372", "sbase373", "sbase374", "sbase376", "sbase377", "sbase375", "sbase050", "sbase052", "sbase366", "sbase051", "sbase023", "sbase045", "sbase112", "sbase047", "sbase098", "sbase118", "sbase323", "sbase167", "sbase231", "sbase399"],
+    },
+  },
+  {
+    id: "e18-time-words",
+    name: "생활 어휘: 때를 나타내는 말",
+    intro:
+      "昨夜·昨晩·今夜·早朝·深夜·真夜中로 하루를, 前日·当日·後日·先日로 약속 날을, 年末·真夏·真冬로 한 해를 나눠 봐요. 한자를 알면 뜻이 거의 그대로 보여요.",
+    sortOrder: 480,
+    match: {
+      vocabWords: ["昨夜", "昨晩", "今夜", "早朝", "深夜", "真夜中", "夜明け", "朝日", "夜空", "本日", "前日", "当日", "後日", "先日", "初日", "毎週", "毎回", "前回", "次回", "以前", "過去", "一日中", "年中", "年末", "年末年始", "祝日", "記念日", "真夏", "真冬"],
+      sentenceIds: ["sbase107", "sbase395", "sbase327", "sbase397", "sbase150", "sbase396", "sbase303", "sbase386", "sbase384", "sbase394", "sbase391", "sbase227", "sbase392", "sbase393", "sbase390", "sbase002", "sbase332", "sbase333", "sbase334", "sbase028", "sbase053", "sbase335", "sbase247", "sbase246", "sbase383", "sbase382", "sbase074", "sbase387", "sbase388"],
+    },
+  },
+  {
+    id: "e19-body-health-words",
+    name: "생활 어휘: 몸·건강",
+    intro:
+      "微熱·高熱·食中毒·体力·血液와 額·足首·指先·前髪. 병원과 약국, 미용실에서 바로 쓰는 말들이에요.",
+    sortOrder: 490,
+    match: {
+      vocabWords: ["全身", "手足", "右手", "左手", "両手", "片手", "足首", "指先", "薬指", "額", "皮膚", "前髪", "髪型", "髪の毛", "息", "血液", "痛み", "疲れ", "微熱", "高熱", "食中毒", "体力", "調子", "状態", "回復", "異常", "正常", "予防", "水分", "眠気"],
+      sentenceIds: ["sbase168", "sbase214", "sbase357", "sbase358", "sbase355", "sbase356", "sbase359", "sbase409", "sbase081", "sbase260", "sbase261", "sbase346", "sbase347", "sbase061", "sbase024", "sbase083", "sbase029", "sbase209", "sbase360", "sbase361", "sbase362", "sbase363", "sbase203", "sbase141", "sbase044", "sbase026", "sbase160", "sbase309", "sbase156", "sbase245"],
+    },
+  },
+  {
+    id: "e20-news-words",
+    name: "뉴스에서 듣는 말",
+    intro:
+      "発生·接近·上昇·低下·首相·選手·優勝·引退처럼 뉴스와 신문 제목에 되풀이되는 한자어. 한국어 한자어와 거의 같아서, 읽기만 익히면 뉴스가 갑자기 들리기 시작해요.",
+    sortOrder: 500,
+    match: {
+      vocabWords: ["首相", "大統領", "国会", "外交", "首都", "地方", "住民", "団体", "代表", "専門家", "発生", "接近", "上昇", "低下", "死亡", "盗難", "混乱", "恐怖", "差別", "平等", "平和", "産業", "工業", "石油", "失業", "大会", "選手", "優勝", "引退", "出場", "観客", "記事", "広告"],
+      sentenceIds: ["sbase133", "sbase180", "sbase100", "sbase403", "sbase134", "sbase195", "sbase132", "sbase188", "sbase181", "sbase380", "sbase251", "sbase164", "sbase140", "sbase216", "sbase127", "sbase226", "sbase102", "sbase077", "sbase110", "sbase264", "sbase278", "sbase013", "sbase012", "sbase163", "sbase122", "sbase176", "sbase166", "sbase297", "sbase033", "sbase136", "sbase064", "sbase072", "sbase093"],
+    },
+  },
+  {
+    id: "e21-digital-words",
+    name: "스마트폰·신청서에서 보는 말",
+    intro:
+      "電源·入力·更新·受信·投稿·録画와 申込書·用紙·性別·合計·送金. 화면과 서류에 짧게 적혀 있어서 문맥 없이도 알아봐야 하는 단어들이에요.",
+    sortOrder: 510,
+    match: {
+      vocabWords: ["携帯", "電源", "入力", "受信", "更新", "投稿", "撮影", "録画", "編集", "自動", "操作", "電子", "通信", "完了", "有効", "申込書", "用紙", "見本", "性別", "日時", "人数", "合計", "金額", "代金", "送金", "券", "担当者", "参加者", "管理", "駐車", "通行", "徒歩"],
+      sentenceIds: ["sbase337", "sbase338", "sbase398", "sbase342", "sbase341", "sbase340", "sbase339", "sbase322", "sbase279", "sbase124", "sbase172", "sbase222", "sbase208", "sbase070", "sbase296", "sbase294", "sbase305", "sbase288", "sbase159", "sbase237", "sbase242", "sbase092", "sbase079", "sbase177", "sbase365", "sbase086", "sbase379", "sbase378", "sbase069", "sbase199", "sbase207", "sbase235"],
+    },
+  },
+  {
+    id: "e22-feelings-people-words",
+    name: "마음·사람 사이의 말",
+    intro:
+      "恋·出会い·別れ·友情·愛情와 不満·失望·感情·信用. 노래 가사와 드라마 대사에 가장 많이 나오는 단어들이에요.",
+    sortOrder: 520,
+    match: {
+      vocabWords: ["恋", "恋愛", "愛情", "友情", "友人", "出会い", "出会う", "別れ", "交際", "婚約", "離婚", "人生", "人間", "他人", "父親", "母親", "感情", "悲しみ", "笑い", "不満", "失望", "不幸", "幸運", "信用", "関心", "意志", "理想", "礼儀", "常識", "欠点", "長所", "短所"],
+      sentenceIds: ["sbase089", "sbase319", "sbase019", "sbase298", "sbase236", "sbase212", "sbase213", "sbase325", "sbase094", "sbase101", "sbase312", "sbase149", "sbase241", "sbase187", "sbase194", "sbase256", "sbase066", "sbase060", "sbase326", "sbase272", "sbase123", "sbase267", "sbase090", "sbase151", "sbase067", "sbase025", "sbase313", "sbase317", "sbase139", "sbase084", "sbase200", "sbase201"],
+    },
+  },
 ];

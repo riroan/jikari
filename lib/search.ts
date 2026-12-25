@@ -247,7 +247,7 @@ function surfaceMap(index: SearchEntry[]): Map<string, SearchEntry[]> {
       else map.set(s, [e]);
     }
   }
-  map.delete("すみません"); // 澄む·済む의 정중 부정과 글자가 같다
+  map.set("すみません", []); // 澄む·済む의 정중 부정과 글자가 같다 — 인사말이니 통째로 건너뛴다
   surfaceMaps.set(index, map);
   return map;
 }
@@ -268,6 +268,10 @@ export function dissect(index: SearchEntry[], sentence: string): SearchEntry[] {
       const s = text.slice(i, i + n);
       const cards = map.get(s);
       if (!cards) continue;
+      if (cards.length === 0) {
+        found = n;
+        break;
+      }
       if (!HAN.test(s)) {
         // 가나만으로는 우연히 걸리기 쉽다 — 세 글자부터, 한자 섞인 글에서는 가나로 쓰는 단어만
         if (n < 3) continue;

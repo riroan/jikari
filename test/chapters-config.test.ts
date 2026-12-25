@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import { CHAPTERS } from "@/data/chapters.config";
 
@@ -46,5 +47,22 @@ describe("CHAPTERS — content review", () => {
   it("all chapters now have an intro filled in (Cycle 1 follow-up)", () => {
     const missing = CHAPTERS.filter((c) => c.intro === null).map((c) => c.id);
     expect(missing, `chapters still missing intro: ${missing.join(", ")}`).toHaveLength(0);
+  });
+});
+
+describe("CHAPTERS — 카드와 맞물림", () => {
+  const read = (dir: string, prefix: string) =>
+    readdirSync(dir)
+      .filter((f) => f.startsWith(prefix) && f.endsWith(".json"))
+      .flatMap((f) => JSON.parse(readFileSync(`${dir}/${f}`, "utf8")));
+  it("모든 문형이 어느 챕터엔가 들어 있고, 없는 id를 가리키지 않는다", () => {
+    const patterns = new Set<string>(read("data", "grammar-").filter((g) => g.type === "pattern").map((g) => g.id));
+    const used = new Set(CHAPTERS.flatMap((c) => c.match.grammarIds ?? []));
+    expect([...patterns].filter((id) => !used.has(id))).toEqual([]);
+  });
+  it("sentenceIds가 가리키는 문장이 있다", () => {
+    const ids = new Set(read("data/seeds", "sentences-").map((s) => s.id));
+    const missing = CHAPTERS.flatMap((c) => (c.match.sentenceIds ?? []).filter((id) => !ids.has(id)));
+    expect(missing).toEqual([]);
   });
 });

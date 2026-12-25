@@ -162,6 +162,6 @@ describe("dissect — 문장을 아는 말로 나누기", () => {
   it("단어에 안 든 한자는 한자 카드로, 한글·짧은 말은 나누지 않는다", () => {
     expect(parts("当店では")).toEqual(["kanji:当", "kanji:店"]);
     expect(parts("비가 온다")).toEqual([]);
-    expect(parts("すみません")).toEqual([]);
+    expect(parts("すみません、あの")).toEqual([]);
   });
 });
