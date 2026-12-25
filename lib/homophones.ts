@@ -24,8 +24,17 @@ function indexOf(vocab: readonly VocabCard[]): Map<string, VocabCard[]> {
   return idx;
 }
 
+/** 오쿠리가나·표기만 다른 같은 말 (品切·品切れ, 思いつく·思い付く) — 한쪽 한자가 다른 쪽의 앞부분이다.
+ *  둘 다 한자뿐이면 다른 말이다 (風·風邪). */
+function sameWord(a: string, b: string): boolean {
+  if (a === b) return true;
+  if (!/[ぁ-ゖ]/.test(a + b)) return false;
+  const ka = a.replace(/[^一-鿿々]/g, ""), kb = b.replace(/[^一-鿿々]/g, "");
+  return ka.startsWith(kb) || kb.startsWith(ka);
+}
+
 /** 이 단어와 읽기가 같고 표기가 다른 단어들 (최대 3개). 없으면 []. */
 export function homophonesOf(card: VocabCard, vocab: readonly VocabCard[]): VocabCard[] {
   if (!KANJI.test(card.word)) return [];
-  return (indexOf(vocab).get(card.reading) ?? []).filter((w) => w.word !== card.word).slice(0, 3);
+  return (indexOf(vocab).get(card.reading) ?? []).filter((w) => !sameWord(w.word, card.word)).slice(0, 3);
 }

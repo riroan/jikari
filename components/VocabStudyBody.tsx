@@ -5,8 +5,7 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { KeepReadings, RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
-import { PASSAGES } from "@/lib/passages";
-import { findExamples, findExtraExample, getExampleIndex } from "@/lib/examples";
+import { useVocabExamples } from "@/lib/use-vocab-examples";
 import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { relatedByKanji } from "@/lib/kanji-words";
 import { counterIrregulars } from "@/lib/counter-reading";
@@ -44,13 +43,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
     () => relatedByKanji(card, vocab).filter((w) => !pairs.includes(w) && !homophones.some((h) => h.word === w.word)),
     [card, vocab, pairs, homophones],
   );
-  const sentences = useCardsStore((s) => s.sentences);
-  const expressions = useCardsStore((s) => s.expressions);
-  const grammar = useCardsStore((s) => s.grammar);
-  const examples = useMemo(() => {
-    const own = findExamples(card, getExampleIndex(sentences, expressions));
-    return own.length ? own : findExtraExample(card, grammar, PASSAGES);
-  }, [card, sentences, expressions, grammar]);
+  const examples = useVocabExamples(card);
   return (
     <div className="flex flex-col gap-6">
       <VocabBack card={card}>

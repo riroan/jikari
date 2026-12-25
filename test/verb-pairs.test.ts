@@ -17,12 +17,18 @@ describe("verbPairsOf", () => {
     v("dekakeru", "出かける", "でかける", "ichidan"),
     v("uketoru", "受け取る", "うけとる"),
     v("ukeru", "受ける", "うける", "ichidan"),
+    v("wakeru", "分ける", "わける", "ichidan"),
+    v("wakaru", "分かる", "わかる"),
     v("mise", "店", "みせ", "not_verb"),
   ];
   const pairs = (id: string) => verbPairsOf(vocab.find((x) => x.id === id)!, vocab).map((x) => x.word);
   it("pairs verbs that differ only in a short okurigana tail", () => {
     expect(pairs("shimeru")).toEqual(["閉まる"]);
     expect(pairs("mitsukaru")).toEqual(["見つける"]);
+  });
+  it("꼴만 비슷한 다른 동사는 짝이 아니다 (分ける / 分かる)", () => {
+    expect(pairs("wakaru")).toEqual([]);
+    expect(pairs("wakeru")).toEqual([]);
   });
   it("skips long tails, compound verbs and non-verbs", () => {
     expect(pairs("miru")).toEqual([]);

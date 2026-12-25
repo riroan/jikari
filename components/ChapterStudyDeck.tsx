@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo, useState } from "react";
 import { PatternTitle } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
 import { StudyCard } from "@/components/StudyCard";
@@ -12,8 +11,7 @@ import { WordInPassages } from "@/components/WordInPassages";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { GrammarConnection } from "@/components/GrammarConnection";
 import { meaningWithoutFormula } from "@/lib/grammar-connection";
-import { useCardsStore } from "@/lib/cards-store";
-import { findExamples, getExampleIndex } from "@/lib/examples";
+import { useVocabExamples } from "@/lib/use-vocab-examples";
 import { fitFontSize } from "@/lib/fit-text";
 import { SinoKoreanHint } from "@/components/SinoKoreanHint";
 import type {
@@ -163,12 +161,7 @@ function Body({ mode, card }: { mode: string; card: AnyCard }) {
 }
 
 function VocabBody({ card }: { card: VocabCard }) {
-  const sentences = useCardsStore((s) => s.sentences);
-  const expressions = useCardsStore((s) => s.expressions);
-  const examples = useMemo(
-    () => findExamples(card, getExampleIndex(sentences, expressions)),
-    [card, sentences, expressions],
-  );
+  const examples = useVocabExamples(card);
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">

@@ -24,6 +24,12 @@ function isPair(a: string, b: string): boolean {
   return ta !== tb && ta.length >= 1 && tb.length >= 1 && ta.length <= 2 && tb.length <= 2;
 }
 
+/** 꼴은 짝처럼 생겼지만 뜻이 다르거나(分ける 나누다 / 分かる 알다) 둘 다 자동사·타동사인 것 */
+const NOT_PAIR = new Set(
+  "分かる/分ける 暮らす/暮れる 見える/見せる 向かう/向く 鳴く/鳴る 転がる/転ぶ 浮かぶ/浮く 間違う/間違える".split(" "),
+);
+const notPair = (a: string, b: string) => NOT_PAIR.has([a, b].sort().join("/"));
+
 const cache = new WeakMap<readonly VocabCard[], Map<string, VocabCard[]>>();
 
 function indexOf(vocab: readonly VocabCard[]): Map<string, VocabCard[]> {
@@ -46,7 +52,7 @@ export function verbPairsOf(card: VocabCard, vocab: readonly VocabCard[]): Vocab
   const s = split(card);
   if (!s || card.verbGroup === "not_verb") return [];
   return (indexOf(vocab).get(`${s.stem}|${s.kana}`) ?? []).filter(
-    (w) => w.id !== card.id && isPair(s.okuri, split(w)!.okuri),
+    (w) => w.id !== card.id && !notPair(w.word, card.word) && isPair(s.okuri, split(w)!.okuri),
   );
 }
 
@@ -87,7 +93,8 @@ const TRANSITIVE = new Set(
   (
     "決める 変える 通す 動かす 止める 戻す 直す 汚す 増やす 減らす 乗せる 温める 曲げる 折る 切る " +
     "伝える 助ける 乾かす 下げる 回す 割る 倒す 冷ます 混ぜる 流す 隠す 外す 当てる 育てる 沸かす 焼く " +
-    "壊す 見つける 冷やす 届ける 残す 続ける 並べる 起こす 開ける 閉める 始める 集める 落とす"
+    "壊す 見つける 冷やす 届ける 残す 続ける 並べる 起こす 開ける 閉める 始める 集める 落とす " +
+    "足す 散らかす 伸ばす 捕まえる 燃やす 破る 終える 積む 詰める 治す 過ごす 進める 縮める 立てる 建てる"
   ).split(" "),
 );
 
