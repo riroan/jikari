@@ -19,7 +19,7 @@ import {
 const h2 = "text-xs text-[color:var(--fg-faint)] tracking-label mb-3 font-medium";
 const row = "flex justify-between items-center gap-4 text-small py-2 border-b border-[color:var(--line)]";
 const btn =
-  "shrink-0 px-3 text-small border border-[color:var(--line)] rounded-sm text-[color:var(--fg)] tabular-nums disabled:text-[color:var(--fg-faint)] disabled:opacity-60";
+  "shrink-0 px-3 text-small border border-[color:var(--line)] rounded-sm text-[color:var(--fg)] tabular-nums disabled:text-[color:var(--fg-faint)] disabled:border-transparent";
 const fmt = (n: number) => n.toLocaleString("ko-KR");
 const SLOTS: readonly EquipSlot[] = ["frame", "skin", "stamp"];
 

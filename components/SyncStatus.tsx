@@ -34,7 +34,7 @@ export function SyncStatus() {
     >
       {status !== "idle" && (
         <span
-          className="text-caption text-[color:var(--fg-faint)]"
+          className="mx-6 px-3 py-0.5 rounded-sm bg-[color:var(--bg)] text-caption text-[color:var(--fg-soft)] text-center"
           style={{ fontFamily: "var(--font-kr-sans)" }}
         >
           {TEXT[status]}

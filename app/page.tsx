@@ -210,7 +210,7 @@ export default function Home() {
             )}
             {backlog > 0 && (
               <span className="basis-full text-tiny tracking-wide text-[color:var(--fg-faint)]">
-                밀린 복습 {backlog}장
+                남은 복습 {backlog}장
                 {dueCount > DAILY_GOAL * 8 && (
                   <Link href="/settings#backlog" className="hit-44 ml-2 underline decoration-[color:var(--line)] underline-offset-4">
                     정리하기 →
