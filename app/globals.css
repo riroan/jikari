@@ -94,9 +94,10 @@
   /* text-wrap(축약형)는 안 된다 — nowrap까지 되돌려 한 줄 말줄임(truncate)이 전부 풀린다. */
   :lang(ja) {
     overflow-wrap: break-word;
-    text-wrap-style: pretty;
+    /* 어절 단위로 끊으므로 pretty가 필요 없다 — 사파리의 pretty는 줄을 너무 일찍 바꾼다 */
+    text-wrap-style: auto;
   }
-  p {
+  p:not(:lang(ja), :has(ruby)) {
     text-wrap-style: pretty;
   }
 }
@@ -475,6 +476,17 @@ mark.jp-highlight {
  * next to hero kanji at 148px.
  */
 ruby { ruby-position: over; }
+
+/*
+ * 어절 묶음 — 루비 앞뒤에서 줄이 끊기지 않게 한다 (components/Furigana.tsx).
+ * 사파리는 inline-block 안의 루비 자리를 줄 간격과 따로 더해 줄이 5px쯤 벌어진다. 그만큼 위를 당긴다.
+ */
+.jp-phrase {
+  display: inline-block;
+  max-width: 100%;
+  line-height: 1.2;
+  margin-top: -0.2em;
+}
 ruby rt {
   font-size: 0.4em;
   letter-spacing: 0.04em;

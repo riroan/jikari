@@ -53,11 +53,11 @@ test("stale device gets 409 on PUT, merges, retries; final server state has both
   }
   await page.getByRole("button", { name: "다음 문제" }).click();
 
-  await expect.poll(() => log.includes("200"), { timeout: 15_000 }).toBe(true);
+  // 화면을 열 때 생긴 저장이 답보다 먼저 나갈 수 있으니, 200 하나가 아니라 답한 카드가 도착할 때까지 기다린다.
+  await expect.poll(() => Object.keys(server.learningStates).length, { timeout: 15_000 }).toBeGreaterThan(2);
   expect(log[0]).toBe("409");
   const keys = Object.keys(server.learningStates);
   expect(keys).toContain("vocab:from-phone");
   expect(keys).toContain("vocab:s0");
-  expect(keys.length).toBeGreaterThan(2); // + the card device A just answered
   await expect.poll(() => page.evaluate(() => localStorage.getItem("jikari-pending-v1"))).toBeNull();
 });

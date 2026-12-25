@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useMemo } from "react";
 import { parseMarkup, stripMarkup, type Segment } from "@/lib/jp-markup";
-import { JOINER, needsJoin, phraseBreaks } from "@/lib/phrase-breaks";
+import { SHORT_MARK, splitPhrases } from "@/lib/phrase-breaks";
 import { readingIsKnown, type KnownKanji } from "@/lib/furigana-known";
 
 /**
@@ -67,10 +67,7 @@ export function RubyText({
 
   const segments = useMemo(() => parseMarkup(text), [text]);
   const isJa = JA_RE.test(text);
-  const flow = useMemo<Flow>(() => {
-    const plain = stripMarkup(segments);
-    return isJa ? { plain, breaks: phraseBreaks(plain) } : NO_FLOW;
-  }, [isJa, segments]);
+  const phrases = useMemo(() => (isJa ? splitPhrases(segments) : [segments]), [isJa, segments]);
 
   return (
     // 어절 머리(<wbr>)와 구두점 뒤에서만 줄을 바꾼다. 한 어절이 줄보다 길면 그 안에서 끊는다.
@@ -78,7 +75,16 @@ export function RubyText({
       className={isJa ? `break-keep [overflow-wrap:anywhere] ${className ?? ""}` : className}
       lang={isJa ? "ja" : undefined}
     >
-      {renderSegments(segments, show, rtClassName, known, flow)}
+      {phrases.map((phrase, i) => {
+        const nodes = renderSegments(phrase, show, rtClassName, known);
+        return (
+          <React.Fragment key={i}>
+            {i > 0 && <wbr />}
+            {/* 루비 앞뒤에서 줄이 끊기지 않게 어절째 묶는다 (lib/phrase-breaks) */}
+            {show && phrases.length > 1 && hasRuby(phrase) ? <span className="jp-phrase">{nodes}</span> : nodes}
+          </React.Fragment>
+        );
+      })}
     </span>
   );
 }
@@ -97,9 +103,8 @@ export function keepBlanks(text: string): React.ReactNode {
   );
 }
 
-/** 줄바꿈 자리를 정하는 데 쓰는 글 전체(루비 뺀)와 그 자리들 */
-type Flow = { plain: string; breaks: ReadonlySet<number> };
-const NO_FLOW: Flow = { plain: "", breaks: new Set() };
+const hasRuby = (segs: Segment[]): boolean =>
+  segs.some((s) => s.kind === "ruby" || (s.kind === "highlight" && hasRuby(s.children)));
 
 /** 글 조각을 어절 머리마다 <wbr>로 잇는다. */
 export function withBreaks(text: string, breaks: ReadonlySet<number>, start: number): React.ReactNode {
@@ -123,27 +128,16 @@ function renderSegments(
   showRuby: boolean,
   rtClassName?: string,
   known: KnownKanji | null = null,
-  flow: Flow = NO_FLOW,
-  /** 이 조각들이 글 전체(루비 뺀)의 몇 번째 글자에서 시작하는지 */
-  start = 0,
 ): React.ReactNode {
-  const { plain, breaks } = flow;
-  let next = start;
   return segments.map((seg, idx) => {
-    const at = next;
-    next += stripMarkup([seg]).length;
-    const wbr = breaks.has(at) ? <wbr /> : null;
     if (seg.kind === "text") {
-      return <span key={idx}>{withBreaks(seg.text, breaks, at)}</span>;
+      return <span key={idx}>{keepBlanks(seg.text)}</span>;
     }
     if (seg.kind === "ruby") {
       if (!showRuby || (known && readingIsKnown(seg.base, seg.furigana, known)))
-        return <span key={idx}>{wbr}{seg.base}</span>;
+        return <span key={idx}>{seg.base}</span>;
       return (
-        <React.Fragment key={idx}>
-        {wbr}
-        {needsJoin(plain, at, breaks) && JOINER}
-        <ruby style={{ rubyPosition: "over" }}>
+        <ruby key={idx} style={{ rubyPosition: "over" }}>
           {seg.base}
           <rt
             className={rtClassName}
@@ -157,19 +151,17 @@ function renderSegments(
             {seg.furigana}
           </rt>
         </ruby>
-        {needsJoin(plain, next, breaks) && JOINER}
-        </React.Fragment>
       );
     }
     // highlight — <mark> with token color (see components/PatternHighlight)
     // 짧은 문형(だろう)은 줄 끝에서 갈라지지 않게 통째로 다음 줄로 보낸다.
-    const short = stripMarkup(seg.children).length <= 8;
+    const short = stripMarkup(seg.children).length <= SHORT_MARK;
     return (
       <React.Fragment key={idx}>
         {/* 강조 바로 앞에서 줄을 바꿀 수 있게 — break-keep 안에서는 이 자리가 없으면 밖으로 넘친다 */}
         {short && <wbr />}
         <mark className={short ? "jp-highlight whitespace-nowrap" : "jp-highlight"}>
-          {renderSegments(seg.children, showRuby, rtClassName, known, flow, at)}
+          {renderSegments(seg.children, showRuby, rtClassName, known)}
         </mark>
       </React.Fragment>
     );

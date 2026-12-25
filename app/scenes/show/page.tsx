@@ -113,7 +113,7 @@ function Show() {
               className="flex-1 min-w-0 text-left py-3 min-h-[56px]"
             >
               <span className="block text-small text-[color:var(--fg)]">{c.ko}</span>
-              <span lang="ja" className="block text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
+              <span lang="ja" className="mt-1 block text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
                 <RubyText text={jpOf(c)} />
                 {extraOf(c) && <> {extraOf(c)}</>}
               </span>

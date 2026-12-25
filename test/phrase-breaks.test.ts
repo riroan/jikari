@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { phraseBreaks } from "@/lib/phrase-breaks";
+import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
+import { phraseBreaks, splitPhrases } from "@/lib/phrase-breaks";
 
 const split = (s: string) => {
   const at = phraseBreaks(s);
@@ -27,5 +28,21 @@ describe("phraseBreaks", () => {
     expect(split("らーめん屋")).toBe("らーめん/屋");
     expect(split("駅前広場")).toBe("駅前広場");
     expect(split("最初の一か月は無料")).toBe("最初の/一か月は/無料");
+  });
+});
+
+describe("splitPhrases", () => {
+  const phrases = (m: string) => splitPhrases(parseMarkup(m)).map(stripMarkup);
+  it("groups ruby with its okurigana, particles and punctuation", () => {
+    expect(phrases("{大|おお}きな{声|こえ}でお{願|ねが}いします。")).toEqual(["大きな", "声で", "お願いします。"]);
+    expect(phrases("「{今|いま}どこ？」と{聞|き}く。{私|わたし}も")).toEqual(["「今どこ？」と", "聞く。", "私も"]);
+  });
+  it("keeps spaces outside the phrases and short highlights whole", () => {
+    expect(phrases("{漢字|かんじ} 읽기")).toEqual(["漢字", " ", "읽기"]);
+    expect(phrases("{寝|ね}[[なさい]]、{早|はや}く")).toEqual(["寝なさい、", "早く"]);
+  });
+  it("loses nothing", () => {
+    const m = "この[[{前|まえ}の{日|ひ}に{行|い}ったことがある]]{店|みせ}";
+    expect(phrases(m).join("")).toBe(stripMarkup(parseMarkup(m)));
   });
 });

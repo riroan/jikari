@@ -7,7 +7,7 @@ import { SpeakButton } from "@/components/SpeakButton";
 import { CardNote } from "@/components/CardNote";
 import { dictationReading } from "@/lib/dictation";
 import { parseMarkup, type Segment } from "@/lib/jp-markup";
-import { phraseBreaks } from "@/lib/phrase-breaks";
+import { splitPhrases } from "@/lib/phrase-breaks";
 import type { ReadingItem } from "@/lib/reading";
 import { judgeSpeech, type SpeechJudgement } from "@/lib/speaking";
 import { acceptableForms } from "@/lib/write-grade";
@@ -21,34 +21,17 @@ function flatten(segs: Segment[]): Exclude<Segment, { kind: "highlight" }>[] {
   return segs.flatMap((s) => (s.kind === "highlight" ? flatten(s.children) : [s]));
 }
 
-/** 어절 하나를 이루는 조각들. seg는 눌러서 읽기를 볼 한자어의 segs 번호, 가나 글이면 null. */
-type Piece = { seg: number | null; text: string };
+/** 어절 하나를 이루는 조각들. seg는 눌러서 읽기를 볼 한자어의 번호, 가나 글이면 null. */
+type Piece = { seg: number | null; text: string; reading?: string };
 
-/** 문장을 어절로 묶는다 — 어절 머리(phraseBreaks)와 구두점 뒤에서 나눈다. */
-function toPhrases(segs: Segment[], plain: string): Piece[][] {
-  const breaks = phraseBreaks(plain);
-  const starts = (i: number) => i === 0 || breaks.has(i) || /[、。！？!?]/.test(plain[i - 1]);
-  const out: Piece[][] = [];
-  let at = 0;
-  segs.forEach((s, seg) => {
-    if (s.kind === "ruby") {
-      if (starts(at)) out.push([]);
-      out[out.length - 1].push({ seg, text: s.base });
-      at += s.base.length;
-    } else if (s.kind === "text") {
-      let piece: Piece | null = null;
-      for (const ch of s.text.split("")) {
-        if (starts(at)) {
-          out.push([]);
-          piece = null;
-        }
-        if (!piece) out[out.length - 1].push((piece = { seg: null, text: "" }));
-        piece.text += ch;
-        at++;
-      }
-    }
-  });
-  return out;
+/** 문장을 어절로 묶는다 — 누를 수 있는 한자어마다 몇 번째인지 번호를 붙인다. */
+function toPhrases(segs: Segment[]): Piece[][] {
+  let ruby = 0;
+  return splitPhrases(segs).map((phrase) =>
+    phrase.flatMap((s): Piece[] =>
+      s.kind === "ruby" ? [{ seg: ruby++, text: s.base, reading: s.furigana }] : s.kind === "text" ? [{ seg: null, text: s.text }] : [],
+    ),
+  );
 }
 
 /**
@@ -72,7 +55,7 @@ export function ReadingCard({
   const nextRef = useRef<HTMLButtonElement>(null);
   const missed = peeked.size > 0;
   const plainText = segs.map((s) => (s.kind === "ruby" ? s.base : s.kind === "text" ? s.text : "")).join("");
-  const phrases = useMemo(() => toPhrases(segs, plainText), [segs, plainText]);
+  const phrases = useMemo(() => toPhrases(segs), [segs]);
   // 「{お疲|つか}れ」처럼 후리가나에서 빠진 앞뒤 가나는 dictationReading이 채운다.
   const kanaText =
     dictationReading(item.markup) ??
@@ -131,14 +114,14 @@ export function ReadingCard({
           {phrases.map((phrase, pi) => (
             // 버튼은 앞뒤에서 줄이 끊겨 「中止/になって」가 된다 — 어절째로 묶어 둔다
             <span key={pi} className="inline-block max-w-full">
-              {phrase.map(({ seg, text }, k) =>
+              {phrase.map(({ seg, text, reading }, k) =>
                 seg === null ? (
                   <span key={k}>{text}</span>
                 ) : peeked.has(seg) ? (
                   <ruby key={k} className="text-[color:var(--fg-soft)]">
                     {text}
                     <rt style={{ fontSize: "0.4em", fontWeight: 400, fontFamily: "var(--font-jp-sans)" }}>
-                      {(segs[seg] as Extract<Segment, { kind: "ruby" }>).furigana}
+                      {reading}
                     </rt>
                   </ruby>
                 ) : (
