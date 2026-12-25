@@ -1029,4 +1029,103 @@ export const CHAPTERS: ChapterDef[] = [
       sentenceIds: ["sbase089", "sbase319", "sbase019", "sbase298", "sbase236", "sbase212", "sbase213", "sbase325", "sbase094", "sbase101", "sbase312", "sbase149", "sbase241", "sbase187", "sbase194", "sbase256", "sbase066", "sbase060", "sbase326", "sbase272", "sbase123", "sbase267", "sbase090", "sbase151", "sbase067", "sbase025", "sbase313", "sbase317", "sbase139", "sbase084", "sbase200", "sbase201"],
     },
   },
+  {
+    id: "e23-loanwords-daily",
+    name: "외래어: 음식·옷·집",
+    intro:
+      "カレー·チーズ·ワンピース·シーツ. 뜻은 바로 알지만 소리와 표기가 한국어와 조금씩 달라서(커피는 コーヒー, 버터는 バター), 장음 ー과 작은 ッ의 자리를 눈에 익히는 게 전부예요.",
+    sortOrder: 610,
+    match: {
+      vocabWords: ["カレー", "スープ", "チーズ", "バター", "パスタ", "バナナ", "オレンジ", "チョコレート", "ハンバーガー", "ヨーグルト", "トースト", "ミルク", "ワイン", "アルコール", "ガム", "ソース", "レシピ", "グラス", "ペットボトル", "ワンピース", "ドレス", "ブラウス", "ワイシャツ", "ジーンズ", "マフラー", "ベルト", "パジャマ", "レインコート", "ウール", "シーツ", "カーペット", "バケツ", "ブラシ", "ペンキ", "ガス", "スイッチ", "コード", "ビニール"],
+      sentenceIds: ["smore185", "smore216", "smore237", "smore259", "smore258", "smore262", "smore177", "smore240", "smore265", "smore303", "smore245", "smore298", "smore318", "smore167", "smore183", "smore231", "smore312", "smore193", "smore285", "smore319", "smore250", "smore284", "smore317", "smore211", "smore296", "smore288", "smore260", "smore311", "smore172", "smore210", "smore179", "smore257", "smore283", "smore289", "smore181", "smore215", "smore199", "smore270"],
+    },
+  },
+  {
+    id: "e24-loanwords-town",
+    name: "외래어: 거리·운동·놀이",
+    intro:
+      "ビル·ポスト·トラック와 サッカー·スキー·キャンプ. ガソリンスタンド(주유소)·バイク(오토바이)처럼 영어와도 한국어와도 뜻이 다른 말을 특히 조심해요.",
+    sortOrder: 620,
+    match: {
+      vocabWords: ["ビル", "ポスト", "ロビー", "カウンター", "カード", "ガソリンスタンド", "オートバイ", "バイク", "トラック", "タイヤ", "エンジン", "ハンドル", "ブレーキ", "シートベルト", "ヘルメット", "スピード", "サッカー", "バスケットボール", "ゴルフ", "スキー", "スケート", "マラソン", "ボール", "ラケット", "チーム", "コーチ", "メンバー", "トレーニング", "ハイキング", "キャンプ", "テント", "ピクニック", "ダンス", "カラオケ", "デート", "クリスマス", "オリンピック"],
+      sentenceIds: ["smore271", "smore291", "smore316", "smore180", "smore178", "smore182", "smore174", "smore252", "smore248", "smore234", "smore173", "smore264", "smore280", "smore209", "smore287", "smore227", "smore205", "smore261", "smore202", "smore217", "smore218", "smore297", "smore292", "smore306", "smore238", "smore198", "smore301", "smore249", "smore256", "smore186", "smore244", "smore267", "smore236", "smore184", "smore241", "smore195", "smore176"],
+    },
+  },
+  {
+    id: "e25-loanwords-media",
+    name: "외래어: 일·방송·화면",
+    intro:
+      "メッセージ·システム·リスト와 ドラマ·アニメ·インタビュー. 회사와 방송, 스마트폰 화면에서 하루에도 몇 번씩 보는 말이에요.",
+    sortOrder: 630,
+    match: {
+      vocabWords: ["オフィス", "コンピューター", "システム", "ソフト", "クリック", "メッセージ", "リスト", "グラフ", "プラン", "プリント", "アイデア", "デザイン", "サンプル", "スピーチ", "リーダー", "ベテラン", "プロ", "バイト", "クラス", "クラブ", "サークル", "ドラマ", "アニメ", "アナウンサー", "インタビュー", "コマーシャル", "マスコミ", "チャンネル", "タイトル", "ストーリー", "シリーズ", "ファン", "モデル", "ステージ", "リズム", "スピーカー", "マイク"],
+      sentenceIds: ["smore175", "smore203", "smore212", "smore232", "smore196", "smore300", "smore309", "smore194", "smore278", "smore279", "smore162", "smore243", "smore207", "smore226", "smore307", "smore286", "smore281", "smore255", "smore191", "smore192", "smore204", "smore247", "smore166", "smore165", "smore171", "smore200", "smore294", "smore239", "smore233", "smore223", "smore214", "smore274", "smore302", "smore222", "smore308", "smore225", "smore293"],
+    },
+  },
+  {
+    id: "e26-verbs-change",
+    name: "동사: 바꾸고 옮기고 다루기",
+    intro:
+      "強める·弱める, 広げる·広まる, 固める·固まる처럼 꼬리만 다른 짝과 担ぐ·砕く·挟まる 같은 손동작. 〜を로 받는지 〜が로 받는지를 예문에서 확인하며 봐요.",
+    sortOrder: 640,
+    match: {
+      vocabWords: ["合わせる", "替える", "移す", "薄める", "強める", "強まる", "弱める", "弱まる", "固める", "固まる", "緩める", "緩む", "広げる", "広まる", "広める", "近づける", "溶かす", "煮える", "砕く", "崩す", "潰れる", "散らす", "染まる", "混じる", "満ちる", "満たす", "盛る", "組む", "担ぐ", "持ち上げる", "引っ張る", "挟まる", "取れる", "抜ける", "取り付ける", "締める", "離す", "転がす", "刺す", "刺さる"],
+      sentenceIds: ["smore002", "smore011", "smore006", "smore004", "smore050", "smore049", "smore097", "smore096", "smore013", "smore012", "smore094", "smore093", "smore073", "smore074", "smore075", "smore044", "smore053", "smore063", "smore020", "smore019", "smore048", "smore045", "smore038", "smore079", "smore083", "smore084", "smore092", "smore021", "smore014", "smore090", "smore072", "smore070", "smore059", "smore066", "smore058", "smore034", "smore071", "smore027", "smore030", "smore029"],
+    },
+  },
+  {
+    id: "e27-verbs-people",
+    name: "동사: 사람과 마음",
+    intro:
+      "招く·導く·薦める처럼 남에게 하는 일과 憎む·苦しむ·裏切る처럼 마음에 남는 일. 〜に를 쓰는지 〜を를 쓰는지에 따라 누가 누구에게인지가 갈려요.",
+    sortOrder: 650,
+    match: {
+      vocabWords: ["招く", "薦める", "導く", "責める", "裏切る", "憎む", "驚かす", "可愛がる", "気に入る", "好む", "苦しむ", "恵まれる", "亡くす", "去る", "追いつく", "逆らう", "禁じる", "加わる", "受かる", "就く", "見つめる", "見上げる", "見下ろす", "立ち上がる", "立ち止まる", "呼び止める", "泊める", "降ろす", "盛り上がる", "流行る"],
+      sentenceIds: ["smore080", "smore035", "smore085", "smore036", "smore007", "smore065", "smore009", "smore015", "smore017", "smore024", "smore022", "smore088", "smore061", "smore033", "smore008", "smore028", "smore018", "smore023", "smore003", "smore047", "smore086", "smore081", "smore082", "smore039", "smore040", "smore095", "smore055", "smore010", "smore091", "smore060"],
+    },
+  },
+  {
+    id: "e28-adverbs-2",
+    name: "자주 쓰는 부사 2",
+    intro:
+      "何度も·全く·少しも·間もなく·同時に처럼 뉴스와 책에서도 두루 쓰는 부사. 少しも〜ない, 単に〜だけ처럼 뒤에 올 말이 정해진 것은 짝째로 외워요.",
+    sortOrder: 660,
+    match: {
+      vocabWords: ["何度も", "何となく", "全く", "少しも", "大分", "最も", "約", "一度に", "同時に", "次々", "続々", "間もなく", "再び", "常に", "絶えず", "当分", "多少", "一層", "今更", "改めて", "単に", "正に", "実に", "自然に", "意外に", "思い切り", "仮に", "果たして", "万一", "自ら", "共に", "元々"],
+      sentenceIds: ["smore147", "smore148", "smore151", "smore137", "smore139", "smore320", "smore156", "smore130", "smore144", "smore133", "smore138", "smore154", "smore149", "smore143", "smore141", "smore145", "smore140", "smore131", "smore132", "smore157", "smore142", "smore150", "smore135", "smore136", "smore129", "smore134", "smore158", "smore159", "smore152", "smore153", "smore146", "smore155"],
+    },
+  },
+  {
+    id: "e29-pointing-asking",
+    name: "가리키고 묻는 말",
+    intro:
+      "これ(나 가까이)·それ(상대 가까이)·あれ(둘 다에게서 멀리)와 どの·なぜ·もし. おじいさん·おばさん 같은 부르는 말까지, 대화의 첫머리에 서는 말들이에요.",
+    sortOrder: 213,
+    match: {
+      vocabWords: ["これ", "それ", "あれ", "どの", "こんな", "そんな", "そちら", "あちら", "なぜ", "もし", "おじいさん", "おばあさん", "おじさん", "おばさん", "かかる", "やる", "おかげ", "きっかけ", "なるほど", "まあまあ"],
+      sentenceIds: ["skana001", "skana002", "skana003", "skana004", "skana007", "skana008", "skana009", "skana010", "skana005", "skana006", "skana011", "skana012", "skana013", "skana014", "skana049", "skana050", "skana079", "skana078", "skana044", "skana041"],
+    },
+  },
+  {
+    id: "e30-mimetic",
+    name: "소리와 모양을 흉내 낸 말",
+    intro:
+      "きらきら·ふわふわ·じろじろ처럼 두 번 겹치는 말과 じっと·そっと·ぼんやり. 한국어 의태어처럼 느낌으로 외우고, 어떤 동사와 붙는지(じっと見る, そっと閉める)까지 함께 봐요.",
+    sortOrder: 670,
+    match: {
+      vocabWords: ["きらきら", "ふわふわ", "ふらふら", "ぶらぶら", "ばらばら", "じろじろ", "ぎっしり", "じっと", "そっと", "さっと", "じっくり", "ぼんやり", "めちゃくちゃ", "ますます", "まるで", "ふと", "せいぜい", "しょっちゅう", "ちっとも", "あちこち", "なんだか", "そのまま", "それぞれ", "すべて"],
+      sentenceIds: ["skana034", "skana035", "skana036", "skana037", "skana038", "skana032", "skana033", "skana028", "skana029", "skana030", "skana031", "skana039", "skana042", "skana022", "skana023", "skana040", "skana047", "skana027", "skana043", "skana048", "skana045", "skana020", "skana016", "skana015"],
+    },
+  },
+  {
+    id: "e31-home-animals",
+    name: "생활 어휘: 부엌·몸·동물",
+    intro:
+      "じゃがいも·きゅうり·こしょう, まぶた·ひげ, うさぎ·からす·せみ. 한자가 있어도 보통 가나로 적는 이름들이라 소리로 바로 떠올라야 해요.",
+    sortOrder: 680,
+    match: {
+      vocabWords: ["じゃがいも", "きゅうり", "トマト", "キャベツ", "レタス", "レモン", "きのこ", "こしょう", "みそ", "おかず", "はさみ", "ひも", "ほこり", "ぬいぐるみ", "おむつ", "うがい", "しゃっくり", "ためいき", "ひげ", "まぶた", "うさぎ", "ねずみ", "きりん", "ライオン", "ペンギン", "かえる", "はと", "からす", "せみ"],
+      sentenceIds: ["skana088", "skana089", "skana090", "skana091", "skana092", "skana093", "skana094", "skana095", "skana096", "skana074", "skana083", "skana084", "skana082", "skana085", "skana076", "skana073", "skana080", "skana081", "skana086", "skana087", "skana097", "skana098", "skana099", "skana100", "skana101", "skana102", "skana103", "skana104", "skana105"],
+    },
+  },
 ];

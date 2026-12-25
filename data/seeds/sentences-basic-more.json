@@ -1,0 +1,4482 @@
+[
+  {
+    "id": "smore001",
+    "sentence": "酔った客が店で＿＿＿、警察が来た。",
+    "sentenceRuby": "{酔|よ}った{客|きゃく}が{店|みせ}で＿＿＿、{警察|けいさつ}が{来|き}た。",
+    "blank": "暴れて",
+    "blankRuby": "{暴|あば}れて",
+    "distractors": [
+      "{曇|くも}って",
+      "{支払|しはら}って",
+      "{並|なら}んで"
+    ],
+    "translation": "취한 손님이 가게에서 난동을 부려 경찰이 왔다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore002",
+    "sentence": "目覚まし時計を六時に＿＿＿。",
+    "sentenceRuby": "{目覚|めざ}まし{時計|どけい}を{六時|ろくじ}に＿＿＿。",
+    "blank": "合わせた",
+    "blankRuby": "{合|あ}わせた",
+    "distractors": [
+      "{忘|わす}れた",
+      "{借|か}りた",
+      "{調|しら}べた"
+    ],
+    "translation": "알람 시계를 6시에 맞췄다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore003",
+    "sentence": "一生懸命勉強して、大学に＿＿＿。",
+    "sentenceRuby": "{一生懸命|いっしょうけんめい}{勉強|べんきょう}して、{大学|だいがく}に＿＿＿。",
+    "blank": "受かった",
+    "blankRuby": "{受|う}かった",
+    "distractors": [
+      "{乾|かわ}いた",
+      "{光|ひか}った",
+      "{拾|ひろ}った"
+    ],
+    "translation": "열심히 공부해서 대학에 붙었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore004",
+    "sentence": "このジュースは濃いので、水で＿＿＿飲みます。",
+    "sentenceRuby": "このジュースは{濃|こ}いので、{水|みず}で＿＿＿{飲|の}みます。",
+    "blank": "薄めて",
+    "blankRuby": "{薄|うす}めて",
+    "distractors": [
+      "{覚|おぼ}えて",
+      "{比|くら}べて",
+      "{育|そだ}てて"
+    ],
+    "translation": "이 주스는 진하니까 물에 타서 마셔요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore005",
+    "sentence": "湖に富士山が＿＿＿いる。",
+    "sentenceRuby": "{湖|みずうみ}に{富士山|ふじさん}が＿＿＿いる。",
+    "blank": "映って",
+    "blankRuby": "{映|うつ}って",
+    "distractors": [
+      "{走|はし}って",
+      "{書|か}いて",
+      "{売|う}って"
+    ],
+    "translation": "호수에 후지산이 비치고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore006",
+    "sentence": "机を窓の近くに＿＿＿。",
+    "sentenceRuby": "{机|つくえ}を{窓|まど}の{近|ちか}くに＿＿＿。",
+    "blank": "移した",
+    "blankRuby": "{移|うつ}した",
+    "distractors": [
+      "{話|はな}した",
+      "{消|け}した",
+      "{返|かえ}した"
+    ],
+    "translation": "책상을 창가로 옮겼다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore007",
+    "sentence": "信じていた友人に＿＿＿、人が信じられなくなった。",
+    "sentenceRuby": "{信|しん}じていた{友人|ゆうじん}に＿＿＿、{人|ひと}が{信|しん}じられなくなった。",
+    "blank": "裏切られて",
+    "blankRuby": "{裏切|うらぎ}られて",
+    "distractors": [
+      "{誘|さそ}われて",
+      "{招|まね}かれて",
+      "{助|たす}けられて"
+    ],
+    "translation": "믿었던 친구에게 배신당해 사람을 믿을 수 없게 됐다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore008",
+    "sentence": "走って、先に出た友達に＿＿＿。",
+    "sentenceRuby": "{走|はし}って、{先|さき}に{出|で}た{友達|ともだち}に＿＿＿。",
+    "blank": "追いついた",
+    "blankRuby": "{追|お}いついた",
+    "distractors": [
+      "{着替|きが}えた",
+      "{届|とど}いた",
+      "{乾|かわ}いた"
+    ],
+    "translation": "뛰어가서 먼저 나간 친구를 따라잡았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore009",
+    "sentence": "後ろから大きな声を出して、弟を＿＿＿。",
+    "sentenceRuby": "{後|うし}ろから{大|おお}きな{声|こえ}を{出|だ}して、{弟|おとうと}を＿＿＿。",
+    "blank": "驚かした",
+    "blankRuby": "{驚|おどろ}かした",
+    "distractors": [
+      "{沸|わ}かした",
+      "{冷|ひ}やした",
+      "{返|かえ}した"
+    ],
+    "translation": "뒤에서 큰 소리를 내서 남동생을 놀라게 했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore010",
+    "sentence": "運転手さん、次の角で＿＿＿ください。",
+    "sentenceRuby": "{運転手|うんてんしゅ}さん、{次|つぎ}の{角|かど}で＿＿＿ください。",
+    "blank": "降ろして",
+    "blankRuby": "{降|お}ろして",
+    "distractors": [
+      "{試|ため}して",
+      "{探|さが}して",
+      "{直|なお}して"
+    ],
+    "translation": "기사님, 다음 모퉁이에서 내려 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore011",
+    "sentence": "一週間に一度、シーツを＿＿＿。",
+    "sentenceRuby": "{一週間|いっしゅうかん}に{一度|いちど}、シーツを＿＿＿。",
+    "blank": "替える",
+    "blankRuby": "{替|か}える",
+    "distractors": [
+      "伝える",
+      "数える",
+      "加える"
+    ],
+    "translation": "일주일에 한 번 시트를 간다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore012",
+    "sentence": "ゼリーは冷蔵庫で冷やすと＿＿＿。",
+    "sentenceRuby": "ゼリーは{冷蔵庫|れいぞうこ}で{冷|ひ}やすと＿＿＿。",
+    "blank": "固まる",
+    "blankRuby": "{固|かた}まる",
+    "distractors": [
+      "笑う",
+      "走る",
+      "困る"
+    ],
+    "translation": "젤리는 냉장고에서 식히면 굳는다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore013",
+    "sentence": "チョコレートを溶かして、型に入れて＿＿＿。",
+    "sentenceRuby": "チョコレートを{溶|と}かして、{型|かた}に{入|い}れて＿＿＿。",
+    "blank": "固める",
+    "blankRuby": "{固|かた}める",
+    "distractors": [
+      "迎える",
+      "調べる",
+      "覚える"
+    ],
+    "translation": "초콜릿을 녹여 틀에 넣고 굳힌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore014",
+    "sentence": "祭りの日に、みんなでみこしを＿＿＿。",
+    "sentenceRuby": "{祭|まつ}りの{日|ひ}に、みんなでみこしを＿＿＿。",
+    "blank": "担いだ",
+    "blankRuby": "{担|かつ}いだ",
+    "distractors": [
+      "{泳|およ}いだ",
+      "{急|いそ}いだ",
+      "{読|よ}んだ"
+    ],
+    "translation": "축제 날 다 함께 가마를 멨다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore015",
+    "sentence": "祖母は孫をとても＿＿＿いる。",
+    "sentenceRuby": "{祖母|そぼ}は{孫|まご}をとても＿＿＿いる。",
+    "blank": "可愛がって",
+    "blankRuby": "{可愛|かわい}がって",
+    "distractors": [
+      "{畳|たた}んで",
+      "{沸|わ}かして",
+      "{困|こま}って"
+    ],
+    "translation": "할머니는 손주를 아주 귀여워하신다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore016",
+    "sentence": "この薬は頭痛によく＿＿＿。",
+    "sentenceRuby": "この{薬|くすり}は{頭痛|ずつう}によく＿＿＿。",
+    "blank": "効く",
+    "blankRuby": "{効|き}く",
+    "distractors": [
+      "泣く",
+      "届く",
+      "開く"
+    ],
+    "translation": "이 약은 두통에 잘 듣는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore017",
+    "sentence": "このかばん、色も形も＿＿＿います。",
+    "sentenceRuby": "このかばん、{色|いろ}も{形|かたち}も＿＿＿います。",
+    "blank": "気に入って",
+    "blankRuby": "{気|き}に{入|い}って",
+    "distractors": [
+      "{間|ま}に{合|あ}って",
+      "{疲|つか}れて",
+      "{知|し}って"
+    ],
+    "translation": "이 가방, 색도 모양도 마음에 들어요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore018",
+    "sentence": "病院の中では、たばこを＿＿＿いる。",
+    "sentenceRuby": "{病院|びょういん}の{中|なか}では、たばこを＿＿＿いる。",
+    "blank": "禁じて",
+    "blankRuby": "{禁|きん}じて",
+    "distractors": [
+      "{信|しん}じて",
+      "{感|かん}じて",
+      "{演|えん}じて"
+    ],
+    "translation": "병원 안에서는 담배를 금하고 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore019",
+    "sentence": "忙しすぎて、体調を＿＿＿しまった。",
+    "sentenceRuby": "{忙|いそが}しすぎて、{体調|たいちょう}を＿＿＿しまった。",
+    "blank": "崩して",
+    "blankRuby": "{崩|くず}して",
+    "distractors": [
+      "{渡|わた}して",
+      "{貸|か}して",
+      "{探|さが}して"
+    ],
+    "translation": "너무 바빠서 컨디션이 무너지고 말았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore020",
+    "sentence": "氷を細かく＿＿＿、グラスに入れる。",
+    "sentenceRuby": "{氷|こおり}を{細|こま}かく＿＿＿、グラスに{入|い}れる。",
+    "blank": "砕いて",
+    "blankRuby": "{砕|くだ}いて",
+    "distractors": [
+      "{続|つづ}いて",
+      "{歩|ある}いて",
+      "{乾|かわ}いて"
+    ],
+    "translation": "얼음을 잘게 부숴 유리잔에 넣는다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore021",
+    "sentence": "二人でチームを＿＿＿、大会に出た。",
+    "sentenceRuby": "{二人|ふたり}でチームを＿＿＿、{大会|たいかい}に{出|で}た。",
+    "blank": "組んで",
+    "blankRuby": "{組|く}んで",
+    "distractors": [
+      "{飲|の}んで",
+      "{頼|たの}んで",
+      "{盗|ぬす}んで"
+    ],
+    "translation": "둘이서 팀을 짜서 대회에 나갔다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore022",
+    "sentence": "弟は毎年花粉症に＿＿＿いる。",
+    "sentenceRuby": "{弟|おとうと}は{毎年|まいとし}{花粉症|かふんしょう}に＿＿＿いる。",
+    "blank": "苦しんで",
+    "blankRuby": "{苦|くる}しんで",
+    "distractors": [
+      "{楽|たの}しんで",
+      "{遊|あそ}んで",
+      "{学|まな}んで"
+    ],
+    "translation": "남동생은 매년 꽃가루 알레르기에 시달린다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore023",
+    "sentence": "新しいメンバーが＿＿＿、六人になった。",
+    "sentenceRuby": "{新|あたら}しいメンバーが＿＿＿、{六人|ろくにん}になった。",
+    "blank": "加わって",
+    "blankRuby": "{加|くわ}わって",
+    "distractors": [
+      "{減|へ}って",
+      "{辞|や}めて",
+      "{抜|ぬ}けて"
+    ],
+    "translation": "새 멤버가 들어와서 여섯 명이 되었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore024",
+    "sentence": "子供は甘い味を＿＿＿。",
+    "sentenceRuby": "{子供|こども}は{甘|あま}い{味|あじ}を＿＿＿。",
+    "blank": "好む",
+    "blankRuby": "{好|この}む",
+    "distractors": [
+      "頼む",
+      "休む",
+      "沈む"
+    ],
+    "translation": "아이는 단맛을 좋아한다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore025",
+    "sentence": "山を＿＿＿と、海が見えてくる。",
+    "sentenceRuby": "{山|やま}を＿＿＿と、{海|うみ}が{見|み}えてくる。",
+    "blank": "越える",
+    "blankRuby": "{越|こ}える",
+    "distractors": [
+      "数える",
+      "教える",
+      "覚える"
+    ],
+    "translation": "산을 넘으면 바다가 보이기 시작한다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore026",
+    "sentence": "外は雪で、手が＿＿＿そうだ。",
+    "sentenceRuby": "{外|そと}は{雪|ゆき}で、{手|て}が＿＿＿そうだ。",
+    "blank": "凍え",
+    "blankRuby": "{凍|こご}え",
+    "distractors": [
+      "{覚|おぼ}え",
+      "{数|かぞ}え",
+      "{消|き}え"
+    ],
+    "translation": "밖은 눈이 와서 손이 꽁꽁 얼 것 같다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore027",
+    "sentence": "赤ちゃんがボールを＿＿＿遊んでいる。",
+    "sentenceRuby": "{赤|あか}ちゃんがボールを＿＿＿{遊|あそ}んでいる。",
+    "blank": "転がして",
+    "blankRuby": "{転|ころ}がして",
+    "distractors": [
+      "{溶|と}かして",
+      "{許|ゆる}して",
+      "{探|さが}して"
+    ],
+    "translation": "아기가 공을 굴리며 놀고 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore028",
+    "sentence": "川の流れに＿＿＿泳ぐのは大変だ。",
+    "sentenceRuby": "{川|かわ}の{流|なが}れに＿＿＿{泳|およ}ぐのは{大変|たいへん}だ。",
+    "blank": "逆らって",
+    "blankRuby": "{逆|さか}らって",
+    "distractors": [
+      "{洗|あら}って",
+      "{拾|ひろ}って",
+      "{習|なら}って"
+    ],
+    "translation": "강물의 흐름을 거슬러 헤엄치는 것은 힘들다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore029",
+    "sentence": "指に小さなとげが＿＿＿、痛い。",
+    "sentenceRuby": "{指|ゆび}に{小|ちい}さなとげが＿＿＿、{痛|いた}い。",
+    "blank": "刺さって",
+    "blankRuby": "{刺|さ}さって",
+    "distractors": [
+      "{降|ふ}って",
+      "{困|こま}って",
+      "{座|すわ}って"
+    ],
+    "translation": "손가락에 작은 가시가 박혀서 아프다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore030",
+    "sentence": "蚊に足を＿＿＿、かゆい。",
+    "sentenceRuby": "{蚊|か}に{足|あし}を＿＿＿、かゆい。",
+    "blank": "刺されて",
+    "blankRuby": "{刺|さ}されて",
+    "distractors": [
+      "{押|お}されて",
+      "{見|み}られて",
+      "{直|なお}されて"
+    ],
+    "translation": "모기에 다리를 물려서 가렵다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore031",
+    "sentence": "時計の針が十二時を＿＿＿いる。",
+    "sentenceRuby": "{時計|とけい}の{針|はり}が{十二時|じゅうにじ}を＿＿＿いる。",
+    "blank": "指して",
+    "blankRuby": "{指|さ}して",
+    "distractors": [
+      "{話|はな}して",
+      "{干|ほ}して",
+      "{貸|か}して"
+    ],
+    "translation": "시곗바늘이 열두 시를 가리키고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore032",
+    "sentence": "赤ちゃんが大きな音で目を＿＿＿。",
+    "sentenceRuby": "{赤|あか}ちゃんが{大|おお}きな{音|おと}で{目|め}を＿＿＿。",
+    "blank": "覚ました",
+    "blankRuby": "{覚|さ}ました",
+    "distractors": [
+      "{返|かえ}した",
+      "{残|のこ}した",
+      "{試|ため}した"
+    ],
+    "translation": "아기가 큰 소리에 잠에서 깼다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore033",
+    "sentence": "彼は何も言わずに町を＿＿＿。",
+    "sentenceRuby": "{彼|かれ}は{何|なに}も{言|い}わずに{町|まち}を＿＿＿。",
+    "blank": "去った",
+    "blankRuby": "{去|さ}った",
+    "distractors": [
+      "{作|つく}った",
+      "{配|くば}った",
+      "{取|と}った"
+    ],
+    "translation": "그는 아무 말 없이 마을을 떠났다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore034",
+    "sentence": "車に乗ったら、シートベルトを＿＿＿ください。",
+    "sentenceRuby": "{車|くるま}に{乗|の}ったら、シートベルトを＿＿＿ください。",
+    "blank": "締めて",
+    "blankRuby": "{締|し}めて",
+    "distractors": [
+      "{集|あつ}めて",
+      "{育|そだ}てて",
+      "{植|う}えて"
+    ],
+    "translation": "차에 타면 안전벨트를 매 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore035",
+    "sentence": "先生に＿＿＿本を買った。",
+    "sentenceRuby": "{先生|せんせい}に＿＿＿{本|ほん}を{買|か}った。",
+    "blank": "薦められた",
+    "blankRuby": "{薦|すす}められた",
+    "distractors": [
+      "{褒|ほ}められた",
+      "{怒|おこ}られた",
+      "{起|お}こされた"
+    ],
+    "translation": "선생님께 추천받은 책을 샀다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore036",
+    "sentence": "失敗した人を＿＿＿はいけない。",
+    "sentenceRuby": "{失敗|しっぱい}した{人|ひと}を＿＿＿はいけない。",
+    "blank": "責めて",
+    "blankRuby": "{責|せ}めて",
+    "distractors": [
+      "{煮|に}て",
+      "{植|う}えて",
+      "{迎|むか}えて"
+    ],
+    "translation": "실패한 사람을 탓해서는 안 된다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore037",
+    "sentence": "後半は強く＿＿＿、三点取った。",
+    "sentenceRuby": "{後半|こうはん}は{強|つよ}く＿＿＿、{三点|さんてん}{取|と}った。",
+    "blank": "攻めて",
+    "blankRuby": "{攻|せ}めて",
+    "distractors": [
+      "{冷|さ}めて",
+      "{決|き}めて",
+      "{眺|なが}めて"
+    ],
+    "translation": "후반에는 강하게 공격해서 3점을 땄다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore038",
+    "sentence": "夕日で空が赤く＿＿＿いる。",
+    "sentenceRuby": "{夕日|ゆうひ}で{空|そら}が{赤|あか}く＿＿＿いる。",
+    "blank": "染まって",
+    "blankRuby": "{染|そ}まって",
+    "distractors": [
+      "{泊|と}まって",
+      "{集|あつ}まって",
+      "{決|き}まって"
+    ],
+    "translation": "석양으로 하늘이 붉게 물들어 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore039",
+    "sentence": "急に＿＿＿と、目の前が暗くなった。",
+    "sentenceRuby": "{急|きゅう}に＿＿＿と、{目|め}の{前|まえ}が{暗|くら}くなった。",
+    "blank": "立ち上がる",
+    "blankRuby": "{立|た}ち{上|あ}がる",
+    "distractors": [
+      "聞き取る",
+      "乗り換える",
+      "話し合う"
+    ],
+    "translation": "갑자기 일어서자 눈앞이 캄캄해졌다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore040",
+    "sentence": "きれいな歌声が聞こえて、思わず＿＿＿。",
+    "sentenceRuby": "きれいな{歌声|うたごえ}が{聞|き}こえて、{思|おも}わず＿＿＿。",
+    "blank": "立ち止まった",
+    "blankRuby": "{立|た}ち{止|ど}まった",
+    "distractors": [
+      "{売|う}り{切|き}れた",
+      "{乗|の}り{越|こ}した",
+      "{話|はな}し{合|あ}った"
+    ],
+    "translation": "고운 노랫소리가 들려서 나도 모르게 멈춰 섰다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore041",
+    "sentence": "日本に来てから三年が＿＿＿。",
+    "sentenceRuby": "{日本|にほん}に{来|き}てから{三年|さんねん}が＿＿＿。",
+    "blank": "経った",
+    "blankRuby": "{経|た}った",
+    "distractors": [
+      "{待|ま}った",
+      "{持|も}った",
+      "{打|う}った"
+    ],
+    "translation": "일본에 온 지 3년이 지났다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore042",
+    "sentence": "健康のために、お酒を＿＿＿ことにした。",
+    "sentenceRuby": "{健康|けんこう}のために、お{酒|さけ}を＿＿＿ことにした。",
+    "blank": "断つ",
+    "blankRuby": "{断|た}つ",
+    "distractors": [
+      "勝つ",
+      "立つ",
+      "待つ"
+    ],
+    "translation": "건강을 위해 술을 끊기로 했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore043",
+    "sentence": "人生はよく旅に＿＿＿。",
+    "sentenceRuby": "{人生|じんせい}はよく{旅|たび}に＿＿＿。",
+    "blank": "例えられる",
+    "blankRuby": "{例|たと}えられる",
+    "distractors": [
+      "{覚|おぼ}えられる",
+      "{植|う}えられる",
+      "{数|かぞ}えられる"
+    ],
+    "translation": "인생은 흔히 여행에 비유된다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore044",
+    "sentence": "火に手を＿＿＿と、危ないですよ。",
+    "sentenceRuby": "{火|ひ}に{手|て}を＿＿＿と、{危|あぶ}ないですよ。",
+    "blank": "近づける",
+    "blankRuby": "{近|ちか}づける",
+    "distractors": [
+      "{片|かた}づける",
+      "続ける",
+      "助ける"
+    ],
+    "translation": "불에 손을 가까이 대면 위험해요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore045",
+    "sentence": "強い風が桜の花を＿＿＿しまった。",
+    "sentenceRuby": "{強|つよ}い{風|かぜ}が{桜|さくら}の{花|はな}を＿＿＿しまった。",
+    "blank": "散らして",
+    "blankRuby": "{散|ち}らして",
+    "distractors": [
+      "{冷|ひ}やして",
+      "{貸|か}して",
+      "{許|ゆる}して"
+    ],
+    "translation": "강한 바람이 벚꽃을 흩날려 버렸다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore046",
+    "sentence": "祖父はつえを＿＿＿歩いている。",
+    "sentenceRuby": "{祖父|そふ}はつえを＿＿＿{歩|ある}いている。",
+    "blank": "突いて",
+    "blankRuby": "{突|つ}いて",
+    "distractors": [
+      "{泣|な}いて",
+      "{焼|や}いて",
+      "{磨|みが}いて"
+    ],
+    "translation": "할아버지는 지팡이를 짚고 걸으신다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore047",
+    "sentence": "将来は人を助ける仕事に＿＿＿たい。",
+    "sentenceRuby": "{将来|しょうらい}は{人|ひと}を{助|たす}ける{仕事|しごと}に＿＿＿たい。",
+    "blank": "就き",
+    "blankRuby": "{就|つ}き",
+    "distractors": [
+      "{乾|かわ}き",
+      "{届|とど}き",
+      "{泣|な}き"
+    ],
+    "translation": "장래에는 사람을 돕는 일에 종사하고 싶다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore048",
+    "sentence": "箱の上に座ったら、＿＿＿しまった。",
+    "sentenceRuby": "{箱|はこ}の{上|うえ}に{座|すわ}ったら、＿＿＿しまった。",
+    "blank": "潰れて",
+    "blankRuby": "{潰|つぶ}れて",
+    "distractors": [
+      "{晴|は}れて",
+      "{慣|な}れて",
+      "{遅|おく}れて"
+    ],
+    "translation": "상자 위에 앉았더니 찌부러져 버렸다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore049",
+    "sentence": "夜になって、雨と風が＿＿＿。",
+    "sentenceRuby": "{夜|よる}になって、{雨|あめ}と{風|かぜ}が＿＿＿。",
+    "blank": "強まった",
+    "blankRuby": "{強|つよ}まった",
+    "distractors": [
+      "{泊|と}まった",
+      "{集|あつ}まった",
+      "{謝|あやま}った"
+    ],
+    "translation": "밤이 되자 비바람이 강해졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore050",
+    "sentence": "お湯が沸くまで、火を＿＿＿ください。",
+    "sentenceRuby": "お{湯|ゆ}が{沸|わ}くまで、{火|ひ}を＿＿＿ください。",
+    "blank": "強めて",
+    "blankRuby": "{強|つよ}めて",
+    "distractors": [
+      "{集|あつ}めて",
+      "{決|き}めて",
+      "{褒|ほ}めて"
+    ],
+    "translation": "물이 끓을 때까지 불을 세게 해 주세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore051",
+    "sentence": "月が暗い道を＿＿＿いる。",
+    "sentenceRuby": "{月|つき}が{暗|くら}い{道|みち}を＿＿＿いる。",
+    "blank": "照らして",
+    "blankRuby": "{照|て}らして",
+    "distractors": [
+      "{冷|ひ}やして",
+      "{話|はな}して",
+      "{直|なお}して"
+    ],
+    "translation": "달이 어두운 길을 비추고 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore052",
+    "sentence": "日が＿＿＿いて、今日は暑い。",
+    "sentenceRuby": "{日|ひ}が＿＿＿いて、{今日|きょう}は{暑|あつ}い。",
+    "blank": "照って",
+    "blankRuby": "{照|て}って",
+    "distractors": [
+      "{曇|くも}って",
+      "{切|き}って",
+      "{撮|と}って"
+    ],
+    "translation": "해가 내리쬐어서 오늘은 덥다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore053",
+    "sentence": "フライパンでバターを＿＿＿ください。",
+    "sentenceRuby": "フライパンでバターを＿＿＿ください。",
+    "blank": "溶かして",
+    "blankRuby": "{溶|と}かして",
+    "distractors": [
+      "{起|お}こして",
+      "{押|お}して",
+      "{離|はな}して"
+    ],
+    "translation": "프라이팬에 버터를 녹여 주세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore054",
+    "sentence": "出発の準備が＿＿＿。",
+    "sentenceRuby": "{出発|しゅっぱつ}の{準備|じゅんび}が＿＿＿。",
+    "blank": "整った",
+    "blankRuby": "{整|ととの}った",
+    "distractors": [
+      "{洗|あら}った",
+      "{買|か}った",
+      "{拾|ひろ}った"
+    ],
+    "translation": "출발 준비가 갖춰졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore055",
+    "sentence": "終電がないなら、うちに＿＿＿あげるよ。",
+    "sentenceRuby": "{終電|しゅうでん}がないなら、うちに＿＿＿あげるよ。",
+    "blank": "泊めて",
+    "blankRuby": "{泊|と}めて",
+    "distractors": [
+      "{決|き}めて",
+      "{集|あつ}めて",
+      "{止|と}めて"
+    ],
+    "translation": "막차가 없으면 우리 집에 재워 줄게.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore056",
+    "sentence": "母にゲームを＿＿＿しまった。",
+    "sentenceRuby": "{母|はは}にゲームを＿＿＿しまった。",
+    "blank": "取り上げられて",
+    "blankRuby": "{取|と}り{上|あ}げられて",
+    "distractors": [
+      "{褒|ほ}められて",
+      "{助|たす}けられて",
+      "{育|そだ}てられて"
+    ],
+    "translation": "엄마에게 게임기를 빼앗기고 말았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore057",
+    "sentence": "学校が新しい教え方を＿＿＿。",
+    "sentenceRuby": "{学校|がっこう}が{新|あたら}しい{教|おし}え{方|かた}を＿＿＿。",
+    "blank": "取り入れた",
+    "blankRuby": "{取|と}り{入|い}れた",
+    "distractors": [
+      "{着替|きが}えた",
+      "{出|で}かけた",
+      "{間違|まちが}えた"
+    ],
+    "translation": "학교가 새로운 교육 방법을 도입했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore058",
+    "sentence": "部屋に新しいエアコンを＿＿＿。",
+    "sentenceRuby": "{部屋|へや}に{新|あたら}しいエアコンを＿＿＿。",
+    "blank": "取り付けた",
+    "blankRuby": "{取|と}り{付|つ}けた",
+    "distractors": [
+      "{出|で}かけた",
+      "{間違|まちが}えた",
+      "{着替|きが}えた"
+    ],
+    "translation": "방에 새 에어컨을 설치했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore059",
+    "sentence": "シャツのボタンが＿＿＿しまった。",
+    "sentenceRuby": "シャツのボタンが＿＿＿しまった。",
+    "blank": "取れて",
+    "blankRuby": "{取|と}れて",
+    "distractors": [
+      "{晴|は}れて",
+      "{慣|な}れて",
+      "{疲|つか}れて"
+    ],
+    "translation": "셔츠 단추가 떨어져 버렸다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore060",
+    "sentence": "学校で風邪が＿＿＿いる。",
+    "sentenceRuby": "{学校|がっこう}で{風邪|かぜ}が＿＿＿いる。",
+    "blank": "流行って",
+    "blankRuby": "{流行|はや}って",
+    "distractors": [
+      "{治|なお}って",
+      "{困|こま}って",
+      "{帰|かえ}って"
+    ],
+    "translation": "학교에서 감기가 유행하고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore061",
+    "sentence": "彼は子供のころに父を＿＿＿。",
+    "sentenceRuby": "{彼|かれ}は{子供|こども}のころに{父|ちち}を＿＿＿。",
+    "blank": "亡くした",
+    "blankRuby": "{亡|な}くした",
+    "distractors": [
+      "{返|かえ}した",
+      "{起|お}こした",
+      "{冷|ひ}やした"
+    ],
+    "translation": "그는 어릴 때 아버지를 여의었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore062",
+    "sentence": "ベルを＿＿＿と、店員が来ます。",
+    "sentenceRuby": "ベルを＿＿＿と、{店員|てんいん}が{来|き}ます。",
+    "blank": "鳴らす",
+    "blankRuby": "{鳴|な}らす",
+    "distractors": [
+      "散らす",
+      "冷やす",
+      "乾かす"
+    ],
+    "translation": "벨을 울리면 점원이 와요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore063",
+    "sentence": "じゃがいもが＿＿＿まで、十五分かかる。",
+    "sentenceRuby": "じゃがいもが＿＿＿まで、{十五分|じゅうごふん}かかる。",
+    "blank": "煮える",
+    "blankRuby": "{煮|に}える",
+    "distractors": [
+      "震える",
+      "消える",
+      "燃える"
+    ],
+    "translation": "감자가 익을 때까지 15분 걸린다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore064",
+    "sentence": "釣った魚を川に＿＿＿やった。",
+    "sentenceRuby": "{釣|つ}った{魚|さかな}を{川|かわ}に＿＿＿やった。",
+    "blank": "逃がして",
+    "blankRuby": "{逃|に}がして",
+    "distractors": [
+      "{溶|と}かして",
+      "{照|て}らして",
+      "{試|ため}して"
+    ],
+    "translation": "낚은 물고기를 강에 놓아주었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore065",
+    "sentence": "人を＿＿＿より、許すほうが難しい。",
+    "sentenceRuby": "{人|ひと}を＿＿＿より、{許|ゆる}すほうが{難|むずか}しい。",
+    "blank": "憎む",
+    "blankRuby": "{憎|にく}む",
+    "distractors": [
+      "頼む",
+      "沈む",
+      "積む"
+    ],
+    "translation": "사람을 미워하는 것보다 용서하는 게 어렵다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore066",
+    "sentence": "息子の歯が一本＿＿＿。",
+    "sentenceRuby": "{息子|むすこ}の{歯|は}が{一本|いっぽん}＿＿＿。",
+    "blank": "抜けた",
+    "blankRuby": "{抜|ぬ}けた",
+    "distractors": [
+      "{避|さ}けた",
+      "{負|ま}けた",
+      "{続|つづ}けた"
+    ],
+    "translation": "아들의 이가 하나 빠졌다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore067",
+    "sentence": "雨で、試合が来週に＿＿＿。",
+    "sentenceRuby": "{雨|あめ}で、{試合|しあい}が{来週|らいしゅう}に＿＿＿。",
+    "blank": "延びた",
+    "blankRuby": "{延|の}びた",
+    "distractors": [
+      "{起|お}きた",
+      "{落|お}ちた",
+      "{借|か}りた"
+    ],
+    "translation": "비로 경기가 다음 주로 미뤄졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore068",
+    "sentence": "東の空に太陽が＿＿＿。",
+    "sentenceRuby": "{東|ひがし}の{空|そら}に{太陽|たいよう}が＿＿＿。",
+    "blank": "昇る",
+    "blankRuby": "{昇|のぼ}る",
+    "distractors": [
+      "沈む",
+      "配る",
+      "眠る"
+    ],
+    "translation": "동쪽 하늘에 태양이 떠오른다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore069",
+    "sentence": "この階段を＿＿＿と、神社があります。",
+    "sentenceRuby": "この{階段|かいだん}を＿＿＿と、{神社|じんじゃ}があります。",
+    "blank": "上る",
+    "blankRuby": "{上|のぼ}る",
+    "distractors": [
+      "作る",
+      "売る",
+      "困る"
+    ],
+    "translation": "이 계단을 오르면 신사가 있어요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore070",
+    "sentence": "かばんが電車のドアに＿＿＿しまった。",
+    "sentenceRuby": "かばんが{電車|でんしゃ}のドアに＿＿＿しまった。",
+    "blank": "挟まって",
+    "blankRuby": "{挟|はさ}まって",
+    "distractors": [
+      "{泊|と}まって",
+      "{余|あま}って",
+      "{集|あつ}まって"
+    ],
+    "translation": "가방이 전철 문에 끼이고 말았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore071",
+    "sentence": "道を渡るときは、お母さんの手を＿＿＿でね。",
+    "sentenceRuby": "{道|みち}を{渡|わた}るときは、お{母|かあ}さんの{手|て}を＿＿＿でね。",
+    "blank": "離さない",
+    "blankRuby": "{離|はな}さない",
+    "distractors": [
+      "{残|のこ}さない",
+      "{返|かえ}さない",
+      "{直|なお}さない"
+    ],
+    "translation": "길을 건널 때는 엄마 손을 놓지 마.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore072",
+    "sentence": "犬がひもを＿＿＿、前へ行こうとする。",
+    "sentenceRuby": "{犬|いぬ}がひもを＿＿＿、{前|まえ}へ{行|い}こうとする。",
+    "blank": "引っ張って",
+    "blankRuby": "{引|ひ}っ{張|ぱ}って",
+    "distractors": [
+      "{帰|かえ}って",
+      "{曇|くも}って",
+      "{配|くば}って"
+    ],
+    "translation": "개가 줄을 잡아당기며 앞으로 가려고 한다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore073",
+    "sentence": "机の上に地図を＿＿＿見た。",
+    "sentenceRuby": "{机|つくえ}の{上|うえ}に{地図|ちず}を＿＿＿{見|み}た。",
+    "blank": "広げて",
+    "blankRuby": "{広|ひろ}げて",
+    "distractors": [
+      "{逃|に}げて",
+      "{投|な}げて",
+      "{曲|ま}げて"
+    ],
+    "translation": "책상 위에 지도를 펼쳐 봤다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore074",
+    "sentence": "うわさはあっという間に町中に＿＿＿。",
+    "sentenceRuby": "うわさはあっという{間|ま}に{町|まち}{中|じゅう}に＿＿＿。",
+    "blank": "広まった",
+    "blankRuby": "{広|ひろ}まった",
+    "distractors": [
+      "{泊|と}まった",
+      "{温|あたた}まった",
+      "{詰|つ}まった"
+    ],
+    "translation": "소문은 순식간에 온 마을에 퍼졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore075",
+    "sentence": "この料理を世界に＿＿＿たいです。",
+    "sentenceRuby": "この{料理|りょうり}を{世界|せかい}に＿＿＿たいです。",
+    "blank": "広め",
+    "blankRuby": "{広|ひろ}め",
+    "distractors": [
+      "{覚|おぼ}え",
+      "{植|う}え",
+      "{責|せ}め"
+    ],
+    "translation": "이 요리를 세계에 널리 알리고 싶어요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore076",
+    "sentence": "私を＿＿＿、全部で五人です。",
+    "sentenceRuby": "{私|わたし}を＿＿＿、{全部|ぜんぶ}で{五人|ごにん}です。",
+    "blank": "含めて",
+    "blankRuby": "{含|ふく}めて",
+    "distractors": [
+      "{褒|ほ}めて",
+      "{責|せ}めて",
+      "{進|すす}めて"
+    ],
+    "translation": "저를 포함해서 모두 다섯 명이에요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore077",
+    "sentence": "展示品に＿＿＿でください。",
+    "sentenceRuby": "{展示品|てんじひん}に＿＿＿でください。",
+    "blank": "触れない",
+    "blankRuby": "{触|ふ}れない",
+    "distractors": [
+      "{遅|おく}れない",
+      "{別|わか}れない",
+      "{忘|わす}れない"
+    ],
+    "translation": "전시품에 손대지 마세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore078",
+    "sentence": "彼はボールを高く＿＿＿。",
+    "sentenceRuby": "{彼|かれ}はボールを{高|たか}く＿＿＿。",
+    "blank": "放った",
+    "blankRuby": "{放|ほう}った",
+    "distractors": [
+      "{帰|かえ}った",
+      "{太|ふと}った",
+      "{眠|ねむ}った"
+    ],
+    "translation": "그는 공을 높이 던졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore079",
+    "sentence": "この町では、古い家と新しい家が＿＿＿いる。",
+    "sentenceRuby": "この{町|まち}では、{古|ふる}い{家|いえ}と{新|あたら}しい{家|いえ}が＿＿＿いる。",
+    "blank": "混じって",
+    "blankRuby": "{混|ま}じって",
+    "distractors": [
+      "{走|はし}って",
+      "{踊|おど}って",
+      "{守|まも}って"
+    ],
+    "translation": "이 마을에는 오래된 집과 새집이 섞여 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore080",
+    "sentence": "誕生日に友達を家に＿＿＿。",
+    "sentenceRuby": "{誕生日|たんじょうび}に{友達|ともだち}を{家|いえ}に＿＿＿。",
+    "blank": "招いた",
+    "blankRuby": "{招|まね}いた",
+    "distractors": [
+      "{磨|みが}いた",
+      "{焼|や}いた",
+      "{描|か}いた"
+    ],
+    "translation": "생일에 친구를 집에 초대했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore081",
+    "sentence": "空を＿＿＿と、星がたくさん出ていた。",
+    "sentenceRuby": "{空|そら}を＿＿＿と、{星|ほし}がたくさん{出|で}ていた。",
+    "blank": "見上げる",
+    "blankRuby": "{見上|みあ}げる",
+    "distractors": [
+      "{仕上|しあ}げる",
+      "数える",
+      "届ける"
+    ],
+    "translation": "하늘을 올려다보니 별이 가득 떠 있었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore082",
+    "sentence": "山の上から町を＿＿＿。",
+    "sentenceRuby": "{山|やま}の{上|うえ}から{町|まち}を＿＿＿。",
+    "blank": "見下ろした",
+    "blankRuby": "{見下|みお}ろした",
+    "distractors": [
+      "{引|ひ}っ{越|こ}した",
+      "{思|おも}い{出|だ}した",
+      "{取|と}り{消|け}した"
+    ],
+    "translation": "산 위에서 마을을 내려다봤다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore083",
+    "sentence": "彼女の目は自信に＿＿＿いた。",
+    "sentenceRuby": "{彼女|かのじょ}の{目|め}は{自信|じしん}に＿＿＿いた。",
+    "blank": "満ちて",
+    "blankRuby": "{満|み}ちて",
+    "distractors": [
+      "{落|お}ちて",
+      "{借|か}りて",
+      "{起|お}きて"
+    ],
+    "translation": "그녀의 눈은 자신감으로 가득 차 있었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore084",
+    "sentence": "この仕事の条件を＿＿＿人を探している。",
+    "sentenceRuby": "この{仕事|しごと}の{条件|じょうけん}を＿＿＿{人|ひと}を{探|さが}している。",
+    "blank": "満たす",
+    "blankRuby": "{満|み}たす",
+    "distractors": [
+      "冷やす",
+      "起こす",
+      "干す"
+    ],
+    "translation": "이 일의 조건을 충족하는 사람을 찾고 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore085",
+    "sentence": "監督はチームを優勝に＿＿＿。",
+    "sentenceRuby": "{監督|かんとく}はチームを{優勝|ゆうしょう}に＿＿＿。",
+    "blank": "導いた",
+    "blankRuby": "{導|みちび}いた",
+    "distractors": [
+      "{泣|な}いた",
+      "{乾|かわ}いた",
+      "{驚|おどろ}いた"
+    ],
+    "translation": "감독은 팀을 우승으로 이끌었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore086",
+    "sentence": "彼は黙って私の顔を＿＿＿いた。",
+    "sentenceRuby": "{彼|かれ}は{黙|だま}って{私|わたし}の{顔|かお}を＿＿＿いた。",
+    "blank": "見つめて",
+    "blankRuby": "{見|み}つめて",
+    "distractors": [
+      "{勤|つと}めて",
+      "{辞|や}めて",
+      "{集|あつ}めて"
+    ],
+    "translation": "그는 말없이 내 얼굴을 바라보고 있었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore087",
+    "sentence": "カメラを＿＿＿と、娘はいつも笑う。",
+    "sentenceRuby": "カメラを＿＿＿と、{娘|むすめ}はいつも{笑|わら}う。",
+    "blank": "向ける",
+    "blankRuby": "{向|む}ける",
+    "distractors": [
+      "避ける",
+      "負ける",
+      "分ける"
+    ],
+    "translation": "카메라를 들이대면 딸은 늘 웃는다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore088",
+    "sentence": "旅行中は天気に＿＿＿、とても楽しかった。",
+    "sentenceRuby": "{旅行中|りょこうちゅう}は{天気|てんき}に＿＿＿、とても{楽|たの}しかった。",
+    "blank": "恵まれて",
+    "blankRuby": "{恵|めぐ}まれて",
+    "distractors": [
+      "{疲|つか}れて",
+      "{汚|よご}れて",
+      "{遅|おく}れて"
+    ],
+    "translation": "여행 중에 날씨가 좋아서 아주 즐거웠다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore089",
+    "sentence": "この料理には、新鮮な魚を＿＿＿。",
+    "sentenceRuby": "この{料理|りょうり}には、{新鮮|しんせん}な{魚|さかな}を＿＿＿。",
+    "blank": "用いる",
+    "blankRuby": "{用|もち}いる",
+    "distractors": [
+      "{率|ひき}いる",
+      "信じる",
+      "似る"
+    ],
+    "translation": "이 요리에는 신선한 생선을 쓴다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore090",
+    "sentence": "重い箱を二人で＿＿＿。",
+    "sentenceRuby": "{重|おも}い{箱|はこ}を{二人|ふたり}で＿＿＿。",
+    "blank": "持ち上げた",
+    "blankRuby": "{持|も}ち{上|あ}げた",
+    "distractors": [
+      "{見|み}つめた",
+      "{間違|まちが}えた",
+      "{着替|きが}えた"
+    ],
+    "translation": "무거운 상자를 둘이서 들어 올렸다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore091",
+    "sentence": "彼の歌で、パーティーは＿＿＿。",
+    "sentenceRuby": "{彼|かれ}の{歌|うた}で、パーティーは＿＿＿。",
+    "blank": "盛り上がった",
+    "blankRuby": "{盛|も}り{上|あ}がった",
+    "distractors": [
+      "{売|う}り{切|き}れた",
+      "{立|た}ち{止|ど}まった",
+      "{間|ま}に{合|あ}った"
+    ],
+    "translation": "그의 노래로 파티 분위기가 달아올랐다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore092",
+    "sentence": "大きな皿に料理を＿＿＿、テーブルに出した。",
+    "sentenceRuby": "{大|おお}きな{皿|さら}に{料理|りょうり}を＿＿＿、テーブルに{出|だ}した。",
+    "blank": "盛って",
+    "blankRuby": "{盛|も}って",
+    "distractors": [
+      "{帰|かえ}って",
+      "{売|う}って",
+      "{守|まも}って"
+    ],
+    "translation": "큰 접시에 요리를 담아 테이블에 냈다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore093",
+    "sentence": "ねじが＿＿＿、いすがぐらぐらする。",
+    "sentenceRuby": "ねじが＿＿＿、いすがぐらぐらする。",
+    "blank": "緩んで",
+    "blankRuby": "{緩|ゆる}んで",
+    "distractors": [
+      "{休|やす}んで",
+      "{楽|たの}しんで",
+      "{混|こ}んで"
+    ],
+    "translation": "나사가 느슨해져서 의자가 흔들거린다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore094",
+    "sentence": "食べすぎたので、ベルトを＿＿＿。",
+    "sentenceRuby": "{食|た}べすぎたので、ベルトを＿＿＿。",
+    "blank": "緩めた",
+    "blankRuby": "{緩|ゆる}めた",
+    "distractors": [
+      "{集|あつ}めた",
+      "{覚|おぼ}えた",
+      "{褒|ほ}めた"
+    ],
+    "translation": "너무 많이 먹어서 벨트를 늦췄다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore095",
+    "sentence": "道で知らない人に＿＿＿、駅への行き方を聞かれた。",
+    "sentenceRuby": "{道|みち}で{知|し}らない{人|ひと}に＿＿＿、{駅|えき}への{行|い}き{方|かた}を{聞|き}かれた。",
+    "blank": "呼び止められて",
+    "blankRuby": "{呼|よ}び{止|と}められて",
+    "distractors": [
+      "{褒|ほ}められて",
+      "{助|たす}けられて",
+      "{育|そだ}てられて"
+    ],
+    "translation": "길에서 모르는 사람이 불러 세워 역으로 가는 길을 물었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore096",
+    "sentence": "台風が過ぎて、風が＿＿＿きた。",
+    "sentenceRuby": "{台風|たいふう}が{過|す}ぎて、{風|かぜ}が＿＿＿きた。",
+    "blank": "弱まって",
+    "blankRuby": "{弱|よわ}まって",
+    "distractors": [
+      "{泊|と}まって",
+      "{集|あつ}まって",
+      "{謝|あやま}って"
+    ],
+    "translation": "태풍이 지나가고 바람이 약해졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore097",
+    "sentence": "スープが沸いたら、火を＿＿＿ください。",
+    "sentenceRuby": "スープが{沸|わ}いたら、{火|ひ}を＿＿＿ください。",
+    "blank": "弱めて",
+    "blankRuby": "{弱|よわ}めて",
+    "distractors": [
+      "{覚|おぼ}えて",
+      "{迎|むか}えて",
+      "{認|みと}めて"
+    ],
+    "translation": "수프가 끓으면 불을 줄여 주세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore098",
+    "sentence": "この漬物は＿＿＿ので、水が欲しくなる。",
+    "sentenceRuby": "この{漬物|つけもの}は＿＿＿ので、{水|みず}が{欲|ほ}しくなる。",
+    "blank": "塩辛い",
+    "blankRuby": "{塩辛|しおから}い",
+    "distractors": [
+      "丸い",
+      "眠い",
+      "若い"
+    ],
+    "translation": "이 절임은 짜서 물이 마시고 싶어진다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore099",
+    "sentence": "この柿はまだ＿＿＿から、食べられない。",
+    "sentenceRuby": "この{柿|かき}はまだ＿＿＿から、{食|た}べられない。",
+    "blank": "渋い",
+    "blankRuby": "{渋|しぶ}い",
+    "distractors": [
+      "狭い",
+      "眠い",
+      "親しい"
+    ],
+    "translation": "이 감은 아직 떫어서 못 먹는다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore100",
+    "sentence": "この映画は、二人が別れる＿＿＿話だ。",
+    "sentenceRuby": "この{映画|えいが}は、{二人|ふたり}が{別|わか}れる＿＿＿{話|はなし}だ。",
+    "blank": "切ない",
+    "blankRuby": "{切|せつ}ない",
+    "distractors": [
+      "丸い",
+      "軽い",
+      "{四角|しかく}い"
+    ],
+    "translation": "이 영화는 두 사람이 헤어지는 애달픈 이야기다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore101",
+    "sentence": "一人ひとりの命は＿＿＿。",
+    "sentenceRuby": "{一人|ひとり}ひとりの{命|いのち}は＿＿＿。",
+    "blank": "尊い",
+    "blankRuby": "{尊|とうと}い",
+    "distractors": [
+      "薄い",
+      "{四角|しかく}い",
+      "眠い"
+    ],
+    "translation": "한 사람 한 사람의 생명은 귀하다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore102",
+    "sentence": "昨日遅くまで起きていたので、とても＿＿＿。",
+    "sentenceRuby": "{昨日|きのう}{遅|おそ}くまで{起|お}きていたので、とても＿＿＿。",
+    "blank": "眠たい",
+    "blankRuby": "{眠|ねむ}たい",
+    "distractors": [
+      "若い",
+      "美しい",
+      "{四角|しかく}い"
+    ],
+    "translation": "어제 늦게까지 깨어 있어서 아주 졸리다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore103",
+    "sentence": "二つの線の長さは＿＿＿。",
+    "sentenceRuby": "{二|ふた}つの{線|せん}の{長|なが}さは＿＿＿。",
+    "blank": "等しい",
+    "blankRuby": "{等|ひと}しい",
+    "distractors": [
+      "忙しい",
+      "優しい",
+      "親しい"
+    ],
+    "translation": "두 선의 길이는 같다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore104",
+    "sentence": "町で＿＿＿人に会って、びっくりした。",
+    "sentenceRuby": "{町|まち}で＿＿＿{人|ひと}に{会|あ}って、びっくりした。",
+    "blank": "思いがけない",
+    "blankRuby": "{思|おも}いがけない",
+    "distractors": [
+      "{四角|しかく}い",
+      "酸っぱい",
+      "塩辛い"
+    ],
+    "translation": "거리에서 뜻밖의 사람을 만나 깜짝 놀랐다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore105",
+    "sentence": "春から＿＿＿な生活が始まる。",
+    "sentenceRuby": "{春|はる}から＿＿＿な{生活|せいかつ}が{始|はじ}まる。",
+    "blank": "新た",
+    "blankRuby": "{新|あら}た",
+    "distractors": [
+      "{不潔|ふけつ}",
+      "残念",
+      "正直"
+    ],
+    "translation": "봄부터 새로운 생활이 시작된다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore106",
+    "sentence": "十対零という＿＿＿な差で勝った。",
+    "sentenceRuby": "{十対零|じゅったいぜろ}という＿＿＿な{差|さ}で{勝|か}った。",
+    "blank": "圧倒的",
+    "blankRuby": "{圧倒的|あっとうてき}",
+    "distractors": [
+      "親切",
+      "静か",
+      "不便"
+    ],
+    "translation": "10대 0이라는 압도적인 차이로 이겼다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore107",
+    "sentence": "日本の＿＿＿都市を三つ挙げてください。",
+    "sentenceRuby": "{日本|にほん}の＿＿＿{都市|とし}を{三|みっ}つ{挙|あ}げてください。",
+    "blank": "主な",
+    "blankRuby": "{主|おも}な",
+    "distractors": [
+      "{急|きゅう}な",
+      "{上手|じょうず}な",
+      "{大|たい}した"
+    ],
+    "translation": "일본의 주요 도시를 세 개 들어 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore108",
+    "sentence": "妹は＿＿＿で、いつも外で遊んでいる。",
+    "sentenceRuby": "{妹|いもうと}は＿＿＿で、いつも{外|そと}で{遊|あそ}んでいる。",
+    "blank": "活発",
+    "blankRuby": "{活発|かっぱつ}",
+    "distractors": [
+      "無料",
+      "不便",
+      "適当"
+    ],
+    "translation": "여동생은 활발해서 늘 밖에서 논다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore109",
+    "sentence": "夜中に＿＿＿な音が聞こえて、怖かった。",
+    "sentenceRuby": "{夜中|よなか}に＿＿＿な{音|おと}が{聞|き}こえて、{怖|こわ}かった。",
+    "blank": "奇妙",
+    "blankRuby": "{奇妙|きみょう}",
+    "distractors": [
+      "豊か",
+      "熱心",
+      "親切"
+    ],
+    "translation": "한밤중에 기묘한 소리가 들려서 무서웠다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore110",
+    "sentence": "＿＿＿な温度の変化は、体によくない。",
+    "sentenceRuby": "＿＿＿な{温度|おんど}の{変化|へんか}は、{体|からだ}によくない。",
+    "blank": "急激",
+    "blankRuby": "{急激|きゅうげき}",
+    "distractors": [
+      "親切",
+      "得意",
+      "残念"
+    ],
+    "translation": "급격한 온도 변화는 몸에 좋지 않다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore111",
+    "sentence": "大雪で、車で進むのは＿＿＿だ。",
+    "sentenceRuby": "{大雪|おおゆき}で、{車|くるま}で{進|すす}むのは＿＿＿だ。",
+    "blank": "困難",
+    "blankRuby": "{困難|こんなん}",
+    "distractors": [
+      "親切",
+      "上品",
+      "正直"
+    ],
+    "translation": "폭설로 차로 나아가기는 어렵다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore112",
+    "sentence": "世界には＿＿＿な文化がある。",
+    "sentenceRuby": "{世界|せかい}には＿＿＿な{文化|ぶんか}がある。",
+    "blank": "様々",
+    "blankRuby": "{様々|さまざま}",
+    "distractors": [
+      "残念",
+      "暇",
+      "無理"
+    ],
+    "translation": "세계에는 다양한 문화가 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore113",
+    "sentence": "計画に＿＿＿な問題が見つかった。",
+    "sentenceRuby": "{計画|けいかく}に＿＿＿な{問題|もんだい}が{見|み}つかった。",
+    "blank": "重大",
+    "blankRuby": "{重大|じゅうだい}",
+    "distractors": [
+      "上手",
+      "元気",
+      "暇"
+    ],
+    "translation": "계획에 중대한 문제가 발견되었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore114",
+    "sentence": "＿＿＿はホームページをご覧ください。",
+    "sentenceRuby": "＿＿＿はホームページをご{覧|らん}ください。",
+    "blank": "詳細",
+    "blankRuby": "{詳細|しょうさい}",
+    "distractors": [
+      "上品",
+      "親切",
+      "真剣"
+    ],
+    "translation": "자세한 내용은 홈페이지를 봐 주세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore115",
+    "sentence": "働き方が＿＿＿になり、家で働く人も増えた。",
+    "sentenceRuby": "{働|はたら}き{方|かた}が＿＿＿になり、{家|いえ}で{働|はたら}く{人|ひと}も{増|ふ}えた。",
+    "blank": "多様",
+    "blankRuby": "{多様|たよう}",
+    "distractors": [
+      "静か",
+      "親切",
+      "残念"
+    ],
+    "translation": "일하는 방식이 다양해져 집에서 일하는 사람도 늘었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore116",
+    "sentence": "健康のために、＿＿＿な運動をしましょう。",
+    "sentenceRuby": "{健康|けんこう}のために、＿＿＿な{運動|うんどう}をしましょう。",
+    "blank": "適度",
+    "blankRuby": "{適度|てきど}",
+    "distractors": [
+      "{不潔|ふけつ}",
+      "退屈",
+      "残念"
+    ],
+    "translation": "건강을 위해 적당한 운동을 합시다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore117",
+    "sentence": "遅刻したら、「早いですね」と＿＿＿を言われた。",
+    "sentenceRuby": "{遅刻|ちこく}したら、「{早|はや}いですね」と＿＿＿を{言|い}われた。",
+    "blank": "皮肉",
+    "blankRuby": "{皮肉|ひにく}",
+    "distractors": [
+      "お礼",
+      "お祝い",
+      "挨拶"
+    ],
+    "translation": "지각했더니 \"일찍 오셨네요\"라고 비꼬는 말을 들었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore118",
+    "sentence": "一日で全部覚えるのは＿＿＿だ。",
+    "sentenceRuby": "{一日|いちにち}で{全部|ぜんぶ}{覚|おぼ}えるのは＿＿＿だ。",
+    "blank": "不可能",
+    "blankRuby": "{不可能|ふかのう}",
+    "distractors": [
+      "{不潔|ふけつ}",
+      "元気",
+      "親切"
+    ],
+    "translation": "하루에 전부 외우는 건 불가능하다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore119",
+    "sentence": "私は＿＿＿で、折り紙がきれいに折れない。",
+    "sentenceRuby": "{私|わたし}は＿＿＿で、{折|お}り{紙|がみ}がきれいに{折|お}れない。",
+    "blank": "不器用",
+    "blankRuby": "{不器用|ぶきよう}",
+    "distractors": [
+      "器用",
+      "得意",
+      "上手"
+    ],
+    "translation": "나는 손재주가 없어서 종이접기를 예쁘게 못한다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore120",
+    "sentence": "同じ仕事なのに給料が違うのは＿＿＿だ。",
+    "sentenceRuby": "{同|おな}じ{仕事|しごと}なのに{給料|きゅうりょう}が{違|ちが}うのは＿＿＿だ。",
+    "blank": "不公平",
+    "blankRuby": "{不公平|ふこうへい}",
+    "distractors": [
+      "平等",
+      "公平",
+      "親切"
+    ],
+    "translation": "같은 일인데 월급이 다른 건 불공평하다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore121",
+    "sentence": "汚い手で食べるのは＿＿＿だ。",
+    "sentenceRuby": "{汚|きたな}い{手|て}で{食|た}べるのは＿＿＿だ。",
+    "blank": "不潔",
+    "blankRuby": "{不潔|ふけつ}",
+    "distractors": [
+      "上品",
+      "安全",
+      "丁寧"
+    ],
+    "translation": "더러운 손으로 먹는 것은 불결하다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore122",
+    "sentence": "調べるのに＿＿＿な時間がかかった。",
+    "sentenceRuby": "{調|しら}べるのに＿＿＿な{時間|じかん}がかかった。",
+    "blank": "膨大",
+    "blankRuby": "{膨大|ぼうだい}",
+    "distractors": [
+      "正直",
+      "上品",
+      "親切"
+    ],
+    "translation": "조사하는 데 방대한 시간이 걸렸다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore123",
+    "sentence": "目標を＿＿＿にすると、がんばりやすい。",
+    "sentenceRuby": "{目標|もくひょう}を＿＿＿にすると、がんばりやすい。",
+    "blank": "明確",
+    "blankRuby": "{明確|めいかく}",
+    "distractors": [
+      "残念",
+      "不便",
+      "退屈"
+    ],
+    "translation": "목표를 명확히 하면 힘내기 쉽다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore124",
+    "sentence": "たばこの煙は体に＿＿＿だ。",
+    "sentenceRuby": "たばこの{煙|けむり}は{体|からだ}に＿＿＿だ。",
+    "blank": "有害",
+    "blankRuby": "{有害|ゆうがい}",
+    "distractors": [
+      "安全",
+      "親切",
+      "不幸"
+    ],
+    "translation": "담배 연기는 몸에 해롭다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore125",
+    "sentence": "彼は優勝の＿＿＿な候補だ。",
+    "sentenceRuby": "{彼|かれ}は{優勝|ゆうしょう}の＿＿＿な{候補|こうほ}だ。",
+    "blank": "有力",
+    "blankRuby": "{有力|ゆうりょく}",
+    "distractors": [
+      "{不潔|ふけつ}",
+      "便利",
+      "退屈"
+    ],
+    "translation": "그는 우승의 유력한 후보다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore126",
+    "sentence": "この犬は＿＿＿で、何でもすぐに覚える。",
+    "sentenceRuby": "この{犬|いぬ}は＿＿＿で、{何|なん}でもすぐに{覚|おぼ}える。",
+    "blank": "利口",
+    "blankRuby": "{利口|りこう}",
+    "distractors": [
+      "複雑",
+      "不便",
+      "退屈"
+    ],
+    "translation": "이 개는 영리해서 뭐든 금방 외운다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore127",
+    "sentence": "財布がないと気づいて、彼女は顔が＿＿＿になった。",
+    "sentenceRuby": "{財布|さいふ}がないと{気|き}づいて、{彼女|かのじょ}は{顔|かお}が＿＿＿になった。",
+    "blank": "真っ青",
+    "blankRuby": "{真|ま}っ{青|さお}",
+    "distractors": [
+      "真っ黒",
+      "上手",
+      "便利"
+    ],
+    "translation": "지갑이 없는 걸 알고 그녀는 얼굴이 새파래졌다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore128",
+    "sentence": "海で日に焼けて、＿＿＿になった。",
+    "sentenceRuby": "{海|うみ}で{日|ひ}に{焼|や}けて、＿＿＿になった。",
+    "blank": "真っ黒",
+    "blankRuby": "{真|ま}っ{黒|くろ}",
+    "distractors": [
+      "真っ青",
+      "得意",
+      "丁寧"
+    ],
+    "translation": "바다에서 햇볕에 타서 새까매졌다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore129",
+    "sentence": "難しいと思ったが、試験は＿＿＿やさしかった。",
+    "sentenceRuby": "{難|むずか}しいと{思|おも}ったが、{試験|しけん}は＿＿＿やさしかった。",
+    "blank": "意外に",
+    "blankRuby": "{意外|いがい}に",
+    "distractors": [
+      "必ずしも",
+      "めったに",
+      "決して"
+    ],
+    "translation": "어려울 줄 알았는데 시험은 의외로 쉬웠다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore130",
+    "sentence": "＿＿＿全部は持てないから、二回に分けて運ぼう。",
+    "sentenceRuby": "＿＿＿{全部|ぜんぶ}は{持|も}てないから、{二回|にかい}に{分|わ}けて{運|はこ}ぼう。",
+    "blank": "一度に",
+    "blankRuby": "{一度|いちど}に",
+    "distractors": [
+      "決して",
+      "めったに",
+      "少しも"
+    ],
+    "translation": "한 번에 다 들 수 없으니 두 번에 나눠 옮기자.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore131",
+    "sentence": "冬になって、寒さが＿＿＿厳しくなった。",
+    "sentenceRuby": "{冬|ふゆ}になって、{寒|さむ}さが＿＿＿{厳|きび}しくなった。",
+    "blank": "一層",
+    "blankRuby": "{一層|いっそう}",
+    "distractors": [
+      "必ずしも",
+      "めったに",
+      "今にも"
+    ],
+    "translation": "겨울이 되어 추위가 한층 더 심해졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore132",
+    "sentence": "＿＿＿後悔しても、もう遅い。",
+    "sentenceRuby": "＿＿＿{後悔|こうかい}しても、もう{遅|おそ}い。",
+    "blank": "今更",
+    "blankRuby": "{今更|いまさら}",
+    "distractors": [
+      "徐々に",
+      "{次々|つぎつぎ}と",
+      "今にも"
+    ],
+    "translation": "이제 와서 후회해도 이미 늦었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore133",
+    "sentence": "新しい店が＿＿＿と開店した。",
+    "sentenceRuby": "{新|あたら}しい{店|みせ}が＿＿＿と{開店|かいてん}した。",
+    "blank": "次々",
+    "blankRuby": "{次々|つぎつぎ}",
+    "distractors": [
+      "時々",
+      "{別々|べつべつ}",
+      "元々"
+    ],
+    "translation": "새 가게가 잇달아 문을 열었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore134",
+    "sentence": "試験が終わったから、今日は＿＿＿遊ぼう。",
+    "sentenceRuby": "{試験|しけん}が{終|お}わったから、{今日|きょう}は＿＿＿{遊|あそ}ぼう。",
+    "blank": "思い切り",
+    "blankRuby": "{思|おも}い{切|き}り",
+    "distractors": [
+      "少しも",
+      "めったに",
+      "必ずしも"
+    ],
+    "translation": "시험이 끝났으니 오늘은 마음껏 놀자.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore135",
+    "sentence": "この絵は＿＿＿美しい。",
+    "sentenceRuby": "この{絵|え}は＿＿＿{美|うつく}しい。",
+    "blank": "実に",
+    "blankRuby": "{実|じつ}に",
+    "distractors": [
+      "決して",
+      "めったに",
+      "少しも"
+    ],
+    "translation": "이 그림은 참으로 아름답다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore136",
+    "sentence": "小さな傷は、薬を塗らなくても＿＿＿治る。",
+    "sentenceRuby": "{小|ちい}さな{傷|きず}は、{薬|くすり}を{塗|ぬ}らなくても＿＿＿{治|なお}る。",
+    "blank": "自然に",
+    "blankRuby": "{自然|しぜん}に",
+    "distractors": [
+      "少しも",
+      "めったに",
+      "偶然"
+    ],
+    "translation": "작은 상처는 약을 안 발라도 저절로 낫는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore137",
+    "sentence": "彼の話は＿＿＿面白くない。",
+    "sentenceRuby": "{彼|かれ}の{話|はなし}は＿＿＿{面白|おもしろ}くない。",
+    "blank": "少しも",
+    "blankRuby": "{少|すこ}しも",
+    "distractors": [
+      "{互|たが}いに",
+      "直ちに",
+      "今にも"
+    ],
+    "translation": "그의 이야기는 조금도 재미없다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore138",
+    "sentence": "会場に人が＿＿＿と集まってきた。",
+    "sentenceRuby": "{会場|かいじょう}に{人|ひと}が＿＿＿と{集|あつ}まってきた。",
+    "blank": "続々",
+    "blankRuby": "{続々|ぞくぞく}",
+    "distractors": [
+      "{別々|べつべつ}",
+      "元々",
+      "時々"
+    ],
+    "translation": "행사장에 사람들이 속속 모여들었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore139",
+    "sentence": "薬を飲んで、＿＿＿よくなりました。",
+    "sentenceRuby": "{薬|くすり}を{飲|の}んで、＿＿＿よくなりました。",
+    "blank": "大分",
+    "blankRuby": "{大分|だいぶ}",
+    "distractors": [
+      "少しも",
+      "決して",
+      "めったに"
+    ],
+    "translation": "약을 먹고 꽤 좋아졌어요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore140",
+    "sentence": "値段が＿＿＿高くても、いい物を買いたい。",
+    "sentenceRuby": "{値段|ねだん}が＿＿＿{高|たか}くても、いい{物|もの}を{買|か}いたい。",
+    "blank": "多少",
+    "blankRuby": "{多少|たしょう}",
+    "distractors": [
+      "決して",
+      "全然",
+      "必ずしも"
+    ],
+    "translation": "값이 다소 비싸도 좋은 걸 사고 싶다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore141",
+    "sentence": "この道は車が＿＿＿通っている。",
+    "sentenceRuby": "この{道|みち}は{車|くるま}が＿＿＿{通|とお}っている。",
+    "blank": "絶えず",
+    "blankRuby": "{絶|た}えず",
+    "distractors": [
+      "決して",
+      "少しも",
+      "{二度|にど}と"
+    ],
+    "translation": "이 길은 차가 끊임없이 지나다닌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore142",
+    "sentence": "＿＿＿安いだけでなく、味もいい。",
+    "sentenceRuby": "＿＿＿{安|やす}いだけでなく、{味|あじ}もいい。",
+    "blank": "単に",
+    "blankRuby": "{単|たん}に",
+    "distractors": [
+      "決して",
+      "実に",
+      "次第に"
+    ],
+    "translation": "단지 쌀 뿐만 아니라 맛도 좋다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore143",
+    "sentence": "運転するときは、＿＿＿周りに注意してください。",
+    "sentenceRuby": "{運転|うんてん}するときは、＿＿＿{周|まわ}りに{注意|ちゅうい}してください。",
+    "blank": "常に",
+    "blankRuby": "{常|つね}に",
+    "distractors": [
+      "突然",
+      "めったに",
+      "偶然"
+    ],
+    "translation": "운전할 때는 항상 주위에 주의하세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore144",
+    "sentence": "二人は＿＿＿「あっ」と言った。",
+    "sentenceRuby": "{二人|ふたり}は＿＿＿「あっ」と{言|い}った。",
+    "blank": "同時に",
+    "blankRuby": "{同時|どうじ}に",
+    "distractors": [
+      "徐々に",
+      "次第に",
+      "{絶対|ぜったい}に"
+    ],
+    "translation": "두 사람은 동시에 \"앗\" 하고 말했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore145",
+    "sentence": "足をけがしたので、＿＿＿走れない。",
+    "sentenceRuby": "{足|あし}をけがしたので、＿＿＿{走|はし}れない。",
+    "blank": "当分",
+    "blankRuby": "{当分|とうぶん}",
+    "distractors": [
+      "突然",
+      "先日",
+      "偶然"
+    ],
+    "translation": "다리를 다쳐서 당분간 못 뛴다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore146",
+    "sentence": "三年間＿＿＿学んだ友と別れる。",
+    "sentenceRuby": "{三年間|さんねんかん}＿＿＿{学|まな}んだ{友|とも}と{別|わか}れる。",
+    "blank": "共に",
+    "blankRuby": "{共|とも}に",
+    "distractors": [
+      "直ちに",
+      "突然",
+      "少しも"
+    ],
+    "translation": "3년간 함께 배운 친구와 헤어진다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore147",
+    "sentence": "この本は好きで、＿＿＿読みました。",
+    "sentenceRuby": "この{本|ほん}は{好|す}きで、＿＿＿{読|よ}みました。",
+    "blank": "何度も",
+    "blankRuby": "{何度|なんど}も",
+    "distractors": [
+      "少しも",
+      "決して",
+      "さっき"
+    ],
+    "translation": "이 책은 좋아해서 몇 번이나 읽었어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore148",
+    "sentence": "理由はないが、今日は＿＿＿楽しい。",
+    "sentenceRuby": "{理由|りゆう}はないが、{今日|きょう}は＿＿＿{楽|たの}しい。",
+    "blank": "何となく",
+    "blankRuby": "{何|なん}となく",
+    "distractors": [
+      "必ずしも",
+      "少しも",
+      "めったに"
+    ],
+    "translation": "이유는 없지만 오늘은 왠지 즐겁다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore149",
+    "sentence": "十年後、二人は＿＿＿出会った。",
+    "sentenceRuby": "{十年後|じゅうねんご}、{二人|ふたり}は＿＿＿{出会|であ}った。",
+    "blank": "再び",
+    "blankRuby": "{再|ふたた}び",
+    "distractors": [
+      "常に",
+      "直ちに",
+      "徐々に"
+    ],
+    "translation": "10년 후 두 사람은 다시 만났다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore150",
+    "sentence": "これは＿＿＿私が探していた本だ。",
+    "sentenceRuby": "これは＿＿＿{私|わたし}が{探|さが}していた{本|ほん}だ。",
+    "blank": "正に",
+    "blankRuby": "{正|まさ}に",
+    "distractors": [
+      "必ずしも",
+      "めったに",
+      "次第に"
+    ],
+    "translation": "이건 바로 내가 찾던 책이다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore151",
+    "sentence": "彼女の言うことが、＿＿＿分からない。",
+    "sentenceRuby": "{彼女|かのじょ}の{言|い}うことが、＿＿＿{分|わ}からない。",
+    "blank": "全く",
+    "blankRuby": "{全|まった}く",
+    "distractors": [
+      "必ず",
+      "{互|たが}いに",
+      "きっと"
+    ],
+    "translation": "그녀가 하는 말을 전혀 모르겠다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore152",
+    "sentence": "＿＿＿火事が起きたら、階段で逃げてください。",
+    "sentenceRuby": "＿＿＿{火事|かじ}が{起|お}きたら、{階段|かいだん}で{逃|に}げてください。",
+    "blank": "万一",
+    "blankRuby": "{万一|まんいち}",
+    "distractors": [
+      "先日",
+      "絶えず",
+      "次第に"
+    ],
+    "translation": "만일 불이 나면 계단으로 대피하세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore153",
+    "sentence": "社長が＿＿＿お客様に説明した。",
+    "sentenceRuby": "{社長|しゃちょう}が＿＿＿お{客様|きゃくさま}に{説明|せつめい}した。",
+    "blank": "自ら",
+    "blankRuby": "{自|みずか}ら",
+    "distractors": [
+      "{二度|にど}と",
+      "次第に",
+      "当分"
+    ],
+    "translation": "사장이 직접 손님에게 설명했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore154",
+    "sentence": "＿＿＿電車がまいります。ご注意ください。",
+    "sentenceRuby": "＿＿＿{電車|でんしゃ}がまいります。ご{注意|ちゅうい}ください。",
+    "blank": "間もなく",
+    "blankRuby": "{間|ま}もなく",
+    "distractors": [
+      "先日",
+      "さっき",
+      "めったに"
+    ],
+    "translation": "곧 전철이 들어옵니다. 주의해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore155",
+    "sentence": "この建物は、＿＿＿学校だった。",
+    "sentenceRuby": "この{建物|たてもの}は、＿＿＿{学校|がっこう}だった。",
+    "blank": "元々",
+    "blankRuby": "{元々|もともと}",
+    "distractors": [
+      "次々",
+      "続々",
+      "{別々|べつべつ}"
+    ],
+    "translation": "이 건물은 원래 학교였다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore156",
+    "sentence": "駅まで＿＿＿二キロあります。",
+    "sentenceRuby": "{駅|えき}まで＿＿＿{二|に}キロあります。",
+    "blank": "約",
+    "blankRuby": "{約|やく}",
+    "distractors": [
+      "{第|だい}",
+      "{毎|まい}",
+      "{各|かく}"
+    ],
+    "translation": "역까지 약 2킬로미터예요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore157",
+    "sentence": "今日は忙しいので、後日＿＿＿お電話します。",
+    "sentenceRuby": "{今日|きょう}は{忙|いそが}しいので、{後日|ごじつ}＿＿＿お{電話|でんわ}します。",
+    "blank": "改めて",
+    "blankRuby": "{改|あらた}めて",
+    "distractors": [
+      "少しも",
+      "めったに",
+      "必ずしも"
+    ],
+    "translation": "오늘은 바쁘니 나중에 다시 전화드릴게요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore158",
+    "sentence": "＿＿＿百万円もらったら、何に使いますか。",
+    "sentenceRuby": "＿＿＿{百万円|ひゃくまんえん}もらったら、{何|なに}に{使|つか}いますか。",
+    "blank": "仮に",
+    "blankRuby": "{仮|かり}に",
+    "distractors": [
+      "次第に",
+      "絶えず",
+      "実に"
+    ],
+    "translation": "만약 백만 엔을 받는다면 어디에 쓰겠어요?",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore159",
+    "sentence": "この計画は＿＿＿うまくいくだろうか。",
+    "sentenceRuby": "この{計画|けいかく}は＿＿＿うまくいくだろうか。",
+    "blank": "果たして",
+    "blankRuby": "{果|は}たして",
+    "distractors": [
+      "{二度|にど}と",
+      "少しも",
+      "{次々|つぎつぎ}と"
+    ],
+    "translation": "이 계획은 과연 잘될까?",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore160",
+    "sentence": "この＿＿＿に郵便局はありますか。",
+    "sentenceRuby": "この＿＿＿に{郵便局|ゆうびんきょく}はありますか。",
+    "blank": "辺り",
+    "blankRuby": "{辺|あた}り",
+    "distractors": [
+      "途中",
+      "頃",
+      "{最中|さいちゅう}"
+    ],
+    "translation": "이 근처에 우체국이 있나요?",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore161",
+    "sentence": "旅行の最後に、＿＿＿でお菓子を買った。",
+    "sentenceRuby": "{旅行|りょこう}の{最後|さいご}に、＿＿＿でお{菓子|かし}を{買|か}った。",
+    "blank": "お土産屋",
+    "blankRuby": "お{土産屋|みやげや}",
+    "distractors": [
+      "お風呂",
+      "お手洗い",
+      "屋根"
+    ],
+    "translation": "여행 마지막에 기념품 가게에서 과자를 샀다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore162",
+    "sentence": "新しい商品について、いい＿＿＿が浮かんだ。",
+    "sentenceRuby": "{新|あたら}しい{商品|しょうひん}について、いい＿＿＿が{浮|う}かんだ。",
+    "blank": "アイデア",
+    "blankRuby": "アイデア",
+    "distractors": [
+      "トラック",
+      "スープ",
+      "ベルト"
+    ],
+    "translation": "새 상품에 대해 좋은 아이디어가 떠올랐다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore163",
+    "sentence": "このホテルは駅からの＿＿＿がいい。",
+    "sentenceRuby": "このホテルは{駅|えき}からの＿＿＿がいい。",
+    "blank": "アクセス",
+    "blankRuby": "アクセス",
+    "distractors": [
+      "スピーチ",
+      "レシピ",
+      "リズム"
+    ],
+    "translation": "이 호텔은 역에서 오가기 편하다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore164",
+    "sentence": "日本も韓国も＿＿＿にある国です。",
+    "sentenceRuby": "{日本|にほん}も{韓国|かんこく}も＿＿＿にある{国|くに}です。",
+    "blank": "アジア",
+    "blankRuby": "アジア",
+    "distractors": [
+      "ヨーロッパ",
+      "アフリカ",
+      "アメリカ"
+    ],
+    "translation": "일본도 한국도 아시아에 있는 나라예요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore165",
+    "sentence": "＿＿＿がテレビでニュースを読んでいる。",
+    "sentenceRuby": "＿＿＿がテレビでニュースを{読|よ}んでいる。",
+    "blank": "アナウンサー",
+    "blankRuby": "アナウンサー",
+    "distractors": [
+      "サッカー",
+      "コンサート",
+      "カレンダー"
+    ],
+    "translation": "아나운서가 텔레비전에서 뉴스를 읽고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore166",
+    "sentence": "日本の＿＿＿を見て、日本語に興味を持った。",
+    "sentenceRuby": "{日本|にほん}の＿＿＿を{見|み}て、{日本語|にほんご}に{興味|きょうみ}を{持|も}った。",
+    "blank": "アニメ",
+    "blankRuby": "アニメ",
+    "distractors": [
+      "バナナ",
+      "ベルト",
+      "ガソリン"
+    ],
+    "translation": "일본 애니메이션을 보고 일본어에 흥미를 가졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore167",
+    "sentence": "運転する人は、＿＿＿を飲んではいけません。",
+    "sentenceRuby": "{運転|うんてん}する{人|ひと}は、＿＿＿を{飲|の}んではいけません。",
+    "blank": "アルコール",
+    "blankRuby": "アルコール",
+    "distractors": [
+      "カレー",
+      "ヨーグルト",
+      "パン"
+    ],
+    "translation": "운전하는 사람은 술을 마시면 안 됩니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore168",
+    "sentence": "家族の写真を＿＿＿に貼った。",
+    "sentenceRuby": "{家族|かぞく}の{写真|しゃしん}を＿＿＿に{貼|は}った。",
+    "blank": "アルバム",
+    "blankRuby": "アルバム",
+    "distractors": [
+      "コップ",
+      "バケツ",
+      "スープ"
+    ],
+    "translation": "가족사진을 앨범에 붙였다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore169",
+    "sentence": "屋根の上にテレビの＿＿＿を立てた。",
+    "sentenceRuby": "{屋根|やね}の{上|うえ}にテレビの＿＿＿を{立|た}てた。",
+    "blank": "アンテナ",
+    "blankRuby": "アンテナ",
+    "distractors": [
+      "ソース",
+      "タイヤ",
+      "シーツ"
+    ],
+    "translation": "지붕 위에 텔레비전 안테나를 세웠다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore170",
+    "sentence": "忙しい日は、＿＿＿のラーメンで済ませる。",
+    "sentenceRuby": "{忙|いそが}しい{日|ひ}は、＿＿＿のラーメンで{済|す}ませる。",
+    "blank": "インスタント",
+    "blankRuby": "インスタント",
+    "distractors": [
+      "クラシック",
+      "サンプル",
+      "ガソリン"
+    ],
+    "translation": "바쁜 날에는 인스턴트 라면으로 때운다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore171",
+    "sentence": "記者が選手に＿＿＿をしている。",
+    "sentenceRuby": "{記者|きしゃ}が{選手|せんしゅ}に＿＿＿をしている。",
+    "blank": "インタビュー",
+    "blankRuby": "インタビュー",
+    "distractors": [
+      "ハンドル",
+      "スープ",
+      "ポスター"
+    ],
+    "translation": "기자가 선수에게 인터뷰를 하고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore172",
+    "sentence": "＿＿＿のセーターは暖かい。",
+    "sentenceRuby": "＿＿＿のセーターは{暖|あたた}かい。",
+    "blank": "ウール",
+    "blankRuby": "ウール",
+    "distractors": [
+      "ガラス",
+      "ビニール",
+      "ゴム"
+    ],
+    "translation": "울 스웨터는 따뜻하다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore173",
+    "sentence": "車の＿＿＿がかからなくて困った。",
+    "sentenceRuby": "{車|くるま}の＿＿＿がかからなくて{困|こま}った。",
+    "blank": "エンジン",
+    "blankRuby": "エンジン",
+    "distractors": [
+      "シーツ",
+      "チーズ",
+      "スープ"
+    ],
+    "translation": "차 시동이 안 걸려서 난감했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore174",
+    "sentence": "＿＿＿に乗るときは、ヘルメットをかぶる。",
+    "sentenceRuby": "＿＿＿に{乗|の}るときは、ヘルメットをかぶる。",
+    "blank": "オートバイ",
+    "blankRuby": "オートバイ",
+    "distractors": [
+      "エスカレーター",
+      "エレベーター",
+      "タクシー"
+    ],
+    "translation": "오토바이를 탈 때는 헬멧을 쓴다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore175",
+    "sentence": "父の＿＿＿は二十階にあって、朝から会議がある。",
+    "sentenceRuby": "{父|ちち}の＿＿＿は{二十階|にじゅっかい}にあって、{朝|あさ}から{会議|かいぎ}がある。",
+    "blank": "オフィス",
+    "blankRuby": "オフィス",
+    "distractors": [
+      "キャンプ",
+      "スープ",
+      "プール"
+    ],
+    "translation": "아버지 사무실은 20층에 있고 아침부터 회의가 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore176",
+    "sentence": "四年に一度、＿＿＿が開かれる。",
+    "sentenceRuby": "{四年|よねん}に{一度|いちど}、＿＿＿が{開|ひら}かれる。",
+    "blank": "オリンピック",
+    "blankRuby": "オリンピック",
+    "distractors": [
+      "クリスマス",
+      "ラッシュ",
+      "アルバイト"
+    ],
+    "translation": "4년에 한 번 올림픽이 열린다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore177",
+    "sentence": "朝ご飯に、＿＿＿のジュースを飲んだ。",
+    "sentenceRuby": "{朝|あさ}ご{飯|はん}に、＿＿＿のジュースを{飲|の}んだ。",
+    "blank": "オレンジ",
+    "blankRuby": "オレンジ",
+    "distractors": [
+      "チーズ",
+      "バター",
+      "カレー"
+    ],
+    "translation": "아침밥 때 오렌지 주스를 마셨다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore178",
+    "sentence": "お支払いは現金ですか、＿＿＿ですか。",
+    "sentenceRuby": "お{支払|しはら}いは{現金|げんきん}ですか、＿＿＿ですか。",
+    "blank": "カード",
+    "blankRuby": "カード",
+    "distractors": [
+      "サンプル",
+      "リスト",
+      "グラフ"
+    ],
+    "translation": "결제는 현금인가요, 카드인가요?",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore179",
+    "sentence": "居間の床に新しい＿＿＿を敷いた。",
+    "sentenceRuby": "{居間|いま}の{床|ゆか}に{新|あたら}しい＿＿＿を{敷|し}いた。",
+    "blank": "カーペット",
+    "blankRuby": "カーペット",
+    "distractors": [
+      "リボン",
+      "ベルト",
+      "ポスター"
+    ],
+    "translation": "거실 바닥에 새 카펫을 깔았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore180",
+    "sentence": "一人だったので、＿＿＿の席に座った。",
+    "sentenceRuby": "{一人|ひとり}だったので、＿＿＿の{席|せき}に{座|すわ}った。",
+    "blank": "カウンター",
+    "blankRuby": "カウンター",
+    "distractors": [
+      "スピード",
+      "トラック",
+      "ロケット"
+    ],
+    "translation": "혼자여서 카운터 자리에 앉았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore181",
+    "sentence": "出かける前に、＿＿＿の火を消したか確かめる。",
+    "sentenceRuby": "{出|で}かける{前|まえ}に、＿＿＿の{火|ひ}を{消|け}したか{確|たし}かめる。",
+    "blank": "ガス",
+    "blankRuby": "ガス",
+    "distractors": [
+      "ゴム",
+      "バス",
+      "クラス"
+    ],
+    "translation": "외출하기 전에 가스불을 껐는지 확인한다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore182",
+    "sentence": "＿＿＿で車にガソリンを入れた。",
+    "sentenceRuby": "＿＿＿で{車|くるま}にガソリンを{入|い}れた。",
+    "blank": "ガソリンスタンド",
+    "blankRuby": "ガソリンスタンド",
+    "distractors": [
+      "コンビニ",
+      "デパート",
+      "レストラン"
+    ],
+    "translation": "주유소에서 차에 기름을 넣었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore183",
+    "sentence": "眠いときは、＿＿＿をかむといい。",
+    "sentenceRuby": "{眠|ねむ}いときは、＿＿＿をかむといい。",
+    "blank": "ガム",
+    "blankRuby": "ガム",
+    "distractors": [
+      "スープ",
+      "バター",
+      "ミルク"
+    ],
+    "translation": "졸릴 때는 껌을 씹으면 좋다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore184",
+    "sentence": "友達と＿＿＿で三時間歌った。",
+    "sentenceRuby": "{友達|ともだち}と＿＿＿で{三時間|さんじかん}{歌|うた}った。",
+    "blank": "カラオケ",
+    "blankRuby": "カラオケ",
+    "distractors": [
+      "プール",
+      "スキー",
+      "ハイキング"
+    ],
+    "translation": "친구와 노래방에서 세 시간 노래했다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore185",
+    "sentence": "昼ご飯に、辛い＿＿＿を食べた。",
+    "sentenceRuby": "{昼|ひる}ご{飯|はん}に、{辛|から}い＿＿＿を{食|た}べた。",
+    "blank": "カレー",
+    "blankRuby": "カレー",
+    "distractors": [
+      "ミルク",
+      "ワイン",
+      "チョコレート"
+    ],
+    "translation": "점심으로 매운 카레를 먹었다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "smore186",
+    "sentence": "夏休みに山で＿＿＿をして、テントで寝た。",
+    "sentenceRuby": "{夏休|なつやす}みに{山|やま}で＿＿＿をして、テントで{寝|ね}た。",
+    "blank": "キャンプ",
+    "blankRuby": "キャンプ",
+    "distractors": [
+      "ドラマ",
+      "ドレス",
+      "ブレーキ"
+    ],
+    "translation": "여름방학에 산에서 캠핑을 하고 텐트에서 잤다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore187",
+    "sentence": "この大学の＿＿＿は広くて、緑が多い。",
+    "sentenceRuby": "この{大学|だいがく}の＿＿＿は{広|ひろ}くて、{緑|みどり}が{多|おお}い。",
+    "blank": "キャンパス",
+    "blankRuby": "キャンパス",
+    "distractors": [
+      "スピーチ",
+      "カード",
+      "グラフ"
+    ],
+    "translation": "이 대학 캠퍼스는 넓고 나무가 많다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore188",
+    "sentence": "一か月で三＿＿＿やせた。",
+    "sentenceRuby": "{一|いっ}か{月|げつ}で{三|さん}＿＿＿やせた。",
+    "blank": "キロ",
+    "blankRuby": "キロ",
+    "distractors": [
+      "{台|だい}",
+      "{冊|さつ}",
+      "{杯|はい}"
+    ],
+    "translation": "한 달에 3킬로 빠졌다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore189",
+    "sentence": "テレビの＿＿＿に答えて、賞金をもらった。",
+    "sentenceRuby": "テレビの＿＿＿に{答|こた}えて、{賞金|しょうきん}をもらった。",
+    "blank": "クイズ",
+    "blankRuby": "クイズ",
+    "distractors": [
+      "ドラマ",
+      "ニュース",
+      "アニメ"
+    ],
+    "translation": "텔레비전 퀴즈에 답해서 상금을 받았다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore190",
+    "sentence": "モーツァルトのような＿＿＿の音楽が好きだ。",
+    "sentenceRuby": "モーツァルトのような＿＿＿の{音楽|おんがく}が{好|す}きだ。",
+    "blank": "クラシック",
+    "blankRuby": "クラシック",
+    "distractors": [
+      "インスタント",
+      "レシート",
+      "ドライブ"
+    ],
+    "translation": "모차르트 같은 클래식 음악을 좋아한다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore191",
+    "sentence": "日本語の＿＿＿には学生が十五人います。",
+    "sentenceRuby": "{日本語|にほんご}の＿＿＿には{学生|がくせい}が{十五人|じゅうごにん}います。",
+    "blank": "クラス",
+    "blankRuby": "クラス",
+    "distractors": [
+      "グラス",
+      "ガラス",
+      "ガス"
+    ],
+    "translation": "일본어 반에는 학생이 15명 있어요.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "smore192",
+    "sentence": "学校でテニスの＿＿＿に入っている。",
+    "sentenceRuby": "{学校|がっこう}でテニスの＿＿＿に{入|はい}っている。",
+    "blank": "クラブ",
+    "blankRuby": "クラブ",
+    "distractors": [
+      "ガム",
+      "ビル",
+      "リズム"
+    ],
+    "translation": "학교에서 테니스 동아리에 들어 있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore193",
+    "sentence": "＿＿＿にワインを注いで、乾杯した。",
+    "sentenceRuby": "＿＿＿にワインを{注|つ}いで、{乾杯|かんぱい}した。",
+    "blank": "グラス",
+    "blankRuby": "グラス",
+    "distractors": [
+      "クラス",
+      "ハンカチ",
+      "シーツ"
+    ],
+    "translation": "유리잔에 와인을 따라 건배했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore194",
+    "sentence": "人口の変化を＿＿＿で見せる。",
+    "sentenceRuby": "{人口|じんこう}の{変化|へんか}を＿＿＿で{見|み}せる。",
+    "blank": "グラフ",
+    "blankRuby": "グラフ",
+    "distractors": [
+      "クラブ",
+      "ベルト",
+      "ミルク"
+    ],
+    "translation": "인구 변화를 그래프로 보여 준다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore195",
+    "sentence": "十二月二十五日は＿＿＿です。",
+    "sentenceRuby": "{十二月二十五日|じゅうにがつにじゅうごにち}は＿＿＿です。",
+    "blank": "クリスマス",
+    "blankRuby": "クリスマス",
+    "distractors": [
+      "オリンピック",
+      "サッカー",
+      "ハイキング"
+    ],
+    "translation": "12월 25일은 크리스마스예요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore196",
+    "sentence": "画面の青いボタンを＿＿＿してください。",
+    "sentenceRuby": "{画面|がめん}の{青|あお}いボタンを＿＿＿してください。",
+    "blank": "クリック",
+    "blankRuby": "クリック",
+    "distractors": [
+      "キャンプ",
+      "ドライブ",
+      "ダンス"
+    ],
+    "translation": "화면의 파란 버튼을 클릭해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore197",
+    "sentence": "眼鏡を＿＿＿に入れて、かばんにしまった。",
+    "sentenceRuby": "{眼鏡|めがね}を＿＿＿に{入|い}れて、かばんにしまった。",
+    "blank": "ケース",
+    "blankRuby": "ケース",
+    "distractors": [
+      "テープ",
+      "ベルト",
+      "コース"
+    ],
+    "translation": "안경을 케이스에 넣어 가방에 넣었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore198",
+    "sentence": "サッカーの＿＿＿に走り方を習った。",
+    "sentenceRuby": "サッカーの＿＿＿に{走|はし}り{方|かた}を{習|なら}った。",
+    "blank": "コーチ",
+    "blankRuby": "コーチ",
+    "distractors": [
+      "ベンチ",
+      "ゴール",
+      "ボール"
+    ],
+    "translation": "축구 코치에게 달리는 법을 배웠다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore199",
+    "sentence": "電気の＿＿＿が短くて、届かない。",
+    "sentenceRuby": "{電気|でんき}の＿＿＿が{短|みじか}くて、{届|とど}かない。",
+    "blank": "コード",
+    "blankRuby": "コード",
+    "distractors": [
+      "カード",
+      "スープ",
+      "コート"
+    ],
+    "translation": "전기 코드가 짧아서 안 닿는다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore200",
+    "sentence": "ドラマの途中で＿＿＿が入る。",
+    "sentenceRuby": "ドラマの{途中|とちゅう}で＿＿＿が{入|はい}る。",
+    "blank": "コマーシャル",
+    "blankRuby": "コマーシャル",
+    "distractors": [
+      "コンクール",
+      "ガソリン",
+      "レインコート"
+    ],
+    "translation": "드라마 중간에 광고가 들어간다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore201",
+    "sentence": "長い髪を＿＿＿で結んだ。",
+    "sentenceRuby": "{長|なが}い{髪|かみ}を＿＿＿で{結|むす}んだ。",
+    "blank": "ゴム",
+    "blankRuby": "ゴム",
+    "distractors": [
+      "ガス",
+      "ガム",
+      "ペンキ"
+    ],
+    "translation": "긴 머리를 고무줄로 묶었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore202",
+    "sentence": "父は日曜日に、小さい白いボールを打つ＿＿＿をする。",
+    "sentenceRuby": "{父|ちち}は{日曜日|にちようび}に、{小|ちい}さい{白|しろ}いボールを{打|う}つ＿＿＿をする。",
+    "blank": "ゴルフ",
+    "blankRuby": "ゴルフ",
+    "distractors": [
+      "サッカー",
+      "スケート",
+      "スキー"
+    ],
+    "translation": "아버지는 일요일에 작고 흰 공을 치는 골프를 한다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore203",
+    "sentence": "＿＿＿でプログラムを作る仕事をしている。",
+    "sentenceRuby": "＿＿＿でプログラムを{作|つく}る{仕事|しごと}をしている。",
+    "blank": "コンピューター",
+    "blankRuby": "コンピューター",
+    "distractors": [
+      "オートバイ",
+      "エレベーター",
+      "ストーブ"
+    ],
+    "translation": "컴퓨터로 프로그램을 만드는 일을 하고 있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore204",
+    "sentence": "大学で写真の＿＿＿に入った。",
+    "sentenceRuby": "{大学|だいがく}で{写真|しゃしん}の＿＿＿に{入|はい}った。",
+    "blank": "サークル",
+    "blankRuby": "サークル",
+    "distractors": [
+      "トンネル",
+      "ハンドル",
+      "シャンプー"
+    ],
+    "translation": "대학에서 사진 동아리에 들어갔다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore205",
+    "sentence": "＿＿＿はボールを足でけるスポーツです。",
+    "sentenceRuby": "＿＿＿はボールを{足|あし}でけるスポーツです。",
+    "blank": "サッカー",
+    "blankRuby": "サッカー",
+    "distractors": [
+      "ゴルフ",
+      "テニス",
+      "バスケットボール"
+    ],
+    "translation": "축구는 공을 발로 차는 스포츠예요.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "smore206",
+    "sentence": "朝の電車は、スーツを着た＿＿＿でいっぱいだ。",
+    "sentenceRuby": "{朝|あさ}の{電車|でんしゃ}は、スーツを{着|き}た＿＿＿でいっぱいだ。",
+    "blank": "サラリーマン",
+    "blankRuby": "サラリーマン",
+    "distractors": [
+      "スーツケース",
+      "マラソン",
+      "ペンキ"
+    ],
+    "translation": "아침 전철은 양복을 입은 회사원으로 가득하다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore207",
+    "sentence": "化粧品の＿＿＿を無料でもらった。",
+    "sentenceRuby": "{化粧品|けしょうひん}の＿＿＿を{無料|むりょう}でもらった。",
+    "blank": "サンプル",
+    "blankRuby": "サンプル",
+    "distractors": [
+      "システム",
+      "スピード",
+      "トンネル"
+    ],
+    "translation": "화장품 샘플을 공짜로 받았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore208",
+    "sentence": "今はスキーの＿＿＿なので、ホテルが高い。",
+    "sentenceRuby": "{今|いま}はスキーの＿＿＿なので、ホテルが{高|たか}い。",
+    "blank": "シーズン",
+    "blankRuby": "シーズン",
+    "distractors": [
+      "ジーンズ",
+      "スピード",
+      "レシート"
+    ],
+    "translation": "지금은 스키 시즌이라 호텔이 비싸다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore209",
+    "sentence": "危ないですから、車では＿＿＿を締めてください。",
+    "sentenceRuby": "{危|あぶ}ないですから、{車|くるま}では＿＿＿を{締|し}めてください。",
+    "blank": "シートベルト",
+    "blankRuby": "シートベルト",
+    "distractors": [
+      "レインコート",
+      "ネクタイ",
+      "ヘルメット"
+    ],
+    "translation": "위험하니까 차에서는 안전벨트를 매 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore210",
+    "sentence": "ベッドの＿＿＿を洗濯した。",
+    "sentenceRuby": "ベッドの＿＿＿を{洗濯|せんたく}した。",
+    "blank": "シーツ",
+    "blankRuby": "シーツ",
+    "distractors": [
+      "スーツ",
+      "チーズ",
+      "シャツ"
+    ],
+    "translation": "침대 시트를 세탁했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore211",
+    "sentence": "休みの日は、シャツと＿＿＿で過ごす。",
+    "sentenceRuby": "{休|やす}みの{日|ひ}は、シャツと＿＿＿で{過|す}ごす。",
+    "blank": "ジーンズ",
+    "blankRuby": "ジーンズ",
+    "distractors": [
+      "シーズン",
+      "シーツ",
+      "レンズ"
+    ],
+    "translation": "쉬는 날은 셔츠와 청바지로 지낸다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore212",
+    "sentence": "会社の＿＿＿が新しくなって、使い方が変わった。",
+    "sentenceRuby": "{会社|かいしゃ}の＿＿＿が{新|あたら}しくなって、{使|つか}い{方|かた}が{変|か}わった。",
+    "blank": "システム",
+    "blankRuby": "システム",
+    "distractors": [
+      "サンプル",
+      "リズム",
+      "オレンジ"
+    ],
+    "translation": "회사 시스템이 새로 바뀌어 사용법이 달라졌다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore213",
+    "sentence": "試験に落ちて、＿＿＿を受けた。",
+    "sentenceRuby": "{試験|しけん}に{落|お}ちて、＿＿＿を{受|う}けた。",
+    "blank": "ショック",
+    "blankRuby": "ショック",
+    "distractors": [
+      "ノック",
+      "マイク",
+      "ブレーキ"
+    ],
+    "translation": "시험에 떨어져서 충격을 받았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore214",
+    "sentence": "この映画は＿＿＿で五本作られた。",
+    "sentenceRuby": "この{映画|えいが}は＿＿＿で{五本|ごほん}{作|つく}られた。",
+    "blank": "シリーズ",
+    "blankRuby": "シリーズ",
+    "distractors": [
+      "シーツ",
+      "チーズ",
+      "ジーンズ"
+    ],
+    "translation": "이 영화는 시리즈로 다섯 편 만들어졌다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore215",
+    "sentence": "部屋に入って、電気の＿＿＿を入れた。",
+    "sentenceRuby": "{部屋|へや}に{入|はい}って、{電気|でんき}の＿＿＿を{入|い}れた。",
+    "blank": "スイッチ",
+    "blankRuby": "スイッチ",
+    "distractors": [
+      "マッチ",
+      "ベンチ",
+      "スピーチ"
+    ],
+    "translation": "방에 들어가 전기 스위치를 켰다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore216",
+    "sentence": "寒い日は、温かい＿＿＿が飲みたい。",
+    "sentenceRuby": "{寒|さむ}い{日|ひ}は、{温|あたた}かい＿＿＿が{飲|の}みたい。",
+    "blank": "スープ",
+    "blankRuby": "スープ",
+    "distractors": [
+      "テープ",
+      "チーズ",
+      "バナナ"
+    ],
+    "translation": "추운 날에는 따뜻한 수프를 먹고 싶다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore217",
+    "sentence": "冬になると、北海道の雪の山へ＿＿＿に行く。",
+    "sentenceRuby": "{冬|ふゆ}になると、{北海道|ほっかいどう}の{雪|ゆき}の{山|やま}へ＿＿＿に{行|い}く。",
+    "blank": "スキー",
+    "blankRuby": "スキー",
+    "distractors": [
+      "サッカー",
+      "カラオケ",
+      "ゴルフ"
+    ],
+    "translation": "겨울이 되면 홋카이도 설산으로 스키를 타러 간다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore218",
+    "sentence": "池の氷の上で＿＿＿をした。",
+    "sentenceRuby": "{池|いけ}の{氷|こおり}の{上|うえ}で＿＿＿をした。",
+    "blank": "スケート",
+    "blankRuby": "スケート",
+    "distractors": [
+      "スカート",
+      "ゴルフ",
+      "キャンプ"
+    ],
+    "translation": "연못 얼음 위에서 스케이트를 탔다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore219",
+    "sentence": "彼女は背が高くて、＿＿＿がいい。",
+    "sentenceRuby": "{彼女|かのじょ}は{背|せ}が{高|たか}くて、＿＿＿がいい。",
+    "blank": "スタイル",
+    "blankRuby": "スタイル",
+    "distractors": [
+      "タイトル",
+      "トンネル",
+      "タイヤ"
+    ],
+    "translation": "그녀는 키가 크고 몸매가 좋다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore220",
+    "sentence": "困ったときは、近くの＿＿＿に声をかけてください。",
+    "sentenceRuby": "{困|こま}ったときは、{近|ちか}くの＿＿＿に{声|こえ}をかけてください。",
+    "blank": "スタッフ",
+    "blankRuby": "スタッフ",
+    "distractors": [
+      "ポスト",
+      "スイッチ",
+      "ポスター"
+    ],
+    "translation": "곤란할 때는 가까운 직원에게 말씀해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore221",
+    "sentence": "テレビ局の＿＿＿で番組を撮っている。",
+    "sentenceRuby": "テレビ{局|きょく}の＿＿＿で{番組|ばんぐみ}を{撮|と}っている。",
+    "blank": "スタジオ",
+    "blankRuby": "スタジオ",
+    "distractors": [
+      "ロケット",
+      "プール",
+      "トンネル"
+    ],
+    "translation": "방송국 스튜디오에서 프로그램을 찍고 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore222",
+    "sentence": "歌手が＿＿＿に出ると、みんなが立ち上がった。",
+    "sentenceRuby": "{歌手|かしゅ}が＿＿＿に{出|で}ると、みんなが{立|た}ち{上|あ}がった。",
+    "blank": "ステージ",
+    "blankRuby": "ステージ",
+    "distractors": [
+      "メッセージ",
+      "レシート",
+      "オレンジ"
+    ],
+    "translation": "가수가 무대에 나오자 모두 일어섰다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore223",
+    "sentence": "この映画は、絵はきれいだが＿＿＿がつまらない。",
+    "sentenceRuby": "この{映画|えいが}は、{絵|え}はきれいだが＿＿＿がつまらない。",
+    "blank": "ストーリー",
+    "blankRuby": "ストーリー",
+    "distractors": [
+      "メーター",
+      "カレー",
+      "バター"
+    ],
+    "translation": "이 영화는 화면은 예쁘지만 줄거리가 재미없다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore224",
+    "sentence": "大雪で、電車が＿＿＿した。",
+    "sentenceRuby": "{大雪|おおゆき}で、{電車|でんしゃ}が＿＿＿した。",
+    "blank": "ストップ",
+    "blankRuby": "ストップ",
+    "distractors": [
+      "クリック",
+      "ノック",
+      "ダンス"
+    ],
+    "translation": "폭설로 전철이 멈췄다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore225",
+    "sentence": "＿＿＿の音が大きすぎる。",
+    "sentenceRuby": "＿＿＿の{音|おと}が{大|おお}きすぎる。",
+    "blank": "スピーカー",
+    "blankRuby": "スピーカー",
+    "distractors": [
+      "ペンキ",
+      "ポスター",
+      "カレンダー"
+    ],
+    "translation": "스피커 소리가 너무 크다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore226",
+    "sentence": "友達の結婚式で、お祝いの＿＿＿をした。",
+    "sentenceRuby": "{友達|ともだち}の{結婚式|けっこんしき}で、お{祝|いわ}いの＿＿＿をした。",
+    "blank": "スピーチ",
+    "blankRuby": "スピーチ",
+    "distractors": [
+      "スイッチ",
+      "ブレーキ",
+      "プラスチック"
+    ],
+    "translation": "친구 결혼식에서 축하 연설을 했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore227",
+    "sentence": "危ないから、もう少し＿＿＿を落としてください。",
+    "sentenceRuby": "{危|あぶ}ないから、もう{少|すこ}し＿＿＿を{落|お}としてください。",
+    "blank": "スピード",
+    "blankRuby": "スピード",
+    "distractors": [
+      "カード",
+      "サービス",
+      "タイトル"
+    ],
+    "translation": "위험하니까 속도를 조금 더 줄여 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore228",
+    "sentence": "ハンバーガーと飲み物の＿＿＿をお願いします。",
+    "sentenceRuby": "ハンバーガーと{飲|の}み{物|もの}の＿＿＿をお{願|ねが}いします。",
+    "blank": "セット",
+    "blankRuby": "セット",
+    "distractors": [
+      "タイヤ",
+      "ペット",
+      "スキー"
+    ],
+    "translation": "햄버거와 음료 세트로 부탁합니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore229",
+    "sentence": "彼は服の＿＿＿がいい。",
+    "sentenceRuby": "{彼|かれ}は{服|ふく}の＿＿＿がいい。",
+    "blank": "センス",
+    "blankRuby": "センス",
+    "distractors": [
+      "サンプル",
+      "ボタン",
+      "ケース"
+    ],
+    "translation": "그는 옷 입는 감각이 좋다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore230",
+    "sentence": "市のスポーツ＿＿＿で、だれでも安く泳げる。",
+    "sentenceRuby": "{市|し}のスポーツ＿＿＿で、だれでも{安|やす}く{泳|およ}げる。",
+    "blank": "センター",
+    "blankRuby": "センター",
+    "distractors": [
+      "ライター",
+      "ポスター",
+      "セーター"
+    ],
+    "translation": "시 스포츠 센터에서 누구나 싸게 수영할 수 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore231",
+    "sentence": "とんかつに＿＿＿をかけて食べる。",
+    "sentenceRuby": "とんかつに＿＿＿をかけて{食|た}べる。",
+    "blank": "ソース",
+    "blankRuby": "ソース",
+    "distractors": [
+      "ケース",
+      "シーツ",
+      "ガソリン"
+    ],
+    "translation": "돈가스에 소스를 뿌려 먹는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore232",
+    "sentence": "パソコンに新しい＿＿＿を入れた。",
+    "sentenceRuby": "パソコンに{新|あたら}しい＿＿＿を{入|い}れた。",
+    "blank": "ソフト",
+    "blankRuby": "ソフト",
+    "distractors": [
+      "ベルト",
+      "ミルク",
+      "ポスト"
+    ],
+    "translation": "컴퓨터에 새 소프트웨어를 깔았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore233",
+    "sentence": "昨日読んだ本の＿＿＿を忘れた。",
+    "sentenceRuby": "{昨日|きのう}{読|よ}んだ{本|ほん}の＿＿＿を{忘|わす}れた。",
+    "blank": "タイトル",
+    "blankRuby": "タイトル",
+    "distractors": [
+      "スタイル",
+      "ハンドル",
+      "トンネル"
+    ],
+    "translation": "어제 읽은 책의 제목을 잊어버렸다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore234",
+    "sentence": "自転車の＿＿＿に空気を入れた。",
+    "sentenceRuby": "{自転車|じてんしゃ}の＿＿＿に{空気|くうき}を{入|い}れた。",
+    "blank": "タイヤ",
+    "blankRuby": "タイヤ",
+    "distractors": [
+      "タイトル",
+      "マイク",
+      "ドア"
+    ],
+    "translation": "자전거 타이어에 바람을 넣었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore235",
+    "sentence": "いい＿＿＿で電話がかかってきた。今、かけようと思っていたんだ。",
+    "sentenceRuby": "いい＿＿＿で{電話|でんわ}がかかってきた。{今|いま}、かけようと{思|おも}っていたんだ。",
+    "blank": "タイミング",
+    "blankRuby": "タイミング",
+    "distractors": [
+      "トレーニング",
+      "サンプル",
+      "ハイキング"
+    ],
+    "translation": "딱 좋은 타이밍에 전화가 왔다. 지금 막 걸려던 참이었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore236",
+    "sentence": "音楽に合わせて＿＿＿をする。",
+    "sentenceRuby": "{音楽|おんがく}に{合|あ}わせて＿＿＿をする。",
+    "blank": "ダンス",
+    "blankRuby": "ダンス",
+    "distractors": [
+      "ガラス",
+      "クラス",
+      "ガス"
+    ],
+    "translation": "음악에 맞춰 춤을 춘다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore237",
+    "sentence": "＿＿＿は牛乳から作られる。",
+    "sentenceRuby": "＿＿＿は{牛乳|ぎゅうにゅう}から{作|つく}られる。",
+    "blank": "チーズ",
+    "blankRuby": "チーズ",
+    "distractors": [
+      "ジーンズ",
+      "ワイン",
+      "シーツ"
+    ],
+    "translation": "치즈는 우유로 만든다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore238",
+    "sentence": "好きな野球の＿＿＿が勝って、うれしい。",
+    "sentenceRuby": "{好|す}きな{野球|やきゅう}の＿＿＿が{勝|か}って、うれしい。",
+    "blank": "チーム",
+    "blankRuby": "チーム",
+    "distractors": [
+      "ゲーム",
+      "クリーム",
+      "ホーム"
+    ],
+    "translation": "좋아하는 야구팀이 이겨서 기쁘다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore239",
+    "sentence": "別の番組が見たいから、＿＿＿を変えてもいい？",
+    "sentenceRuby": "{別|べつ}の{番組|ばんぐみ}が{見|み}たいから、＿＿＿を{変|か}えてもいい？",
+    "blank": "チャンネル",
+    "blankRuby": "チャンネル",
+    "distractors": [
+      "トンネル",
+      "ハンカチ",
+      "タオル"
+    ],
+    "translation": "다른 프로를 보고 싶은데 채널 돌려도 돼?",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore240",
+    "sentence": "二月十四日に、好きな人に甘い＿＿＿をあげた。",
+    "sentenceRuby": "{二月十四日|にがつじゅうよっか}に、{好|す}きな{人|ひと}に{甘|あま}い＿＿＿をあげた。",
+    "blank": "チョコレート",
+    "blankRuby": "チョコレート",
+    "distractors": [
+      "カレー",
+      "バター",
+      "スープ"
+    ],
+    "translation": "2월 14일에 좋아하는 사람에게 달콤한 초콜릿을 줬다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore241",
+    "sentence": "日曜日は彼女と＿＿＿で遊園地に行く。",
+    "sentenceRuby": "{日曜日|にちようび}は{彼女|かのじょ}と＿＿＿で{遊園地|ゆうえんち}に{行|い}く。",
+    "blank": "デート",
+    "blankRuby": "デート",
+    "distractors": [
+      "ノート",
+      "スカート",
+      "レシピ"
+    ],
+    "translation": "일요일에는 여자 친구와 놀이공원에 데이트하러 간다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore242",
+    "sentence": "破れた紙を＿＿＿で貼った。",
+    "sentenceRuby": "{破|やぶ}れた{紙|かみ}を＿＿＿で{貼|は}った。",
+    "blank": "テープ",
+    "blankRuby": "テープ",
+    "distractors": [
+      "スープ",
+      "ロープ",
+      "ナイフ"
+    ],
+    "translation": "찢어진 종이를 테이프로 붙였다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore243",
+    "sentence": "この服は、色はいいが＿＿＿が古い。",
+    "sentenceRuby": "この{服|ふく}は、{色|いろ}はいいが＿＿＿が{古|ふる}い。",
+    "blank": "デザイン",
+    "blankRuby": "デザイン",
+    "distractors": [
+      "ワイン",
+      "サイン",
+      "メロン"
+    ],
+    "translation": "이 옷은 색은 좋지만 디자인이 구식이다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore244",
+    "sentence": "川のそばに＿＿＿を張って、一晩泊まった。",
+    "sentenceRuby": "{川|かわ}のそばに＿＿＿を{張|は}って、{一晩|ひとばん}{泊|と}まった。",
+    "blank": "テント",
+    "blankRuby": "テント",
+    "distractors": [
+      "ベルト",
+      "ベッド",
+      "リスト"
+    ],
+    "translation": "강가에 텐트를 치고 하룻밤 묵었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore245",
+    "sentence": "毎朝、＿＿＿にバターを塗って食べる。",
+    "sentenceRuby": "{毎朝|まいあさ}、＿＿＿にバターを{塗|ぬ}って{食|た}べる。",
+    "blank": "トースト",
+    "blankRuby": "トースト",
+    "distractors": [
+      "カレー",
+      "スープ",
+      "テスト"
+    ],
+    "translation": "매일 아침 토스트에 버터를 발라 먹는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore246",
+    "sentence": "彼はクラスで＿＿＿の成績だ。",
+    "sentenceRuby": "{彼|かれ}はクラスで＿＿＿の{成績|せいせき}だ。",
+    "blank": "トップ",
+    "blankRuby": "トップ",
+    "distractors": [
+      "カップ",
+      "ストップ",
+      "ショップ"
+    ],
+    "translation": "그는 반에서 성적이 1등이다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore247",
+    "sentence": "毎週楽しみにしている＿＿＿が、来週で最終回だ。",
+    "sentenceRuby": "{毎週|まいしゅう}{楽|たの}しみにしている＿＿＿が、{来週|らいしゅう}で{最終回|さいしゅうかい}だ。",
+    "blank": "ドラマ",
+    "blankRuby": "ドラマ",
+    "distractors": [
+      "ドレス",
+      "カメラ",
+      "バナナ"
+    ],
+    "translation": "매주 기다리는 드라마가 다음 주에 마지막 회다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore248",
+    "sentence": "引っ越しの荷物を＿＿＿で運んだ。",
+    "sentenceRuby": "{引|ひ}っ{越|こ}しの{荷物|にもつ}を＿＿＿で{運|はこ}んだ。",
+    "blank": "トラック",
+    "blankRuby": "トラック",
+    "distractors": [
+      "プラスチック",
+      "ストップ",
+      "ピクニック"
+    ],
+    "translation": "이삿짐을 트럭으로 옮겼다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore249",
+    "sentence": "大会の前は、毎日三時間＿＿＿をする。",
+    "sentenceRuby": "{大会|たいかい}の{前|まえ}は、{毎日|まいにち}{三時間|さんじかん}＿＿＿をする。",
+    "blank": "トレーニング",
+    "blankRuby": "トレーニング",
+    "distractors": [
+      "タイミング",
+      "プレゼント",
+      "クリーニング"
+    ],
+    "translation": "대회 전에는 매일 세 시간 훈련을 한다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore250",
+    "sentence": "花嫁は白い＿＿＿を着ていた。",
+    "sentenceRuby": "{花嫁|はなよめ}は{白|しろ}い＿＿＿を{着|き}ていた。",
+    "blank": "ドレス",
+    "blankRuby": "ドレス",
+    "distractors": [
+      "ガラス",
+      "クラス",
+      "ベルト"
+    ],
+    "translation": "신부는 흰 드레스를 입고 있었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore251",
+    "sentence": "部屋に入る前に、ドアを＿＿＿してください。",
+    "sentenceRuby": "{部屋|へや}に{入|はい}る{前|まえ}に、ドアを＿＿＿してください。",
+    "blank": "ノック",
+    "blankRuby": "ノック",
+    "distractors": [
+      "クリック",
+      "キャンプ",
+      "ダンス"
+    ],
+    "translation": "방에 들어가기 전에 문을 노크해 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore252",
+    "sentence": "道がこんでいても、＿＿＿なら早く行ける。",
+    "sentenceRuby": "{道|みち}がこんでいても、＿＿＿なら{早|はや}く{行|い}ける。",
+    "blank": "バイク",
+    "blankRuby": "バイク",
+    "distractors": [
+      "マイク",
+      "トラック",
+      "タクシー"
+    ],
+    "translation": "길이 막혀도 오토바이라면 빨리 갈 수 있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore253",
+    "sentence": "セールで、服が三十＿＿＿安くなっている。",
+    "sentenceRuby": "セールで、{服|ふく}が{三十|さんじゅう}＿＿＿{安|やす}くなっている。",
+    "blank": "パーセント",
+    "blankRuby": "パーセント",
+    "distractors": [
+      "メートル",
+      "ページ",
+      "グラム"
+    ],
+    "translation": "세일로 옷이 30퍼센트 싸다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore254",
+    "sentence": "妹は五歳から＿＿＿を弾いている。",
+    "sentenceRuby": "{妹|いもうと}は{五歳|ごさい}から＿＿＿を{弾|ひ}いている。",
+    "blank": "バイオリン",
+    "blankRuby": "バイオリン",
+    "distractors": [
+      "テニス",
+      "ダンス",
+      "ドラマ"
+    ],
+    "translation": "여동생은 다섯 살 때부터 바이올린을 켜고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore255",
+    "sentence": "今日は六時からコンビニで＿＿＿だから、遊べない。",
+    "sentenceRuby": "{今日|きょう}は{六時|ろくじ}からコンビニで＿＿＿だから、{遊|あそ}べない。",
+    "blank": "バイト",
+    "blankRuby": "バイト",
+    "distractors": [
+      "ノート",
+      "スカート",
+      "メニュー"
+    ],
+    "translation": "오늘은 6시부터 편의점 알바라서 못 놀아.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore256",
+    "sentence": "天気がいいので、山へ＿＿＿に行った。",
+    "sentenceRuby": "{天気|てんき}がいいので、{山|やま}へ＿＿＿に{行|い}った。",
+    "blank": "ハイキング",
+    "blankRuby": "ハイキング",
+    "distractors": [
+      "クリーニング",
+      "スケート",
+      "プール"
+    ],
+    "translation": "날씨가 좋아서 산으로 하이킹을 갔다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore257",
+    "sentence": "＿＿＿に水を入れて、床を掃除した。",
+    "sentenceRuby": "＿＿＿に{水|みず}を{入|い}れて、{床|ゆか}を{掃除|そうじ}した。",
+    "blank": "バケツ",
+    "blankRuby": "バケツ",
+    "distractors": [
+      "シャツ",
+      "シーツ",
+      "リスト"
+    ],
+    "translation": "양동이에 물을 담아 바닥을 청소했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore258",
+    "sentence": "昼は駅前のイタリア料理の店で＿＿＿を食べた。",
+    "sentenceRuby": "{昼|ひる}は{駅前|えきまえ}のイタリア{料理|りょうり}の{店|みせ}で＿＿＿を{食|た}べた。",
+    "blank": "パスタ",
+    "blankRuby": "パスタ",
+    "distractors": [
+      "バター",
+      "カメラ",
+      "ガム"
+    ],
+    "translation": "점심은 역 앞 이탈리아 음식점에서 파스타를 먹었다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore259",
+    "sentence": "焼いたパンに＿＿＿を塗る。",
+    "sentenceRuby": "{焼|や}いたパンに＿＿＿を{塗|ぬ}る。",
+    "blank": "バター",
+    "blankRuby": "バター",
+    "distractors": [
+      "カレンダー",
+      "ワイン",
+      "セーター"
+    ],
+    "translation": "구운 빵에 버터를 바른다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore260",
+    "sentence": "寝る前に＿＿＿に着替える。",
+    "sentenceRuby": "{寝|ね}る{前|まえ}に＿＿＿に{着替|きが}える。",
+    "blank": "パジャマ",
+    "blankRuby": "パジャマ",
+    "distractors": [
+      "ドラマ",
+      "バナナ",
+      "スリッパ"
+    ],
+    "translation": "자기 전에 잠옷으로 갈아입는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore261",
+    "sentence": "背が高い兄は、＿＿＿の選手だ。",
+    "sentenceRuby": "{背|せ}が{高|たか}い{兄|あに}は、＿＿＿の{選手|せんしゅ}だ。",
+    "blank": "バスケットボール",
+    "blankRuby": "バスケットボール",
+    "distractors": [
+      "ボールペン",
+      "スーツケース",
+      "シートベルト"
+    ],
+    "translation": "키가 큰 형은 농구 선수다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore262",
+    "sentence": "猿が＿＿＿の皮をむいて食べている。",
+    "sentenceRuby": "{猿|さる}が＿＿＿の{皮|かわ}をむいて{食|た}べている。",
+    "blank": "バナナ",
+    "blankRuby": "バナナ",
+    "distractors": [
+      "カメラ",
+      "パジャマ",
+      "サラダ"
+    ],
+    "translation": "원숭이가 바나나 껍질을 벗겨 먹고 있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore263",
+    "sentence": "高校の友達と＿＿＿を作って、ギターを弾いている。",
+    "sentenceRuby": "{高校|こうこう}の{友達|ともだち}と＿＿＿を{作|つく}って、ギターを{弾|ひ}いている。",
+    "blank": "バンド",
+    "blankRuby": "バンド",
+    "distractors": [
+      "ハンドル",
+      "サンプル",
+      "スープ"
+    ],
+    "translation": "고등학교 친구와 밴드를 만들어 기타를 치고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore264",
+    "sentence": "車の＿＿＿を右に切ってください。",
+    "sentenceRuby": "{車|くるま}の＿＿＿を{右|みぎ}に{切|き}ってください。",
+    "blank": "ハンドル",
+    "blankRuby": "ハンドル",
+    "distractors": [
+      "タオル",
+      "タイトル",
+      "サンプル"
+    ],
+    "translation": "자동차 핸들을 오른쪽으로 꺾어 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore265",
+    "sentence": "昼は＿＿＿とポテトで済ませた。",
+    "sentenceRuby": "{昼|ひる}は＿＿＿とポテトで{済|す}ませた。",
+    "blank": "ハンバーガー",
+    "blankRuby": "ハンバーガー",
+    "distractors": [
+      "ハンドバッグ",
+      "カレンダー",
+      "セーター"
+    ],
+    "translation": "점심은 햄버거와 감자튀김으로 때웠다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore266",
+    "sentence": "彼は＿＿＿で、モデルをしている。",
+    "sentenceRuby": "{彼|かれ}は＿＿＿で、モデルをしている。",
+    "blank": "ハンサム",
+    "blankRuby": "ハンサム",
+    "distractors": [
+      "複雑",
+      "不便",
+      "残念"
+    ],
+    "translation": "그는 잘생겨서 모델 일을 하고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore267",
+    "sentence": "お弁当を持って、公園へ＿＿＿に行った。",
+    "sentenceRuby": "お{弁当|べんとう}を{持|も}って、{公園|こうえん}へ＿＿＿に{行|い}った。",
+    "blank": "ピクニック",
+    "blankRuby": "ピクニック",
+    "distractors": [
+      "クリーニング",
+      "パジャマ",
+      "スピーチ"
+    ],
+    "translation": "도시락을 들고 공원으로 소풍을 갔다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore268",
+    "sentence": "野菜や果物には＿＿＿が多い。",
+    "sentenceRuby": "{野菜|やさい}や{果物|くだもの}には＿＿＿が{多|おお}い。",
+    "blank": "ビタミン",
+    "blankRuby": "ビタミン",
+    "distractors": [
+      "ガソリン",
+      "アルコール",
+      "プラスチック"
+    ],
+    "translation": "채소와 과일에는 비타민이 많다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore269",
+    "sentence": "子供の運動会を＿＿＿に撮った。",
+    "sentenceRuby": "{子供|こども}の{運動会|うんどうかい}を＿＿＿に{撮|と}った。",
+    "blank": "ビデオ",
+    "blankRuby": "ビデオ",
+    "distractors": [
+      "ラジオ",
+      "ピアノ",
+      "アイデア"
+    ],
+    "translation": "아이 운동회를 비디오로 찍었다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore270",
+    "sentence": "雨が降り出して、コンビニで＿＿＿の傘を買った。",
+    "sentenceRuby": "{雨|あめ}が{降|ふ}り{出|だ}して、コンビニで＿＿＿の{傘|かさ}を{買|か}った。",
+    "blank": "ビニール",
+    "blankRuby": "ビニール",
+    "distractors": [
+      "ウール",
+      "ペンキ",
+      "プール"
+    ],
+    "translation": "비가 오기 시작해서 편의점에서 비닐우산을 샀다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore271",
+    "sentence": "この＿＿＿は三十階まであります。",
+    "sentenceRuby": "この＿＿＿は{三十階|さんじゅっかい}まであります。",
+    "blank": "ビル",
+    "blankRuby": "ビル",
+    "distractors": [
+      "テント",
+      "バス",
+      "プール"
+    ],
+    "translation": "이 빌딩은 30층까지 있어요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore272",
+    "sentence": "桜の花は薄い＿＿＿です。",
+    "sentenceRuby": "{桜|さくら}の{花|はな}は{薄|うす}い＿＿＿です。",
+    "blank": "ピンク",
+    "blankRuby": "ピンク",
+    "distractors": [
+      "ミルク",
+      "マイク",
+      "タンク"
+    ],
+    "translation": "벚꽃은 옅은 분홍색이에요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore273",
+    "sentence": "姉は＿＿＿の雑誌を見て、服を選ぶ。",
+    "sentenceRuby": "{姉|あね}は＿＿＿の{雑誌|ざっし}を{見|み}て、{服|ふく}を{選|えら}ぶ。",
+    "blank": "ファッション",
+    "blankRuby": "ファッション",
+    "distractors": [
+      "マンション",
+      "ラッシュ",
+      "ミルク"
+    ],
+    "translation": "언니는 패션 잡지를 보고 옷을 고른다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore274",
+    "sentence": "私はこの歌手の＿＿＿です。",
+    "sentenceRuby": "{私|わたし}はこの{歌手|かしゅ}の＿＿＿です。",
+    "blank": "ファン",
+    "blankRuby": "ファン",
+    "distractors": [
+      "プラン",
+      "ペン",
+      "パン"
+    ],
+    "translation": "저는 이 가수의 팬이에요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore275",
+    "sentence": "五＿＿＿三は八です。",
+    "sentenceRuby": "{五|ご}＿＿＿{三|さん}は{八|はち}です。",
+    "blank": "プラス",
+    "blankRuby": "プラス",
+    "distractors": [
+      "マイナス",
+      "クラス",
+      "グラス"
+    ],
+    "translation": "5 더하기 3은 8이에요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore276",
+    "sentence": "今朝の気温は＿＿＿五度で、水が凍った。",
+    "sentenceRuby": "{今朝|けさ}の{気温|きおん}は＿＿＿{五度|ごど}で、{水|みず}が{凍|こお}った。",
+    "blank": "マイナス",
+    "blankRuby": "マイナス",
+    "distractors": [
+      "プラス",
+      "クラス",
+      "グラム"
+    ],
+    "translation": "오늘 아침 기온은 영하 5도라 물이 얼었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore277",
+    "sentence": "海に捨てられた＿＿＿のごみが問題になっている。",
+    "sentenceRuby": "{海|うみ}に{捨|す}てられた＿＿＿のごみが{問題|もんだい}になっている。",
+    "blank": "プラスチック",
+    "blankRuby": "プラスチック",
+    "distractors": [
+      "ヨーグルト",
+      "クラシック",
+      "アルコール"
+    ],
+    "translation": "바다에 버려진 플라스틱 쓰레기가 문제가 되고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore278",
+    "sentence": "旅行の＿＿＿を立てよう。",
+    "sentenceRuby": "{旅行|りょこう}の＿＿＿を{立|た}てよう。",
+    "blank": "プラン",
+    "blankRuby": "プラン",
+    "distractors": [
+      "ファン",
+      "パン",
+      "ペン"
+    ],
+    "translation": "여행 계획을 세우자.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore279",
+    "sentence": "先生が宿題の＿＿＿を配った。",
+    "sentenceRuby": "{先生|せんせい}が{宿題|しゅくだい}の＿＿＿を{配|くば}った。",
+    "blank": "プリント",
+    "blankRuby": "プリント",
+    "distractors": [
+      "テント",
+      "クリスマス",
+      "サイン"
+    ],
+    "translation": "선생님이 숙제 프린트를 나눠 주셨다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore280",
+    "sentence": "急に犬が出てきて、慌てて＿＿＿を踏んだ。",
+    "sentenceRuby": "{急|きゅう}に{犬|いぬ}が{出|で}てきて、{慌|あわ}てて＿＿＿を{踏|ふ}んだ。",
+    "blank": "ブレーキ",
+    "blankRuby": "ブレーキ",
+    "distractors": [
+      "ケーキ",
+      "ステーキ",
+      "ペンキ"
+    ],
+    "translation": "갑자기 개가 튀어나와 급히 브레이크를 밟았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore281",
+    "sentence": "彼は子供のころから練習して、＿＿＿の野球選手になった。",
+    "sentenceRuby": "{彼|かれ}は{子供|こども}のころから{練習|れんしゅう}して、＿＿＿の{野球|やきゅう}{選手|せんしゅ}になった。",
+    "blank": "プロ",
+    "blankRuby": "プロ",
+    "distractors": [
+      "ロビー",
+      "ビル",
+      "メモ"
+    ],
+    "translation": "그는 어릴 때부터 연습해서 프로 야구 선수가 되었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore282",
+    "sentence": "コンサートの＿＿＿に、歌う曲の名前が書いてある。",
+    "sentenceRuby": "コンサートの＿＿＿に、{歌|うた}う{曲|きょく}の{名前|なまえ}が{書|か}いてある。",
+    "blank": "プログラム",
+    "blankRuby": "プログラム",
+    "distractors": [
+      "アルバイト",
+      "スピーカー",
+      "ステージ"
+    ],
+    "translation": "콘서트 프로그램에 부를 곡 이름이 적혀 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore283",
+    "sentence": "犬の毛を＿＿＿でとかす。",
+    "sentenceRuby": "{犬|いぬ}の{毛|け}を＿＿＿でとかす。",
+    "blank": "ブラシ",
+    "blankRuby": "ブラシ",
+    "distractors": [
+      "タオル",
+      "スプーン",
+      "テープ"
+    ],
+    "translation": "개의 털을 브러시로 빗는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore284",
+    "sentence": "母は白い＿＿＿に黒いスカートをはいている。",
+    "sentenceRuby": "{母|はは}は{白|しろ}い＿＿＿に{黒|くろ}いスカートをはいている。",
+    "blank": "ブラウス",
+    "blankRuby": "ブラウス",
+    "distractors": [
+      "ハウス",
+      "ソース",
+      "ベンチ"
+    ],
+    "translation": "어머니는 흰 블라우스에 검은 치마를 입고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore285",
+    "sentence": "飲み終わった＿＿＿は、ここに捨ててください。",
+    "sentenceRuby": "{飲|の}み{終|お}わった＿＿＿は、ここに{捨|す}ててください。",
+    "blank": "ペットボトル",
+    "blankRuby": "ペットボトル",
+    "distractors": [
+      "バスケットボール",
+      "ポケット",
+      "ヘルメット"
+    ],
+    "translation": "다 마신 페트병은 여기에 버려 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore286",
+    "sentence": "彼女はこの仕事を三十年している＿＿＿だ。",
+    "sentenceRuby": "{彼女|かのじょ}はこの{仕事|しごと}を{三十年|さんじゅうねん}している＿＿＿だ。",
+    "blank": "ベテラン",
+    "blankRuby": "ベテラン",
+    "distractors": [
+      "レストラン",
+      "サンプル",
+      "ガソリン"
+    ],
+    "translation": "그녀는 이 일을 30년 해 온 베테랑이다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore287",
+    "sentence": "自転車に乗るときは、＿＿＿をかぶりましょう。",
+    "sentenceRuby": "{自転車|じてんしゃ}に{乗|の}るときは、＿＿＿をかぶりましょう。",
+    "blank": "ヘルメット",
+    "blankRuby": "ヘルメット",
+    "distractors": [
+      "ポケット",
+      "スカート",
+      "チケット"
+    ],
+    "translation": "자전거를 탈 때는 헬멧을 씁시다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore288",
+    "sentence": "ズボンが大きいので、＿＿＿を締める。",
+    "sentenceRuby": "ズボンが{大|おお}きいので、＿＿＿を{締|し}める。",
+    "blank": "ベルト",
+    "blankRuby": "ベルト",
+    "distractors": [
+      "ソフト",
+      "ベッド",
+      "スリッパ"
+    ],
+    "translation": "바지가 커서 벨트를 맨다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore289",
+    "sentence": "壁に白い＿＿＿を塗った。",
+    "sentenceRuby": "{壁|かべ}に{白|しろ}い＿＿＿を{塗|ぬ}った。",
+    "blank": "ペンキ",
+    "blankRuby": "ペンキ",
+    "distractors": [
+      "ケーキ",
+      "ペン",
+      "ブレーキ"
+    ],
+    "translation": "벽에 흰 페인트를 칠했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore290",
+    "sentence": "壁に映画の＿＿＿を貼った。",
+    "sentenceRuby": "{壁|かべ}に{映画|えいが}の＿＿＿を{貼|は}った。",
+    "blank": "ポスター",
+    "blankRuby": "ポスター",
+    "distractors": [
+      "ポスト",
+      "セーター",
+      "バター"
+    ],
+    "translation": "벽에 영화 포스터를 붙였다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore291",
+    "sentence": "手紙を＿＿＿に入れてきてください。",
+    "sentenceRuby": "{手紙|てがみ}を＿＿＿に{入|い}れてきてください。",
+    "blank": "ポスト",
+    "blankRuby": "ポスト",
+    "distractors": [
+      "テスト",
+      "ポスター",
+      "リスト"
+    ],
+    "translation": "편지를 우체통에 넣고 와 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore292",
+    "sentence": "子供が公園で＿＿＿を投げて遊んでいる。",
+    "sentenceRuby": "{子供|こども}が{公園|こうえん}で＿＿＿を{投|な}げて{遊|あそ}んでいる。",
+    "blank": "ボール",
+    "blankRuby": "ボール",
+    "distractors": [
+      "プール",
+      "ビール",
+      "ルール"
+    ],
+    "translation": "아이가 공원에서 공을 던지며 놀고 있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore293",
+    "sentence": "声が小さいので、＿＿＿を使ってください。",
+    "sentenceRuby": "{声|こえ}が{小|ちい}さいので、＿＿＿を{使|つか}ってください。",
+    "blank": "マイク",
+    "blankRuby": "マイク",
+    "distractors": [
+      "バイク",
+      "ミルク",
+      "ノック"
+    ],
+    "translation": "목소리가 작으니까 마이크를 써 주세요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore294",
+    "sentence": "その事件は＿＿＿に大きく取り上げられた。",
+    "sentenceRuby": "その{事件|じけん}は＿＿＿に{大|おお}きく{取|と}り{上|あ}げられた。",
+    "blank": "マスコミ",
+    "blankRuby": "マスコミ",
+    "distractors": [
+      "リモコン",
+      "ゴム",
+      "アルバム"
+    ],
+    "translation": "그 사건은 언론에 크게 다뤄졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore295",
+    "sentence": "肩がこったので、＿＿＿をしてもらった。",
+    "sentenceRuby": "{肩|かた}がこったので、＿＿＿をしてもらった。",
+    "blank": "マッサージ",
+    "blankRuby": "マッサージ",
+    "distractors": [
+      "メッセージ",
+      "ステージ",
+      "デザイン"
+    ],
+    "translation": "어깨가 뭉쳐서 마사지를 받았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore296",
+    "sentence": "寒いから、首に＿＿＿を巻いて出かけなさい。",
+    "sentenceRuby": "{寒|さむ}いから、{首|くび}に＿＿＿を{巻|ま}いて{出|で}かけなさい。",
+    "blank": "マフラー",
+    "blankRuby": "マフラー",
+    "distractors": [
+      "スリッパ",
+      "セーター",
+      "カレンダー"
+    ],
+    "translation": "추우니까 목에 목도리를 두르고 나가렴.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore297",
+    "sentence": "四十二キロを走る＿＿＿の大会に出た。",
+    "sentenceRuby": "{四十二|よんじゅうに}キロを{走|はし}る＿＿＿の{大会|たいかい}に{出|で}た。",
+    "blank": "マラソン",
+    "blankRuby": "マラソン",
+    "distractors": [
+      "ガソリン",
+      "ダンス",
+      "ゴルフ"
+    ],
+    "translation": "42킬로를 달리는 마라톤 대회에 나갔다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore298",
+    "sentence": "コーヒーに砂糖と＿＿＿を入れますか。",
+    "sentenceRuby": "コーヒーに{砂糖|さとう}と＿＿＿を{入|い}れますか。",
+    "blank": "ミルク",
+    "blankRuby": "ミルク",
+    "distractors": [
+      "マイク",
+      "パン",
+      "バナナ"
+    ],
+    "translation": "커피에 설탕과 우유를 넣나요?",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore299",
+    "sentence": "この橋の長さは二百＿＿＿です。",
+    "sentenceRuby": "この{橋|はし}の{長|なが}さは{二百|にひゃく}＿＿＿です。",
+    "blank": "メートル",
+    "blankRuby": "メートル",
+    "distractors": [
+      "パーセント",
+      "グラム",
+      "ページ"
+    ],
+    "translation": "이 다리의 길이는 200미터예요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore300",
+    "sentence": "友達にスマホで＿＿＿を送った。",
+    "sentenceRuby": "{友達|ともだち}にスマホで＿＿＿を{送|おく}った。",
+    "blank": "メッセージ",
+    "blankRuby": "メッセージ",
+    "distractors": [
+      "マッサージ",
+      "ステージ",
+      "パッケージ"
+    ],
+    "translation": "친구에게 스마트폰으로 메시지를 보냈다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore301",
+    "sentence": "サッカーチームの＿＿＿は十五人です。",
+    "sentenceRuby": "サッカーチームの＿＿＿は{十五人|じゅうごにん}です。",
+    "blank": "メンバー",
+    "blankRuby": "メンバー",
+    "distractors": [
+      "ナンバー",
+      "セーター",
+      "メニュー"
+    ],
+    "translation": "축구팀 멤버는 열다섯 명이에요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore302",
+    "sentence": "背が高い彼女は、雑誌の＿＿＿をしている。",
+    "sentenceRuby": "{背|せ}が{高|たか}い{彼女|かのじょ}は、{雑誌|ざっし}の＿＿＿をしている。",
+    "blank": "モデル",
+    "blankRuby": "モデル",
+    "distractors": [
+      "ホテル",
+      "タオル",
+      "トンネル"
+    ],
+    "translation": "키가 큰 그녀는 잡지 모델을 하고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore303",
+    "sentence": "朝は果物と＿＿＿だけを食べる。",
+    "sentenceRuby": "{朝|あさ}は{果物|くだもの}と＿＿＿だけを{食|た}べる。",
+    "blank": "ヨーグルト",
+    "blankRuby": "ヨーグルト",
+    "distractors": [
+      "ペットボトル",
+      "パジャマ",
+      "アルコール"
+    ],
+    "translation": "아침에는 과일과 요구르트만 먹는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore304",
+    "sentence": "フランスやドイツなど、＿＿＿の国を旅行した。",
+    "sentenceRuby": "フランスやドイツなど、＿＿＿の{国|くに}を{旅行|りょこう}した。",
+    "blank": "ヨーロッパ",
+    "blankRuby": "ヨーロッパ",
+    "distractors": [
+      "アジア",
+      "アフリカ",
+      "アメリカ"
+    ],
+    "translation": "프랑스와 독일 등 유럽 여러 나라를 여행했다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore305",
+    "sentence": "父は＿＿＿でたばこに火をつけた。",
+    "sentenceRuby": "{父|ちち}は＿＿＿でたばこに{火|ひ}をつけた。",
+    "blank": "ライター",
+    "blankRuby": "ライター",
+    "distractors": [
+      "ナイフ",
+      "ポスター",
+      "スプーン"
+    ],
+    "translation": "아버지는 라이터로 담배에 불을 붙였다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore306",
+    "sentence": "新しいテニスの＿＿＿を買った。",
+    "sentenceRuby": "{新|あたら}しいテニスの＿＿＿を{買|か}った。",
+    "blank": "ラケット",
+    "blankRuby": "ラケット",
+    "distractors": [
+      "ロケット",
+      "チャンネル",
+      "ポケット"
+    ],
+    "translation": "새 테니스 라켓을 샀다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "smore307",
+    "sentence": "彼はみんなをまとめる、いい＿＿＿だ。",
+    "sentenceRuby": "{彼|かれ}はみんなをまとめる、いい＿＿＿だ。",
+    "blank": "リーダー",
+    "blankRuby": "リーダー",
+    "distractors": [
+      "カレンダー",
+      "バター",
+      "オーダー"
+    ],
+    "translation": "그는 모두를 이끄는 좋은 리더다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore308",
+    "sentence": "この曲は＿＿＿が速くて、踊るのが難しい。",
+    "sentenceRuby": "この{曲|きょく}は＿＿＿が{速|はや}くて、{踊|おど}るのが{難|むずか}しい。",
+    "blank": "リズム",
+    "blankRuby": "リズム",
+    "distractors": [
+      "ゴム",
+      "アルバム",
+      "クリーム"
+    ],
+    "translation": "이 곡은 리듬이 빨라서 춤추기 어렵다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore309",
+    "sentence": "買う物の＿＿＿を作って、スーパーに行く。",
+    "sentenceRuby": "{買|か}う{物|もの}の＿＿＿を{作|つく}って、スーパーに{行|い}く。",
+    "blank": "リスト",
+    "blankRuby": "リスト",
+    "distractors": [
+      "ポスト",
+      "バケツ",
+      "テスト"
+    ],
+    "translation": "살 것 목록을 만들어서 마트에 간다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore310",
+    "sentence": "プレゼントに赤い＿＿＿をかけてもらった。",
+    "sentenceRuby": "プレゼントに{赤|あか}い＿＿＿をかけてもらった。",
+    "blank": "リボン",
+    "blankRuby": "リボン",
+    "distractors": [
+      "メロン",
+      "ペンキ",
+      "ミシン"
+    ],
+    "translation": "선물에 빨간 리본을 묶어 달라고 했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore311",
+    "sentence": "傘がさせないほど風が強いので、＿＿＿を着た。",
+    "sentenceRuby": "{傘|かさ}がさせないほど{風|かぜ}が{強|つよ}いので、＿＿＿を{着|き}た。",
+    "blank": "レインコート",
+    "blankRuby": "レインコート",
+    "distractors": [
+      "ジーンズ",
+      "パジャマ",
+      "ブラウス"
+    ],
+    "translation": "우산을 못 쓸 만큼 바람이 세서 비옷을 입었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore312",
+    "sentence": "ネットで見た＿＿＿の通りに料理を作った。",
+    "sentenceRuby": "ネットで{見|み}た＿＿＿の{通|とお}りに{料理|りょうり}を{作|つく}った。",
+    "blank": "レシピ",
+    "blankRuby": "レシピ",
+    "distractors": [
+      "レシート",
+      "プール",
+      "ロビー"
+    ],
+    "translation": "인터넷에서 본 레시피대로 요리를 만들었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore313",
+    "sentence": "眼鏡の＿＿＿が割れてしまった。",
+    "sentenceRuby": "{眼鏡|めがね}の＿＿＿が{割|わ}れてしまった。",
+    "blank": "レンズ",
+    "blankRuby": "レンズ",
+    "distractors": [
+      "ジーンズ",
+      "チーズ",
+      "シーズン"
+    ],
+    "translation": "안경 렌즈가 깨져 버렸다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore314",
+    "sentence": "名前を「Tanaka」のように＿＿＿で書いてください。",
+    "sentenceRuby": "{名前|なまえ}を「Tanaka」のように＿＿＿で{書|か}いてください。",
+    "blank": "ローマ字",
+    "blankRuby": "ローマ{字|じ}",
+    "distractors": [
+      "片仮名",
+      "漢字",
+      "{数字|すうじ}"
+    ],
+    "translation": "이름을 'Tanaka'처럼 로마자로 써 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore315",
+    "sentence": "月へ行く＿＿＿が今朝打ち上げられた。",
+    "sentenceRuby": "{月|つき}へ{行|い}く＿＿＿が{今朝|けさ}{打|う}ち{上|あ}げられた。",
+    "blank": "ロケット",
+    "blankRuby": "ロケット",
+    "distractors": [
+      "ポケット",
+      "ラケット",
+      "トラック"
+    ],
+    "translation": "달로 가는 로켓이 오늘 아침 발사되었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore316",
+    "sentence": "六時にホテルの＿＿＿で会いましょう。",
+    "sentenceRuby": "{六時|ろくじ}にホテルの＿＿＿で{会|あ}いましょう。",
+    "blank": "ロビー",
+    "blankRuby": "ロビー",
+    "distractors": [
+      "コピー",
+      "レシピ",
+      "メニュー"
+    ],
+    "translation": "6시에 호텔 로비에서 만나요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore317",
+    "sentence": "父は＿＿＿にネクタイをして会社へ行く。",
+    "sentenceRuby": "{父|ちち}は＿＿＿にネクタイをして{会社|かいしゃ}へ{行|い}く。",
+    "blank": "ワイシャツ",
+    "blankRuby": "ワイシャツ",
+    "distractors": [
+      "パジャマ",
+      "ブラウス",
+      "ジーンズ"
+    ],
+    "translation": "아버지는 와이셔츠에 넥타이를 매고 회사에 간다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore318",
+    "sentence": "＿＿＿はぶどうから作るお酒です。",
+    "sentenceRuby": "＿＿＿はぶどうから{作|つく}るお{酒|さけ}です。",
+    "blank": "ワイン",
+    "blankRuby": "ワイン",
+    "distractors": [
+      "ビール",
+      "日本酒",
+      "ミルク"
+    ],
+    "translation": "와인은 포도로 만드는 술이에요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "smore319",
+    "sentence": "彼女は夏らしい花の模様の＿＿＿を着ている。",
+    "sentenceRuby": "{彼女|かのじょ}は{夏|なつ}らしい{花|はな}の{模様|もよう}の＿＿＿を{着|き}ている。",
+    "blank": "ワンピース",
+    "blankRuby": "ワンピース",
+    "distractors": [
+      "ポスター",
+      "カーペット",
+      "ハンカチ"
+    ],
+    "translation": "그녀는 여름 느낌의 꽃무늬 원피스를 입고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "smore320",
+    "sentence": "富士山は日本で＿＿＿高い山だ。",
+    "sentenceRuby": "{富士山|ふじさん}は{日本|にほん}で＿＿＿{高|たか}い{山|やま}だ。",
+    "blank": "最も",
+    "blankRuby": "{最|もっと}も",
+    "distractors": [
+      "少しも",
+      "決して",
+      "次第に"
+    ],
+    "translation": "후지산은 일본에서 가장 높은 산이다.",
+    "jlptLevel": 3
+  }
+]

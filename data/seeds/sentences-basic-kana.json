@@ -1,0 +1,1472 @@
+[
+  {
+    "id": "skana001",
+    "sentence": "「私が今持っている＿＿＿は父の傘です。」",
+    "sentenceRuby": "「{私|わたし}が{今|いま}{持|も}っている＿＿＿は{父|ちち}の{傘|かさ}です。」",
+    "blank": "これ",
+    "blankRuby": "これ",
+    "distractors": [
+      "どれ",
+      "だれ",
+      "いつ"
+    ],
+    "translation": "\"제가 지금 들고 있는 이것은 아버지 우산이에요.\"",
+    "jlptLevel": 5
+  },
+  {
+    "id": "skana002",
+    "sentence": "「あなたが持っている＿＿＿は何ですか。」",
+    "sentenceRuby": "「あなたが{持|も}っている＿＿＿は{何|なん}ですか。」",
+    "blank": "それ",
+    "blankRuby": "それ",
+    "distractors": [
+      "どれ",
+      "だれ",
+      "いつ"
+    ],
+    "translation": "\"당신이 들고 있는 그것은 뭐예요?\"",
+    "jlptLevel": 5
+  },
+  {
+    "id": "skana003",
+    "sentence": "「遠くに見える＿＿＿は何ですか。」「東京タワーです。」",
+    "sentenceRuby": "「{遠|とお}くに{見|み}える＿＿＿は{何|なん}ですか。」「{東京|とうきょう}タワーです。」",
+    "blank": "あれ",
+    "blankRuby": "あれ",
+    "distractors": [
+      "どれ",
+      "だれ",
+      "いつ"
+    ],
+    "translation": "\"멀리 보이는 저것은 뭐예요?\" \"도쿄 타워예요.\"",
+    "jlptLevel": 5
+  },
+  {
+    "id": "skana004",
+    "sentence": "「＿＿＿かばんがあなたのですか。」「一番右のです。」",
+    "sentenceRuby": "「＿＿＿かばんがあなたのですか。」「{一番|いちばん}{右|みぎ}のです。」",
+    "blank": "どの",
+    "blankRuby": "どの",
+    "distractors": [
+      "だれ",
+      "いつ",
+      "なぜ"
+    ],
+    "translation": "\"어느 가방이 당신 거예요?\" \"맨 오른쪽 거예요.\"",
+    "jlptLevel": 5
+  },
+  {
+    "id": "skana005",
+    "sentence": "空は＿＿＿青いのか、先生に聞いた。",
+    "sentenceRuby": "{空|そら}は＿＿＿{青|あお}いのか、{先生|せんせい}に{聞|き}いた。",
+    "blank": "なぜ",
+    "blankRuby": "なぜ",
+    "distractors": [
+      "いつ",
+      "だれ",
+      "どれ"
+    ],
+    "translation": "하늘은 왜 파란지 선생님께 물었다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana006",
+    "sentence": "＿＿＿雨だったら、試合は中止です。",
+    "sentenceRuby": "＿＿＿{雨|あめ}だったら、{試合|しあい}は{中止|ちゅうし}です。",
+    "blank": "もし",
+    "blankRuby": "もし",
+    "distractors": [
+      "なぜ",
+      "やっと",
+      "さっき"
+    ],
+    "translation": "만약 비가 오면 경기는 중지예요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana007",
+    "sentence": "＿＿＿おいしいケーキは初めて食べた。",
+    "sentenceRuby": "＿＿＿おいしいケーキは{初|はじ}めて{食|た}べた。",
+    "blank": "こんな",
+    "blankRuby": "こんな",
+    "distractors": [
+      "とても",
+      "すごく",
+      "どの"
+    ],
+    "translation": "이런 맛있는 케이크는 처음 먹어 봤다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana008",
+    "sentence": "「ごめんね。」「いいよ、＿＿＿ことは気にしないで。」",
+    "sentenceRuby": "「ごめんね。」「いいよ、＿＿＿ことは{気|き}にしないで。」",
+    "blank": "そんな",
+    "blankRuby": "そんな",
+    "distractors": [
+      "とても",
+      "どの",
+      "すぐ"
+    ],
+    "translation": "\"미안해.\" \"괜찮아, 그런 건 신경 쓰지 마.\"",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana009",
+    "sentence": "「もしもし、今から＿＿＿に行きます。待っていてください。」",
+    "sentenceRuby": "「もしもし、{今|いま}から＿＿＿に{行|い}きます。{待|ま}っていてください。」",
+    "blank": "そちら",
+    "blankRuby": "そちら",
+    "distractors": [
+      "どちら",
+      "だれ",
+      "いつ"
+    ],
+    "translation": "\"여보세요, 지금 그쪽으로 갈게요. 기다려 주세요.\"",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana010",
+    "sentence": "「お手洗いはどこですか。」「＿＿＿です。」",
+    "sentenceRuby": "「お{手洗|てあら}いはどこですか。」「＿＿＿です。」",
+    "blank": "あちら",
+    "blankRuby": "あちら",
+    "distractors": [
+      "だれ",
+      "いつ",
+      "これ"
+    ],
+    "translation": "\"화장실이 어디예요?\" \"저쪽입니다.\"",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana011",
+    "sentence": "友達の＿＿＿は今年九十歳で、おばあさんと二人で住んでいる。",
+    "sentenceRuby": "{友達|ともだち}の＿＿＿は{今年|ことし}{九十歳|きゅうじゅっさい}で、おばあさんと{二人|ふたり}で{住|す}んでいる。",
+    "blank": "おじいさん",
+    "blankRuby": "おじいさん",
+    "distractors": [
+      "お姉さん",
+      "赤ちゃん",
+      "お母さん"
+    ],
+    "translation": "친구의 할아버지는 올해 아흔 살이고 할머니와 둘이서 산다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "skana012",
+    "sentence": "電車で、白い髪の＿＿＿に席を譲った。",
+    "sentenceRuby": "{電車|でんしゃ}で、{白|しろ}い{髪|かみ}の＿＿＿に{席|せき}を{譲|ゆず}った。",
+    "blank": "おばあさん",
+    "blankRuby": "おばあさん",
+    "distractors": [
+      "赤ちゃん",
+      "弟",
+      "妹"
+    ],
+    "translation": "전철에서 흰머리의 할머니께 자리를 양보했다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "skana013",
+    "sentence": "父の弟は、私の＿＿＿です。",
+    "sentenceRuby": "{父|ちち}の{弟|おとうと}は、{私|わたし}の＿＿＿です。",
+    "blank": "おじさん",
+    "blankRuby": "おじさん",
+    "distractors": [
+      "お兄さん",
+      "おばさん",
+      "いとこ"
+    ],
+    "translation": "아버지의 남동생은 저의 삼촌이에요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana014",
+    "sentence": "母の妹は、＿＿＿と呼ばれるのを嫌がる。",
+    "sentenceRuby": "{母|はは}の{妹|いもうと}は、＿＿＿と{呼|よ}ばれるのを{嫌|いや}がる。",
+    "blank": "おばさん",
+    "blankRuby": "おばさん",
+    "distractors": [
+      "お姉さん",
+      "おじさん",
+      "いとこ"
+    ],
+    "translation": "어머니의 여동생은 아주머니라고 불리는 걸 싫어한다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana015",
+    "sentence": "この店の商品は＿＿＿百円です。",
+    "sentenceRuby": "この{店|みせ}の{商品|しょうひん}は＿＿＿{百円|ひゃくえん}です。",
+    "blank": "すべて",
+    "blankRuby": "すべて",
+    "distractors": [
+      "たまに",
+      "めったに",
+      "ずっと"
+    ],
+    "translation": "이 가게 상품은 모두 백 엔이에요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana016",
+    "sentence": "人には＿＿＿違う考えがある。",
+    "sentenceRuby": "{人|ひと}には＿＿＿{違|ちが}う{考|かんが}えがある。",
+    "blank": "それぞれ",
+    "blankRuby": "それぞれ",
+    "distractors": [
+      "めったに",
+      "さっき",
+      "やっと"
+    ],
+    "translation": "사람에게는 저마다 다른 생각이 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana017",
+    "sentence": "図書館には＿＿＿種類の本がある。",
+    "sentenceRuby": "{図書館|としょかん}には＿＿＿{種類|しゅるい}の{本|ほん}がある。",
+    "blank": "あらゆる",
+    "blankRuby": "あらゆる",
+    "distractors": [
+      "少し",
+      "ほとんど",
+      "もっと"
+    ],
+    "translation": "도서관에는 온갖 종류의 책이 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana018",
+    "sentence": "彼は＿＿＿「仕事人間」で、休みの日も働く。",
+    "sentenceRuby": "{彼|かれ}は＿＿＿「{仕事|しごと}{人間|にんげん}」で、{休|やす}みの{日|ひ}も{働|はたら}く。",
+    "blank": "いわゆる",
+    "blankRuby": "いわゆる",
+    "distractors": [
+      "めったに",
+      "やっと",
+      "もっと"
+    ],
+    "translation": "그는 이른바 '일벌레'라 쉬는 날에도 일한다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana019",
+    "sentence": "電話、＿＿＿メールで連絡してください。",
+    "sentenceRuby": "{電話|でんわ}、＿＿＿メールで{連絡|れんらく}してください。",
+    "blank": "あるいは",
+    "blankRuby": "あるいは",
+    "distractors": [
+      "しかし",
+      "だから",
+      "ところが"
+    ],
+    "translation": "전화 또는 메일로 연락해 주세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana020",
+    "sentence": "片付けなくていいから、＿＿＿にしておいて。",
+    "sentenceRuby": "{片付|かたづ}けなくていいから、＿＿＿にしておいて。",
+    "blank": "そのまま",
+    "blankRuby": "そのまま",
+    "distractors": [
+      "めったに",
+      "やっと",
+      "さっき"
+    ],
+    "translation": "치우지 않아도 되니까 그대로 둬.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana021",
+    "sentence": "＿＿＿、この計画には最初から無理があった。",
+    "sentenceRuby": "＿＿＿、この{計画|けいかく}には{最初|さいしょ}から{無理|むり}があった。",
+    "blank": "そもそも",
+    "blankRuby": "そもそも",
+    "distractors": [
+      "めったに",
+      "ぐっすり",
+      "のんびり"
+    ],
+    "translation": "애초에 이 계획에는 처음부터 무리가 있었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana022",
+    "sentence": "説明を聞いて、＿＿＿分からなくなった。",
+    "sentenceRuby": "{説明|せつめい}を{聞|き}いて、＿＿＿{分|わ}からなくなった。",
+    "blank": "ますます",
+    "blankRuby": "ますます",
+    "distractors": [
+      "めったに",
+      "たまたま",
+      "さっき"
+    ],
+    "translation": "설명을 듣고 점점 더 모르게 됐다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana023",
+    "sentence": "今日は暖かくて、＿＿＿春のようだ。",
+    "sentenceRuby": "{今日|きょう}は{暖|あたた}かくて、＿＿＿{春|はる}のようだ。",
+    "blank": "まるで",
+    "blankRuby": "まるで",
+    "distractors": [
+      "けっして",
+      "めったに",
+      "やっと"
+    ],
+    "translation": "오늘은 따뜻해서 마치 봄 같다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana024",
+    "sentence": "沖縄で雪が降るのは＿＿＿だ。",
+    "sentenceRuby": "{沖縄|おきなわ}で{雪|ゆき}が{降|ふ}るのは＿＿＿だ。",
+    "blank": "まれ",
+    "blankRuby": "まれ",
+    "distractors": [
+      "親切",
+      "静か",
+      "上手"
+    ],
+    "translation": "오키나와에 눈이 오는 일은 드물다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana025",
+    "sentence": "明日は今日より＿＿＿寒くなるでしょう。",
+    "sentenceRuby": "{明日|あした}は{今日|きょう}より＿＿＿{寒|さむ}くなるでしょう。",
+    "blank": "やや",
+    "blankRuby": "やや",
+    "distractors": [
+      "けっして",
+      "めったに",
+      "ちっとも"
+    ],
+    "translation": "내일은 오늘보다 약간 추워지겠습니다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana026",
+    "sentence": "＿＿＿、彼はもう帰ったのかもしれない。",
+    "sentenceRuby": "＿＿＿、{彼|かれ}はもう{帰|かえ}ったのかもしれない。",
+    "blank": "もしかすると",
+    "blankRuby": "もしかすると",
+    "distractors": [
+      "けっして",
+      "めったに",
+      "ちっとも"
+    ],
+    "translation": "어쩌면 그는 벌써 돌아갔을지도 모른다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana027",
+    "sentence": "弟は忘れ物が多くて、＿＿＿学校に傘を置いてくる。",
+    "sentenceRuby": "{弟|おとうと}は{忘|わす}れ{物|もの}が{多|おお}くて、＿＿＿{学校|がっこう}に{傘|かさ}を{置|お}いてくる。",
+    "blank": "しょっちゅう",
+    "blankRuby": "しょっちゅう",
+    "distractors": [
+      "けっして",
+      "ちっとも",
+      "めったに"
+    ],
+    "translation": "남동생은 잘 잊어버려서 툭하면 학교에 우산을 두고 온다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana028",
+    "sentence": "写真を撮るから、動かないで＿＿＿していて。",
+    "sentenceRuby": "{写真|しゃしん}を{撮|と}るから、{動|うご}かないで＿＿＿していて。",
+    "blank": "じっと",
+    "blankRuby": "じっと",
+    "distractors": [
+      "ざあざあ",
+      "どんどん",
+      "うろうろ"
+    ],
+    "translation": "사진 찍을 거니까 움직이지 말고 가만히 있어.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana029",
+    "sentence": "赤ちゃんが起きないように、ドアを＿＿＿閉めた。",
+    "sentenceRuby": "{赤|あか}ちゃんが{起|お}きないように、ドアを＿＿＿{閉|し}めた。",
+    "blank": "そっと",
+    "blankRuby": "そっと",
+    "distractors": [
+      "ざあざあ",
+      "どんどん",
+      "けっして"
+    ],
+    "translation": "아기가 깨지 않게 문을 살짝 닫았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana030",
+    "sentence": "野菜はお湯で＿＿＿ゆでるだけでいい。",
+    "sentenceRuby": "{野菜|やさい}はお{湯|ゆ}で＿＿＿ゆでるだけでいい。",
+    "blank": "さっと",
+    "blankRuby": "さっと",
+    "distractors": [
+      "けっして",
+      "やっと",
+      "めったに"
+    ],
+    "translation": "채소는 뜨거운 물에 살짝 데치기만 하면 된다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana031",
+    "sentence": "大事なことだから、＿＿＿考えてから返事をしたい。",
+    "sentenceRuby": "{大事|だいじ}なことだから、＿＿＿{考|かんが}えてから{返事|へんじ}をしたい。",
+    "blank": "じっくり",
+    "blankRuby": "じっくり",
+    "distractors": [
+      "ざあざあ",
+      "けっして",
+      "めったに"
+    ],
+    "translation": "중요한 일이니 차분히 생각하고 나서 답하고 싶다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana032",
+    "sentence": "知らない人に＿＿＿見られて、嫌だった。",
+    "sentenceRuby": "{知|し}らない{人|ひと}に＿＿＿{見|み}られて、{嫌|いや}だった。",
+    "blank": "じろじろ",
+    "blankRuby": "じろじろ",
+    "distractors": [
+      "ざあざあ",
+      "ぐっすり",
+      "ぺらぺら"
+    ],
+    "translation": "모르는 사람이 빤히 쳐다봐서 싫었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana033",
+    "sentence": "本棚に本が＿＿＿並んでいる。",
+    "sentenceRuby": "{本棚|ほんだな}に{本|ほん}が＿＿＿{並|なら}んでいる。",
+    "blank": "ぎっしり",
+    "blankRuby": "ぎっしり",
+    "distractors": [
+      "ぐっすり",
+      "ざあざあ",
+      "ぺらぺら"
+    ],
+    "translation": "책장에 책이 빽빽이 꽂혀 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana034",
+    "sentence": "夜空に星が＿＿＿光っている。",
+    "sentenceRuby": "{夜空|よぞら}に{星|ほし}が＿＿＿{光|ひか}っている。",
+    "blank": "きらきら",
+    "blankRuby": "きらきら",
+    "distractors": [
+      "ざあざあ",
+      "ぺらぺら",
+      "ぐっすり"
+    ],
+    "translation": "밤하늘에 별이 반짝반짝 빛나고 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana035",
+    "sentence": "このパンは焼きたてで、＿＿＿していておいしい。",
+    "sentenceRuby": "このパンは{焼|や}きたてで、＿＿＿していておいしい。",
+    "blank": "ふわふわ",
+    "blankRuby": "ふわふわ",
+    "distractors": [
+      "いらいら",
+      "うろうろ",
+      "にこにこ"
+    ],
+    "translation": "이 빵은 갓 구워서 폭신폭신하고 맛있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana036",
+    "sentence": "熱があって、歩くと体が＿＿＿する。",
+    "sentenceRuby": "{熱|ねつ}があって、{歩|ある}くと{体|からだ}が＿＿＿する。",
+    "blank": "ふらふら",
+    "blankRuby": "ふらふら",
+    "distractors": [
+      "きらきら",
+      "にこにこ",
+      "ふわふわ"
+    ],
+    "translation": "열이 있어서 걸으면 몸이 휘청거린다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana037",
+    "sentence": "時間があったので、町を＿＿＿歩いた。",
+    "sentenceRuby": "{時間|じかん}があったので、{町|まち}を＿＿＿{歩|ある}いた。",
+    "blank": "ぶらぶら",
+    "blankRuby": "ぶらぶら",
+    "distractors": [
+      "ざあざあ",
+      "ぺらぺら",
+      "きらきら"
+    ],
+    "translation": "시간이 있어서 거리를 어슬렁어슬렁 걸었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana038",
+    "sentence": "卒業して、友達はみんな＿＿＿になった。",
+    "sentenceRuby": "{卒業|そつぎょう}して、{友達|ともだち}はみんな＿＿＿になった。",
+    "blank": "ばらばら",
+    "blankRuby": "ばらばら",
+    "distractors": [
+      "便利",
+      "親切",
+      "上手"
+    ],
+    "translation": "졸업하고 친구들은 모두 뿔뿔이 흩어졌다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana039",
+    "sentence": "窓の外を＿＿＿見ていたら、先生に注意された。",
+    "sentenceRuby": "{窓|まど}の{外|そと}を＿＿＿{見|み}ていたら、{先生|せんせい}に{注意|ちゅうい}された。",
+    "blank": "ぼんやり",
+    "blankRuby": "ぼんやり",
+    "distractors": [
+      "ぺらぺら",
+      "ざあざあ",
+      "ぐっすり"
+    ],
+    "translation": "창밖을 멍하니 보고 있다가 선생님께 주의를 받았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana040",
+    "sentence": "歩いていて、＿＿＿昔のことを思い出した。",
+    "sentenceRuby": "{歩|ある}いていて、＿＿＿{昔|むかし}のことを{思|おも}い{出|だ}した。",
+    "blank": "ふと",
+    "blankRuby": "ふと",
+    "distractors": [
+      "けっして",
+      "めったに",
+      "ちっとも"
+    ],
+    "translation": "걷다가 문득 옛날 일이 떠올랐다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana041",
+    "sentence": "「テストはどうだった？」「＿＿＿だった。悪くはないけど。」",
+    "sentenceRuby": "「テストはどうだった？」「＿＿＿だった。{悪|わる}くはないけど。」",
+    "blank": "まあまあ",
+    "blankRuby": "まあまあ",
+    "distractors": [
+      "ざあざあ",
+      "うろうろ",
+      "いらいら"
+    ],
+    "translation": "\"시험 어땠어?\" \"그럭저럭이었어. 나쁘진 않은데.\"",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana042",
+    "sentence": "弟と犬が暴れて、部屋が＿＿＿になった。",
+    "sentenceRuby": "{弟|おとうと}と{犬|いぬ}が{暴|あば}れて、{部屋|へや}が＿＿＿になった。",
+    "blank": "めちゃくちゃ",
+    "blankRuby": "めちゃくちゃ",
+    "distractors": [
+      "親切",
+      "正直",
+      "熱心"
+    ],
+    "translation": "남동생과 개가 날뛰어서 방이 엉망진창이 됐다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana043",
+    "sentence": "薬を飲んだのに、＿＿＿よくならない。",
+    "sentenceRuby": "{薬|くすり}を{飲|の}んだのに、＿＿＿よくならない。",
+    "blank": "ちっとも",
+    "blankRuby": "ちっとも",
+    "distractors": [
+      "すっかり",
+      "やっと",
+      "きっと"
+    ],
+    "translation": "약을 먹었는데도 조금도 낫지 않는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana044",
+    "sentence": "＿＿＿、そういう理由だったんですね。よく分かりました。",
+    "sentenceRuby": "＿＿＿、そういう{理由|りゆう}だったんですね。よく{分|わ}かりました。",
+    "blank": "なるほど",
+    "blankRuby": "なるほど",
+    "distractors": [
+      "めったに",
+      "ぐっすり",
+      "けっして"
+    ],
+    "translation": "그렇군요, 그런 이유였네요. 잘 알겠습니다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana045",
+    "sentence": "今日は＿＿＿体が重い。風邪かな。",
+    "sentenceRuby": "{今日|きょう}は＿＿＿{体|からだ}が{重|おも}い。{風邪|かぜ}かな。",
+    "blank": "なんだか",
+    "blankRuby": "なんだか",
+    "distractors": [
+      "けっして",
+      "めったに",
+      "ちっとも"
+    ],
+    "translation": "오늘은 왠지 몸이 무겁다. 감기인가.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana046",
+    "sentence": "皆さんに＿＿＿よろしくお伝えください。",
+    "sentenceRuby": "{皆|みな}さんに＿＿＿よろしくお{伝|つた}えください。",
+    "blank": "くれぐれも",
+    "blankRuby": "くれぐれも",
+    "distractors": [
+      "めったに",
+      "ちっとも",
+      "しょっちゅう"
+    ],
+    "translation": "여러분께 부디 안부 전해 주세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana047",
+    "sentence": "駅までは、歩いても＿＿＿五分だ。",
+    "sentenceRuby": "{駅|えき}までは、{歩|ある}いても＿＿＿{五分|ごふん}だ。",
+    "blank": "せいぜい",
+    "blankRuby": "せいぜい",
+    "distractors": [
+      "けっして",
+      "めったに",
+      "ちっとも"
+    ],
+    "translation": "역까지는 걸어도 기껏해야 5분이다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana048",
+    "sentence": "なくした鍵を＿＿＿探したが、見つからなかった。",
+    "sentenceRuby": "なくした{鍵|かぎ}を＿＿＿{探|さが}したが、{見|み}つからなかった。",
+    "blank": "あちこち",
+    "blankRuby": "あちこち",
+    "distractors": [
+      "めったに",
+      "やっと",
+      "ぐっすり"
+    ],
+    "translation": "잃어버린 열쇠를 여기저기 찾았지만 못 찾았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana049",
+    "sentence": "家から会社まで、電車で一時間＿＿＿。",
+    "sentenceRuby": "{家|いえ}から{会社|かいしゃ}まで、{電車|でんしゃ}で{一時間|いちじかん}＿＿＿。",
+    "blank": "かかる",
+    "blankRuby": "かかる",
+    "distractors": [
+      "光る",
+      "座る",
+      "曲がる"
+    ],
+    "translation": "집에서 회사까지 전철로 한 시간 걸린다.",
+    "jlptLevel": 5
+  },
+  {
+    "id": "skana050",
+    "sentence": "宿題を＿＿＿のを忘れていた。",
+    "sentenceRuby": "{宿題|しゅくだい}を＿＿＿のを{忘|わす}れていた。",
+    "blank": "やる",
+    "blankRuby": "やる",
+    "distractors": [
+      "降る",
+      "曲がる",
+      "眠る"
+    ],
+    "translation": "숙제를 하는 걸 잊고 있었다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana051",
+    "sentence": "危ないと思って、子供の腕を＿＿＿。",
+    "sentenceRuby": "{危|あぶ}ないと{思|おも}って、{子供|こども}の{腕|うで}を＿＿＿。",
+    "blank": "つかんだ",
+    "blankRuby": "つかんだ",
+    "distractors": [
+      "{飲|の}んだ",
+      "{読|よ}んだ",
+      "{休|やす}んだ"
+    ],
+    "translation": "위험하다 싶어서 아이의 팔을 잡았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana052",
+    "sentence": "何回かけても、電話が＿＿＿。",
+    "sentenceRuby": "{何回|なんかい}かけても、{電話|でんわ}が＿＿＿。",
+    "blank": "つながらない",
+    "blankRuby": "つながらない",
+    "distractors": [
+      "{曲|ま}がらない",
+      "{太|ふと}らない",
+      "{座|すわ}らない"
+    ],
+    "translation": "몇 번을 걸어도 전화가 연결되지 않는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana053",
+    "sentence": "うそをついて、お年寄りを＿＿＿悪い人がいる。",
+    "sentenceRuby": "うそをついて、お{年寄|としよ}りを＿＿＿{悪|わる}い{人|ひと}がいる。",
+    "blank": "だます",
+    "blankRuby": "だます",
+    "distractors": [
+      "貸す",
+      "干す",
+      "試す"
+    ],
+    "translation": "거짓말로 노인을 속이는 나쁜 사람이 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana054",
+    "sentence": "会議の内容を一枚の紙に＿＿＿。",
+    "sentenceRuby": "{会議|かいぎ}の{内容|ないよう}を{一枚|いちまい}の{紙|かみ}に＿＿＿。",
+    "blank": "まとめた",
+    "blankRuby": "まとめた",
+    "distractors": [
+      "{温|あたた}めた",
+      "{褒|ほ}めた",
+      "{疲|つか}れた"
+    ],
+    "translation": "회의 내용을 종이 한 장에 정리했다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana055",
+    "sentence": "みんなの意見がなかなか＿＿＿。",
+    "sentenceRuby": "みんなの{意見|いけん}がなかなか＿＿＿。",
+    "blank": "まとまらない",
+    "blankRuby": "まとまらない",
+    "distractors": [
+      "{太|ふと}らない",
+      "{座|すわ}らない",
+      "{泊|と}まらない"
+    ],
+    "translation": "모두의 의견이 좀처럼 하나로 모이지 않는다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana056",
+    "sentence": "本のページを＿＿＿音がする。",
+    "sentenceRuby": "{本|ほん}のページを＿＿＿{音|おと}がする。",
+    "blank": "めくる",
+    "blankRuby": "めくる",
+    "distractors": [
+      "眠る",
+      "座る",
+      "踊る"
+    ],
+    "translation": "책장을 넘기는 소리가 난다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana057",
+    "sentence": "猫の頭を＿＿＿と、気持ちよさそうに目を閉じた。",
+    "sentenceRuby": "{猫|ねこ}の{頭|あたま}を＿＿＿と、{気持|きも}ちよさそうに{目|め}を{閉|と}じた。",
+    "blank": "なでる",
+    "blankRuby": "なでる",
+    "distractors": [
+      "捨てる",
+      "忘れる",
+      "建てる"
+    ],
+    "translation": "고양이 머리를 쓰다듬으니 기분 좋은 듯 눈을 감았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana058",
+    "sentence": "犬がうれしそうに私の手を＿＿＿。",
+    "sentenceRuby": "{犬|いぬ}がうれしそうに{私|わたし}の{手|て}を＿＿＿。",
+    "blank": "なめた",
+    "blankRuby": "なめた",
+    "distractors": [
+      "{辞|や}めた",
+      "{決|き}めた",
+      "{覚|おぼ}えた"
+    ],
+    "translation": "개가 기쁜 듯이 내 손을 핥았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana059",
+    "sentence": "寒いので、手袋を＿＿＿出かけた。",
+    "sentenceRuby": "{寒|さむ}いので、{手袋|てぶくろ}を＿＿＿{出|で}かけた。",
+    "blank": "はめて",
+    "blankRuby": "はめて",
+    "distractors": [
+      "{決|き}めて",
+      "{辞|や}めて",
+      "{温|あたた}めて"
+    ],
+    "translation": "추워서 장갑을 끼고 나갔다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana060",
+    "sentence": "飛んできたボールを急いで＿＿＿。",
+    "sentenceRuby": "{飛|と}んできたボールを{急|いそ}いで＿＿＿。",
+    "blank": "よけた",
+    "blankRuby": "よけた",
+    "distractors": [
+      "{開|あ}けた",
+      "{助|たす}けた",
+      "{届|とど}けた"
+    ],
+    "translation": "날아온 공을 급히 피했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana061",
+    "sentence": "コップが倒れて、水が＿＿＿しまった。",
+    "sentenceRuby": "コップが{倒|たお}れて、{水|みず}が＿＿＿しまった。",
+    "blank": "こぼれて",
+    "blankRuby": "こぼれて",
+    "distractors": [
+      "{疲|つか}れて",
+      "{別|わか}れて",
+      "{晴|は}れて"
+    ],
+    "translation": "컵이 넘어져서 물이 쏟아져 버렸다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana062",
+    "sentence": "靴の裏にガムが＿＿＿いる。",
+    "sentenceRuby": "{靴|くつ}の{裏|うら}にガムが＿＿＿いる。",
+    "blank": "くっついて",
+    "blankRuby": "くっついて",
+    "distractors": [
+      "{泣|な}いて",
+      "{働|はたら}いて",
+      "{聞|き}いて"
+    ],
+    "translation": "신발 밑창에 껌이 달라붙어 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana063",
+    "sentence": "二つの机を＿＿＿、大きなテーブルにした。",
+    "sentenceRuby": "{二|ふた}つの{机|つくえ}を＿＿＿、{大|おお}きなテーブルにした。",
+    "blank": "くっつけて",
+    "blankRuby": "くっつけて",
+    "distractors": [
+      "{助|たす}けて",
+      "{避|さ}けて",
+      "{開|あ}けて"
+    ],
+    "translation": "책상 두 개를 붙여 큰 테이블로 만들었다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana064",
+    "sentence": "肉の片面が焼けたら、＿＿＿ください。",
+    "sentenceRuby": "{肉|にく}の{片面|かためん}が{焼|や}けたら、＿＿＿ください。",
+    "blank": "ひっくり返して",
+    "blankRuby": "ひっくり{返|かえ}して",
+    "distractors": [
+      "{貸|か}して",
+      "{話|はな}して",
+      "{試|ため}して"
+    ],
+    "translation": "고기 한 면이 익으면 뒤집어 주세요.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana065",
+    "sentence": "強い波で、小さな船が＿＿＿。",
+    "sentenceRuby": "{強|つよ}い{波|なみ}で、{小|ちい}さな{船|ふね}が＿＿＿。",
+    "blank": "ひっくり返った",
+    "blankRuby": "ひっくり{返|かえ}った",
+    "distractors": [
+      "{座|すわ}った",
+      "{太|ふと}った",
+      "{曇|くも}った"
+    ],
+    "translation": "거센 파도로 작은 배가 뒤집혔다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana066",
+    "sentence": "石に＿＿＿、転びそうになった。",
+    "sentenceRuby": "{石|いし}に＿＿＿、{転|ころ}びそうになった。",
+    "blank": "つまずいて",
+    "blankRuby": "つまずいて",
+    "distractors": [
+      "{書|か}いて",
+      "{泣|な}いて",
+      "{聞|き}いて"
+    ],
+    "translation": "돌에 걸려 넘어질 뻔했다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana067",
+    "sentence": "子供と話すときは、＿＿＿目の高さを合わせる。",
+    "sentenceRuby": "{子供|こども}と{話|はな}すときは、＿＿＿{目|め}の{高|たか}さを{合|あ}わせる。",
+    "blank": "しゃがんで",
+    "blankRuby": "しゃがんで",
+    "distractors": [
+      "{盗|ぬす}んで",
+      "{頼|たの}んで",
+      "{飲|の}んで"
+    ],
+    "translation": "아이와 이야기할 때는 쪼그려 앉아 눈높이를 맞춘다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana068",
+    "sentence": "長く座っていたので、足が＿＿＿。",
+    "sentenceRuby": "{長|なが}く{座|すわ}っていたので、{足|あし}が＿＿＿。",
+    "blank": "しびれた",
+    "blankRuby": "しびれた",
+    "distractors": [
+      "{晴|は}れた",
+      "{慣|な}れた",
+      "{別|わか}れた"
+    ],
+    "translation": "오래 앉아 있었더니 다리가 저렸다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana069",
+    "sentence": "隣の犬は、知らない人を見ると＿＿＿。",
+    "sentenceRuby": "{隣|となり}の{犬|いぬ}は、{知|し}らない{人|ひと}を{見|み}ると＿＿＿。",
+    "blank": "ほえる",
+    "blankRuby": "ほえる",
+    "distractors": [
+      "植える",
+      "教える",
+      "数える"
+    ],
+    "translation": "옆집 개는 모르는 사람을 보면 짖는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana070",
+    "sentence": "兄は背が高くて、＿＿＿。",
+    "sentenceRuby": "{兄|あに}は{背|せ}が{高|たか}くて、＿＿＿。",
+    "blank": "かっこいい",
+    "blankRuby": "かっこいい",
+    "distractors": [
+      "浅い",
+      "薄い",
+      "低い"
+    ],
+    "translation": "형은 키가 크고 멋있다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana071",
+    "sentence": "足の裏を触られると＿＿＿。",
+    "sentenceRuby": "{足|あし}の{裏|うら}を{触|さわ}られると＿＿＿。",
+    "blank": "くすぐったい",
+    "blankRuby": "くすぐったい",
+    "distractors": [
+      "{四角|しかく}い",
+      "狭い",
+      "賢い"
+    ],
+    "translation": "발바닥을 만지면 간지럽다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana072",
+    "sentence": "隣の部屋の音楽が＿＿＿、眠れない。",
+    "sentenceRuby": "{隣|となり}の{部屋|へや}の{音楽|おんがく}が＿＿＿、{眠|ねむ}れない。",
+    "blank": "やかましくて",
+    "blankRuby": "やかましくて",
+    "distractors": [
+      "{眠|ねむ}くて",
+      "{狭|せま}くて",
+      "{甘|あま}くて"
+    ],
+    "translation": "옆방 음악이 시끄러워서 잠을 못 자겠다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana073",
+    "sentence": "家に帰ったら、手を洗って＿＿＿をしよう。",
+    "sentenceRuby": "{家|いえ}に{帰|かえ}ったら、{手|て}を{洗|あら}って＿＿＿をしよう。",
+    "blank": "うがい",
+    "blankRuby": "うがい",
+    "distractors": [
+      "昼寝",
+      "けんか",
+      "花見"
+    ],
+    "translation": "집에 돌아오면 손을 씻고 가글을 하자.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana074",
+    "sentence": "今日の晩ご飯の＿＿＿は焼き魚だ。",
+    "sentenceRuby": "{今日|きょう}の{晩|ばん}ご{飯|はん}の＿＿＿は{焼|や}き{魚|ざかな}だ。",
+    "blank": "おかず",
+    "blankRuby": "おかず",
+    "distractors": [
+      "おむつ",
+      "ごみ",
+      "おもちゃ"
+    ],
+    "translation": "오늘 저녁 반찬은 생선구이다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana075",
+    "sentence": "授業中に＿＿＿をして、先生に怒られた。",
+    "sentenceRuby": "{授業中|じゅぎょうちゅう}に＿＿＿をして、{先生|せんせい}に{怒|おこ}られた。",
+    "blank": "おしゃべり",
+    "blankRuby": "おしゃべり",
+    "distractors": [
+      "うがい",
+      "お見舞い",
+      "掃除"
+    ],
+    "translation": "수업 중에 수다를 떨다가 선생님께 혼났다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana076",
+    "sentence": "赤ちゃんの＿＿＿を替える。",
+    "sentenceRuby": "{赤|あか}ちゃんの＿＿＿を{替|か}える。",
+    "blank": "おむつ",
+    "blankRuby": "おむつ",
+    "distractors": [
+      "おかず",
+      "はさみ",
+      "ほこり"
+    ],
+    "translation": "아기 기저귀를 간다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana077",
+    "sentence": "弟は＿＿＿が好きで、私の靴をよく隠す。",
+    "sentenceRuby": "{弟|おとうと}は＿＿＿が{好|す}きで、{私|わたし}の{靴|くつ}をよく{隠|かく}す。",
+    "blank": "いたずら",
+    "blankRuby": "いたずら",
+    "distractors": [
+      "掃除",
+      "留守番",
+      "うがい"
+    ],
+    "translation": "남동생은 장난을 좋아해서 내 신발을 자주 숨긴다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana078",
+    "sentence": "日本語を始めた＿＿＿は、アニメです。",
+    "sentenceRuby": "{日本語|にほんご}を{始|はじ}めた＿＿＿は、アニメです。",
+    "blank": "きっかけ",
+    "blankRuby": "きっかけ",
+    "distractors": [
+      "住所",
+      "おかげ",
+      "値段"
+    ],
+    "translation": "일본어를 시작한 계기는 애니메이션이에요.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana079",
+    "sentence": "先生の＿＿＿で、試験に合格しました。",
+    "sentenceRuby": "{先生|せんせい}の＿＿＿で、{試験|しけん}に{合格|ごうかく}しました。",
+    "blank": "おかげ",
+    "blankRuby": "おかげ",
+    "distractors": [
+      "せい",
+      "うそ",
+      "けんか"
+    ],
+    "translation": "선생님 덕분에 시험에 합격했습니다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana080",
+    "sentence": "急いで食べたら、＿＿＿が止まらなくなった。",
+    "sentenceRuby": "{急|いそ}いで{食|た}べたら、＿＿＿が{止|と}まらなくなった。",
+    "blank": "しゃっくり",
+    "blankRuby": "しゃっくり",
+    "distractors": [
+      "ほこり",
+      "うがい",
+      "おしゃべり"
+    ],
+    "translation": "급히 먹었더니 딸꾹질이 멈추지 않았다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana081",
+    "sentence": "彼は仕事がうまくいかなくて、＿＿＿ばかりついている。",
+    "sentenceRuby": "{彼|かれ}は{仕事|しごと}がうまくいかなくて、＿＿＿ばかりついている。",
+    "blank": "ためいき",
+    "blankRuby": "ためいき",
+    "distractors": [
+      "うがい",
+      "いたずら",
+      "おかず"
+    ],
+    "translation": "그는 일이 잘 안 풀려서 한숨만 쉬고 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana082",
+    "sentence": "棚の上に＿＿＿がたまっている。",
+    "sentenceRuby": "{棚|たな}の{上|うえ}に＿＿＿がたまっている。",
+    "blank": "ほこり",
+    "blankRuby": "ほこり",
+    "distractors": [
+      "めまい",
+      "うがい",
+      "ためいき"
+    ],
+    "translation": "선반 위에 먼지가 쌓여 있다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana083",
+    "sentence": "この紙を＿＿＿で切ってください。",
+    "sentenceRuby": "この{紙|かみ}を＿＿＿で{切|き}ってください。",
+    "blank": "はさみ",
+    "blankRuby": "はさみ",
+    "distractors": [
+      "スプーン",
+      "ひも",
+      "ほこり"
+    ],
+    "translation": "이 종이를 가위로 잘라 주세요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana084",
+    "sentence": "古い新聞を＿＿＿で縛った。",
+    "sentenceRuby": "{古|ふる}い{新聞|しんぶん}を＿＿＿で{縛|しば}った。",
+    "blank": "ひも",
+    "blankRuby": "ひも",
+    "distractors": [
+      "はさみ",
+      "ほこり",
+      "スプーン"
+    ],
+    "translation": "오래된 신문을 끈으로 묶었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana085",
+    "sentence": "娘はくまの＿＿＿を抱いて寝る。",
+    "sentenceRuby": "{娘|むすめ}はくまの＿＿＿を{抱|だ}いて{寝|ね}る。",
+    "blank": "ぬいぐるみ",
+    "blankRuby": "ぬいぐるみ",
+    "distractors": [
+      "はさみ",
+      "ほこり",
+      "おかず"
+    ],
+    "translation": "딸은 곰 인형을 안고 잔다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana086",
+    "sentence": "父は毎朝＿＿＿をそる。",
+    "sentenceRuby": "{父|ちち}は{毎朝|まいあさ}＿＿＿をそる。",
+    "blank": "ひげ",
+    "blankRuby": "ひげ",
+    "distractors": [
+      "まぶた",
+      "ひじ",
+      "ひざ"
+    ],
+    "translation": "아버지는 매일 아침 수염을 깎는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana087",
+    "sentence": "眠くて、＿＿＿が重い。",
+    "sentenceRuby": "{眠|ねむ}くて、＿＿＿が{重|おも}い。",
+    "blank": "まぶた",
+    "blankRuby": "まぶた",
+    "distractors": [
+      "ひげ",
+      "ひじ",
+      "ひざ"
+    ],
+    "translation": "졸려서 눈꺼풀이 무겁다.",
+    "jlptLevel": 2
+  },
+  {
+    "id": "skana088",
+    "sentence": "＿＿＿を油で揚げて、ポテトフライを作る。",
+    "sentenceRuby": "＿＿＿を{油|あぶら}で{揚|あ}げて、ポテトフライを{作|つく}る。",
+    "blank": "じゃがいも",
+    "blankRuby": "じゃがいも",
+    "distractors": [
+      "きゅうり",
+      "バナナ",
+      "レタス"
+    ],
+    "translation": "감자를 기름에 튀겨 감자튀김을 만든다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana089",
+    "sentence": "＿＿＿は細長くて緑色の野菜です。",
+    "sentenceRuby": "＿＿＿は{細長|ほそなが}くて{緑色|みどりいろ}の{野菜|やさい}です。",
+    "blank": "きゅうり",
+    "blankRuby": "きゅうり",
+    "distractors": [
+      "にんじん",
+      "トマト",
+      "じゃがいも"
+    ],
+    "translation": "오이는 길쭉하고 초록색인 채소예요.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana090",
+    "sentence": "ケチャップは＿＿＿から作られる。",
+    "sentenceRuby": "ケチャップは＿＿＿から{作|つく}られる。",
+    "blank": "トマト",
+    "blankRuby": "トマト",
+    "distractors": [
+      "キャベツ",
+      "レタス",
+      "レモン"
+    ],
+    "translation": "케첩은 토마토로 만든다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana091",
+    "sentence": "とんかつの横に、細く切った＿＿＿がのっている。",
+    "sentenceRuby": "とんかつの{横|よこ}に、{細|ほそ}く{切|き}った＿＿＿がのっている。",
+    "blank": "キャベツ",
+    "blankRuby": "キャベツ",
+    "distractors": [
+      "バナナ",
+      "ヨーグルト",
+      "チーズ"
+    ],
+    "translation": "돈가스 옆에 가늘게 썬 양배추가 놓여 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana092",
+    "sentence": "手でちぎった＿＿＿とトマトで、サラダを作った。",
+    "sentenceRuby": "{手|て}でちぎった＿＿＿とトマトで、サラダを{作|つく}った。",
+    "blank": "レタス",
+    "blankRuby": "レタス",
+    "distractors": [
+      "カレー",
+      "バター",
+      "ガム"
+    ],
+    "translation": "손으로 뜯은 양상추와 토마토로 샐러드를 만들었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana093",
+    "sentence": "紅茶に酸っぱい＿＿＿を一枚入れた。",
+    "sentenceRuby": "{紅茶|こうちゃ}に{酸|す}っぱい＿＿＿を{一枚|いちまい}{入|い}れた。",
+    "blank": "レモン",
+    "blankRuby": "レモン",
+    "distractors": [
+      "バナナ",
+      "チョコレート",
+      "バター"
+    ],
+    "translation": "홍차에 새콤한 레몬을 한 조각 넣었다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana094",
+    "sentence": "秋に山で採った＿＿＿には、毒があるものもある。",
+    "sentenceRuby": "{秋|あき}に{山|やま}で{採|と}った＿＿＿には、{毒|どく}があるものもある。",
+    "blank": "きのこ",
+    "blankRuby": "きのこ",
+    "distractors": [
+      "バター",
+      "キャベツ",
+      "ヨーグルト"
+    ],
+    "translation": "가을에 산에서 딴 버섯에는 독이 있는 것도 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana095",
+    "sentence": "塩と＿＿＿を振って、肉を焼く。",
+    "sentenceRuby": "{塩|しお}と＿＿＿を{振|ふ}って、{肉|にく}を{焼|や}く。",
+    "blank": "こしょう",
+    "blankRuby": "こしょう",
+    "distractors": [
+      "カレー",
+      "レタス",
+      "ケーキ"
+    ],
+    "translation": "소금과 후추를 뿌려 고기를 굽는다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana096",
+    "sentence": "豆から作った＿＿＿で、毎朝汁を作る。",
+    "sentenceRuby": "{豆|まめ}から{作|つく}った＿＿＿で、{毎朝|まいあさ}{汁|しる}を{作|つく}る。",
+    "blank": "みそ",
+    "blankRuby": "みそ",
+    "distractors": [
+      "バター",
+      "チーズ",
+      "こしょう"
+    ],
+    "translation": "콩으로 만든 된장으로 매일 아침 국을 끓인다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana097",
+    "sentence": "＿＿＿は耳が長くて、よく跳ねる。",
+    "sentenceRuby": "＿＿＿は{耳|みみ}が{長|なが}くて、よく{跳|は}ねる。",
+    "blank": "うさぎ",
+    "blankRuby": "うさぎ",
+    "distractors": [
+      "くま",
+      "へび",
+      "ペンギン"
+    ],
+    "translation": "토끼는 귀가 길고 잘 뛴다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana098",
+    "sentence": "猫が台所で小さな＿＿＿を捕まえた。",
+    "sentenceRuby": "{猫|ねこ}が{台所|だいどころ}で{小|ちい}さな＿＿＿を{捕|つか}まえた。",
+    "blank": "ねずみ",
+    "blankRuby": "ねずみ",
+    "distractors": [
+      "きりん",
+      "くま",
+      "ライオン"
+    ],
+    "translation": "고양이가 부엌에서 작은 쥐를 잡았다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana099",
+    "sentence": "＿＿＿は首が長いので、高い木の葉を食べられる。",
+    "sentenceRuby": "＿＿＿は{首|くび}が{長|なが}いので、{高|たか}い{木|き}の{葉|は}を{食|た}べられる。",
+    "blank": "きりん",
+    "blankRuby": "きりん",
+    "distractors": [
+      "ねずみ",
+      "ペンギン",
+      "ライオン"
+    ],
+    "translation": "기린은 목이 길어서 높은 나무의 잎을 먹을 수 있다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana100",
+    "sentence": "「動物の王様」と言えば、＿＿＿だ。",
+    "sentenceRuby": "「{動物|どうぶつ}の{王様|おうさま}」と{言|い}えば、＿＿＿だ。",
+    "blank": "ライオン",
+    "blankRuby": "ライオン",
+    "distractors": [
+      "うさぎ",
+      "ねずみ",
+      "ペンギン"
+    ],
+    "translation": "'동물의 왕'이라면 사자다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana101",
+    "sentence": "＿＿＿は鳥なのに飛べないが、泳ぐのは上手だ。",
+    "sentenceRuby": "＿＿＿は{鳥|とり}なのに{飛|と}べないが、{泳|およ}ぐのは{上手|じょうず}だ。",
+    "blank": "ペンギン",
+    "blankRuby": "ペンギン",
+    "distractors": [
+      "ライオン",
+      "うさぎ",
+      "はと"
+    ],
+    "translation": "펭귄은 새인데도 날지 못하지만 헤엄은 잘 친다.",
+    "jlptLevel": 4
+  },
+  {
+    "id": "skana102",
+    "sentence": "雨が降ると、田んぼで＿＿＿がゲロゲロと鳴く。",
+    "sentenceRuby": "{雨|あめ}が{降|ふ}ると、{田|た}んぼで＿＿＿がゲロゲロと{鳴|な}く。",
+    "blank": "かえる",
+    "blankRuby": "かえる",
+    "distractors": [
+      "へび",
+      "うさぎ",
+      "ライオン"
+    ],
+    "translation": "비가 오면 논에서 개구리가 개굴개굴 운다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana103",
+    "sentence": "公園で＿＿＿に餌をやって、飛んでいくのを見ていた。",
+    "sentenceRuby": "{公園|こうえん}で＿＿＿に{餌|えさ}をやって、{飛|と}んでいくのを{見|み}ていた。",
+    "blank": "はと",
+    "blankRuby": "はと",
+    "distractors": [
+      "ペンギン",
+      "へび",
+      "うさぎ"
+    ],
+    "translation": "공원에서 비둘기에게 먹이를 주고 날아가는 것을 보고 있었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana104",
+    "sentence": "ごみの日に、黒い＿＿＿がごみの袋を破った。",
+    "sentenceRuby": "ごみの{日|ひ}に、{黒|くろ}い＿＿＿がごみの{袋|ふくろ}を{破|やぶ}った。",
+    "blank": "からす",
+    "blankRuby": "からす",
+    "distractors": [
+      "ペンギン",
+      "へび",
+      "うさぎ"
+    ],
+    "translation": "쓰레기 버리는 날에 검은 까마귀가 쓰레기봉투를 찢었다.",
+    "jlptLevel": 3
+  },
+  {
+    "id": "skana105",
+    "sentence": "夏になると、木で＿＿＿がミンミンと鳴く。",
+    "sentenceRuby": "{夏|なつ}になると、{木|き}で＿＿＿がミンミンと{鳴|な}く。",
+    "blank": "せみ",
+    "blankRuby": "せみ",
+    "distractors": [
+      "からす",
+      "かえる",
+      "へび"
+    ],
+    "translation": "여름이 되면 나무에서 매미가 맴맴 운다.",
+    "jlptLevel": 3
+  }
+]
