@@ -8,6 +8,7 @@ import { SpeakButton } from "@/components/SpeakButton";
 import { useVocabExamples } from "@/lib/use-vocab-examples";
 import { koreanReadingOfWord } from "@/lib/sino-korean";
 import { relatedByKanji } from "@/lib/kanji-words";
+import { kanjiSpelling, kanjiSpellingPlain } from "@/lib/kanji-spelling";
 import { counterIrregulars } from "@/lib/counter-reading";
 import { particleFrame, verbPairsOf } from "@/lib/verb-pairs";
 import { homophonesOf } from "@/lib/homophones";
@@ -26,7 +27,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
   // 뜻과 똑같으면(病院 → 병원) 같은 말을 두 번 쓰는 셈이라 숨긴다.
   const koreanReadingRaw = koreanReadingOfWord(card.word, kanjiById);
   // 단어 안의 한자마다 훈음 (중복 글자는 한 번만)
-  const kanjiGloss = [...new Set([...card.word])]
+  const kanjiGloss = [...new Set([...(kanjiSpellingPlain(card.word) ?? card.word)])]
     .map((ch) => {
       const k = kanjiById.get(ch);
       return k ? { ch, gloss: `${k.koreanMeaning} ${k.koreanSound[0] ?? ""}`.trim() } : null;
@@ -40,7 +41,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
   const homophones = useMemo(() => homophonesOf(card, vocab), [card, vocab]);
   const counter = counterIrregulars(card.word);
   const related = useMemo(
-    () => relatedByKanji(card, vocab).filter((w) => !pairs.includes(w) && !homophones.some((h) => h.word === w.word)),
+    () => relatedByKanji(card, vocab).filter((w) => !pairs.some((p) => p.id === w.id) && !homophones.some((h) => h.word === w.word)),
     [card, vocab, pairs, homophones],
   );
   const examples = useVocabExamples(card);
@@ -220,6 +221,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
 
 /** 단어 뒷면: 단어·뜻·곁다리 줄. `children`은 공부 카드가 더 끼워 넣는 InfoRow들. */
 export function VocabBack({ card, children }: { card: VocabCard; children?: React.ReactNode }) {
+  const spelling = kanjiSpelling(card.word);
   return (
     <div className="flex flex-col gap-3">
       <div style={{ containerType: "inline-size" }}>
@@ -248,6 +250,14 @@ export function VocabBack({ card, children }: { card: VocabCard; children?: Reac
         {card.koreanMeanings.join(", ")}
       </div>
       <div className="mt-2 flex flex-col gap-2.5 empty:hidden">
+        {spelling && (
+          // 가나로 쓰는 단어도 간판·메뉴에서는 한자로 만난다 (におい → 匂い)
+          <InfoRow answer label="한자로">
+            <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+              <RubyText text={spelling} />
+            </span>
+          </InfoRow>
+        )}
         <CompoundLine card={card} />
         {children}
         <WordInPassages card={card} />
