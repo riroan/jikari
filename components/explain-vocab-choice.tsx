@@ -1,3 +1,5 @@
+import { MixedScript } from "@/components/MixedScript";
+import { falseFriendOf } from "@/lib/false-friends";
 import type { VocabCard } from "@/lib/types";
 import type { VocabDirection } from "@/lib/data";
 import { normalizeJapanese } from "@/lib/normalize";
@@ -49,6 +51,8 @@ export function explainVocabChoice(
     ) : null;
   };
   if (direction === "recognition") {
+    const friend = falseFriendOf(card.word);
+    if (friend?.ko === choice) return <MixedScript text={friend.note} />;
     const v = vocab.find((x) => x.id !== card.id && x.koreanMeanings.includes(choice));
     return v ? <>{choice} → {jp(v)}{partner(v)}</> : null;
   }

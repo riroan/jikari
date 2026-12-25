@@ -16,6 +16,7 @@ import { partsOf } from "./kanji-parts";
 import { meaningKeys } from "./ko-meaning";
 import { normalizeKorean } from "./normalize";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
+import { falseFriendOf } from "./false-friends";
 import { isPhrase } from "./phrase";
 import { pairedSurface, verbPairsOf } from "./verb-pairs";
 import { parseMarkup, stripMarkup } from "./jp-markup";
@@ -568,6 +569,12 @@ export function generateVocabChoices(
     for (const m of other.koreanMeanings) {
       if (!card.koreanMeanings.includes(m) && !byMeaning.has(m)) byMeaning.set(m, other);
     }
+  }
+  // 한자음대로 읽은 뜻(工夫 → 공부)은 한국 사람에게 가장 그럴듯한 오답이다
+  const trap = falseFriendOf(card.word)?.ko;
+  if (trap && !meanings.has(trap)) {
+    byMeaning.set(trap, card);
+    prefer = [trap, ...prefer];
   }
   const distractors = samePosDistractors(
     byMeaning,

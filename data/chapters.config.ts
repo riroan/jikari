@@ -1183,4 +1183,15 @@ export const CHAPTERS: ChapterDef[] = [
       sentenceIds: ["sphr132", "sphr133", "sphr134", "sphr135", "sphr136", "sphr137", "sphr138", "sphr139", "sphr140", "sphr141", "sphr142", "sphr143", "sphr144", "sphr145", "sphr146", "sphr147", "sphr148", "sphr149", "sphr150", "sphr151"],
     },
   },
+  {
+    id: "e37-false-friends",
+    name: "한국어와 뜻이 다른 한자어",
+    intro:
+      "工夫는 공부가 아니라 궁리, 模様는 모양이 아니라 무늬. 한자음으로 짐작하면 틀리는 말만 모았어요. 단어 뒷면의 「뜻 주의」 줄을 꼭 읽어요.",
+    sortOrder: 690,
+    match: {
+      vocabWords: ["工夫", "大丈夫", "丈夫", "来日", "都合", "人事", "大勢", "物件", "中止", "大家", "真面目", "生徒", "学生", "気分", "適当", "微妙", "大変", "文章", "主人", "浪人", "ぜひ", "にんじん", "用意", "旅館", "文句", "模様", "自慢", "電車", "上品", "一方", "愛人", "八方美人", "家内", "用心", "始末", "一人前", "薬味"],
+      sentenceIds: ["sfalse001", "sfalse002", "sfalse003", "sfalse004", "sfalse005", "sfalse006", "sfalse007"],
+    },
+  },
 ];

@@ -1,0 +1,115 @@
+[
+  {
+    "id": "愛人",
+    "word": "愛人",
+    "reading": "あいじん",
+    "meanings": [
+      "lover (extramarital)"
+    ],
+    "koreanMeanings": [
+      "불륜 상대",
+      "내연 관계"
+    ],
+    "ruby": "{愛人|あいじん}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "八方美人",
+    "word": "八方美人",
+    "reading": "はっぽうびじん",
+    "meanings": [
+      "people pleaser"
+    ],
+    "koreanMeanings": [
+      "모두에게 잘 보이려는 사람"
+    ],
+    "ruby": "{八方美人|はっぽうびじん}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "家内",
+    "word": "家内",
+    "reading": "かない",
+    "meanings": [
+      "my wife"
+    ],
+    "koreanMeanings": [
+      "아내",
+      "집사람"
+    ],
+    "ruby": "{家内|かない}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "用心",
+    "word": "用心",
+    "reading": "ようじん",
+    "meanings": [
+      "caution"
+    ],
+    "koreanMeanings": [
+      "조심",
+      "주의"
+    ],
+    "ruby": "{用心|ようじん}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "始末",
+    "word": "始末",
+    "reading": "しまつ",
+    "meanings": [
+      "dealing with",
+      "cleaning up"
+    ],
+    "koreanMeanings": [
+      "뒤처리",
+      "정리"
+    ],
+    "ruby": "{始末|しまつ}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "一人前",
+    "word": "一人前",
+    "reading": "いちにんまえ",
+    "meanings": [
+      "one portion",
+      "full-fledged"
+    ],
+    "koreanMeanings": [
+      "일 인분",
+      "제 몫을 하는 사람"
+    ],
+    "ruby": "{一人前|いちにんまえ}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "薬味",
+    "word": "薬味",
+    "reading": "やくみ",
+    "meanings": [
+      "condiment"
+    ],
+    "koreanMeanings": [
+      "고명",
+      "곁들이는 양념"
+    ],
+    "ruby": "{薬味|やくみ}",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

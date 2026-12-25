@@ -15,6 +15,8 @@ import { homophonesOf } from "@/lib/homophones";
 import { conjugate } from "@/lib/conjugation";
 import { conjugateAdj } from "@/lib/adjective";
 import { useCardsStore } from "@/lib/cards-store";
+import { falseFriendOf } from "@/lib/false-friends";
+import { MixedScript } from "@/components/MixedScript";
 import { InfoRow } from "@/components/InfoRow";
 import { CompoundLine } from "@/components/CompoundLine";
 import { WordInPassages } from "@/components/WordInPassages";
@@ -40,6 +42,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
   const pairs = useMemo(() => verbPairsOf(card, vocab), [card, vocab]);
   const homophones = useMemo(() => homophonesOf(card, vocab), [card, vocab]);
   const counter = counterIrregulars(card.word);
+  const falseFriend = falseFriendOf(card.word);
   const related = useMemo(
     () => relatedByKanji(card, vocab).filter((w) => !pairs.some((p) => p.id === w.id) && !homophones.some((h) => h.word === w.word)),
     [card, vocab, pairs, homophones],
@@ -59,6 +62,12 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
             }
           >
             {koreanReading}
+          </InfoRow>
+        )}
+        {falseFriend && (
+          // 한국어 한자어와 글자만 같은 말 (工夫 ≠ 공부)
+          <InfoRow answer label="뜻 주의" testId="false-friend">
+            <span className="break-keep"><MixedScript text={falseFriend.note} /></span>
           </InfoRow>
         )}
         {kanjiGloss.length > 0 && (
