@@ -153,7 +153,7 @@ export function CardNote({
     <div data-testid="card-note" className={`w-full flex flex-col gap-0.5 ${className}`}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-caption tracking-label font-medium text-[color:var(--fg-faint)]">내 메모</span>
-        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={QUIET_LINK}>
+        <button ref={toggle} type="button" onClick={() => setEditing(true)} className={`${QUIET_LINK} -my-2`}>
           메모 고치기
         </button>
       </div>

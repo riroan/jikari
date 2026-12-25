@@ -289,6 +289,7 @@ export function QuizCard({
     <div className="flex flex-col gap-6 md:gap-8">
       <div
         ref={faceRef}
+        data-testid="quiz-question"
         className="relative min-h-[var(--qc-min-mobile)] md:min-h-[var(--qc-min)]"
         style={
           {

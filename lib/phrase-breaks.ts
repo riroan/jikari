@@ -16,12 +16,22 @@ const PARTICLE_END = /[はがをにへとでもやかのて]/;
 const COUNTER = /[月所国年条]/;
 const NUMBER = /[0-9０-９一二三四五六七八九十百何数]/;
 
+const KANJI = /[一-鿿々]/;
+/** 食べ物·使い切る·乗り換え처럼 한자 사이에 낀 연용형 어미 한 글자. 조사(に·へ·で·て)는 뺀다. */
+const STEM = /[一-鿿][きしちみりぎじびえけせねめれげぜべ]$/;
+/** い는 형용사(高い枕)가 훨씬 많으므로 う동사 어간만: 使い切る·思い出す·買い物 */
+const STEM_I = /[使言思買追払会合吸洗習違扱添拾縫]い$/;
+const NOT_STEM = /(少し|同じ)$/;
+
 /** 줄을 바꿔도 되는 위치(그 글자 앞) 모음. `plain`은 루비를 뺀 글. */
 export function phraseBreaks(plain: string): Set<number> {
   const out = new Set<number>();
   for (let i = 1; i < plain.length; i++) {
     if (!HEAD.test(plain[i]) || !HIRAGANA.test(plain[i - 1])) continue;
     if (plain[i - 1] === "か" && COUNTER.test(plain[i]) && NUMBER.test(plain[i - 2] ?? "")) continue; // 一か月
+    const before2 = plain.slice(Math.max(0, i - 2), i);
+    if (KANJI.test(plain[i]) && (STEM.test(before2) || STEM_I.test(before2)) && !NOT_STEM.test(before2)) continue;
+    if (/[こそあど]の/.test(before2)) continue; // この前·その日
     if (HONORIFIC.test(plain[i - 1])) {
       const before = plain[i - 2];
       if (before === undefined || !HIRAGANA.test(before)) continue; // 글머리·한자 뒤의 お

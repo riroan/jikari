@@ -2,6 +2,7 @@
 
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { ModePageShell } from "@/components/ModePageShell";
+import { Select } from "@/components/Select";
 import { Toggle } from "@/components/Toggle";
 import { useStore, exportState } from "@/lib/store";
 import { markReplaceNext } from "@/lib/remote-storage";
@@ -270,7 +271,7 @@ export default function SettingsPage() {
               이 박스부터 4지선다 대신 직접 입력
             </span>
           </span>
-          <select
+          <Select
             value={settings.typingThresholdBox}
             onChange={(e) =>
               updateSettings({
@@ -278,15 +279,13 @@ export default function SettingsPage() {
               })
             }
             aria-label="타이핑 시작 박스"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             <option value={0}>사용 안 함</option>
             <option value={2}>2 (공격적)</option>
             <option value={3}>3</option>
             <option value={4}>4 (기본)</option>
             <option value={5}>5 (보수적)</option>
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">
@@ -295,21 +294,19 @@ export default function SettingsPage() {
               하루에 풀 카드 수. 오늘의 한 판의 복습과 새 카드도 여기에 맞춰요
             </span>
           </span>
-          <select
+          <Select
             value={settings.dailyGoal}
             onChange={(e) =>
               updateSettings({ dailyGoal: normalizeDailyGoal(Number(e.target.value)) })
             }
             aria-label="하루 목표"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             {DAILY_GOALS.map((n) => (
               <option key={n} value={n}>
                 {n}
               </option>
             ))}
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">
@@ -318,16 +315,14 @@ export default function SettingsPage() {
               무한이면 「그만하기」를 누를 때까지 계속 (믹스 제외, 이 기기만)
             </span>
           </span>
-          <select
+          <Select
             value={runLength}
             onChange={(e) => setRunLength(e.target.value as RunLengthPref)}
             aria-label="한 판 문제 수"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             <option value="10">10문제</option>
             <option value="endless">무한</option>
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">
@@ -388,7 +383,7 @@ export default function SettingsPage() {
               이 기기에서 모든 발음 듣기에 적용
             </span>
           </span>
-          <select
+          <Select
             value={speed}
             onChange={(e) => {
               const next = e.target.value as SpeechSpeed;
@@ -396,12 +391,10 @@ export default function SettingsPage() {
               speak("ありがとう", SPEED_RATES[next]);
             }}
             aria-label="발음 속도"
-            className="shrink-0 bg-transparent border border-[color:var(--line)] rounded-sm px-2 h-11 min-h-11 text-body text-[color:var(--fg)] focus:border-[color:var(--fg-soft)]"
-            style={{ minHeight: 44, minWidth: 64 }}
           >
             <option value="normal">보통</option>
             <option value="slow">느리게</option>
-          </select>
+          </Select>
         </label>
         <label className="flex justify-between items-center text-small py-2 gap-4">
           <span className="text-[color:var(--fg-soft)]">

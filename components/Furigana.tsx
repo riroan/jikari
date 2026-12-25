@@ -149,7 +149,8 @@ function renderSegments(
             className={rtClassName}
             style={{
               fontSize: "0.4em",
-              letterSpacing: "0.04em",
+              // 사파리는 긴 읽기(私 わたし)만큼 본문 글자 사이를 벌린다 — 그때는 자간을 없애 덜 벌어지게
+              letterSpacing: seg.furigana.length > seg.base.length * 2 ? 0 : "0.04em",
               fontWeight: 400,
             }}
           >

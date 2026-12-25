@@ -55,7 +55,7 @@ const choices = (page: Page) => page.locator("div.flex.flex-col.gap-2 > button")
 async function answer(page: Page, wantWrong: boolean) {
   await expect(choices(page)).toHaveCount(4);
   const words: string[] = await page.evaluate(async () => (await (await fetch("/api/cards")).json()).vocab.map((v: { word: string }) => v.word));
-  const shown = await page.locator("div.text-\\[56px\\]").first().innerText();
+  const shown = await page.getByTestId("quiz-question").innerText();
   const word = words.filter((x) => shown.includes(x)).sort((a, b) => b.length - a.length)[0];
   const right = choices(page).filter({ hasText: `OK-${word}` });
   await (wantWrong ? choices(page).filter({ hasNotText: `OK-${word}` }).first() : right).click();
@@ -91,7 +91,7 @@ for (const [w, h] of [[393, 852], [320, 640]] as const) {
       const tail = page.getByTestId("quiz-tail");
       await expect(tail.getByText(MEMO)).toBeVisible();
       await expect(tail.locator("ruby")).toHaveCount(0);
-      expect((await tail.boundingBox())!.height).toBeLessThan(40);
+      expect((await tail.boundingBox())!.height).toBeLessThan(60); // 「내 메모」 줄 + 메모 한 줄
     });
 
     test("correct: memo only, never the example", async ({ page }) => {
