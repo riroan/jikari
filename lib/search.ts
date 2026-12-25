@@ -215,6 +215,8 @@ export function search(
     let s = e.forms?.some((f) => qs.includes(f)) ? 3 : score(e.keys, qs);
     // 「약」이면 뜻이 약인 薬가 음만 약인 弱·約·若보다 먼저다
     if (s === 3 && e.subject === "kanji" && /^[가-힣]+$/.test(q) && raw(e.ko.split(" ")[0]) !== q) s = 2.5;
+    // 「クラス」이면 같은 소리의 暮(くら)す보다 적은 그대로인 단어가 먼저다
+    if (s === 3 && raw(e.speak) === raw(query)) s = 3.5;
     if (s) scored.push({ e, s, i });
   });
   scored.sort((a, b) => b.s - a.s || a.i - b.i);

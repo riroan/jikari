@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { blankSurfaces, meaningHasKeyword } from "@/lib/chapter-match";
+import { blankSurfaces, meaningHasKeyword, vocabIdsFor } from "@/lib/chapter-match";
 import type { VocabCard } from "@/lib/types";
 
 describe("단원 키워드는 낱말로 맞춘다", () => {
@@ -21,5 +21,11 @@ describe("단원 키워드는 낱말로 맞춘다", () => {
     expect(s.has("行く")).toBe(true);
     expect(s.has("行って")).toBe(true);
     expect(s.has("来て")).toBe(false);
+  });
+  it("id가 단어와 다른 카드도 단어로 찾는다", () => {
+    const m = new Map([["クラス", { id: "クラス", word: "クラス" }], ["グラス(食器)", { id: "グラス(食器)", word: "グラス" }]]);
+    expect(vocabIdsFor("クラス", m)).toEqual(["クラス"]);
+    expect(vocabIdsFor("グラス", m)).toEqual(["グラス(食器)"]);
+    expect(vocabIdsFor("없는 말", m)).toEqual([]);
   });
 });

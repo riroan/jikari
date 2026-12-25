@@ -13,6 +13,7 @@ import { ADJ_FORM_LABELS_KO, conjugateAdj, conjugateAdjAll } from "./adjective";
 import { useCardsStore } from "./cards-store";
 import { seededShuffle } from "./prng";
 import { partsOf } from "./kanji-parts";
+import { meaningKeys } from "./ko-meaning";
 import { normalizeKorean } from "./normalize";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
 import { pairedSurface, verbPairsOf } from "./verb-pairs";
@@ -429,6 +430,13 @@ function englishKeys(card: VocabCard): string[] {
     .filter((m) => m.length >= 3);
 }
 
+const keysOfCard = new WeakMap<VocabCard, string[]>();
+const koreanKeys = (card: VocabCard): string[] => {
+  let k = keysOfCard.get(card);
+  if (!k) keysOfCard.set(card, (k = meaningKeys(card.koreanMeanings)));
+  return k;
+};
+
 /** 읽기 문제가 성립하는 단어: 한자가 있고 읽기가 표기와 다르다. */
 export function canAskReading(card: VocabCard): boolean {
   return hasKanji(card.word) && card.reading !== card.word;
@@ -474,6 +482,7 @@ export function generateVocabChoices(
   // 뜻을 하나라도 공유하는 카드는 후보에서 뺀다. "알다"를 묻는데 分かる와
   // 知る가 함께 뜨면 정답이 둘이 된다.
   const meanings = new Set(card.koreanMeanings);
+  const near = new Set(koreanKeys(card));
   // 한국어 표기가 달라도 영어 뜻이 겹치면 유의어다 ("알다"/"이해하다" 대신
   // understand/know처럼). 한국어 필터가 못 잡는 쌍을 영어 뜻으로 한 번 더 거른다.
   const english = new Set(englishKeys(card));
@@ -502,6 +511,7 @@ export function generateVocabChoices(
       v.id !== card.id &&
       (v.reading !== card.reading || sameSound(v)) &&
       !v.koreanMeanings.some((m) => meanings.has(m)) &&
+      (partnerIds.has(v.id) || nuanceOk(v) || !koreanKeys(v).some((k) => near.has(k))) &&
       (partnerIds.has(v.id) || sameSound(v) || nuanceOk(v) || !englishKeys(v).some((k) => english.has(k))),
   );
   const nuancePartners = others.filter(nuanceOk);

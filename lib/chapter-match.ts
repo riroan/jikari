@@ -17,3 +17,9 @@ export function meaningHasKeyword(meaning: string, k: string): boolean {
 export function blankSurfaces(cards: readonly VocabCard[]): Set<string> {
   return new Set(cards.flatMap((c) => [c.word, ...inflectionsOf(c).map((i) => i.surface)]));
 }
+
+/** 설정에 적은 단어 → 카드 id. id가 단어와 다른 카드도 있다 (「グラス(食器)」 — DB 정렬에서 クラス와 겹쳐서). */
+export function vocabIdsFor(word: string, vocab: ReadonlyMap<string, { id: string; word: string }>): string[] {
+  if (vocab.has(word)) return [word];
+  return [...vocab.values()].filter((v) => v.word === word).map((v) => v.id);
+}

@@ -66,6 +66,16 @@ describe("search", () => {
     expect(keys("ぱんをたべる")).toContain("sentence:s1");
     expect(keys("たい")).toContain("grammar:g1");
   });
+  it("소리가 같아도 적은 그대로인 단어가 먼저다", () => {
+    const i = buildIndex({
+      ...src,
+      vocab: [
+        { id: "暮らす", word: "暮らす", reading: "くらす", meanings: ["live"], koreanMeanings: ["살다"], ruby: "{暮|く}らす", jlptLevel: 3 },
+        { id: "クラス", word: "クラス", reading: "クラス", meanings: ["class"], koreanMeanings: ["반"], jlptLevel: 5 },
+      ],
+    });
+    expect(search(i, "クラス").hits[0].speak).toBe("クラス");
+  });
   it("caps hits but reports total", () => {
     const r = search(idx, "食", 2);
     expect(r.hits).toHaveLength(2);

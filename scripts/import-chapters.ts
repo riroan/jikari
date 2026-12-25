@@ -13,7 +13,7 @@
  */
 import mysql from "mysql2/promise";
 import { CHAPTERS, type ChapterDef } from "../data/chapters.config";
-import { blankSurfaces, meaningHasKeyword } from "../lib/chapter-match";
+import { blankSurfaces, meaningHasKeyword, vocabIdsFor } from "../lib/chapter-match";
 import type { CardMode, VocabCard } from "../lib/types";
 import { loadJikariEnv } from "./_env";
 
@@ -131,11 +131,9 @@ function matchChapter(def: ChapterDef, idx: CardIndex): MatchResult {
   // vocab: explicit word list
   const unmatchedVocab: string[] = [];
   for (const word of m.vocabWords ?? []) {
-    if (idx.vocab.has(word)) {
-      add("vocab", word);
-    } else {
-      unmatchedVocab.push(word);
-    }
+    const ids = vocabIdsFor(word, idx.vocab);
+    for (const id of ids) add("vocab", id);
+    if (ids.length === 0) unmatchedVocab.push(word);
   }
 
   // vocab + sentence: keyword match against koreanMeanings (낱말 단위)
