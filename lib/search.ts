@@ -88,7 +88,9 @@ function entry(
 
 export function buildIndex(src: SearchSource): SearchEntry[] {
   const out: SearchEntry[] = [];
-  for (const c of src.kanji) {
+  // 같은 점수면 자주 쓰는 것이 위에 온다 (먹다 → 食べる, 食う …)
+  const byFreq = <T extends { freq?: number }>(cards: readonly T[]) => [...cards].sort((a, b) => (b.freq ?? 0) - (a.freq ?? 0));
+  for (const c of byFreq(src.kanji)) {
     const ons = c.onReadings.map(clean);
     const kuns = c.kunReadings.map(clean);
     out.push(
@@ -110,7 +112,7 @@ export function buildIndex(src: SearchSource): SearchEntry[] {
       ),
     );
   }
-  for (const c of src.vocab) {
+  for (const c of byFreq(src.vocab)) {
     const spelled = kanjiSpellingPlain(c.word);
     out.push(
       entry(

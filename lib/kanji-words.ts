@@ -1,7 +1,8 @@
 import { kanjiSpelling, kanjiSpellingPlain } from "./kanji-spelling";
 import type { VocabCard } from "./types";
+import { rarity } from "./word-frequency";
 
-/** Vocab containing each kanji, easiest JLPT level first (5 = N5), then shorter words. */
+/** Vocab containing each kanji, easiest JLPT level first (5 = N5), then common words, then shorter ones. */
 let cache: { vocab: VocabCard[]; idx: Map<string, VocabCard[]> } | null = null;
 
 function build(vocab: VocabCard[]): Map<string, VocabCard[]> {
@@ -13,7 +14,7 @@ function build(vocab: VocabCard[]): Map<string, VocabCard[]> {
     return word && !words.has(word) ? [{ ...v, word, ruby: kanjiSpelling(v.word) ?? undefined }] : [];
   });
   const sorted = [...vocab, ...spelled].sort(
-    (a, b) => b.jlptLevel - a.jlptLevel || a.word.length - b.word.length,
+    (a, b) => b.jlptLevel - a.jlptLevel || rarity(a.freq) - rarity(b.freq) || a.word.length - b.word.length,
   );
   for (const v of sorted) {
     for (const ch of new Set(v.word)) {
@@ -33,7 +34,7 @@ export function wordsWithKanji(kanji: string, vocab: VocabCard[], max = 3): Voca
 
 /**
  * 같은 한자를 쓰는 다른 단어 (店員 → 店長·喫茶店·会員…). 글자마다 perKanji개씩, 합쳐 max개.
- * 쉬운 급수·짧은 단어부터 — 이미 아는 단어에 새 단어를 걸어 기억하게.
+ * 쉬운 급수·자주 쓰는 단어부터 — 이미 아는 단어에 새 단어를 걸어 기억하게.
  */
 export function relatedByKanji(card: VocabCard, vocab: VocabCard[], perKanji = 2, max = 4): VocabCard[] {
   const out: VocabCard[] = [];
