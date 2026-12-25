@@ -13,25 +13,29 @@ export interface Example {
 const KANJI = /[一-鿿々]/;
 const HIRAGANA = /[ぁ-ゖ]/;
 const KANA_ONLY = /^[ぁ-ヿ]+$/;
+const KATAKANA = /[ァ-ヶー]/;
 const BLANK = /＿+/;
+
+/** 일상표현에는 급수가 없다 — 중간쯤으로 친다. */
+const EXPRESSION_LEVEL = 4;
 
 const plain = (s: string) => stripMarkup(parseMarkup(s));
 
-/** Build the searchable list once per (sentences, expressions) pair. */
+/** Build the searchable list once per (sentences, expressions) pair — 쉬운 문장, 짧은 문장부터. */
 export function buildExampleIndex(
   sentences: SentenceCard[],
   expressions: ExpressionCard[],
 ): Example[] {
-  const out: Example[] = [];
+  const out: (Example & { level: number })[] = [];
   for (const s of sentences) {
     const ruby = (s.sentenceRuby ?? s.sentence).replace(BLANK, s.blankRuby ?? s.blank);
-    out.push({ ruby, ko: s.translation, plain: plain(ruby), blank: s.blank });
+    out.push({ ruby, ko: s.translation, plain: plain(ruby), blank: s.blank, level: s.jlptLevel });
   }
   for (const e of expressions) {
     const ruby = e.ruby ?? e.expression_jp;
-    out.push({ ruby, ko: e.translation_ko, plain: plain(ruby) });
+    out.push({ ruby, ko: e.translation_ko, plain: plain(ruby), level: EXPRESSION_LEVEL });
   }
-  return out;
+  return out.sort((a, b) => b.level - a.level || a.plain.length - b.plain.length);
 }
 
 let cache: { s: SentenceCard[]; e: ExpressionCard[]; idx: Example[] } | null = null;
@@ -100,13 +104,15 @@ function found(text: string, n: string, isStem: boolean, conj: boolean, reads: (
     // 1-char kanji (本, 行): not part of a compound (日本, 銀行); stems must be followed by kana.
     const before = text[i - 1] ?? "";
     const after = text[i + 1] ?? "";
-    if (KANJI.test(before) || KANJI.test(after)) continue;
+    // 口コミ(후기)는 口(입)의 예문이 아니다
+    if (KANJI.test(before) || KANJI.test(after) || KATAKANA.test(after)) continue;
     if (isStem && !HIRAGANA.test(after)) continue;
     return true;
   }
   return false;
 }
 
+/** 이 단어의 예문: 이 단어를 묻는 문장 먼저, 그다음 본문에 나오는 문장. 각각 `index`의 순서(쉬운 것부터). */
 export function findExamples(
   vocab: Pick<VocabCard, "word" | "verbGroup" | "adjGroup"> & { reading?: string },
   index: Example[],
@@ -114,20 +120,20 @@ export function findExamples(
 ): Example[] {
   const ns = needles(vocab);
   const head = vocab.reading && KANJI.test(vocab.word) ? headOf({ word: vocab.word, reading: vocab.reading }) : null;
-  const res: Example[] = [];
+  const asked: Example[] = [];
+  const inText: Example[] = [];
   for (const ex of index) {
     // 후리가나가 다르면 다른 단어다 (루비는 걸린 문장에서만 푼다)
     let units: ReturnType<typeof unpackRuby>["units"] | null = null;
     const reads = (at: number) => readsAs(head, ex.plain, (units ??= unpackRuby(ex.ruby.replace(/\[\[|\]\]/g, "")).units), at);
-    if (
-      (ex.blank === vocab.word && reads(ex.plain.indexOf(vocab.word))) ||
-      ns.some((n, i) => found(ex.plain, n, i === 1, i > 1, reads))
-    ) {
-      res.push(ex);
-      if (res.length >= max) break;
+    if (ex.blank === vocab.word && reads(ex.plain.indexOf(vocab.word))) {
+      asked.push(ex);
+      if (asked.length >= max) break;
+    } else if (inText.length < max && ns.some((n, i) => found(ex.plain, n, i === 1, i > 1, reads))) {
+      inText.push(ex);
     }
   }
-  return res;
+  return [...asked, ...inText].slice(0, max);
 }
 
 let extraCache: { g: readonly GrammarCard[]; idx: Example[] } | null = null;
