@@ -39,6 +39,29 @@ describe("findExamples", () => {
     expect(plainOf("行く", "いく", "godan")).toEqual(["病院に行った"]);
     expect(plainOf("品切", "しなぎれ")).toEqual(["もう品切れです"]);
   });
+  it("우연히 이어진 글자·짝이 되는 다른 동사는 예문이 아니다", () => {
+    const pick = (lines: string[], word: string, g?: object) =>
+      findExamples({ word, ...g }, buildExampleIndex(lines.map((l) => s(l, "x")), [])).map((e) => e.plain);
+    const godan = { verbGroup: "godan" };
+    expect(pick(["{天気|てんき}がいいから{洗濯|せんたく}をしよう"], "気がする", { verbGroup: "irregular" })).toEqual([]);
+    expect(pick(["{出席|しゅっせき}を{取|と}る"], "席を取る", godan)).toEqual([]);
+    expect(pick(["{毎日|まいにち}{本|ほん}を読む"], "日本")).toEqual([]);
+    expect(pick(["二十四時間あいている"], "四時")).toEqual([]);
+    expect(pick(["家に戻った"], "戻す", godan)).toEqual([]);
+    expect(pick(["雪が積もっている"], "積む", godan)).toEqual([]);
+    expect(pick(["映画は楽しい"], "楽しむ", godan)).toEqual([]);
+    expect(pick(["本を戻しておく", "お酒を減らす"], "戻す", godan)).toEqual(["本を戻しておく"]);
+  });
+  it("합성어 속 예문은 확실한 예문이 없을 때만", () => {
+    const at = (lines: string[]) => findExamples({ word: "契約" }, buildExampleIndex(lines.map((l) => s(l, "x")), [])).map((e) => e.plain);
+    expect(at(["契約書を読む"])).toEqual(["契約書を読む"]);
+    expect(at(["契約書を読む", "来年まで契約がある"])).toEqual(["来年まで契約がある"]);
+  });
+  it("묻는 문장 → 쉬운 문장 → 짧은 문장 순", () => {
+    const lv = (line: string, blank: string, jlptLevel: number) => ({ ...s(line, blank), jlptLevel });
+    const cards = [lv("難しい文で水を使う", "x", 1), lv("水を飲んでいる", "x", 5), lv("水を飲む", "x", 5), lv("＿＿＿が冷たいと言われた", "水", 2)];
+    expect(findExamples({ word: "水" }, buildExampleIndex(cards, []), 3).map((e) => e.plain)).toEqual(["水が冷たいと言われた", "水を飲む", "水を飲んでいる"]);
+  });
   it("1-char stem needs kana after and no kanji before (no 銀行)", () => {
     expect(w("行く", { verbGroup: "godan" })).toEqual(["日本に行きます。"]);
   });
