@@ -6,7 +6,7 @@ import Link from "next/link";
 import { KeepReadings, RubyText } from "@/components/Furigana";
 import { SpeakButton } from "@/components/SpeakButton";
 import { useVocabExamples } from "@/lib/use-vocab-examples";
-import { koreanReadingOfWord } from "@/lib/sino-korean";
+import { koreanHanjaWord } from "@/lib/hanja-words";
 import { relatedByKanji } from "@/lib/kanji-words";
 import { kanjiSpelling, kanjiSpellingPlain } from "@/lib/kanji-spelling";
 import { counterIrregulars } from "@/lib/counter-reading";
@@ -27,7 +27,7 @@ import type { VocabCard } from "@/lib/types";
 export function VocabStudyBody({ card }: { card: VocabCard }) {
   const kanjiById = useCardsStore((st) => st.kanjiById);
   // 뜻과 똑같으면(病院 → 병원) 같은 말을 두 번 쓰는 셈이라 숨긴다.
-  const koreanReadingRaw = koreanReadingOfWord(card.word, kanjiById);
+  const koreanReadingRaw = koreanHanjaWord(card.word);
   // 단어 안의 한자마다 훈음 (중복 글자는 한 번만)
   const kanjiGloss = [...new Set([...(kanjiSpellingPlain(card.word) ?? card.word)])]
     .map((ch) => {
