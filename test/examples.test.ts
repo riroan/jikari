@@ -58,7 +58,7 @@ describe("findExamples", () => {
     expect(at(["契約書を読む", "来年まで契約がある"])).toEqual(["来年まで契約がある"]);
   });
   it("묻는 문장 → 쉬운 문장 → 짧은 문장 순", () => {
-    const lv = (line: string, blank: string, jlptLevel: number) => ({ ...s(line, blank), jlptLevel });
+    const lv = (line: string, blank: string, jlptLevel: number) => ({ ...s(line, blank), jlptLevel }) as SentenceCard;
     const cards = [lv("難しい文で水を使う", "x", 1), lv("水を飲んでいる", "x", 5), lv("水を飲む", "x", 5), lv("＿＿＿が冷たいと言われた", "水", 2)];
     expect(findExamples({ word: "水" }, buildExampleIndex(cards, []), 3).map((e) => e.plain)).toEqual(["水が冷たいと言われた", "水を飲む", "水を飲んでいる"]);
   });
