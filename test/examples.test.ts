@@ -113,6 +113,16 @@ describe("godan te/ta forms", () => {
     expect(m("飲む")).not.toContain("水を飲いた。");
     expect(m("ある")).toEqual([]);
   });
+  it("가나 말이 더 긴 말 속에 우연히 들어 있으면 확실한 예문을 먼저 쓴다", () => {
+    const kx = buildExampleIndex([
+      { sentence: "宿題のプリントを配った。", translation: "", blank: "x" } as never,
+      { sentence: "水をください。", translation: "", blank: "x" } as never,
+      { sentence: "甘いプリンを食べた。", translation: "", blank: "x" } as never,
+      { sentence: "この服はださい。", translation: "", blank: "x" } as never,
+    ], []);
+    expect(findExamples({ word: "プリン" }, kx).map((e) => e.plain)).toEqual(["甘いプリンを食べた。"]);
+    expect(findExamples({ word: "ださい", adjGroup: "i_adj" }, kx).map((e) => e.plain)).toEqual(["この服はださい。"]);
+  });
   it("finds conjugated kana-only verbs of 3+ chars", () => {
     const kx = buildExampleIndex([
       { sentence: "財布をなくしてしまった。", translation: "", blank: "x" } as never,

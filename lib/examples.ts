@@ -151,6 +151,10 @@ function found(v: Word, ex: Example, n: string, isStem: boolean, reads: (at: num
       if (n.length === 1) continue;
       fit = Math.min(fit, WEAK);
     }
+    // 가타카나 말은 이어지면 더 긴 말이다 (プリント 속 プリン)
+    if ((KATAKANA.test(n[0]) && KATAKANA.test(before)) || (KATAKANA.test(n.at(-1)!) && KATAKANA.test(after))) fit = Math.min(fit, WEAK);
+    // 짧은 히라가나 말은 조사 뒤가 아니면 우연일 수 있다 (ください 속 ださい, そうざい 속 うざい)
+    if (n.length === 3 && /^[ぁ-ゖ]+$/.test(n) && HIRAGANA.test(before) && !/[はがをにでともの、]/.test(before)) fit = Math.min(fit, WEAK);
     if (n.length === 1) {
       // 1-char kanji (本, 行): stems must be followed by kana. 口コミ(후기)는 口(입)의 예문이 아니다
       if (KATAKANA.test(after) || (isStem && !HIRAGANA.test(after))) continue;
