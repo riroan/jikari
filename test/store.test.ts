@@ -21,6 +21,13 @@ beforeEach(() => {
   useStore.getState().reset();
 });
 
+/** 복습 차례가 된 것으로 돌린다 — 같은 날 다시 맞힌 답은 단계를 올리지 않으므로. */
+const makeDue = (id: string) => {
+  const states = useStore.getState().learningStates;
+  const k = `vocab:${id}`;
+  useStore.setState({ learningStates: { ...states, [k]: { ...states[k], nextDue: 1, lastReviewed: 1 } } });
+};
+
 describe("store.review", () => {
   it("creates a new LearningState the first time a card is reviewed", () => {
     const before = useStore.getState().learningStates;
@@ -38,6 +45,7 @@ describe("store.review", () => {
     useStore.getState().review("vocab", "v-1", true);
     const box1 = useStore.getState().learningStates["vocab:v-1"].box;
 
+    makeDue("v-1");
     useStore.getState().review("vocab", "v-1", true);
     const box2 = useStore.getState().learningStates["vocab:v-1"].box;
 
@@ -68,9 +76,11 @@ describe("store.review — hesitation", () => {
     const box = () => useStore.getState().learningStates["vocab:v-1"].box;
     expect(box()).toBe(2);
     answer(12_000);
+    makeDue("v-1");
     useStore.getState().review("vocab", "v-1", true);
     expect(box()).toBe(2);
     answer(2_000);
+    makeDue("v-1");
     useStore.getState().review("vocab", "v-1", true);
     expect(box()).toBe(3);
   });
@@ -78,7 +88,9 @@ describe("store.review — hesitation", () => {
   it("the flag is consumed once: a review without a new answer promotes", () => {
     useStore.getState().review("vocab", "v-1", true);
     answer(12_000);
+    makeDue("v-1");
     useStore.getState().review("vocab", "v-1", true);
+    makeDue("v-1");
     useStore.getState().review("vocab", "v-1", true);
     expect(useStore.getState().learningStates["vocab:v-1"].box).toBe(3);
   });
