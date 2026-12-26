@@ -149,7 +149,7 @@
     "meanings": ["work"],
     "koreanMeanings": ["일하다"],
     "ruby": "{働|はたら}く",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -171,7 +171,7 @@
     "meanings": ["call", "invite"],
     "koreanMeanings": ["부르다"],
     "ruby": "{呼|よ}ぶ",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -193,7 +193,7 @@
     "meanings": ["sit"],
     "koreanMeanings": ["앉다"],
     "ruby": "{座|すわ}る",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -259,7 +259,7 @@
     "meanings": ["open"],
     "koreanMeanings": ["열다"],
     "ruby": "{開|あ}ける",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -270,7 +270,7 @@
     "meanings": ["close", "shut"],
     "koreanMeanings": ["닫다"],
     "ruby": "{閉|し}める",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -281,7 +281,7 @@
     "meanings": ["borrow"],
     "koreanMeanings": ["빌리다"],
     "ruby": "{借|か}りる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -292,7 +292,7 @@
     "meanings": ["get off", "descend"],
     "koreanMeanings": ["내리다"],
     "ruby": "{降|お}りる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -303,7 +303,7 @@
     "meanings": ["show"],
     "koreanMeanings": ["보여 주다", "보이다"],
     "ruby": "{見|み}せる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -357,7 +357,7 @@
     "meanings": ["take a walk"],
     "koreanMeanings": ["산책하다"],
     "ruby": "{散歩|さんぽ}する",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -390,7 +390,7 @@
     "meanings": ["clean"],
     "koreanMeanings": ["청소하다"],
     "ruby": "{掃除|そうじ}する",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "irregular",
     "adjGroup": "not_adj"
   },
@@ -478,7 +478,7 @@
     "meanings": ["short"],
     "koreanMeanings": ["짧다"],
     "ruby": "{短|みじか}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -489,7 +489,7 @@
     "meanings": ["heavy"],
     "koreanMeanings": ["무겁다"],
     "ruby": "{重|おも}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -500,7 +500,7 @@
     "meanings": ["light (weight)"],
     "koreanMeanings": ["가볍다"],
     "ruby": "{軽|かる}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -544,7 +544,7 @@
     "meanings": ["cold (to the touch)"],
     "koreanMeanings": ["차갑다"],
     "ruby": "{冷|つめ}たい",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -555,7 +555,7 @@
     "meanings": ["sweet"],
     "koreanMeanings": ["달다"],
     "ruby": "{甘|あま}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -566,7 +566,7 @@
     "meanings": ["spicy", "hot"],
     "koreanMeanings": ["맵다"],
     "ruby": "{辛|から}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -577,7 +577,7 @@
     "meanings": ["painful"],
     "koreanMeanings": ["아프다"],
     "ruby": "{痛|いた}い",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -588,7 +588,7 @@
     "meanings": ["famous"],
     "koreanMeanings": ["유명하다"],
     "ruby": "{有名|ゆうめい}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },
@@ -610,7 +610,7 @@
     "meanings": ["skillful"],
     "koreanMeanings": ["잘하다", "능숙하다"],
     "ruby": "{上手|じょうず}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },
@@ -621,7 +621,7 @@
     "meanings": ["unskillful"],
     "koreanMeanings": ["못하다", "서툴다"],
     "ruby": "{下手|へた}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },
@@ -643,7 +643,7 @@
     "meanings": ["hard", "serious"],
     "koreanMeanings": ["힘들다", "큰일이다"],
     "ruby": "{大変|たいへん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },
@@ -654,7 +654,7 @@
     "meanings": ["free (time)"],
     "koreanMeanings": ["한가하다"],
     "ruby": "{暇|ひま}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   },
@@ -753,7 +753,7 @@
     "meanings": ["walk", "stroll"],
     "koreanMeanings": ["산책"],
     "ruby": "{散歩|さんぽ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -775,7 +775,7 @@
     "meanings": ["luggage", "baggage"],
     "koreanMeanings": ["짐"],
     "ruby": "{荷物|にもつ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -786,7 +786,7 @@
     "meanings": ["wallet"],
     "koreanMeanings": ["지갑"],
     "ruby": "{財布|さいふ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -808,7 +808,7 @@
     "meanings": ["birthday"],
     "koreanMeanings": ["생일"],
     "ruby": "{誕生日|たんじょうび}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   }

@@ -67,7 +67,7 @@
     "blankRuby": "{開|あ}ける",
     "distractors": ["開く", "閉まる", "慣れる"],
     "translation": "문을 연다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s188",
@@ -77,7 +77,7 @@
     "blankRuby": "{重|おも}い",
     "distractors": ["寒い", "痛い", "暑い"],
     "translation": "이 짐은 무겁다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s189",
@@ -97,7 +97,7 @@
     "blankRuby": "{辛|から}い",
     "distractors": ["長い", "忙しい", "短い"],
     "translation": "이 카레는 맵다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s191",
@@ -107,7 +107,7 @@
     "blankRuby": "{痛|いた}い",
     "distractors": ["高い", "大きい", "古い"],
     "translation": "이가 아파서 병원에 간다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s192",
@@ -137,7 +137,7 @@
     "blankRuby": "{誕生日|たんじょうび}",
     "distractors": ["荷物", "鍵", "駅"],
     "translation": "생일에 케이크를 먹었다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s195",
@@ -147,7 +147,7 @@
     "blankRuby": "{散歩|さんぽ}",
     "distractors": ["運転", "運動", "勉強"],
     "translation": "매일 아침 공원을 산책한다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s196",
@@ -167,7 +167,7 @@
     "blankRuby": "{荷物|にもつ}",
     "distractors": ["散歩", "予約", "週末"],
     "translation": "무거운 짐을 든다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s198",

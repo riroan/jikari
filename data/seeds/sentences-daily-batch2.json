@@ -87,7 +87,7 @@
     "blankRuby": "{疲|つか}れる",
     "distractors": ["泳ぐ", "洗う", "選ぶ"],
     "translation": "매일 늦게까지 일하면 지칩니다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s325",
@@ -107,7 +107,7 @@
     "blankRuby": "{困|こま}る",
     "distractors": ["貸す", "洗う", "読む"],
     "translation": "우산이 없으면 곤란합니다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s327",
@@ -117,7 +117,7 @@
     "blankRuby": "{着|つ}く",
     "distractors": ["着る", "届く", "置く"],
     "translation": "전철은 10시에 역에 도착합니다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s328",
@@ -177,7 +177,7 @@
     "blankRuby": "{覚|おぼ}える",
     "distractors": ["渡る", "乗る", "起きる"],
     "translation": "중요한 말은 종이에 써서 외웁니다.",
-    "jlptLevel": 4
+    "jlptLevel": 5
   },
   {
     "id": "s334",

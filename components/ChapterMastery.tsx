@@ -24,11 +24,12 @@ import type { CardMode } from "@/lib/types";
  */
 export type ChapterSort = "recommended" | "default" | "mastery-asc" | "due-desc";
 
-/** 「추천 순서」에서 맨 위에 오는 단원 — 처음 온 사람이 46개 앞에서 막막하지 않게, 쉬운 생활 기초부터. */
+/** 「추천 순서」에서 맨 위에 오는 단원 — 처음 온 사람이 수십 개 앞에서 막막하지 않게, 쉬운 생활 기초부터. */
 export const STARTER_CHAPTERS = [
   "a17-daily-greetings",
   "a9-numbers-money",
   "e7-n5-numbers-time",
+  "e29-pointing-asking",
   "a2-food",
   "a11-time-dates",
   "a8-action-verbs",

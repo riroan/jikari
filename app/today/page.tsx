@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { GrammarStudyBody } from "@/components/GrammarStudyBody";
 import { KanjiStudyBody } from "@/components/KanjiStudyBody";
 import { MixRun, type MixEntry } from "@/components/MixRun";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -9,9 +10,11 @@ import { PassageRun } from "@/components/PassageRun";
 import { StudyCard } from "@/components/StudyCard";
 import { VocabStudyBody } from "@/components/VocabStudyBody";
 import { useCardsStore } from "@/lib/cards-store";
-import { getKanji, getVocab } from "@/lib/data";
+import { getGrammar, getKanji, getVocab } from "@/lib/data";
 import { forecastDue } from "@/lib/forecast";
 import { loadScores } from "@/lib/passage-list";
+import { splitPattern } from "@/components/PatternTitle";
+import { PASSAGE_GRAMMAR } from "@/lib/passage-grammar";
 import { wordsInText } from "@/lib/passage-words";
 import { passageById, type Passage } from "@/lib/passages";
 import { jlptDifficulty } from "@/lib/rating";
@@ -19,7 +22,7 @@ import { toEntries } from "@/lib/review-entries";
 import { isResting } from "@/lib/srs";
 import { useStore } from "@/lib/store";
 import { todayLeft, type TodayLeft, type TodayPlan, type TodayStep } from "@/lib/today";
-import { openPlan, replacementFor, savePlan } from "@/lib/today-build";
+import { moreFresh, openPlan, replacementFor, savePlan } from "@/lib/today-build";
 import { useDueByKey } from "@/lib/use-due-by-key";
 import { totalDue } from "@/lib/due";
 import { useIsClient } from "@/lib/use-is-client";
@@ -44,13 +47,19 @@ type View =
   | { step: "read"; passage: Passage }
   | { step: "done" };
 
+const cardOf = (i: StudyItem) =>
+  i.mode === "vocab" ? getVocab(i.id) : i.mode === "kanji" ? getKanji(i.id) : getGrammar(i.id);
+
 function viewOf(plan: TodayPlan): View {
   const left = todayLeft(plan, useStore.getState().learningStates, loadScores(), Date.now());
   const review = toEntries(left.review);
   if (review.length) return { step: "review", entries: review };
-  const study = left.study.filter((i) => (i.mode === "vocab" ? getVocab(i.id) : getKanji(i.id)));
+  const study = left.study.filter((i) => cardOf(i));
   if (study.length) return { step: "study", items: study };
-  const recall = toEntries(left.recall.map((cardId) => ({ mode: "sentence", cardId })));
+  const recall = toEntries([
+    ...left.recall.map((cardId) => ({ mode: "sentence" as const, cardId })),
+    ...(left.pattern ? [{ mode: "grammar" as const, cardId: left.pattern }] : []),
+  ]);
   if (recall.length) return { step: "recall", entries: recall };
   const passage = left.passage ? passageById.get(left.passage) : undefined;
   return passage ? { step: "read", passage } : { step: "done" };
@@ -94,7 +103,19 @@ function Session() {
     return [{ mode: "vocab", id: b.word }, ...(b.kanji ? [{ mode: "kanji" as const, id: b.kanji }] : [])];
   };
 
-  if (view.step === "done") return <Done plan={plan} steps={steps} />;
+  /** 오늘 몫을 마친 뒤 새 카드를 조금 더. 건너뛴 새 카드가 있으면 그것부터 돌아온다. */
+  const learnMore = () => {
+    const skipped = plan.skipped.includes("fresh");
+    const p = {
+      ...plan,
+      skipped: plan.skipped.filter((s) => s !== "fresh"),
+      fresh: skipped && plan.fresh.length ? plan.fresh : [...plan.fresh, ...moreFresh(plan)],
+    };
+    update(p);
+    goOn(p);
+  };
+
+  if (view.step === "done") return <Done plan={plan} steps={steps} onMore={learnMore} />;
   return (
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
@@ -117,10 +138,21 @@ function Session() {
       </div>
 
       {view.step === "review" && <MixRun key="review" entries={view.entries} onExit={() => goOn()} nextLabel={nextLabel} />}
-      {view.step === "study" && <Study key={view.items[0].id} items={view.items} onKnownWord={swapKnown} onDone={() => goOn()} />}
+      {view.step === "study" && (
+        <Study
+          key={view.items[0].id}
+          items={view.items}
+          onKnownWord={swapKnown}
+          onDone={() => {
+            const p = plan.pattern && !plan.patternRead ? { ...plan, patternRead: true } : plan;
+            if (p !== plan) update(p);
+            goOn(p);
+          }}
+        />
+      )}
       {view.step === "recall" && (
         <>
-          <p className="text-small text-[color:var(--fg-soft)] break-keep">방금 배운 단어를 문장에서 떠올려 보세요.</p>
+          <p className="text-small text-[color:var(--fg-soft)] break-keep">방금 배운 것을 문제로 떠올려 보세요.</p>
           <MixRun key="recall" entries={view.entries} onExit={() => goOn()} nextLabel={nextLabel} />
         </>
       )}
@@ -134,7 +166,7 @@ function Session() {
   );
 }
 
-/** 새 단어·한자 카드 넘기기. 「다시 학습」한 카드는 끝에 한 번 더 나온다. */
+/** 새 단어·한자·문형 카드 넘기기. 「다시 학습」한 카드는 끝에 한 번 더 나온다. */
 function Study({ items, onKnownWord, onDone }: {
   items: StudyItem[];
   onKnownWord: () => StudyItem[];
@@ -145,7 +177,8 @@ function Study({ items, onKnownWord, onDone }: {
   const item = cards[index];
   const word = item.mode === "vocab" ? getVocab(item.id) : undefined;
   const kanji = item.mode === "kanji" ? getKanji(item.id) : undefined;
-  const card = word ?? kanji;
+  const pattern = item.mode === "grammar" ? getGrammar(item.id) : undefined;
+  const card = word ?? kanji ?? pattern;
 
   const step = (list: typeof cards) => {
     if (index + 1 < list.length) {
@@ -155,7 +188,7 @@ function Study({ items, onKnownWord, onDone }: {
     }
     // 판정 없이 넘겨 본 카드가 남았으면 그것부터 마저
     const states = useStore.getState().learningStates;
-    const unseen = list.filter((i) => !states[`${i.mode}:${i.id}`]?.lastReviewed);
+    const unseen = list.filter((i) => i.mode !== "grammar" && !states[`${i.mode}:${i.id}`]?.lastReviewed);
     if (unseen.length === 0) return onDone();
     setCards(unseen);
     setIndex(0);
@@ -171,10 +204,12 @@ function Study({ items, onKnownWord, onDone }: {
       body={
         word ? <VocabStudyBody key={word.id} card={word} />
         : kanji ? <KanjiStudyBody key={kanji.id} card={kanji} />
+        : pattern ? <GrammarStudyBody key={pattern.id} card={pattern} />
         : null
       }
       speak={word?.reading}
-      grade={{ mode: item.mode, cardId: item.id, difficulty: jlptDifficulty(card) }}
+      // 문형은 스스로 판정하지 않고, 이어지는 문제로 확인한다
+      grade={item.mode === "grammar" ? undefined : { mode: item.mode, cardId: item.id, difficulty: jlptDifficulty(card) }}
       hideable
       again={item.again}
       onJudged={judged}
@@ -186,28 +221,31 @@ function Study({ items, onKnownWord, onDone }: {
   );
 }
 
-/** 글을 읽기 전에: 오늘 배운 단어 중 이 글에 나오는 것. */
+/** 글을 읽기 전에: 오늘 배운 단어와 문형 중 이 글에 나오는 것. */
 function LearnedInPassage({ plan, passage }: { plan: TodayPlan; passage: Passage }) {
   const vocab = useCardsStore((s) => s.vocab);
   const words = useMemo(() => {
     const today = new Set(plan.fresh.map((b) => b.word));
     return wordsInText(passage.lines.map(([jp]) => jp).join(""), vocab, Infinity).filter((w) => today.has(w.id));
   }, [plan, passage, vocab]);
-  if (words.length === 0) return null;
+  const pattern = plan.pattern && (PASSAGE_GRAMMAR[passage.id] ?? []).includes(plan.pattern) ? getGrammar(plan.pattern) : undefined;
+  const items = [...words.map((w) => w.word), ...(pattern?.type === "pattern" ? [splitPattern(pattern.pattern).jp] : [])];
+  if (items.length === 0) return null;
   return (
     <p className="text-small text-[color:var(--fg-soft)] break-keep">
-      오늘의 새 단어가 나와요:{" "}
+      오늘 배운 것이 나와요:{" "}
       <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
-        {words.map((w) => w.word).join("・")}
+        {items.join("・")}
       </span>
     </p>
   );
 }
 
-function Done({ plan, steps }: { plan: TodayPlan; steps: TodayStep[] }) {
+function Done({ plan, steps, onMore }: { plan: TodayPlan; steps: TodayStep[]; onMore: () => void }) {
   const states = useStore((s) => s.learningStates);
   const due = totalDue(useDueByKey());
   const [now] = useState(() => Date.now());
+  const [hasMore] = useState(() => moreFresh(plan).length > 0);
   const tomorrow = forecastDue(states, now).tomorrow;
   const rows = steps
     .filter((s) => !plan.skipped.includes(s))
@@ -216,7 +254,7 @@ function Done({ plan, steps }: { plan: TodayPlan; steps: TodayStep[] }) {
       value:
         s === "review" ? `${plan.review.length}장`
         // 「이미 잘 알아요」로 치운 단어는 새로 배운 것으로 세지 않는다
-        : s === "fresh" ? `단어 ${plan.fresh.filter((b) => !isResting(states[`vocab:${b.word}`], now)).length}개`
+        : s === "fresh" ? `단어 ${plan.fresh.filter((b) => !isResting(states[`vocab:${b.word}`], now)).length}개${plan.pattern ? " · 문형 1개" : ""}`
         : passageById.get(plan.passage ?? "")?.title ?? "",
     }));
   const btn = "inline-flex items-center justify-center min-h-11 px-4 text-caption tracking-tab border rounded-sm transition-colors hover:bg-[color:var(--bg-deep)]";
@@ -239,6 +277,11 @@ function Done({ plan, steps }: { plan: TodayPlan; steps: TodayStep[] }) {
         <Link href="/" className={`${btn} border-[color:var(--fg)] text-[color:var(--fg)]`}>
           홈으로
         </Link>
+        {hasMore && (
+          <button type="button" onClick={onMore} className={`${btn} border-[color:var(--line)] text-[color:var(--fg-soft)]`}>
+            새 카드 더 배우기 →
+          </button>
+        )}
         {due > 0 && (
           <Link href="/review" className={`${btn} border-[color:var(--line)] text-[color:var(--fg-soft)]`}>
             남은 복습 {due}장 →

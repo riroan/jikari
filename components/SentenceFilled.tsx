@@ -4,6 +4,7 @@ import { FilledSentence } from "@/components/Furigana";
 import { MixedScript } from "@/components/MixedScript";
 import { useCardsStore } from "@/lib/cards-store";
 import { baseWordOf } from "@/lib/base-word";
+import { phraseInSentence } from "@/lib/phrase";
 import type { SentenceCard } from "@/lib/types";
 
 
@@ -22,6 +23,9 @@ export function SentenceFilled({ card }: { card: SentenceCard }) {
     label: found.label ?? "",
     isWord: found.card.word === card.blank || found.tail !== undefined,
   };
+
+  // シャワーを＿＿＿ → シャワーを浴びる · 샤워를 하다 — 낱말 뜻(浴びる 뒤집어쓰다)만으로는 모르는 덩어리의 뜻
+  const phrase = phraseInSentence(card.sentence, card.blank, vocab);
 
   return (
     <div className="flex flex-col gap-4">
@@ -55,6 +59,15 @@ export function SentenceFilled({ card }: { card: SentenceCard }) {
               · <MixedScript text={base.label} />
             </span>
           )}
+        </div>
+      )}
+      {phrase && phrase.id !== base?.card.id && (
+        <div className="-mt-2 flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--fg-soft)]">
+          <span className="text-[color:var(--fg-faint)]">덩어리</span>
+          <span lang="ja" className="text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-serif)" }}>
+            {phrase.word}
+          </span>
+          <span data-answer>· {phrase.koreanMeanings[0]}</span>
         </div>
       )}
     </div>

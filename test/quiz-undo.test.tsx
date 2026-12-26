@@ -20,6 +20,13 @@ const choice = {
 const undoBtn = () => screen.queryByRole("button", { name: /답 되돌리기/ });
 const clickNext = () => fireEvent.click(screen.getByRole("button", { name: "다음 문제" }));
 
+/** 복습 차례가 된 것으로 돌린다 — 같은 날 다시 맞힌 답은 단계를 올리지 않으므로. */
+const makeDue = (id: string) => {
+  const states = useStore.getState().learningStates;
+  const k = `vocab:${id}`;
+  useStore.setState({ learningStates: { ...states, [k]: { ...states[k], nextDue: 1, lastReviewed: 1 } } });
+};
+
 describe("QuizCard — 실수로 누른 오답 되돌리기", () => {
   it("shows the undo button only after a wrong answer", () => {
     render(<QuizCard question={<div>日</div>} input={choice} onResolved={vi.fn()} />);
@@ -162,6 +169,7 @@ describe("store — an undone answer never reaches review()", () => {
 
   it("the retried answer is recorded exactly once (box advances, no wrong tally)", () => {
     useStore.getState().review("vocab", "v-1", true);
+    makeDue("v-1");
     const box = useStore.getState().learningStates["vocab:v-1"].box;
 
     render(<QuizCard question={<div>日</div>} input={choice} onResolved={wire()} />);

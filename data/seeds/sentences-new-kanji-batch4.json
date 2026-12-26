@@ -141,8 +141,8 @@
   },
   {
     "id": "snp11",
-    "sentence": "この犬は＿＿＿ですか、メスですか。",
-    "sentenceRuby": "この{犬|いぬ}は＿＿＿ですか、メスですか。",
+    "sentence": "この犬は＿＿＿ですか、雌ですか。",
+    "sentenceRuby": "この{犬|いぬ}は＿＿＿ですか、{雌|めす}ですか。",
     "blank": "雄",
     "blankRuby": "{雄|おす}",
     "distractors": [

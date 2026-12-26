@@ -117,10 +117,13 @@ export function FilledSentence({
   );
 }
 
-/** 빈칸 「＿＿＿」이 줄 끝에서 둘로 갈라지지 않게 — 갈라지면 빈칸이 두 개로 보인다. */
+/**
+ * 줄 끝에서 갈라지면 안 되는 자리 묶기: 빈칸 「＿＿＿」(갈라지면 빈칸이 두 개로 보인다)과
+ * 문형 자리 「〜」 + 다음 글자(「〜 / ってば」 — break-keep도 〜 뒤에서는 끊는다).
+ */
 export function keepBlanks(text: string): React.ReactNode {
-  if (!text.includes("＿＿")) return text;
-  return text.split(/(＿{2,})/).map((part, i) =>
+  if (!/＿＿|〜[^\s〜]/.test(text)) return text;
+  return text.split(/(＿{2,}|〜[^\s〜])/).map((part, i) =>
     i % 2 ? (
       <span key={i} className="whitespace-nowrap">
         {part}

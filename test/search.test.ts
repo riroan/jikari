@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildIndex, search, type SearchSource } from "@/lib/search";
+import { buildIndex, dissect, search, type SearchSource } from "@/lib/search";
 
 const src: SearchSource = {
   kanji: [
@@ -66,6 +66,16 @@ describe("search", () => {
     expect(keys("ぱんをたべる")).toContain("sentence:s1");
     expect(keys("たい")).toContain("grammar:g1");
   });
+  it("소리가 같아도 적은 그대로인 단어가 먼저다", () => {
+    const i = buildIndex({
+      ...src,
+      vocab: [
+        { id: "暮らす", word: "暮らす", reading: "くらす", meanings: ["live"], koreanMeanings: ["살다"], ruby: "{暮|く}らす", jlptLevel: 3 },
+        { id: "クラス", word: "クラス", reading: "クラス", meanings: ["class"], koreanMeanings: ["반"], jlptLevel: 5 },
+      ],
+    });
+    expect(search(i, "クラス").hits[0].speak).toBe("クラス");
+  });
   it("caps hits but reports total", () => {
     const r = search(idx, "食", 2);
     expect(r.hits).toHaveLength(2);
@@ -123,5 +133,45 @@ describe("활용형으로 찾기", () => {
   it("forms match only exactly — a bare ending doesn't pull in every verb", () => {
     expect(keys("ない")).toEqual([]);
     expect(keys("行っ")).toEqual([]);
+  });
+});
+
+describe("dissect — 문장을 아는 말로 나누기", () => {
+  const v = (word: string, reading: string, extra: object = {}) =>
+    ({ id: word, word, reading, meanings: [], koreanMeanings: [word], jlptLevel: 5, ...extra }) as never;
+  const g = (pattern: string, ...jp: string[]) =>
+    ({ id: pattern, type: "pattern", jlptLevel: 2, pattern, koreanStructure: "", meaningKo: "", quizzes: [], examples: jp.map((x) => ({ jp: x, ko: "" })) }) as never;
+  const k = (id: string) => ({ id, kanji: id, onReadings: [], kunReadings: [], koreanMeaning: "", koreanSound: [], koreanHanja: id, meanings: [], jlptLevel: 5 }) as never;
+  const ix = buildIndex({
+    kanji: [k("当"), k("店"), k("行")],
+    vocab: [
+      v("信じる", "しんじる", { verbGroup: "ichidan" }),
+      v("帰る", "かえる", { verbGroup: "godan" }),
+      v("済む", "すむ", { verbGroup: "godan" }),
+      v("店", "みせ"),
+      v("におい", "におい"),
+      v("すごい", "すごい", { adjGroup: "i_adj" }),
+      v("雨", "あめ"),
+    ],
+    sentences: [],
+    expressions: [],
+    grammar: [g("〜がたい", "{信|しん}じ[[がたい]]"), g("〜しか〜ない", "{水|みず}[[しか]]{飲|の}ま[[ない]]"), g("〜ので", "{雨|あめ}[[なので]]")],
+  });
+  const parts = (q: string) => dissect(ix, q).map((e) => e.key);
+
+  it("활용된 단어와 문형을 문장 순서로 찾는다", () => {
+    expect(parts("信じがたい")).toEqual(["vocab:信じる", "grammar:〜がたい"]);
+    expect(parts("もう帰らなきゃ")).toEqual(["vocab:帰る"]);
+    expect(parts("雨しか降らない")).toEqual(["vocab:雨", "grammar:〜しか〜ない"]);
+  });
+  it("가나로 적힌 카드도 한자 표기로 만난다", () => {
+    expect(parts("この店は匂いが凄い")).toEqual(["vocab:店", "vocab:におい", "vocab:すごい"]);
+    expect(search(ix, "匂い").hits.map((h) => h.key)).toEqual(["vocab:におい"]);
+    expect(search(ix, "凄かった").hits.map((h) => h.key)).toEqual(["vocab:すごい"]);
+  });
+  it("단어에 안 든 한자는 한자 카드로, 한글·짧은 말은 나누지 않는다", () => {
+    expect(parts("当店では")).toEqual(["kanji:当", "kanji:店"]);
+    expect(parts("비가 온다")).toEqual([]);
+    expect(parts("すみません、あの")).toEqual([]);
   });
 });

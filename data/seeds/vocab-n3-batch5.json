@@ -36,9 +36,7 @@
     "meanings": [
       "Lunar New Year"
     ],
-    "koreanMeanings": [
-      "설날"
-    ],
+    "koreanMeanings": ["음력설"],
     "ruby": "{旧正月|きゅうしょうがつ}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",
@@ -490,7 +488,7 @@
       "비단"
     ],
     "ruby": "{絹|きぬ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -621,9 +619,7 @@
     "meanings": [
       "consent"
     ],
-    "koreanMeanings": [
-      "승낙"
-    ],
+    "koreanMeanings": ["알아들음", "승낙"],
     "ruby": "{承知|しょうち}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",

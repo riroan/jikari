@@ -13,8 +13,11 @@ import { ADJ_FORM_LABELS_KO, conjugateAdj, conjugateAdjAll } from "./adjective";
 import { useCardsStore } from "./cards-store";
 import { seededShuffle } from "./prng";
 import { partsOf } from "./kanji-parts";
+import { meaningKeys } from "./ko-meaning";
 import { normalizeKorean } from "./normalize";
 import { dictionaryFormOf, inflectionsOf } from "./inflect";
+import { falseFriendOf } from "./false-friends";
+import { isPhrase } from "./phrase";
 import { pairedSurface, verbPairsOf } from "./verb-pairs";
 import { parseMarkup, stripMarkup } from "./jp-markup";
 import { inflectedRuby } from "./inflected-ruby";
@@ -59,6 +62,8 @@ export function getExpression(id: string): ExpressionCard | undefined {
  *   3. Fall back to the word as-is (no ruby).
  */
 function wordToRuby(word: string): string {
+  // 단어 카드에 없는 선지는 시드에 후리가나를 직접 적어 둔다 ("{満月|まんげつ}")
+  if (word.includes("{")) return word;
   const byWord = cards().vocabByWord;
 
   const direct = byWord.get(word);
@@ -245,6 +250,7 @@ function levelScore(a: VocabCard, b: VocabCard): number {
 function samePosDistractors(
   byLabel: Map<string, VocabCard>,
   pos: string,
+  phrase: boolean,
   seed: number,
   shape: (label: string, card: VocabCard) => number,
   windowMult?: number,
@@ -257,7 +263,7 @@ function samePosDistractors(
       rest,
       3 - forced.length,
       seed,
-      (label) => (vocabPos(byLabel.get(label)!) === pos ? 3 : 0) + shape(label, byLabel.get(label)!),
+      (label) => (vocabPos(byLabel.get(label)!) === pos ? 3 : 0) + (isPhrase(byLabel.get(label)!.word) === phrase ? 3 : 0) + shape(label, byLabel.get(label)!),
       windowMult,
     ),
   ];
@@ -427,6 +433,13 @@ function englishKeys(card: VocabCard): string[] {
     .filter((m) => m.length >= 3);
 }
 
+const keysOfCard = new WeakMap<VocabCard, string[]>();
+const koreanKeys = (card: VocabCard): string[] => {
+  let k = keysOfCard.get(card);
+  if (!k) keysOfCard.set(card, (k = meaningKeys(card.koreanMeanings)));
+  return k;
+};
+
 /** 읽기 문제가 성립하는 단어: 한자가 있고 읽기가 표기와 다르다. */
 export function canAskReading(card: VocabCard): boolean {
   return hasKanji(card.word) && card.reading !== card.word;
@@ -472,6 +485,7 @@ export function generateVocabChoices(
   // 뜻을 하나라도 공유하는 카드는 후보에서 뺀다. "알다"를 묻는데 分かる와
   // 知る가 함께 뜨면 정답이 둘이 된다.
   const meanings = new Set(card.koreanMeanings);
+  const near = new Set(koreanKeys(card));
   // 한국어 표기가 달라도 영어 뜻이 겹치면 유의어다 ("알다"/"이해하다" 대신
   // understand/know처럼). 한국어 필터가 못 잡는 쌍을 영어 뜻으로 한 번 더 거른다.
   const english = new Set(englishKeys(card));
@@ -500,6 +514,7 @@ export function generateVocabChoices(
       v.id !== card.id &&
       (v.reading !== card.reading || sameSound(v)) &&
       !v.koreanMeanings.some((m) => meanings.has(m)) &&
+      (partnerIds.has(v.id) || nuanceOk(v) || !koreanKeys(v).some((k) => near.has(k))) &&
       (partnerIds.has(v.id) || sameSound(v) || nuanceOk(v) || !englishKeys(v).some((k) => english.has(k))),
   );
   const nuancePartners = others.filter(nuanceOk);
@@ -525,6 +540,7 @@ export function generateVocabChoices(
     const distractors = samePosDistractors(
       byLabel,
       vocabPos(card),
+      isPhrase(card.word),
       seed,
       (label, other) =>
         Math.min(2, shapeScore(card.word, other.word)) +
@@ -554,9 +570,16 @@ export function generateVocabChoices(
       if (!card.koreanMeanings.includes(m) && !byMeaning.has(m)) byMeaning.set(m, other);
     }
   }
+  // 한자음대로 읽은 뜻(工夫 → 공부)은 한국 사람에게 가장 그럴듯한 오답이다
+  const trap = falseFriendOf(card.word)?.ko;
+  if (trap && !meanings.has(trap)) {
+    byMeaning.set(trap, card);
+    prefer = [trap, ...prefer];
+  }
   const distractors = samePosDistractors(
     byMeaning,
     vocabPos(card),
+    isPhrase(card.word),
     seed,
     (label, other) => shapeScore(correct, label) + levelScore(card, other),
     windowForExpected(expected),

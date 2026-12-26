@@ -11,13 +11,17 @@ import { toLocalDateKey } from "./heatmap";
 import { KNOWN_KANJI_BOX, knownKanjiDifficulty } from "./known-kanji";
 import { mixStateKey } from "./mix-deck";
 import { ORDERED_PASSAGES, loadScores } from "./passage-list";
+import { PASSAGE_GRAMMAR } from "./passage-grammar";
 import { wordsInText } from "./passage-words";
+import { dictionaryFormOf, inflectionsOf } from "./inflect";
+import { isPhrase, phraseInSentence } from "./phrase";
 import { INITIAL_RATING, jlptDifficulty } from "./rating";
 import { pickReview, reviewsKanji, type ReviewItem } from "./review-entries";
 import { loadReviewLog, recentStats } from "./review-log";
 import { useStore } from "./store";
+import type { VocabCard } from "./types";
 import {
-  TODAY_KEY, bundleFor, fillBundles, freshAllowance, freshWords, leftCounts, parsePlan, pickPassage, todayLeft,
+  TODAY_KEY, bundleFor, fillBundles, freshAllowance, freshWords, leftCounts, parsePlan, pickPassage, pickPattern, todayLeft,
   type BundleSource, type FreshBundle, type TodayPlan, type WordInfo,
 } from "./today";
 
@@ -39,8 +43,14 @@ function numbers(now: number) {
   };
 }
 
+/** 이 단어를 묻는 문장을 찾을 빈칸들 — 원형과, 다른 단어와 겹치지 않는 활용형 (飲む → 飲んで·飲みました…). */
+export function blanksOf(card: VocabCard, vocab: readonly VocabCard[]): string[] {
+  const forms = inflectionsOf(card).map((i) => i.surface);
+  return [card.word, ...new Set(forms.filter((f) => dictionaryFormOf(f, vocab)?.card.id === card.id))];
+}
+
 const bundleSource = (): BundleSource => {
-  const { sentences, sentenceIds, kanjiById } = useCardsStore.getState();
+  const { sentences, sentenceIds, kanjiById, vocab, vocabByWord } = useCardsStore.getState();
   const vocabSentences = new Set(sentenceIds);
   const byBlank = new Map<string, string[]>();
   for (const s of sentences) {
@@ -51,7 +61,17 @@ const bundleSource = (): BundleSource => {
   }
   const kanji = reviewsKanji(); // 한자 단독 카드를 복습에서 뺀 사람에게는 새 한자도 넣지 않는다
   return {
-    sentencesOf: (w) => byBlank.get(w) ?? [],
+    sentencesOf: (w) => {
+      const card = vocabByWord.get(w);
+      if (!card) return byBlank.get(w) ?? [];
+      // 연어·관용구(薬を飲む)는 빈칸이 그 일부라 문장에서 직접 찾는다
+      if (isPhrase(w)) {
+        const only = [card];
+        const own = sentences.filter((s) => vocabSentences.has(s.id) && phraseInSentence(s.sentence, s.blank, only)).map((s) => s.id);
+        if (own.length) return own;
+      }
+      return blanksOf(card, vocab).flatMap((b) => byBlank.get(b) ?? []);
+    },
     kanjiOf: (c) => (kanji ? kanjiById.get(c)?.id : undefined),
   };
 };
@@ -69,6 +89,7 @@ function candidates(day: string, passageWords: ReadonlySet<string>): WordInfo[] 
     id: v.id,
     word: v.word,
     difficulty: knownKanjiDifficulty(jlptDifficulty(v), v.word, known),
+    freq: v.freq,
   }));
   return freshWords(shuffleIds(words, hashSeed(day, 0)), learningStates, ratings.vocab ?? INITIAL_RATING, passageWords);
 }
@@ -92,12 +113,23 @@ function createPlan(now: number): TodayPlan {
     ORDERED_PASSAGES, loadScores(), ratings.vocab ?? INITIAL_RATING, wordsOfPassage, learningStates,
   );
   const inPassage = new Set(passage ? wordsOfPassage(passage).map((w) => w.id) : []);
-  const fresh = count > 0 ? fillBundles(candidates(day, inPassage), count, learningStates, bundleSource()) : [];
+  const { grammar } = useCardsStore.getState();
+  const patterns = grammar.flatMap((g) => (g.type === "pattern" ? [{ id: g.id, difficulty: jlptDifficulty(g) }] : []));
+  const byId = new Map(patterns.map((p) => [p.id, p]));
+  const pattern = pickPattern(
+    shuffleIds(patterns, hashSeed(day, 1)).map((p) => byId.get(p.id)!),
+    learningStates,
+    ratings.grammar ?? INITIAL_RATING,
+    new Set(passage ? PASSAGE_GRAMMAR[passage] : []),
+    count,
+  );
+  const fresh = count > 0 ? fillBundles(candidates(day, inPassage), pattern ? count - 1 : count, learningStates, bundleSource()) : [];
   return {
     day,
     at: now,
     review: pickReview().map((r) => ({ ...r, key: reviewKey(r) })),
     fresh,
+    pattern,
     passage,
     note,
     skipped: [],
@@ -139,6 +171,17 @@ export function replacementFor(plan: TodayPlan): FreshBundle | null {
   // 두 장까지만 — 치운 단어 한 장 자리에 세 장이 들어오지 않게
   const used = new Set(plan.fresh.flatMap((b) => (b.kanji ? [b.kanji] : [])));
   return next ? bundleFor(next, useStore.getState().learningStates, bundleSource(), 2, used) : null;
+}
+
+/** 「더 배우기」 한 번에 더하는 새 카드 수. */
+export const MORE_CARDS = 6;
+
+/** 오늘 몫을 마친 뒤 더 배우고 싶을 때 이어 붙일 새 카드. 남은 단어가 없으면 빈 배열. */
+export function moreFresh(plan: TodayPlan): FreshBundle[] {
+  const inPlan = new Set(plan.fresh.map((b) => b.word));
+  const inPassage = new Set(plan.passage ? wordsOfPassage(plan.passage).map((w) => w.id) : []);
+  const words = candidates(plan.day, inPassage).filter((w) => !inPlan.has(w.id));
+  return fillBundles(words, MORE_CARDS, useStore.getState().learningStates, bundleSource());
 }
 
 export interface TodayGlance {

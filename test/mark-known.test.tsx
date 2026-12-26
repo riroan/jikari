@@ -76,7 +76,7 @@ describe("srs.markKnown", () => {
     const known = markKnown(newLearningState("vocab", "v", now), now);
     const checked = advance(known, true, known.nextDue);
     expect(checked.box).toBe(5);
-    expect(checked.nextDue - known.nextDue).toBe(KNOWN_INTERVAL_DAYS * DAY);
+    expect(Math.abs(checked.nextDue - known.nextDue - KNOWN_INTERVAL_DAYS * DAY)).toBeLessThan(DAY);
   });
 });
 

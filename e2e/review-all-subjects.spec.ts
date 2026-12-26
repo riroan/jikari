@@ -12,7 +12,7 @@ test("/review draws every due subject, answers update their boxes, no overflow a
   let saved: Record<string, { lastReviewed: number }> = {};
   await page.route("**/api/progress", async (r) => {
     if (r.request().method() === "GET")
-      return r.fulfill({ json: { schemaVersion: 6, learningStates: states, heatmap: {}, currentStreak: 0 } });
+      return r.fulfill({ json: { schemaVersion: 7, learningStates: states, heatmap: {}, currentStreak: 0 } });
     const body = r.request().postDataJSON();
     if (body?.learningStates) saved = body.learningStates;
     return r.fulfill({ json: { ok: true } });
@@ -70,7 +70,7 @@ test("설정에서 한자를 빼면 /review에 한자 카드가 나오지 않는
   const states: Record<string, unknown> = {};
   await page.route("**/api/progress", async (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: states, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: states, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.goto("/mistakes");

@@ -23,7 +23,7 @@ export function saveScore(id: string, correct: number) {
   }
 }
 
-export const PASSAGE_LEVEL = { 5: "N5", 4: "N4", 3: "N3" } as const;
-export const PASSAGE_LEVELS = [5, 4, 3] as const;
+export const PASSAGE_LEVEL = { 5: "N5", 4: "N4", 3: "N3", 2: "N2" } as const;
+export const PASSAGE_LEVELS = [5, 4, 3, 2] as const;
 /** 목록·"다음 글" 순서: 쉬운 레벨부터 */
 export const ORDERED_PASSAGES = PASSAGE_LEVELS.flatMap((l) => PASSAGES.filter((p) => p.level === l));

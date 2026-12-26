@@ -39,7 +39,7 @@
     "meanings": ["classroom"],
     "koreanMeanings": ["교실"],
     "ruby": "{教室|きょうしつ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -61,7 +61,7 @@
     "meanings": ["study"],
     "koreanMeanings": ["공부"],
     "ruby": "{勉強|べんきょう}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -105,7 +105,7 @@
     "meanings": ["take", "grab"],
     "koreanMeanings": ["잡다", "집다"],
     "ruby": "{取|と}る",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -149,7 +149,7 @@
     "meanings": ["all", "whole"],
     "koreanMeanings": ["전부"],
     "ruby": "{全部|ぜんぶ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -182,7 +182,7 @@
     "meanings": ["dictionary"],
     "koreanMeanings": ["사전"],
     "ruby": "{辞書|じしょ}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -193,7 +193,7 @@
     "meanings": ["newspaper"],
     "koreanMeanings": ["신문"],
     "ruby": "{新聞|しんぶん}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -226,7 +226,7 @@
     "meanings": ["end", "finish"],
     "koreanMeanings": ["끝나다"],
     "ruby": "{終|お}わる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },

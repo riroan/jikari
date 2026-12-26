@@ -42,4 +42,10 @@ describe("baseWordOf polite tails", () => {
     expect(baseWordOf("吸いましょう", vocab, by)?.card.word).toBe("吸う");
     expect(baseWordOf("細かったです", vocab, by)).toMatchObject({ card: { word: "細い" }, label: "과거형" });
   });
+  it("읽기만 같은 딴 말로 되돌리지 않는다", () => {
+    const n = [v("舌", "した"), v("二", "に"), v("書く", "かく"), v("描く", "かく"), v("長い", "ながい")];
+    const m = new Map(n.map((c) => [c.word, c]));
+    for (const w of ["した", "に", "かく"]) expect(baseWordOf(w, n, m), w).toBeNull();
+    expect(baseWordOf("ながい", n, m)?.card.word).toBe("長い");
+  });
 });

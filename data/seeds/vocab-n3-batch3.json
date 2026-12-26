@@ -53,13 +53,11 @@
     "meanings": [
       "possible"
     ],
-    "koreanMeanings": [
-      "가능"
-    ],
+    "koreanMeanings": ["가능하다"],
     "ruby": "{可能|かのう}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",
-    "adjGroup": "not_adj"
+    "adjGroup": "na_adj"
   },
   {
     "id": "解決",
@@ -87,7 +85,7 @@
       "규칙"
     ],
     "ruby": "{規則|きそく}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -103,7 +101,7 @@
       "기술"
     ],
     "ruby": "{技術|ぎじゅつ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -224,7 +222,7 @@
       "초대"
     ],
     "ruby": "{招待|しょうたい}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -299,7 +297,7 @@
       "정치"
     ],
     "ruby": "{政治|せいじ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -371,13 +369,11 @@
       "suitable",
       "half-hearted"
     ],
-    "koreanMeanings": [
-      "적당"
-    ],
+    "koreanMeanings": ["적당하다", "대충 하다"],
     "ruby": "{適当|てきとう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
-    "adjGroup": "not_adj"
+    "adjGroup": "na_adj"
   },
   {
     "id": "独身",
@@ -480,7 +476,7 @@
       "수입"
     ],
     "ruby": "{輸入|ゆにゅう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -525,7 +521,7 @@
       "눈물"
     ],
     "ruby": "{涙|なみだ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -814,7 +810,7 @@
       "전문"
     ],
     "ruby": "{専門|せんもん}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -844,7 +840,7 @@
       "방문하다"
     ],
     "ruby": "{訪|たず}ねる",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -876,7 +872,7 @@
       "뒷면"
     ],
     "ruby": "{裏|うら}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -891,7 +887,7 @@
       "예를 들면"
     ],
     "ruby": "{例|たと}えば",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -966,7 +962,7 @@
       "전쟁"
     ],
     "ruby": "{戦争|せんそう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1028,7 +1024,7 @@
       "법률"
     ],
     "ruby": "{法律|ほうりつ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1089,7 +1085,7 @@
       "경쟁"
     ],
     "ruby": "{競争|きょうそう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -1151,7 +1147,7 @@
       "과장"
     ],
     "ruby": "{課長|かちょう}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

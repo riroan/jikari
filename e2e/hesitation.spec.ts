@@ -12,7 +12,7 @@ async function answerCorrect(page: Page, waitMs: number, hide = false) {
   let saved: Saved = {};
   await page.route("**/api/progress", (r) => {
     if (r.request().method() === "GET")
-      return r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } });
+      return r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } });
     const body = r.request().postDataJSON();
     if (body?.learningStates) saved = body.learningStates;
     return r.fulfill({ json: { ok: true } });
@@ -60,7 +60,13 @@ test("빠른 정답은 승급한다 (box 1 → 2)", async ({ page }) => {
 test("느린 정답(12초)은 박스 유지, 내일 다시, 안내 한 줄", async ({ page }) => {
   const { state } = await answerCorrect(page, 12_000);
   expect(state.box).toBe(1);
-  expect(state.nextDue - state.lastReviewed).toBe(DAY);
+  // 복습은 날짜 단위 — 내일 새벽 4시(브라우저와 같은 시간대)에 돌아온다
+  const due = await page.evaluate((t) => {
+    const d = new Date(t);
+    return [d.getDate(), d.getHours(), d.getMinutes()];
+  }, state.nextDue);
+  const next = await page.evaluate((t) => new Date(t).getDate(), T0 + DAY);
+  expect(due).toEqual([next, 4, 0]);
 });
 
 test("60초 넘게 걸리면 모름으로 보고 정상 승급", async ({ page }) => {
@@ -77,7 +83,7 @@ test("느린 정답에도 안내 문구는 없고 레이아웃을 밀지 않는�
   // answerCorrect clicks 다음 at the end; re-run the slow path and inspect before it.
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.addInitScript(() => {

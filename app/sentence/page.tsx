@@ -28,7 +28,8 @@ import { useRestingIds } from "@/lib/use-resting";
 import { withoutResting } from "@/lib/srs";
 import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
-import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
+import { adaptiveDeck } from "@/lib/adaptive-deck";
+import { shuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import type { SentenceCard } from "@/lib/types";
@@ -59,6 +60,7 @@ function SentencePageInner() {
   const [audioFirst] = useLocalPref(AUDIO_FIRST_KEY, "off", isOnOff);
   const sentenceIds = useCardsStore((s) => s.sentenceIds);
   const sentenceById = useCardsStore((s) => s.sentenceById);
+  const vocabByWord = useCardsStore((s) => s.vocabByWord);
   const rating = useStore((s) => s.ratings.sentence ?? INITIAL_RATING);
   const ratingTier = quantizeRating(rating);
   const known = useKnownKanji();
@@ -73,22 +75,23 @@ function SentencePageInner() {
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
-        : mode === "study"
-        ? shuffleIds(withoutResting(sentenceIds, resting), seed + epoch * 7919)
-        : weightedShuffleIds(
-            withoutResting(sentenceIds, resting),
-            (id) => getBox("sentence", id),
-            seed + epoch * 7919,
-            {
-              difficultyOf: (id) => {
-                const c = sentenceById.get(id);
-                return knownKanjiDifficulty(jlptDifficulty(c), c ? c.sentence.replace("＿＿＿", c.blank) : "", known);
-              },
-              rating: ratingTier,
+        : adaptiveDeck({
+            mode: "sentence",
+            ids: withoutResting(sentenceIds, resting),
+            study: mode === "study",
+            seed: seed + epoch * 7919,
+            rating: ratingTier,
+            difficultyOf: (id) => {
+              const c = sentenceById.get(id);
+              return knownKanjiDifficulty(jlptDifficulty(c), c ? c.sentence.replace("＿＿＿", c.blank) : "", known);
             },
-          ),
+            // 활용된 빈칸(飲んで)은 단어장에 없어 중간으로 친다
+            freqOf: (id) => vocabByWord.get(sentenceById.get(id)?.blank ?? "")?.freq,
+            getBox,
+            states: useStore.getState().learningStates,
+          }),
     // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, ratingTier, known, resting]
+    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, vocabByWord, ratingTier, known, resting]
   );
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");

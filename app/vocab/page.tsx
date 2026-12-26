@@ -23,7 +23,8 @@ import { explainVocabChoice } from "@/components/explain-vocab-choice";
 import { VOCAB_POS, VOCAB_POS_LABEL, isVocabPos, matchesPos, type VocabPos } from "@/lib/vocab-pos";
 import { generateDictionaryFormQuiz, hashSeed, generateVocabReadingChoices, generateVocabChoices, getVocab, pickVocabDirection, type VocabDirection } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
-import { shuffleIds, weightedShuffleIds } from "@/lib/deck";
+import { adaptiveDeck } from "@/lib/adaptive-deck";
+import { shuffleIds } from "@/lib/deck";
 import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import { pickMode, withoutResting } from "@/lib/srs";
@@ -83,28 +84,21 @@ function VocabPageInner() {
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
-        : mode === "study"
-        ? // 처음 보는 사람이 さっぱり·懇親会부터 만나지 않게: 쉬운 레벨(N5)부터, 같은 레벨 안에서만 섞는다.
-          // 같은 레벨 안에서는 이미 아는 한자로 된 단어가 먼저.
-          shuffleIds(withoutResting(vocabIds, resting), seed + epoch * 7919).sort((a, b) => {
-            const d = (id: string) => {
+        : adaptiveDeck({
+            mode: "vocab",
+            ids: withoutResting(vocabIds, resting),
+            study: mode === "study",
+            seed: seed + epoch * 7919,
+            rating: ratingTier,
+            difficultyOf: (id) => {
               const c = vocabById.get(id);
+              // 이미 아는 한자로 된 단어는 조금 쉽게 친다
               return knownKanjiDifficulty(jlptDifficulty(c), c?.word ?? "", known);
-            };
-            return d(a) - d(b);
-          })
-        : weightedShuffleIds(
-            withoutResting(vocabIds, resting),
-            (id) => getBox("vocab", id),
-            seed + epoch * 7919,
-            {
-              difficultyOf: (id) => {
-                const c = vocabById.get(id);
-                return knownKanjiDifficulty(jlptDifficulty(c), c?.word ?? "", known);
-              },
-              rating: ratingTier,
             },
-          ),
+            freqOf: (id) => vocabById.get(id)?.freq,
+            getBox,
+            states: useStore.getState().learningStates,
+          }),
     // ratingTier, not rating: re-sample once the rating has actually moved.
     [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known, resting]
   );

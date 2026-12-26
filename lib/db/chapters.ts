@@ -1,5 +1,8 @@
 import "server-only";
 import type { RowDataPacket } from "mysql2";
+import { CHAPTERS } from "@/data/chapters.config";
+import vocabFreq from "@/data/vocab-freq.json";
+import { authoredOrder } from "../chapter-order";
 import { getPool } from "./client";
 import type { CardMode, Chapter, ChapterMember } from "../types";
 
@@ -19,9 +22,10 @@ export async function getAllChapterMembers(): Promise<ChapterMember[]> {
   const [rows] = await getPool().query<RowDataPacket[]>(
     "SELECT chapter_id, mode, card_id FROM chapter_members",
   );
-  return rows.map((r) => ({
+  const members = rows.map((r) => ({
     chapterId: r.chapter_id as string,
     mode: r.mode as CardMode,
     cardId: r.card_id as string,
   }));
+  return authoredOrder(members, CHAPTERS, (w) => (vocabFreq as Record<string, number>)[w] ?? 0);
 }

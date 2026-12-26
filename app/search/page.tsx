@@ -16,7 +16,7 @@ import { cardStatusParts, missCounts } from "@/lib/card-status";
 import { useMemos } from "@/lib/use-memos";
 import type { LearningState } from "@/lib/types";
 import { useLocalPref } from "@/lib/use-local-pref";
-import { SUBJECT_LABEL, buildIndex, search, type SearchEntry, type SearchSource } from "@/lib/search";
+import { SUBJECT_LABEL, buildIndex, dissect, search, type SearchEntry, type SearchSource } from "@/lib/search";
 
 const PAGE = 30;
 
@@ -91,6 +91,8 @@ function SearchPageInner() {
   }, [input]);
 
   const { hits, total } = useMemo(() => search(index, query, limit), [index, query, limit]);
+  // 통째로 맞는 카드가 없으면 (메뉴·메시지에서 옮긴 문장) 그 안에 든 단어·문형·한자로 나눠 보여 준다
+  const parts = useMemo(() => (total === 0 ? dissect(index, query) : []), [index, query, total]);
   // 카드 브라우저: 줄마다 복습 단계·다음 복습·틀린 횟수. 복습 기록은 페이지에 들어올 때 한 번만 읽는다.
   const learningStates = useStore((s) => s.learningStates);
   const [now] = useState(() => Date.now());
@@ -127,18 +129,22 @@ function SearchPageInner() {
                 key={ex}
                 type="button"
                 onClick={() => setInput(ex)}
-                className="min-h-[44px] min-w-[44px] text-meta text-[color:var(--fg-soft)] border-b border-[color:var(--line)] hover:text-[color:var(--fg)]"
+                className="min-h-[44px] min-w-[44px] max-w-full truncate text-meta text-[color:var(--fg-soft)] border-b border-[color:var(--line)] hover:text-[color:var(--fg)]"
               >
                 {ex}
               </button>
             ))}
           </div>
+          <p className="mt-4 text-caption leading-relaxed text-[color:var(--fg-faint)] break-keep [overflow-wrap:anywhere]">
+            일본어 문장을 붙여 넣으면 안에 든 단어와 문형을 찾아 줘요.
+          </p>
         </div>
       )}
       <div aria-live="polite" className="mt-3 text-caption text-[color:var(--fg-faint)] min-h-[1.25rem]">
         {trimmed && total > 0 && `${total}개`}
+        {trimmed && parts.length > 0 && "똑같은 카드는 없어서, 안에 든 말을 찾았어요"}
       </div>
-      {trimmed && total === 0 && (
+      {trimmed && total === 0 && parts.length === 0 && (
         <p className="pt-12 text-center text-[color:var(--fg-faint)] text-caption leading-relaxed">
           찾는 카드가 없어요.
           <br />
@@ -146,7 +152,7 @@ function SearchPageInner() {
         </p>
       )}
       <ul>
-        {hits.map((h) => (
+        {(total > 0 ? hits : parts).map((h) => (
           <Row
             key={h.key}
             e={h}

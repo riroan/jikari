@@ -9,6 +9,8 @@ export interface BaseWord {
   tail?: string;
 }
 
+const NOT_A_READING = new Set(["した", "して", "いっぱい"]);
+
 /**
  * 선지·빈칸에 쓰인 말을 단어 카드로 되돌린다:
  * 切符 → 切符, 止めた → 止める(과거형), 切り·泳が → 切る·泳ぐ (어간), 辞書のため → 辞書, ながい → 長い.
@@ -38,7 +40,9 @@ export function baseWordOf(
     const inner = baseWordOf(polite[1], vocab, byWord);
     if (inner) return inner;
   }
-  // 가나로 쓴 말 (ながい → 長い)
-  const byReading = vocab.find((v) => v.reading === word && v.word !== word);
-  return byReading ? { card: byReading, label: null } : null;
+  // 가나로 쓴 말 (ながい → 長い). 읽기가 같은 카드가 여럿이면 어느 말인지 모르고(かく → 書く·描く),
+  // した(する의 과거)·いっぱい(가득)는 읽기만 같은 딴 말이라 묻지 않는다
+  if (word.length < 2 || NOT_A_READING.has(word)) return null;
+  const byReading = vocab.filter((v) => v.reading === word && v.word !== word);
+  return byReading.length === 1 ? { card: byReading[0], label: null } : null;
 }

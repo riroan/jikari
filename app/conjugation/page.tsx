@@ -33,6 +33,7 @@ import {
   formsFor,
   srsCardId,
 } from "@/lib/conjugation";
+import { isPhrase } from "@/lib/phrase";
 import type { ConjugationForm, VerbGroup, VocabCard } from "@/lib/types";
 import { ALL_CONJUGATION_FORMS } from "@/lib/types";
 
@@ -44,9 +45,10 @@ type ConjugatableVerb = VocabCard & {
 
 function isConjugatable(v: VocabCard): v is ConjugatableVerb {
   return (
-    v.verbGroup === "godan" ||
-    v.verbGroup === "ichidan" ||
-    v.verbGroup === "irregular"
+    (v.verbGroup === "godan" ||
+      v.verbGroup === "ichidan" ||
+      v.verbGroup === "irregular") &&
+    !isPhrase(v.word)
   );
 }
 

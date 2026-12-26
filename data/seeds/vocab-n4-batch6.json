@@ -25,7 +25,7 @@
       "넣다"
     ],
     "ruby": "{入|い}れる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -42,7 +42,7 @@
       "내다"
     ],
     "ruby": "{出|だ}す",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -88,7 +88,7 @@
       "닫히다"
     ],
     "ruby": "{閉|し}まる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -103,7 +103,7 @@
       "열리다"
     ],
     "ruby": "{開|あ}く",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -135,7 +135,7 @@
       "오다"
     ],
     "ruby": "{降|ふ}る",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -150,7 +150,7 @@
       "날다"
     ],
     "ruby": "{飛|と}ぶ",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -196,7 +196,7 @@
       "태어나다"
     ],
     "ruby": "{生|う}まれる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -228,7 +228,7 @@
       "개다"
     ],
     "ruby": "{晴|は}れる",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "ichidan",
     "adjGroup": "not_adj"
   },
@@ -243,7 +243,7 @@
       "울다"
     ],
     "ruby": "{鳴|な}く",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },

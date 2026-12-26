@@ -17,6 +17,7 @@ import {
   buildMixDeck, MIX_LENGTHS, MIX_SUBJECTS, mixStateKey, weakWeight,
   type MixSubject,
 } from "@/lib/mix-deck";
+import { isPhrase } from "@/lib/phrase";
 import type { LearningState, VocabCard } from "@/lib/types";
 import { withoutRestingBy } from "@/lib/srs";
 
@@ -60,8 +61,8 @@ function buildEntries(c: Config): MixEntry[] {
   const { learningStates: states, ratings } = useStore.getState();
   const seed = Math.floor(Math.random() * 1_000_000);
 
-  const verbs = cs.vocab.filter((v) => v.verbGroup === "godan" || v.verbGroup === "ichidan" || v.verbGroup === "irregular");
-  const adjs = cs.vocab.filter((v) => v.adjGroup === "i_adj" || v.adjGroup === "na_adj");
+  const verbs = cs.vocab.filter((v) => (v.verbGroup === "godan" || v.verbGroup === "ichidan" || v.verbGroup === "irregular") && !isPhrase(v.word));
+  const adjs = cs.vocab.filter((v) => (v.adjGroup === "i_adj" || v.adjGroup === "na_adj") && !isPhrase(v.word));
   // 활용/형용사는 형마다 상태가 따로라, 카드 하나의 약함 = 그 카드 상태 중 가장 약한 것.
   const weakest = new Map<string, LearningState>();
   const seen = new Map<string, number>();

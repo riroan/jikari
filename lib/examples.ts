@@ -1,5 +1,5 @@
 import { parseMarkup, stripMarkup } from "./jp-markup";
-import { headOf, readsAs, unpackRuby } from "./ruby-reading";
+import { headOf, readsAs, unpackRuby, type Unit } from "./ruby-reading";
 import type { ExpressionCard, GrammarCard, SentenceCard, VocabCard } from "./types";
 
 export interface Example {
@@ -13,25 +13,30 @@ export interface Example {
 const KANJI = /[一-鿿々]/;
 const HIRAGANA = /[ぁ-ゖ]/;
 const KANA_ONLY = /^[ぁ-ヿ]+$/;
+const KATAKANA = /[ァ-ヶー]/;
+const NUMBER = /[一二三四五六七八九十百千万]/;
 const BLANK = /＿+/;
+
+/** 일상표현에는 급수가 없다 — 중간쯤으로 친다. */
+const EXPRESSION_LEVEL = 4;
 
 const plain = (s: string) => stripMarkup(parseMarkup(s));
 
-/** Build the searchable list once per (sentences, expressions) pair. */
+/** Build the searchable list once per (sentences, expressions) pair — 쉬운 문장, 짧은 문장부터. */
 export function buildExampleIndex(
   sentences: SentenceCard[],
   expressions: ExpressionCard[],
 ): Example[] {
-  const out: Example[] = [];
+  const out: (Example & { level: number })[] = [];
   for (const s of sentences) {
     const ruby = (s.sentenceRuby ?? s.sentence).replace(BLANK, s.blankRuby ?? s.blank);
-    out.push({ ruby, ko: s.translation, plain: plain(ruby), blank: s.blank });
+    out.push({ ruby, ko: s.translation, plain: plain(ruby), blank: s.blank, level: s.jlptLevel });
   }
   for (const e of expressions) {
     const ruby = e.ruby ?? e.expression_jp;
-    out.push({ ruby, ko: e.translation_ko, plain: plain(ruby) });
+    out.push({ ruby, ko: e.translation_ko, plain: plain(ruby), level: EXPRESSION_LEVEL });
   }
-  return out;
+  return out.sort((a, b) => b.level - a.level || a.plain.length - b.plain.length);
 }
 
 let cache: { s: SentenceCard[]; e: ExpressionCard[]; idx: Example[] } | null = null;
@@ -89,45 +94,103 @@ function needles(v: Pick<VocabCard, "word" | "verbGroup" | "adjGroup">): string[
   return out;
 }
 
-function found(text: string, n: string, isStem: boolean, conj: boolean, reads: (at: number) => boolean): boolean {
-  // ponytail: kana-only words of 1-2 chars are too ambiguous (いる in はいる) — skipped.
-  if (n.length === 0 || (KANA_ONLY.test(n) && n.length < 3)) return false;
-  for (let i = text.indexOf(n); i !== -1; i = text.indexOf(n, i + 1)) {
-    if (!reads(i)) continue;
-    // conjugated form of a 1-kanji verb (行った) must not sit inside a compound (銀行った).
-    if (conj && KANJI.test(n[0]) && !KANJI.test(n[1]) && KANJI.test(text[i - 1] ?? "")) continue;
-    if (n.length > 1) return true;
-    // 1-char kanji (本, 行): not part of a compound (日本, 銀行); stems must be followed by kana.
-    const before = text[i - 1] ?? "";
-    const after = text[i + 1] ?? "";
-    if (KANJI.test(before) || KANJI.test(after)) continue;
-    if (isStem && !HIRAGANA.test(after)) continue;
-    return true;
+// godan dictionary ending -> 어간 뒤에 올 수 있는 글자 (음편은 godanTeTaForms가 맡는다)
+const GODAN_ROW: Record<string, string> = {
+  う: "わいうえお", つ: "たちつてと", る: "らりるれろ", む: "まみむめも", ぶ: "ばびぶべぼ",
+  ぬ: "なにぬねの", く: "かきくけこ", ぐ: "がぎぐげご", す: "さしすせそ",
+};
+
+type Word = Pick<VocabCard, "word" | "verbGroup" | "adjGroup"> & { reading?: string };
+const NONE = 0, WEAK = 1, SURE = 2;
+
+/**
+ * 어간만 맞은 자리가 정말 이 단어의 활용인가: 戻す의 戻은 戻った에도, 楽しむ의 楽し는 楽しい에도 걸린다.
+ * 다른 단어일 수도 있는 꼴(生まれた는 生む의 수동? 飾り는 명사?)은 WEAK.
+ */
+function stemFit(v: Word, text: string, end: number): number {
+  const [a, b] = [text[end] ?? "", text[end + 1] ?? ""];
+  if (v.verbGroup === "godan") {
+    const col = (GODAN_ROW[v.word.slice(-1)] ?? "").indexOf(a);
+    if (col < 0 || !a) return NONE;
+    // あ단은 ない·ず·れる·せる, お단은 う만 잇는다 (減らす는 減る가, 積もる는 積む가 아니다)
+    if (col === 0 && !/[なずぬれせ]/.test(b)) return NONE;
+    if (col === 4 && b !== "う") return NONE;
+    const passive = col === 0 && /[れせ]/.test(b);
+    const potential = col === 3 && /[るたてなま]/.test(b);
+    const noun = col === 1 && (!b || !HIRAGANA.test(b) || /[をがはのもとで]/.test(b));
+    return passive || potential || noun ? WEAK : SURE;
   }
-  return false;
+  if (v.verbGroup === "ichidan") return /[るてたなまられろよそずぬ]/.test(a) ? SURE : a === "ば" ? NONE : WEAK; // 締め切り·早めに·例えば
+  if (v.verbGroup === "irregular" && v.word.endsWith("する")) return /[さしすせで]/.test(a) ? SURE : WEAK;
+  if (v.adjGroup === "i_adj") return /[いくかけさそ]/.test(a) ? SURE : NONE;
+  return SURE;
 }
 
-export function findExamples(
-  vocab: Pick<VocabCard, "word" | "verbGroup" | "adjGroup"> & { reading?: string },
-  index: Example[],
-  max = 2,
-): Example[] {
+/** needle이 문장에 이 단어로 나오는가 — 더 긴 말의 일부(契約書 속 契約)이거나 다른 단어일 수 있으면 WEAK. */
+function found(v: Word, ex: Example, n: string, isStem: boolean, reads: (at: number) => boolean, units: () => Unit[]): number {
+  const text = ex.plain;
+  // ponytail: kana-only words of 1-2 chars are too ambiguous (いる in はいる) — skipped.
+  if (n.length === 0 || (KANA_ONLY.test(n) && n.length < 3)) return NONE;
+  let best = NONE;
+  for (let i = text.indexOf(n); i !== -1 && best < SURE; i = text.indexOf(n, i + 1)) {
+    if (!reads(i)) continue;
+    const end = i + n.length;
+    const before = text[i - 1] ?? "";
+    const after = text[end] ?? "";
+    let fit = isStem ? stemFit(v, text, end) : SURE;
+    if (KANJI.test(n[0]) && KANJI.test(before)) {
+      // 한자 하나로 시작하는 말이 한자 뒤에 붙으면 다른 단어다 (銀行った, 天気がいい, 出席を取る)
+      if (!KANJI.test(n[1] ?? "")) continue;
+      // 二十四時間 속 四時, 十九日 속 九日
+      if (NUMBER.test(n[0]) && NUMBER.test(before)) continue;
+      // 앞 단어에 걸쳐 있으면 우연이다 (毎日|本 속 日本, 羽毛|布団 속 毛布)
+      if (units().some((u) => u.at < i && i < u.at + u.len && u.at + u.len < end)) continue;
+      fit = Math.min(fit, WEAK);
+    }
+    if (KANJI.test(n.at(-1)!) && KANJI.test(after)) {
+      if (n.length === 1) continue;
+      fit = Math.min(fit, WEAK);
+    }
+    // 가타카나 말은 이어지면 더 긴 말이다 (プリント 속 プリン)
+    if ((KATAKANA.test(n[0]) && KATAKANA.test(before)) || (KATAKANA.test(n.at(-1)!) && KATAKANA.test(after))) fit = Math.min(fit, WEAK);
+    // 짧은 히라가나 말은 조사 뒤가 아니면 우연일 수 있다 (ください 속 ださい, そうざい 속 うざい)
+    if (n.length === 3 && /^[ぁ-ゖ]+$/.test(n) && HIRAGANA.test(before) && !/[はがをにでともの、]/.test(before)) fit = Math.min(fit, WEAK);
+    if (n.length === 1) {
+      // 1-char kanji (本, 行): stems must be followed by kana. 口コミ(후기)는 口(입)의 예문이 아니다
+      if (KATAKANA.test(after) || (isStem && !HIRAGANA.test(after))) continue;
+    }
+    best = Math.max(best, fit);
+  }
+  return best;
+}
+
+/**
+ * 이 단어의 예문: 이 단어를 묻는 문장 먼저, 그다음 본문에 나오는 문장. 각각 `index`의 순서(쉬운 것부터).
+ * 합성어 속이거나 다른 단어일 수도 있는 문장은 확실한 예문이 하나도 없을 때만 쓴다.
+ */
+export function findExamples(vocab: Word, index: Example[], max = 2): Example[] {
   const ns = needles(vocab);
+  const conjugates = (vocab.verbGroup && vocab.verbGroup !== "not_verb") || vocab.adjGroup === "i_adj";
   const head = vocab.reading && KANJI.test(vocab.word) ? headOf({ word: vocab.word, reading: vocab.reading }) : null;
-  const res: Example[] = [];
+  const asked: Example[] = [];
+  const sure: Example[] = [];
+  const weak: Example[] = [];
   for (const ex of index) {
     // 후리가나가 다르면 다른 단어다 (루비는 걸린 문장에서만 푼다)
-    let units: ReturnType<typeof unpackRuby>["units"] | null = null;
-    const reads = (at: number) => readsAs(head, ex.plain, (units ??= unpackRuby(ex.ruby.replace(/\[\[|\]\]/g, "")).units), at);
-    if (
-      (ex.blank === vocab.word && reads(ex.plain.indexOf(vocab.word))) ||
-      ns.some((n, i) => found(ex.plain, n, i === 1, i > 1, reads))
-    ) {
-      res.push(ex);
-      if (res.length >= max) break;
+    let cached: Unit[] | null = null;
+    const units = () => (cached ??= unpackRuby(ex.ruby.replace(/\[\[|\]\]/g, "")).units);
+    const reads = (at: number) => readsAs(head, ex.plain, units(), at);
+    if (ex.blank === vocab.word && reads(ex.plain.indexOf(vocab.word))) {
+      asked.push(ex);
+      if (asked.length >= max) break;
+    } else if (sure.length < max) {
+      const fit = Math.max(...ns.map((n, i) => found(vocab, ex, n, i === 1 && !!conjugates, reads, units)));
+      if (fit === SURE) sure.push(ex);
+      else if (fit === WEAK && weak.length < max) weak.push(ex);
     }
   }
-  return res;
+  const good = [...asked, ...sure];
+  return (good.length ? good : weak).slice(0, max);
 }
 
 let extraCache: { g: readonly GrammarCard[]; idx: Example[] } | null = null;

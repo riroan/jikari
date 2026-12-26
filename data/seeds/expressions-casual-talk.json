@@ -1,0 +1,396 @@
+[
+  {
+    "id": "cc01",
+    "situation_ko": "맞장구 — 친구 말이 도저히 안 믿길 때",
+    "expression_jp": "まじで？",
+    "ruby": "まじで？",
+    "register": "casual",
+    "translation_ko": "진짜로?",
+    "note_ko": "本当に？보다 훨씬 편한 말. 윗사람에게는 쓰지 마세요"
+  },
+  {
+    "id": "cc02",
+    "situation_ko": "맞장구 — 친구 말에 \"내 말이 그 말이야\" 하고 맞받을 때",
+    "expression_jp": "それな。",
+    "ruby": "それな。",
+    "register": "casual",
+    "translation_ko": "내 말이",
+    "note_ko": "젊은 층이 메시지에서 자주 써요"
+  },
+  {
+    "id": "cc03",
+    "situation_ko": "맞장구 — 친구 추측이 맞을 수도 있겠다 싶을 때",
+    "expression_jp": "そうかもね。",
+    "ruby": "そうかもね。",
+    "register": "casual",
+    "translation_ko": "그럴지도",
+    "note_ko": "〜かも는 〜かもしれない를 줄인 말"
+  },
+  {
+    "id": "cc04",
+    "situation_ko": "맞장구 — 친구 일이 부러울 만큼 잘 풀렸을 때",
+    "expression_jp": "うらやましい！",
+    "ruby": "うらやましい！",
+    "register": "casual",
+    "translation_ko": "부럽다!"
+  },
+  {
+    "id": "cc05",
+    "situation_ko": "맞장구 — 친구가 어려운 일을 해냈다고 할 때",
+    "expression_jp": "すごいじゃん！",
+    "ruby": "すごいじゃん！",
+    "register": "casual",
+    "translation_ko": "대단한데!",
+    "note_ko": "〜じゃん은 \"〜잖아\" 하는 가벼운 강조"
+  },
+  {
+    "id": "cc06",
+    "situation_ko": "맞장구 — 친구가 황당한 일을 당했다고 할 때",
+    "expression_jp": "それはひどいね。",
+    "ruby": "それはひどいね。",
+    "register": "casual",
+    "translation_ko": "그건 너무했다"
+  },
+  {
+    "id": "cc07",
+    "situation_ko": "맞장구 — 친구 이야기의 뒤가 궁금할 때",
+    "expression_jp": "それで、どうなったの？",
+    "ruby": "それで、どうなったの？",
+    "register": "casual",
+    "translation_ko": "그래서 어떻게 됐어?"
+  },
+  {
+    "id": "cc08",
+    "situation_ko": "맞장구 — 처음 듣는 이야기라 뜻밖일 때",
+    "expression_jp": "それは意外だね。",
+    "ruby": "それは{意外|いがい}だね。",
+    "register": "casual",
+    "translation_ko": "그건 의외네"
+  },
+  {
+    "id": "cc09",
+    "situation_ko": "친구가 왜 그러냐고 물었는데 별일 아닐 때",
+    "expression_jp": "ううん、何でもない。",
+    "ruby": "ううん、{何|なん}でもない。",
+    "register": "casual",
+    "translation_ko": "아니야, 아무것도 아냐"
+  },
+  {
+    "id": "cc10",
+    "situation_ko": "친구에게 잠깐 말을 걸어도 되는지 볼 때",
+    "expression_jp": "今、ちょっといい？",
+    "ruby": "{今|いま}、ちょっといい？",
+    "register": "casual",
+    "translation_ko": "지금 잠깐 괜찮아?",
+    "note_ko": "정중하게는 今、少しよろしいですか"
+  },
+  {
+    "id": "cc11",
+    "situation_ko": "큰일이 나서 어쩔 줄 모를 때",
+    "expression_jp": "どうしよう。",
+    "ruby": "どうしよう。",
+    "register": "casual",
+    "translation_ko": "어떡하지",
+    "note_ko": "혼잣말로도 써요"
+  },
+  {
+    "id": "cc12",
+    "situation_ko": "친구가 \"화났어?\" 하고 묻는데 그렇지 않을 때",
+    "expression_jp": "別に怒ってないよ。",
+    "ruby": "{別|べつ}に{怒|おこ}ってないよ。",
+    "register": "casual",
+    "translation_ko": "딱히 화 안 났어",
+    "note_ko": "別に는 부정과 함께 \"딱히\""
+  },
+  {
+    "id": "cc13",
+    "situation_ko": "친구가 올 수 있냐고 물었는데 확실하지 않을 때",
+    "expression_jp": "たぶん大丈夫。",
+    "ruby": "たぶん{大丈夫|だいじょうぶ}。",
+    "register": "casual",
+    "translation_ko": "아마 괜찮을 거야"
+  },
+  {
+    "id": "cc14",
+    "situation_ko": "친구의 제안에 바로 답하기 어려울 때",
+    "expression_jp": "ちょっと考えとくね。",
+    "ruby": "ちょっと{考|かんが}えとくね。",
+    "register": "casual",
+    "translation_ko": "좀 생각해 볼게",
+    "note_ko": "考えておく의 줄임. 부드러운 거절로 들릴 때도 있어요"
+  },
+  {
+    "id": "cc15",
+    "situation_ko": "친구 부탁을 도저히 들어줄 수 없을 때",
+    "expression_jp": "ごめん、今はちょっと無理。",
+    "ruby": "ごめん、{今|いま}はちょっと{無理|むり}。",
+    "register": "casual",
+    "translation_ko": "미안, 지금은 좀 힘들어"
+  },
+  {
+    "id": "cc16",
+    "situation_ko": "친구의 장난이 지나쳐 그만두게 할 때",
+    "expression_jp": "もう、やめてよ。",
+    "ruby": "もう、やめてよ。",
+    "register": "casual",
+    "translation_ko": "아, 그만해"
+  },
+  {
+    "id": "cc17",
+    "situation_ko": "농담이었다고 밝힐 때",
+    "expression_jp": "冗談だよ。",
+    "ruby": "{冗談|じょうだん}だよ。",
+    "register": "casual",
+    "translation_ko": "농담이야"
+  },
+  {
+    "id": "cc18",
+    "situation_ko": "친구만 좋은 것을 가져서 불평할 때",
+    "expression_jp": "ずるい！",
+    "ruby": "ずるい！",
+    "register": "casual",
+    "translation_ko": "치사해!"
+  },
+  {
+    "id": "cc19",
+    "situation_ko": "친구가 약속을 또 잊어서 어이없을 때",
+    "expression_jp": "信じられない。",
+    "ruby": "{信|しん}じられない。",
+    "register": "casual",
+    "translation_ko": "말도 안 돼",
+    "note_ko": "놀랐을 때도, 어이없을 때도 써요"
+  },
+  {
+    "id": "cc20",
+    "situation_ko": "친구가 이름이 기억나냐고 물었을 때",
+    "expression_jp": "ちゃんと覚えてるよ。",
+    "ruby": "ちゃんと{覚|おぼ}えてるよ。",
+    "register": "casual",
+    "translation_ko": "당연히 기억하지",
+    "note_ko": "覚えている의 줄임"
+  },
+  {
+    "id": "cc21",
+    "situation_ko": "단어가 입에서 맴돌고 안 떠오를 때",
+    "expression_jp": "あれ、何だっけ。",
+    "ruby": "あれ、{何|なん}だっけ。",
+    "register": "casual",
+    "translation_ko": "어, 뭐였지",
+    "note_ko": "〜っけ는 기억을 더듬는 말"
+  },
+  {
+    "id": "cc22",
+    "situation_ko": "친구와 놀다가 이제 돌아가자고 할 때",
+    "expression_jp": "そろそろ帰ろうか。",
+    "ruby": "そろそろ{帰|かえ}ろうか。",
+    "register": "casual",
+    "translation_ko": "슬슬 갈까?"
+  },
+  {
+    "id": "cc23",
+    "situation_ko": "밤늦게 통화하다 졸릴 때",
+    "expression_jp": "もう眠いから寝るね。",
+    "ruby": "もう{眠|ねむ}いから{寝|ね}るね。",
+    "register": "casual",
+    "translation_ko": "이제 졸리니까 잘게"
+  },
+  {
+    "id": "cc24",
+    "situation_ko": "친구를 집에 초대하며",
+    "expression_jp": "いつでも遊びに来てね。",
+    "ruby": "いつでも{遊|あそ}びに{来|き}てね。",
+    "register": "casual",
+    "translation_ko": "언제든 놀러 와"
+  },
+  {
+    "id": "cc25",
+    "situation_ko": "친구들과 밥값을 나눠 내자고 할 때",
+    "expression_jp": "割り勘にしよう。",
+    "ruby": "{割|わ}り{勘|かん}にしよう。",
+    "register": "casual",
+    "translation_ko": "더치페이하자"
+  },
+  {
+    "id": "cc26",
+    "situation_ko": "얻어먹은 뒤 다음에는 내가 사겠다고 할 때",
+    "expression_jp": "次は私がおごるね。",
+    "ruby": "{次|つぎ}は{私|わたし}がおごるね。",
+    "register": "casual",
+    "translation_ko": "다음엔 내가 살게"
+  },
+  {
+    "id": "cc27",
+    "situation_ko": "게임에서 져서 다시 하고 싶을 때",
+    "expression_jp": "もう一回やろう！",
+    "ruby": "もう{一回|いっかい}やろう！",
+    "register": "casual",
+    "translation_ko": "한 번 더 하자!"
+  },
+  {
+    "id": "cc28",
+    "situation_ko": "친구가 요즘 바쁘냐고 물었을 때",
+    "expression_jp": "最近ばたばたしてて。",
+    "ruby": "{最近|さいきん}ばたばたしてて。",
+    "register": "casual",
+    "translation_ko": "요즘 정신이 없어서",
+    "note_ko": "ばたばた는 허둥지둥 바쁜 모양"
+  },
+  {
+    "id": "cc29",
+    "situation_ko": "친구가 준비를 오래 할 때 재촉하며",
+    "expression_jp": "早くして。",
+    "ruby": "{早|はや}くして。",
+    "register": "casual",
+    "translation_ko": "빨리해",
+    "note_ko": "윗사람에게는 쓰지 않아요"
+  },
+  {
+    "id": "cc30",
+    "situation_ko": "친구가 서두르는데 시간이 넉넉할 때",
+    "expression_jp": "そんなに急がなくていいよ。",
+    "ruby": "そんなに{急|いそ}がなくていいよ。",
+    "register": "casual",
+    "translation_ko": "그렇게 안 서둘러도 돼"
+  },
+  {
+    "id": "cc31",
+    "situation_ko": "친구에게 하나 먹어 보라고 권할 때",
+    "expression_jp": "一口食べてみる？",
+    "ruby": "{一口|ひとくち}{食|た}べてみる？",
+    "register": "casual",
+    "translation_ko": "한 입 먹어 볼래?"
+  },
+  {
+    "id": "cc32",
+    "situation_ko": "친구가 음식을 더 권하는데 이미 배가 부를 때",
+    "expression_jp": "もうお腹いっぱい。",
+    "ruby": "もうお{腹|なか}いっぱい。",
+    "register": "casual",
+    "translation_ko": "이제 배불러"
+  },
+  {
+    "id": "cc33",
+    "situation_ko": "친구에게 새 옷이 어울린다고 말할 때",
+    "expression_jp": "その服、似合ってるね。",
+    "ruby": "その{服|ふく}、{似合|にあ}ってるね。",
+    "register": "casual",
+    "translation_ko": "그 옷 잘 어울린다"
+  },
+  {
+    "id": "cc34",
+    "situation_ko": "친구가 머리를 자른 것을 알아봤을 때",
+    "expression_jp": "髪切った？",
+    "ruby": "{髪|かみ}{切|き}った？",
+    "register": "casual",
+    "translation_ko": "머리 잘랐어?",
+    "note_ko": "말할 때는 を를 자주 빼요"
+  },
+  {
+    "id": "cc35",
+    "situation_ko": "친구가 아파서 쉰다는 연락을 받고",
+    "expression_jp": "ゆっくり休んでね。",
+    "ruby": "ゆっくり{休|やす}んでね。",
+    "register": "casual",
+    "translation_ko": "푹 쉬어"
+  },
+  {
+    "id": "cc36",
+    "situation_ko": "중요한 시험을 앞둔 친구를 안심시킬 때",
+    "expression_jp": "絶対できるよ。",
+    "ruby": "{絶対|ぜったい}できるよ。",
+    "register": "casual",
+    "translation_ko": "넌 꼭 할 수 있어",
+    "note_ko": "絶対는 \"꼭, 틀림없이\""
+  },
+  {
+    "id": "cc37",
+    "situation_ko": "친구가 실수하고 풀이 죽었을 때",
+    "expression_jp": "よくあることだよ。",
+    "ruby": "よくあることだよ。",
+    "register": "casual",
+    "translation_ko": "흔히 있는 일이야"
+  },
+  {
+    "id": "cc38",
+    "situation_ko": "친구에게 무엇이든 말해 달라고 할 때",
+    "expression_jp": "何でも相談してね。",
+    "ruby": "{何|なん}でも{相談|そうだん}してね。",
+    "register": "casual",
+    "translation_ko": "뭐든 편하게 얘기해"
+  },
+  {
+    "id": "cc39",
+    "situation_ko": "친구에게 사진을 보내 달라고 할 때",
+    "expression_jp": "さっきの写真、送って。",
+    "ruby": "さっきの{写真|しゃしん}、{送|おく}って。",
+    "register": "casual",
+    "translation_ko": "아까 그 사진 보내 줘"
+  },
+  {
+    "id": "cc40",
+    "situation_ko": "친구 메시지를 읽고도 답장을 못 했을 때",
+    "expression_jp": "既読スルーしちゃってごめん。",
+    "ruby": "{既読|きどく}スルーしちゃってごめん。",
+    "register": "casual",
+    "translation_ko": "읽고 답 못 해서 미안",
+    "note_ko": "既読スルー는 \"읽씹\""
+  },
+  {
+    "id": "cc41",
+    "situation_ko": "스마트폰 배터리가 다 되어 갈 때",
+    "expression_jp": "充電がなくなりそう。",
+    "ruby": "{充電|じゅうでん}がなくなりそう。",
+    "register": "casual",
+    "translation_ko": "배터리가 다 돼 가",
+    "note_ko": "배터리도 充電이라고 말해요"
+  },
+  {
+    "id": "cc42",
+    "situation_ko": "주변이 시끄러워 통화가 안 될 때 친구에게",
+    "expression_jp": "後でかけ直すね。",
+    "ruby": "{後|あと}でかけ{直|なお}すね。",
+    "register": "casual",
+    "translation_ko": "이따 다시 걸게"
+  },
+  {
+    "id": "cc43",
+    "situation_ko": "약속 장소에서 친구를 못 찾을 때 전화로",
+    "expression_jp": "どの辺にいる？",
+    "ruby": "どの{辺|へん}にいる？",
+    "register": "casual",
+    "translation_ko": "어디쯤에 있어?"
+  },
+  {
+    "id": "cc44",
+    "situation_ko": "약속 장소를 정하며 친구에게",
+    "expression_jp": "駅の改札で待ち合わせしよう。",
+    "ruby": "{駅|えき}の{改札|かいさつ}で{待|ま}ち{合|あ}わせしよう。",
+    "register": "casual",
+    "translation_ko": "역 개찰구에서 만나자"
+  },
+  {
+    "id": "cc45",
+    "situation_ko": "동료가 바빠 보여서 도울 일이 있는지 물을 때",
+    "expression_jp": "何か手伝えることはありますか。",
+    "ruby": "{何|なに}か{手伝|てつだ}えることはありますか。",
+    "register": "polite",
+    "translation_ko": "도울 일 있을까요?"
+  },
+  {
+    "id": "cc46",
+    "situation_ko": "회식 권유를 부드럽게 거절할 때",
+    "expression_jp": "すみません、今日は先約がありまして。",
+    "ruby": "すみません、{今日|きょう}は{先約|せんやく}がありまして。",
+    "register": "polite",
+    "translation_ko": "죄송해요, 오늘은 선약이 있어서요",
+    "note_ko": "끝까지 말하지 않고 〜て로 흐리면 부드러워요"
+  },
+  {
+    "id": "cc47",
+    "situation_ko": "폐를 끼쳤는데 상대가 괜찮다고 말해 주었을 때",
+    "expression_jp": "そう言っていただけると助かります。",
+    "ruby": "そう{言|い}っていただけると{助|たす}かります。",
+    "register": "polite",
+    "translation_ko": "그렇게 말씀해 주시니 마음이 놓여요"
+  }
+]

@@ -44,7 +44,7 @@
       "축하 선물"
     ],
     "ruby": "お{祝|いわ}い",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -76,7 +76,7 @@
       "온도"
     ],
     "ruby": "{温度|おんど}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -514,7 +514,7 @@
       "배"
     ],
     "ruby": "{腹|はら}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -707,7 +707,7 @@
       "한밤중"
     ],
     "ruby": "{夜中|よなか}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

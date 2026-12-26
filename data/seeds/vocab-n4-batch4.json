@@ -28,7 +28,7 @@
     "meanings": ["class", "lesson"],
     "koreanMeanings": ["수업"],
     "ruby": "{授業|じゅぎょう}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -39,7 +39,7 @@
     "meanings": ["homework"],
     "koreanMeanings": ["숙제"],
     "ruby": "{宿題|しゅくだい}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -237,7 +237,7 @@
     "meanings": ["return", "give back"],
     "koreanMeanings": ["돌려주다"],
     "ruby": "{返|かえ}す",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -248,7 +248,7 @@
     "meanings": ["lend"],
     "koreanMeanings": ["빌려주다"],
     "ruby": "{貸|か}す",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "godan",
     "adjGroup": "not_adj"
   },
@@ -259,7 +259,7 @@
     "meanings": ["dangerous"],
     "koreanMeanings": ["위험하다"],
     "ruby": "{危|あぶ}ない",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -270,7 +270,7 @@
     "meanings": ["convenient"],
     "koreanMeanings": ["편리하다"],
     "ruby": "{便利|べんり}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "na_adj"
   }

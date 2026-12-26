@@ -17,6 +17,10 @@ import type { CardMode, LearningState } from "./types";
  *   - Slow correct (see {@link markAnswered}): box held, nextDue = now + the
  *     current box's interval (box 5: the already-scheduled gap if longer).
  *     Never demotes; wrong answers are unaffected.
+ *   - Correct too early (less than half of the scheduled gap has passed, see {@link tooEarly}):
+ *     box and nextDue stay. Answering the same card again the same day proves little.
+ *   - nextDue is always {@link DAY_START_HOUR}:00 local time of its day, so a card studied at 21:00
+ *     is ready the next morning, not at 21:00.
  */
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -88,9 +92,7 @@ export const MAX_INTERVAL_DAYS = 180;
  * lastReviewed alone, so no extra column is stored.
  *
  * Elapsed time, not the scheduled interval: the quiz deck can serve a card
- * before it is due, and an early correct answer proves nothing new, so it
- * falls back to the 14-day floor rather than doubling a schedule it never
- * tested.
+ * before it is due. (A much-too-early answer never gets here — see tooEarly.)
  */
 function graduatedIntervalMs(state: LearningState, now: number): number {
   const floor = INTERVAL_DAYS[5] * DAY_MS;
@@ -147,6 +149,21 @@ export function takeSlow(): boolean {
   return v;
 }
 
+/** 복습 날이 시작되는 시각. 밤 12시를 넘겨 공부해도 방금 본 카드가 바로 돌아오지 않게 새벽으로 둔다. */
+export const DAY_START_HOUR = 4;
+
+/** now에서 ms 뒤인 날의 새벽 4시 — 복습은 시각이 아니라 날짜로 돌아온다. */
+function dueAt(now: number, ms: number): number {
+  const d = new Date(now + ms);
+  d.setHours(DAY_START_HOUR, 0, 0, 0);
+  return d.getTime();
+}
+
+/** 잡힌 간격의 절반도 지나기 전인가 — 이때 맞힌 것은 오래 기억한다는 증거가 못 된다. */
+function tooEarly(state: LearningState, now: number): boolean {
+  return state.lastReviewed > 0 && now < state.nextDue && now - state.lastReviewed < (state.nextDue - state.lastReviewed) / 2;
+}
+
 export function advance(
   state: LearningState,
   correct: boolean,
@@ -154,12 +171,15 @@ export function advance(
   answerMode: AnswerMode = "choice",
   slow = false,
 ): LearningState {
+  if (correct && tooEarly(state, now)) {
+    return { ...state, correctStreak: state.correctStreak + 1, lastReviewed: now };
+  }
   if (correct && slow) {
     // Box 5 may already be graduated beyond 14 days: hold that interval, don't shorten it.
     const prev = state.box === 5 && state.lastReviewed > 0 ? state.nextDue - state.lastReviewed : 0;
     return {
       ...state,
-      nextDue: now + Math.max(INTERVAL_DAYS[state.box] * DAY_MS, prev),
+      nextDue: dueAt(now, Math.max(INTERVAL_DAYS[state.box] * DAY_MS, prev)),
       correctStreak: state.correctStreak + 1,
       lastReviewed: now,
     };
@@ -169,9 +189,7 @@ export function advance(
     return {
       ...state,
       box: newBox,
-      nextDue:
-        now +
-        (newBox === 5 ? graduatedIntervalMs(state, now) : INTERVAL_DAYS[newBox] * DAY_MS),
+      nextDue: dueAt(now, newBox === 5 ? graduatedIntervalMs(state, now) : INTERVAL_DAYS[newBox] * DAY_MS),
       correctStreak: state.correctStreak + 1,
       lastReviewed: now,
     };
@@ -183,7 +201,7 @@ export function advance(
   return {
     ...state,
     box: demotedBox,
-    nextDue: now + DAY_MS,
+    nextDue: dueAt(now, DAY_MS),
     correctStreak: 0,
     lastReviewed: now,
   };
@@ -234,7 +252,7 @@ export const INTERVALS = INTERVAL_DAYS;
 
 /**
  * "알고있음"을 누르면 다음 복습까지 며칠인지 (공부 카드 버튼 라벨용).
- * 아직 본 적 없는 카드는 box 1에서 시작한다고 보고 계산한다. 반올림, 최소 1일.
+ * 아직 본 적 없는 카드는 box 1에서 시작한다고 보고 계산한다. 날짜 차이, 최소 1일.
  */
 export function previewKnownDays(
   state: LearningState | undefined,
@@ -244,7 +262,7 @@ export function previewKnownDays(
 ): number {
   const base = state ?? newLearningState(mode, cardId, now);
   const next = advance(base, true, now);
-  return Math.max(1, Math.round((next.nextDue - now) / DAY_MS));
+  return Math.max(1, Math.round((new Date(next.nextDue).setHours(0, 0, 0, 0) - new Date(now).setHours(0, 0, 0, 0)) / DAY_MS));
 }
 
 /** 「이미 알아요」로 치운 카드가 다시 나오기까지 — box 5의 최장 간격과 같다. */

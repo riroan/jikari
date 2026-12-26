@@ -9,7 +9,7 @@ const ls = (id: string) => ({
   cardKey: `vocab:${id}`, mode: "vocab", cardId: id, box: 3, nextDue: 4102444800000, correctStreak: 2, lastReviewed: 1,
 });
 const base = (): State => ({
-  schemaVersion: 6, learningStates: { "vocab:s0": ls("s0") }, heatmap: {}, lastActiveAt: 1, currentStreak: 0,
+  schemaVersion: 7, learningStates: { "vocab:s0": ls("s0") }, heatmap: {}, lastActiveAt: 1, currentStreak: 0,
   quizStats: {}, ratings: {}, settings: { theme: "system", showFurigana: true, typingThresholdBox: 4, dailyGoal: 20 },
 });
 

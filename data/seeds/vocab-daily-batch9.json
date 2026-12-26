@@ -37,13 +37,11 @@
     "meanings": [
       "comfortable"
     ],
-    "koreanMeanings": [
-      "쾌적"
-    ],
+    "koreanMeanings": ["쾌적하다"],
     "ruby": "{快適|かいてき}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",
-    "adjGroup": "not_adj"
+    "adjGroup": "na_adj"
   },
   {
     "id": "基本",
@@ -117,7 +115,7 @@
       "국제"
     ],
     "ruby": "{国際|こくさい}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -147,7 +145,7 @@
       "가지"
     ],
     "ruby": "{枝|えだ}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -515,7 +513,7 @@
       "잡지"
     ],
     "ruby": "{雑誌|ざっし}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -715,7 +713,7 @@
       "단단하다"
     ],
     "ruby": "{固|かた}い",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "i_adj"
   },
@@ -745,7 +743,7 @@
       "학생"
     ],
     "ruby": "{生徒|せいと}",
-    "jlptLevel": 4,
+    "jlptLevel": 5,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },
@@ -836,7 +834,7 @@
       "저금"
     ],
     "ruby": "{貯金|ちょきん}",
-    "jlptLevel": 3,
+    "jlptLevel": 4,
     "verbGroup": "not_verb",
     "adjGroup": "not_adj"
   },

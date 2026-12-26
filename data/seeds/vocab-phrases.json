@@ -1,0 +1,2357 @@
+[
+  {
+    "id": "薬を飲む",
+    "word": "薬を飲む",
+    "reading": "くすりをのむ",
+    "meanings": [
+      "take medicine"
+    ],
+    "koreanMeanings": [
+      "약을 먹다"
+    ],
+    "ruby": "{薬|くすり}を{飲|の}む",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "風邪を引く",
+    "word": "風邪を引く",
+    "reading": "かぜをひく",
+    "meanings": [
+      "catch a cold"
+    ],
+    "koreanMeanings": [
+      "감기에 걸리다"
+    ],
+    "ruby": "{風邪|かぜ}を{引|ひ}く",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "傘をさす",
+    "word": "傘をさす",
+    "reading": "かさをさす",
+    "meanings": [
+      "put up an umbrella"
+    ],
+    "koreanMeanings": [
+      "우산을 쓰다"
+    ],
+    "ruby": "{傘|かさ}をさす",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "電話に出る",
+    "word": "電話に出る",
+    "reading": "でんわにでる",
+    "meanings": [
+      "answer the phone"
+    ],
+    "koreanMeanings": [
+      "전화를 받다"
+    ],
+    "ruby": "{電話|でんわ}に{出|で}る",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "電話をかける",
+    "word": "電話をかける",
+    "reading": "でんわをかける",
+    "meanings": [
+      "make a phone call"
+    ],
+    "koreanMeanings": [
+      "전화를 걸다"
+    ],
+    "ruby": "{電話|でんわ}をかける",
+    "jlptLevel": 5,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "電話を切る",
+    "word": "電話を切る",
+    "reading": "でんわをきる",
+    "meanings": [
+      "hang up"
+    ],
+    "koreanMeanings": [
+      "전화를 끊다"
+    ],
+    "ruby": "{電話|でんわ}を{切|き}る",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "シャワーを浴びる",
+    "word": "シャワーを浴びる",
+    "reading": "シャワーをあびる",
+    "meanings": [
+      "take a shower"
+    ],
+    "koreanMeanings": [
+      "샤워를 하다"
+    ],
+    "ruby": "シャワーを{浴|あ}びる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お風呂に入る",
+    "word": "お風呂に入る",
+    "reading": "おふろにはいる",
+    "meanings": [
+      "take a bath"
+    ],
+    "koreanMeanings": [
+      "목욕을 하다"
+    ],
+    "ruby": "お{風呂|ふろ}に{入|はい}る",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "眼鏡をかける",
+    "word": "眼鏡をかける",
+    "reading": "めがねをかける",
+    "meanings": [
+      "wear glasses"
+    ],
+    "koreanMeanings": [
+      "안경을 쓰다"
+    ],
+    "ruby": "{眼鏡|めがね}をかける",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "帽子をかぶる",
+    "word": "帽子をかぶる",
+    "reading": "ぼうしをかぶる",
+    "meanings": [
+      "wear a hat"
+    ],
+    "koreanMeanings": [
+      "모자를 쓰다"
+    ],
+    "ruby": "{帽子|ぼうし}をかぶる",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "靴を履く",
+    "word": "靴を履く",
+    "reading": "くつをはく",
+    "meanings": [
+      "put on shoes"
+    ],
+    "koreanMeanings": [
+      "신발을 신다"
+    ],
+    "ruby": "{靴|くつ}を{履|は}く",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ネクタイを締める",
+    "word": "ネクタイを締める",
+    "reading": "ネクタイをしめる",
+    "meanings": [
+      "put on a tie"
+    ],
+    "koreanMeanings": [
+      "넥타이를 매다"
+    ],
+    "ruby": "ネクタイを{締|し}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "辞書を引く",
+    "word": "辞書を引く",
+    "reading": "じしょをひく",
+    "meanings": [
+      "look up in a dictionary"
+    ],
+    "koreanMeanings": [
+      "사전을 찾다"
+    ],
+    "ruby": "{辞書|じしょ}を{引|ひ}く",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "写真を撮る",
+    "word": "写真を撮る",
+    "reading": "しゃしんをとる",
+    "meanings": [
+      "take a photo"
+    ],
+    "koreanMeanings": [
+      "사진을 찍다"
+    ],
+    "ruby": "{写真|しゃしん}を{撮|と}る",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "歯を磨く",
+    "word": "歯を磨く",
+    "reading": "はをみがく",
+    "meanings": [
+      "brush one's teeth"
+    ],
+    "koreanMeanings": [
+      "이를 닦다"
+    ],
+    "ruby": "{歯|は}を{磨|みが}く",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "年を取る",
+    "word": "年を取る",
+    "reading": "としをとる",
+    "meanings": [
+      "grow old"
+    ],
+    "koreanMeanings": [
+      "나이를 먹다"
+    ],
+    "ruby": "{年|とし}を{取|と}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "約束を守る",
+    "word": "約束を守る",
+    "reading": "やくそくをまもる",
+    "meanings": [
+      "keep a promise"
+    ],
+    "koreanMeanings": [
+      "약속을 지키다"
+    ],
+    "ruby": "{約束|やくそく}を{守|まも}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "約束を破る",
+    "word": "約束を破る",
+    "reading": "やくそくをやぶる",
+    "meanings": [
+      "break a promise"
+    ],
+    "koreanMeanings": [
+      "약속을 어기다"
+    ],
+    "ruby": "{約束|やくそく}を{破|やぶ}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "うそをつく",
+    "word": "うそをつく",
+    "reading": "うそをつく",
+    "meanings": [
+      "tell a lie"
+    ],
+    "koreanMeanings": [
+      "거짓말을 하다"
+    ],
+    "ruby": "うそをつく",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ため息をつく",
+    "word": "ため息をつく",
+    "reading": "ためいきをつく",
+    "meanings": [
+      "sigh"
+    ],
+    "koreanMeanings": [
+      "한숨을 쉬다"
+    ],
+    "ruby": "ため{息|いき}をつく",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "けがをする",
+    "word": "けがをする",
+    "reading": "けがをする",
+    "meanings": [
+      "get injured"
+    ],
+    "koreanMeanings": [
+      "다치다"
+    ],
+    "ruby": "けがをする",
+    "jlptLevel": 4,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "熱が出る",
+    "word": "熱が出る",
+    "reading": "ねつがでる",
+    "meanings": [
+      "run a fever"
+    ],
+    "koreanMeanings": [
+      "열이 나다"
+    ],
+    "ruby": "{熱|ねつ}が{出|で}る",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お腹が空く",
+    "word": "お腹が空く",
+    "reading": "おなかがすく",
+    "meanings": [
+      "be hungry"
+    ],
+    "koreanMeanings": [
+      "배가 고프다"
+    ],
+    "ruby": "お{腹|なか}が{空|す}く",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "のどが渇く",
+    "word": "のどが渇く",
+    "reading": "のどがかわく",
+    "meanings": [
+      "be thirsty"
+    ],
+    "koreanMeanings": [
+      "목이 마르다"
+    ],
+    "ruby": "のどが{渇|かわ}く",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お金を下ろす",
+    "word": "お金を下ろす",
+    "reading": "おかねをおろす",
+    "meanings": [
+      "withdraw money"
+    ],
+    "koreanMeanings": [
+      "돈을 찾다",
+      "돈을 뽑다"
+    ],
+    "ruby": "お{金|かね}を{下|お}ろす",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お金を払う",
+    "word": "お金を払う",
+    "reading": "おかねをはらう",
+    "meanings": [
+      "pay money"
+    ],
+    "koreanMeanings": [
+      "돈을 내다"
+    ],
+    "ruby": "お{金|かね}を{払|はら}う",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "味をみる",
+    "word": "味をみる",
+    "reading": "あじをみる",
+    "meanings": [
+      "taste (to check)"
+    ],
+    "koreanMeanings": [
+      "맛을 보다",
+      "간을 보다"
+    ],
+    "ruby": "{味|あじ}をみる",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "夢を見る",
+    "word": "夢を見る",
+    "reading": "ゆめをみる",
+    "meanings": [
+      "have a dream"
+    ],
+    "koreanMeanings": [
+      "꿈을 꾸다"
+    ],
+    "ruby": "{夢|ゆめ}を{見|み}る",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目が覚める",
+    "word": "目が覚める",
+    "reading": "めがさめる",
+    "meanings": [
+      "wake up"
+    ],
+    "koreanMeanings": [
+      "잠이 깨다"
+    ],
+    "ruby": "{目|め}が{覚|さ}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お茶を入れる",
+    "word": "お茶を入れる",
+    "reading": "おちゃをいれる",
+    "meanings": [
+      "make tea"
+    ],
+    "koreanMeanings": [
+      "차를 끓이다",
+      "차를 타다"
+    ],
+    "ruby": "お{茶|ちゃ}を{入|い}れる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お湯を沸かす",
+    "word": "お湯を沸かす",
+    "reading": "おゆをわかす",
+    "meanings": [
+      "boil water"
+    ],
+    "koreanMeanings": [
+      "물을 끓이다"
+    ],
+    "ruby": "お{湯|ゆ}を{沸|わ}かす",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ご飯を炊く",
+    "word": "ご飯を炊く",
+    "reading": "ごはんをたく",
+    "meanings": [
+      "cook rice"
+    ],
+    "koreanMeanings": [
+      "밥을 짓다"
+    ],
+    "ruby": "ご{飯|はん}を{炊|た}く",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "電気をつける",
+    "word": "電気をつける",
+    "reading": "でんきをつける",
+    "meanings": [
+      "turn on the light"
+    ],
+    "koreanMeanings": [
+      "불을 켜다"
+    ],
+    "ruby": "{電気|でんき}をつける",
+    "jlptLevel": 5,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "電気を消す",
+    "word": "電気を消す",
+    "reading": "でんきをけす",
+    "meanings": [
+      "turn off the light"
+    ],
+    "koreanMeanings": [
+      "불을 끄다"
+    ],
+    "ruby": "{電気|でんき}を{消|け}す",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "席を外す",
+    "word": "席を外す",
+    "reading": "せきをはずす",
+    "meanings": [
+      "be away from one's desk"
+    ],
+    "koreanMeanings": [
+      "자리를 비우다"
+    ],
+    "ruby": "{席|せき}を{外|はず}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "列に並ぶ",
+    "word": "列に並ぶ",
+    "reading": "れつにならぶ",
+    "meanings": [
+      "stand in line"
+    ],
+    "koreanMeanings": [
+      "줄을 서다"
+    ],
+    "ruby": "{列|れつ}に{並|なら}ぶ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "連絡を取る",
+    "word": "連絡を取る",
+    "reading": "れんらくをとる",
+    "meanings": [
+      "get in touch"
+    ],
+    "koreanMeanings": [
+      "연락을 하다",
+      "연락을 취하다"
+    ],
+    "ruby": "{連絡|れんらく}を{取|と}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "試験を受ける",
+    "word": "試験を受ける",
+    "reading": "しけんをうける",
+    "meanings": [
+      "take an exam"
+    ],
+    "koreanMeanings": [
+      "시험을 보다"
+    ],
+    "ruby": "{試験|しけん}を{受|う}ける",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "授業に出る",
+    "word": "授業に出る",
+    "reading": "じゅぎょうにでる",
+    "meanings": [
+      "attend class"
+    ],
+    "koreanMeanings": [
+      "수업에 들어가다"
+    ],
+    "ruby": "{授業|じゅぎょう}に{出|で}る",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "会社を休む",
+    "word": "会社を休む",
+    "reading": "かいしゃをやすむ",
+    "meanings": [
+      "take a day off work"
+    ],
+    "koreanMeanings": [
+      "회사를 쉬다",
+      "결근하다"
+    ],
+    "ruby": "{会社|かいしゃ}を{休|やす}む",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "会社を辞める",
+    "word": "会社を辞める",
+    "reading": "かいしゃをやめる",
+    "meanings": [
+      "quit one's job"
+    ],
+    "koreanMeanings": [
+      "회사를 그만두다"
+    ],
+    "ruby": "{会社|かいしゃ}を{辞|や}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "アルバイトを探す",
+    "word": "アルバイトを探す",
+    "reading": "アルバイトをさがす",
+    "meanings": [
+      "look for a part-time job"
+    ],
+    "koreanMeanings": [
+      "아르바이트를 구하다"
+    ],
+    "ruby": "アルバイトを{探|さが}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "道に迷う",
+    "word": "道に迷う",
+    "reading": "みちにまよう",
+    "meanings": [
+      "get lost"
+    ],
+    "koreanMeanings": [
+      "길을 잃다"
+    ],
+    "ruby": "{道|みち}に{迷|まよ}う",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "道が込む",
+    "word": "道が込む",
+    "reading": "みちがこむ",
+    "meanings": [
+      "(road) be congested"
+    ],
+    "koreanMeanings": [
+      "길이 막히다"
+    ],
+    "ruby": "{道|みち}が{込|こ}む",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "角を曲がる",
+    "word": "角を曲がる",
+    "reading": "かどをまがる",
+    "meanings": [
+      "turn the corner"
+    ],
+    "koreanMeanings": [
+      "모퉁이를 돌다"
+    ],
+    "ruby": "{角|かど}を{曲|ま}がる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "バスに乗る",
+    "word": "バスに乗る",
+    "reading": "バスにのる",
+    "meanings": [
+      "take a bus"
+    ],
+    "koreanMeanings": [
+      "버스를 타다"
+    ],
+    "ruby": "バスに{乗|の}る",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "友達に会う",
+    "word": "友達に会う",
+    "reading": "ともだちにあう",
+    "meanings": [
+      "meet a friend"
+    ],
+    "koreanMeanings": [
+      "친구를 만나다"
+    ],
+    "ruby": "{友達|ともだち}に{会|あ}う",
+    "jlptLevel": 5,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "彼女ができる",
+    "word": "彼女ができる",
+    "reading": "かのじょができる",
+    "meanings": [
+      "get a girlfriend"
+    ],
+    "koreanMeanings": [
+      "여자 친구가 생기다"
+    ],
+    "ruby": "{彼女|かのじょ}ができる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "子供が生まれる",
+    "word": "子供が生まれる",
+    "reading": "こどもがうまれる",
+    "meanings": [
+      "a child is born"
+    ],
+    "koreanMeanings": [
+      "아이가 태어나다"
+    ],
+    "ruby": "{子供|こども}が{生|う}まれる",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "迷惑をかける",
+    "word": "迷惑をかける",
+    "reading": "めいわくをかける",
+    "meanings": [
+      "cause trouble"
+    ],
+    "koreanMeanings": [
+      "폐를 끼치다"
+    ],
+    "ruby": "{迷惑|めいわく}をかける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "心配をかける",
+    "word": "心配をかける",
+    "reading": "しんぱいをかける",
+    "meanings": [
+      "cause worry"
+    ],
+    "koreanMeanings": [
+      "걱정을 끼치다"
+    ],
+    "ruby": "{心配|しんぱい}をかける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "鍵をかける",
+    "word": "鍵をかける",
+    "reading": "かぎをかける",
+    "meanings": [
+      "lock"
+    ],
+    "koreanMeanings": [
+      "열쇠로 잠그다",
+      "문을 잠그다"
+    ],
+    "ruby": "{鍵|かぎ}をかける",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "音楽をかける",
+    "word": "音楽をかける",
+    "reading": "おんがくをかける",
+    "meanings": [
+      "play music"
+    ],
+    "koreanMeanings": [
+      "음악을 틀다"
+    ],
+    "ruby": "{音楽|おんがく}をかける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "時間がかかる",
+    "word": "時間がかかる",
+    "reading": "じかんがかかる",
+    "meanings": [
+      "take time"
+    ],
+    "koreanMeanings": [
+      "시간이 걸리다"
+    ],
+    "ruby": "{時間|じかん}がかかる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目覚ましをかける",
+    "word": "目覚ましをかける",
+    "reading": "めざましをかける",
+    "meanings": [
+      "set an alarm"
+    ],
+    "koreanMeanings": [
+      "알람을 맞추다"
+    ],
+    "ruby": "{目覚|めざ}ましをかける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "アイロンをかける",
+    "word": "アイロンをかける",
+    "reading": "アイロンをかける",
+    "meanings": [
+      "iron (clothes)"
+    ],
+    "koreanMeanings": [
+      "다림질을 하다"
+    ],
+    "ruby": "アイロンをかける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "掃除機をかける",
+    "word": "掃除機をかける",
+    "reading": "そうじきをかける",
+    "meanings": [
+      "vacuum"
+    ],
+    "koreanMeanings": [
+      "청소기를 돌리다"
+    ],
+    "ruby": "{掃除機|そうじき}をかける",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "汗をかく",
+    "word": "汗をかく",
+    "reading": "あせをかく",
+    "meanings": [
+      "sweat"
+    ],
+    "koreanMeanings": [
+      "땀을 흘리다"
+    ],
+    "ruby": "{汗|あせ}をかく",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "いびきをかく",
+    "word": "いびきをかく",
+    "reading": "いびきをかく",
+    "meanings": [
+      "snore"
+    ],
+    "koreanMeanings": [
+      "코를 골다"
+    ],
+    "ruby": "いびきをかく",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "興味を持つ",
+    "word": "興味を持つ",
+    "reading": "きょうみをもつ",
+    "meanings": [
+      "be interested in"
+    ],
+    "koreanMeanings": [
+      "흥미를 갖다",
+      "관심을 가지다"
+    ],
+    "ruby": "{興味|きょうみ}を{持|も}つ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "計画を立てる",
+    "word": "計画を立てる",
+    "reading": "けいかくをたてる",
+    "meanings": [
+      "make a plan"
+    ],
+    "koreanMeanings": [
+      "계획을 세우다"
+    ],
+    "ruby": "{計画|けいかく}を{立|た}てる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ピアノを弾く",
+    "word": "ピアノを弾く",
+    "reading": "ピアノをひく",
+    "meanings": [
+      "play the piano"
+    ],
+    "koreanMeanings": [
+      "피아노를 치다"
+    ],
+    "ruby": "ピアノを{弾|ひ}く",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "将棋を指す",
+    "word": "将棋を指す",
+    "reading": "しょうぎをさす",
+    "meanings": [
+      "play shogi"
+    ],
+    "koreanMeanings": [
+      "장기를 두다"
+    ],
+    "ruby": "{将棋|しょうぎ}を{指|さ}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お世話になる",
+    "word": "お世話になる",
+    "reading": "おせわになる",
+    "meanings": [
+      "be indebted to"
+    ],
+    "koreanMeanings": [
+      "신세를 지다"
+    ],
+    "ruby": "お{世話|せわ}になる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "犬を飼う",
+    "word": "犬を飼う",
+    "reading": "いぬをかう",
+    "meanings": [
+      "keep a dog"
+    ],
+    "koreanMeanings": [
+      "개를 키우다"
+    ],
+    "ruby": "{犬|いぬ}を{飼|か}う",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "くしゃみが出る",
+    "word": "くしゃみが出る",
+    "reading": "くしゃみがでる",
+    "meanings": [
+      "sneeze"
+    ],
+    "koreanMeanings": [
+      "재채기가 나다"
+    ],
+    "ruby": "くしゃみが{出|で}る",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お腹を壊す",
+    "word": "お腹を壊す",
+    "reading": "おなかをこわす",
+    "meanings": [
+      "get an upset stomach"
+    ],
+    "koreanMeanings": [
+      "배탈이 나다"
+    ],
+    "ruby": "お{腹|なか}を{壊|こわ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "体を壊す",
+    "word": "体を壊す",
+    "reading": "からだをこわす",
+    "meanings": [
+      "ruin one's health"
+    ],
+    "koreanMeanings": [
+      "건강을 해치다",
+      "몸을 망치다"
+    ],
+    "ruby": "{体|からだ}を{壊|こわ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "髪を切る",
+    "word": "髪を切る",
+    "reading": "かみをきる",
+    "meanings": [
+      "get a haircut"
+    ],
+    "koreanMeanings": [
+      "머리를 자르다"
+    ],
+    "ruby": "{髪|かみ}を{切|き}る",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "ひげをそる",
+    "word": "ひげをそる",
+    "reading": "ひげをそる",
+    "meanings": [
+      "shave"
+    ],
+    "koreanMeanings": [
+      "수염을 깎다",
+      "면도하다"
+    ],
+    "ruby": "ひげをそる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "席を取る",
+    "word": "席を取る",
+    "reading": "せきをとる",
+    "meanings": [
+      "get a seat",
+      "save a seat"
+    ],
+    "koreanMeanings": [
+      "자리를 잡다"
+    ],
+    "ruby": "{席|せき}を{取|と}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "雪が積もる",
+    "word": "雪が積もる",
+    "reading": "ゆきがつもる",
+    "meanings": [
+      "snow piles up"
+    ],
+    "koreanMeanings": [
+      "눈이 쌓이다"
+    ],
+    "ruby": "{雪|ゆき}が{積|つ}もる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "花が咲く",
+    "word": "花が咲く",
+    "reading": "はながさく",
+    "meanings": [
+      "flowers bloom"
+    ],
+    "koreanMeanings": [
+      "꽃이 피다"
+    ],
+    "ruby": "{花|はな}が{咲|さ}く",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "席を譲る",
+    "word": "席を譲る",
+    "reading": "せきをゆずる",
+    "meanings": [
+      "give up one's seat"
+    ],
+    "koreanMeanings": [
+      "자리를 양보하다"
+    ],
+    "ruby": "{席|せき}を{譲|ゆず}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "腹が立つ",
+    "word": "腹が立つ",
+    "reading": "はらがたつ",
+    "meanings": [
+      "get angry"
+    ],
+    "koreanMeanings": [
+      "화가 나다"
+    ],
+    "ruby": "{腹|はら}が{立|た}つ",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気が合う",
+    "word": "気が合う",
+    "reading": "きがあう",
+    "meanings": [
+      "get along well"
+    ],
+    "koreanMeanings": [
+      "마음이 맞다",
+      "죽이 맞다"
+    ],
+    "ruby": "{気|き}が{合|あ}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気がする",
+    "word": "気がする",
+    "reading": "きがする",
+    "meanings": [
+      "have a feeling"
+    ],
+    "koreanMeanings": [
+      "느낌이 들다",
+      "기분이 들다"
+    ],
+    "ruby": "{気|き}がする",
+    "jlptLevel": 3,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気がつく",
+    "word": "気がつく",
+    "reading": "きがつく",
+    "meanings": [
+      "notice"
+    ],
+    "koreanMeanings": [
+      "알아차리다",
+      "정신이 들다"
+    ],
+    "ruby": "{気|き}がつく",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気になる",
+    "word": "気になる",
+    "reading": "きになる",
+    "meanings": [
+      "be on one's mind",
+      "be curious about"
+    ],
+    "koreanMeanings": [
+      "신경 쓰이다",
+      "궁금하다"
+    ],
+    "ruby": "{気|き}になる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気にする",
+    "word": "気にする",
+    "reading": "きにする",
+    "meanings": [
+      "worry about"
+    ],
+    "koreanMeanings": [
+      "신경 쓰다",
+      "마음에 두다"
+    ],
+    "ruby": "{気|き}にする",
+    "jlptLevel": 3,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気をつける",
+    "word": "気をつける",
+    "reading": "きをつける",
+    "meanings": [
+      "be careful"
+    ],
+    "koreanMeanings": [
+      "조심하다",
+      "주의하다"
+    ],
+    "ruby": "{気|き}をつける",
+    "jlptLevel": 4,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気を使う",
+    "word": "気を使う",
+    "reading": "きをつかう",
+    "meanings": [
+      "be considerate",
+      "fuss over"
+    ],
+    "koreanMeanings": [
+      "신경 쓰다",
+      "눈치 보다",
+      "배려하다"
+    ],
+    "ruby": "{気|き}を{使|つか}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気が短い",
+    "word": "気が短い",
+    "reading": "きがみじかい",
+    "meanings": [
+      "short-tempered"
+    ],
+    "koreanMeanings": [
+      "성미가 급하다"
+    ],
+    "ruby": "{気|き}が{短|みじか}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "気が長い",
+    "word": "気が長い",
+    "reading": "きがながい",
+    "meanings": [
+      "patient"
+    ],
+    "koreanMeanings": [
+      "느긋하다",
+      "성미가 느리다"
+    ],
+    "ruby": "{気|き}が{長|なが}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "気が重い",
+    "word": "気が重い",
+    "reading": "きがおもい",
+    "meanings": [
+      "feel heavy-hearted"
+    ],
+    "koreanMeanings": [
+      "마음이 무겁다"
+    ],
+    "ruby": "{気|き}が{重|おも}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "気が変わる",
+    "word": "気が変わる",
+    "reading": "きがかわる",
+    "meanings": [
+      "change one's mind"
+    ],
+    "koreanMeanings": [
+      "마음이 바뀌다"
+    ],
+    "ruby": "{気|き}が{変|か}わる",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気が済む",
+    "word": "気が済む",
+    "reading": "きがすむ",
+    "meanings": [
+      "be satisfied"
+    ],
+    "koreanMeanings": [
+      "직성이 풀리다",
+      "후련하다"
+    ],
+    "ruby": "{気|き}が{済|す}む",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "気が進まない",
+    "word": "気が進まない",
+    "reading": "きがすすまない",
+    "meanings": [
+      "be reluctant"
+    ],
+    "koreanMeanings": [
+      "내키지 않다"
+    ],
+    "ruby": "{気|き}が{進|すす}まない",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "気を失う",
+    "word": "気を失う",
+    "reading": "きをうしなう",
+    "meanings": [
+      "faint"
+    ],
+    "koreanMeanings": [
+      "정신을 잃다",
+      "기절하다"
+    ],
+    "ruby": "{気|き}を{失|うしな}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "手が離せない",
+    "word": "手が離せない",
+    "reading": "てがはなせない",
+    "meanings": [
+      "be tied up"
+    ],
+    "koreanMeanings": [
+      "일손을 놓을 수 없다",
+      "바쁘다"
+    ],
+    "ruby": "{手|て}が{離|はな}せない",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "手を貸す",
+    "word": "手を貸す",
+    "reading": "てをかす",
+    "meanings": [
+      "lend a hand"
+    ],
+    "koreanMeanings": [
+      "도와주다",
+      "손을 빌려주다"
+    ],
+    "ruby": "{手|て}を{貸|か}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "手に入れる",
+    "word": "手に入れる",
+    "reading": "てにいれる",
+    "meanings": [
+      "obtain"
+    ],
+    "koreanMeanings": [
+      "손에 넣다",
+      "구하다"
+    ],
+    "ruby": "{手|て}に{入|い}れる",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "手に入る",
+    "word": "手に入る",
+    "reading": "てにはいる",
+    "meanings": [
+      "be obtained"
+    ],
+    "koreanMeanings": [
+      "손에 들어오다",
+      "구해지다"
+    ],
+    "ruby": "{手|て}に{入|はい}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "手を抜く",
+    "word": "手を抜く",
+    "reading": "てをぬく",
+    "meanings": [
+      "cut corners"
+    ],
+    "koreanMeanings": [
+      "대충 하다",
+      "날림으로 하다"
+    ],
+    "ruby": "{手|て}を{抜|ぬ}く",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "手がかかる",
+    "word": "手がかかる",
+    "reading": "てがかかる",
+    "meanings": [
+      "require a lot of care"
+    ],
+    "koreanMeanings": [
+      "손이 많이 가다"
+    ],
+    "ruby": "{手|て}がかかる",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "手が足りない",
+    "word": "手が足りない",
+    "reading": "てがたりない",
+    "meanings": [
+      "be short-handed"
+    ],
+    "koreanMeanings": [
+      "일손이 부족하다"
+    ],
+    "ruby": "{手|て}が{足|た}りない",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "手が空く",
+    "word": "手が空く",
+    "reading": "てがあく",
+    "meanings": [
+      "be free"
+    ],
+    "koreanMeanings": [
+      "짬이 나다",
+      "손이 비다"
+    ],
+    "ruby": "{手|て}が{空|あ}く",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目が高い",
+    "word": "目が高い",
+    "reading": "めがたかい",
+    "meanings": [
+      "have a good eye"
+    ],
+    "koreanMeanings": [
+      "보는 눈이 있다",
+      "안목이 높다"
+    ],
+    "ruby": "{目|め}が{高|たか}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "目がない",
+    "word": "目がない",
+    "reading": "めがない",
+    "meanings": [
+      "have a weakness for"
+    ],
+    "koreanMeanings": [
+      "사족을 못 쓰다",
+      "무척 좋아하다"
+    ],
+    "ruby": "{目|め}がない",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "目が回る",
+    "word": "目が回る",
+    "reading": "めがまわる",
+    "meanings": [
+      "feel dizzy",
+      "be very busy"
+    ],
+    "koreanMeanings": [
+      "어지럽다",
+      "눈코 뜰 새 없다"
+    ],
+    "ruby": "{目|め}が{回|まわ}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目を通す",
+    "word": "目を通す",
+    "reading": "めをとおす",
+    "meanings": [
+      "look over"
+    ],
+    "koreanMeanings": [
+      "훑어보다"
+    ],
+    "ruby": "{目|め}を{通|とお}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目を離す",
+    "word": "目を離す",
+    "reading": "めをはなす",
+    "meanings": [
+      "take one's eyes off"
+    ],
+    "koreanMeanings": [
+      "눈을 떼다"
+    ],
+    "ruby": "{目|め}を{離|はな}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "目に浮かぶ",
+    "word": "目に浮かぶ",
+    "reading": "めにうかぶ",
+    "meanings": [
+      "can picture"
+    ],
+    "koreanMeanings": [
+      "눈에 선하다"
+    ],
+    "ruby": "{目|め}に{浮|う}かぶ",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "人目を気にする",
+    "word": "人目を気にする",
+    "reading": "ひとめをきにする",
+    "meanings": [
+      "worry about what others think"
+    ],
+    "koreanMeanings": [
+      "남의 눈을 의식하다"
+    ],
+    "ruby": "{人目|ひとめ}を{気|き}にする",
+    "jlptLevel": 2,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "耳が痛い",
+    "word": "耳が痛い",
+    "reading": "みみがいたい",
+    "meanings": [
+      "hurts to hear (true criticism)"
+    ],
+    "koreanMeanings": [
+      "듣기 거북하다",
+      "뜨끔하다"
+    ],
+    "ruby": "{耳|みみ}が{痛|いた}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "耳が遠い",
+    "word": "耳が遠い",
+    "reading": "みみがとおい",
+    "meanings": [
+      "be hard of hearing"
+    ],
+    "koreanMeanings": [
+      "귀가 어둡다"
+    ],
+    "ruby": "{耳|みみ}が{遠|とお}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "耳にする",
+    "word": "耳にする",
+    "reading": "みみにする",
+    "meanings": [
+      "hear (by chance)"
+    ],
+    "koreanMeanings": [
+      "우연히 듣다"
+    ],
+    "ruby": "{耳|みみ}にする",
+    "jlptLevel": 2,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "耳を傾ける",
+    "word": "耳を傾ける",
+    "reading": "みみをかたむける",
+    "meanings": [
+      "listen carefully"
+    ],
+    "koreanMeanings": [
+      "귀를 기울이다"
+    ],
+    "ruby": "{耳|みみ}を{傾|かたむ}ける",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "口が堅い",
+    "word": "口が堅い",
+    "reading": "くちがかたい",
+    "meanings": [
+      "be good at keeping secrets"
+    ],
+    "koreanMeanings": [
+      "입이 무겁다"
+    ],
+    "ruby": "{口|くち}が{堅|かた}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "口が軽い",
+    "word": "口が軽い",
+    "reading": "くちがかるい",
+    "meanings": [
+      "have a loose tongue"
+    ],
+    "koreanMeanings": [
+      "입이 가볍다"
+    ],
+    "ruby": "{口|くち}が{軽|かる}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "口に合う",
+    "word": "口に合う",
+    "reading": "くちにあう",
+    "meanings": [
+      "suit one's taste"
+    ],
+    "koreanMeanings": [
+      "입에 맞다"
+    ],
+    "ruby": "{口|くち}に{合|あ}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "口を出す",
+    "word": "口を出す",
+    "reading": "くちをだす",
+    "meanings": [
+      "butt in"
+    ],
+    "koreanMeanings": [
+      "참견하다",
+      "말참견하다"
+    ],
+    "ruby": "{口|くち}を{出|だ}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "口が滑る",
+    "word": "口が滑る",
+    "reading": "くちがすべる",
+    "meanings": [
+      "let slip"
+    ],
+    "koreanMeanings": [
+      "말실수하다",
+      "무심코 말하다"
+    ],
+    "ruby": "{口|くち}が{滑|すべ}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "顔が広い",
+    "word": "顔が広い",
+    "reading": "かおがひろい",
+    "meanings": [
+      "know many people"
+    ],
+    "koreanMeanings": [
+      "발이 넓다"
+    ],
+    "ruby": "{顔|かお}が{広|ひろ}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "顔を出す",
+    "word": "顔を出す",
+    "reading": "かおをだす",
+    "meanings": [
+      "show up"
+    ],
+    "koreanMeanings": [
+      "얼굴을 내밀다",
+      "잠깐 들르다"
+    ],
+    "ruby": "{顔|かお}を{出|だ}す",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "頭に来る",
+    "word": "頭に来る",
+    "reading": "あたまにくる",
+    "meanings": [
+      "get mad"
+    ],
+    "koreanMeanings": [
+      "열받다",
+      "화가 나다"
+    ],
+    "ruby": "{頭|あたま}に{来|く}る",
+    "jlptLevel": 2,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "頭が固い",
+    "word": "頭が固い",
+    "reading": "あたまがかたい",
+    "meanings": [
+      "be stubborn",
+      "inflexible"
+    ],
+    "koreanMeanings": [
+      "고지식하다",
+      "융통성이 없다"
+    ],
+    "ruby": "{頭|あたま}が{固|かた}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "頭が上がらない",
+    "word": "頭が上がらない",
+    "reading": "あたまがあがらない",
+    "meanings": [
+      "be indebted",
+      "feel inferior to"
+    ],
+    "koreanMeanings": [
+      "꼼짝 못 하다",
+      "고개를 못 들다"
+    ],
+    "ruby": "{頭|あたま}が{上|あ}がらない",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "首になる",
+    "word": "首になる",
+    "reading": "くびになる",
+    "meanings": [
+      "get fired"
+    ],
+    "koreanMeanings": [
+      "해고되다",
+      "잘리다"
+    ],
+    "ruby": "{首|くび}になる",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "首を長くする",
+    "word": "首を長くする",
+    "reading": "くびをながくする",
+    "meanings": [
+      "wait eagerly"
+    ],
+    "koreanMeanings": [
+      "목이 빠지게 기다리다"
+    ],
+    "ruby": "{首|くび}を{長|なが}くする",
+    "jlptLevel": 2,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "肩を落とす",
+    "word": "肩を落とす",
+    "reading": "かたをおとす",
+    "meanings": [
+      "be disappointed"
+    ],
+    "koreanMeanings": [
+      "어깨를 축 늘어뜨리다",
+      "낙담하다"
+    ],
+    "ruby": "{肩|かた}を{落|お}とす",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "胸がいっぱいになる",
+    "word": "胸がいっぱいになる",
+    "reading": "むねがいっぱいになる",
+    "meanings": [
+      "be overcome with emotion"
+    ],
+    "koreanMeanings": [
+      "가슴이 벅차다"
+    ],
+    "ruby": "{胸|むね}がいっぱいになる",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "胸を張る",
+    "word": "胸を張る",
+    "reading": "むねをはる",
+    "meanings": [
+      "be proud"
+    ],
+    "koreanMeanings": [
+      "가슴을 펴다",
+      "당당하다"
+    ],
+    "ruby": "{胸|むね}を{張|は}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "腹を割る",
+    "word": "腹を割る",
+    "reading": "はらをわる",
+    "meanings": [
+      "speak frankly"
+    ],
+    "koreanMeanings": [
+      "속을 터놓다"
+    ],
+    "ruby": "{腹|はら}を{割|わ}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お腹がいっぱい",
+    "word": "お腹がいっぱい",
+    "reading": "おなかがいっぱい",
+    "meanings": [
+      "be full"
+    ],
+    "koreanMeanings": [
+      "배부르다"
+    ],
+    "ruby": "お{腹|なか}がいっぱい",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "na_adj"
+  },
+  {
+    "id": "足を運ぶ",
+    "word": "足を運ぶ",
+    "reading": "あしをはこぶ",
+    "meanings": [
+      "go in person"
+    ],
+    "koreanMeanings": [
+      "일부러 찾아가다",
+      "발걸음하다"
+    ],
+    "ruby": "{足|あし}を{運|はこ}ぶ",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "足を引っ張る",
+    "word": "足を引っ張る",
+    "reading": "あしをひっぱる",
+    "meanings": [
+      "hold others back"
+    ],
+    "koreanMeanings": [
+      "발목을 잡다",
+      "방해가 되다"
+    ],
+    "ruby": "{足|あし}を{引|ひ}っ{張|ぱ}る",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "足が棒になる",
+    "word": "足が棒になる",
+    "reading": "あしがぼうになる",
+    "meanings": [
+      "legs get stiff from walking"
+    ],
+    "koreanMeanings": [
+      "다리가 뻣뻣해지다",
+      "다리가 몹시 아프다"
+    ],
+    "ruby": "{足|あし}が{棒|ぼう}になる",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "足を洗う",
+    "word": "足を洗う",
+    "reading": "あしをあらう",
+    "meanings": [
+      "quit (something bad)"
+    ],
+    "koreanMeanings": [
+      "손을 씻다",
+      "발을 빼다"
+    ],
+    "ruby": "{足|あし}を{洗|あら}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "腕がいい",
+    "word": "腕がいい",
+    "reading": "うでがいい",
+    "meanings": [
+      "be skilled"
+    ],
+    "koreanMeanings": [
+      "솜씨가 좋다"
+    ],
+    "ruby": "{腕|うで}がいい",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "鼻が高い",
+    "word": "鼻が高い",
+    "reading": "はながたかい",
+    "meanings": [
+      "be proud"
+    ],
+    "koreanMeanings": [
+      "자랑스럽다",
+      "어깨가 으쓱하다"
+    ],
+    "ruby": "{鼻|はな}が{高|たか}い",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "息が合う",
+    "word": "息が合う",
+    "reading": "いきがあう",
+    "meanings": [
+      "be in sync"
+    ],
+    "koreanMeanings": [
+      "호흡이 맞다"
+    ],
+    "ruby": "{息|いき}が{合|あ}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "心を込める",
+    "word": "心を込める",
+    "reading": "こころをこめる",
+    "meanings": [
+      "put one's heart into"
+    ],
+    "koreanMeanings": [
+      "마음을 담다"
+    ],
+    "ruby": "{心|こころ}を{込|こ}める",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "心に残る",
+    "word": "心に残る",
+    "reading": "こころにのこる",
+    "meanings": [
+      "be memorable"
+    ],
+    "koreanMeanings": [
+      "마음에 남다",
+      "인상 깊다"
+    ],
+    "ruby": "{心|こころ}に{残|のこ}る",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "言うまでもない",
+    "word": "言うまでもない",
+    "reading": "いうまでもない",
+    "meanings": [
+      "needless to say"
+    ],
+    "koreanMeanings": [
+      "말할 것도 없다"
+    ],
+    "ruby": "{言|い}うまでもない",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "仕方がない",
+    "word": "仕方がない",
+    "reading": "しかたがない",
+    "meanings": [
+      "it can't be helped"
+    ],
+    "koreanMeanings": [
+      "어쩔 수 없다"
+    ],
+    "ruby": "{仕方|しかた}がない",
+    "jlptLevel": 4,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "話が合う",
+    "word": "話が合う",
+    "reading": "はなしがあう",
+    "meanings": [
+      "have much to talk about"
+    ],
+    "koreanMeanings": [
+      "말이 통하다"
+    ],
+    "ruby": "{話|はなし}が{合|あ}う",
+    "jlptLevel": 3,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "猫の手も借りたい",
+    "word": "猫の手も借りたい",
+    "reading": "ねこのてもかりたい",
+    "meanings": [
+      "be extremely busy"
+    ],
+    "koreanMeanings": [
+      "고양이 손이라도 빌리고 싶다",
+      "몹시 바쁘다"
+    ],
+    "ruby": "{猫|ねこ}の{手|て}も{借|か}りたい",
+    "jlptLevel": 2,
+    "verbGroup": "not_verb",
+    "adjGroup": "i_adj"
+  },
+  {
+    "id": "水に流す",
+    "word": "水に流す",
+    "reading": "みずにながす",
+    "meanings": [
+      "let bygones be bygones"
+    ],
+    "koreanMeanings": [
+      "없던 일로 하다",
+      "물에 흘려보내다"
+    ],
+    "ruby": "{水|みず}に{流|なが}す",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "話に花が咲く",
+    "word": "話に花が咲く",
+    "reading": "はなしにはながさく",
+    "meanings": [
+      "have a lively chat"
+    ],
+    "koreanMeanings": [
+      "이야기꽃이 피다"
+    ],
+    "ruby": "{話|はなし}に{花|はな}が{咲|さ}く",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "一息つく",
+    "word": "一息つく",
+    "reading": "ひといきつく",
+    "meanings": [
+      "take a breather"
+    ],
+    "koreanMeanings": [
+      "한숨 돌리다"
+    ],
+    "ruby": "{一息|ひといき}つく",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "音を上げる",
+    "word": "音を上げる",
+    "reading": "ねをあげる",
+    "meanings": [
+      "give in"
+    ],
+    "koreanMeanings": [
+      "우는소리를 하다",
+      "두 손 들다"
+    ],
+    "ruby": "{音|ね}を{上|あ}げる",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "お世辞を言う",
+    "word": "お世辞を言う",
+    "reading": "おせじをいう",
+    "meanings": [
+      "flatter"
+    ],
+    "koreanMeanings": [
+      "입에 발린 말을 하다"
+    ],
+    "ruby": "お{世辞|せじ}を{言|い}う",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "愚痴をこぼす",
+    "word": "愚痴をこぼす",
+    "reading": "ぐちをこぼす",
+    "meanings": [
+      "grumble"
+    ],
+    "koreanMeanings": [
+      "푸념을 늘어놓다"
+    ],
+    "ruby": "{愚痴|ぐち}をこぼす",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "けりがつく",
+    "word": "けりがつく",
+    "reading": "けりがつく",
+    "meanings": [
+      "be settled"
+    ],
+    "koreanMeanings": [
+      "결말이 나다",
+      "마무리되다"
+    ],
+    "ruby": "けりがつく",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "様子を見る",
+    "word": "様子を見る",
+    "reading": "ようすをみる",
+    "meanings": [
+      "wait and see"
+    ],
+    "koreanMeanings": [
+      "상황을 지켜보다"
+    ],
+    "ruby": "{様子|ようす}を{見|み}る",
+    "jlptLevel": 3,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "間が空く",
+    "word": "間が空く",
+    "reading": "あいだがあく",
+    "meanings": [
+      "have a gap"
+    ],
+    "koreanMeanings": [
+      "사이가 뜨다",
+      "간격이 벌어지다"
+    ],
+    "ruby": "{間|あいだ}が{空|あ}く",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "息を抜く",
+    "word": "息を抜く",
+    "reading": "いきをぬく",
+    "meanings": [
+      "take a break"
+    ],
+    "koreanMeanings": [
+      "숨을 돌리다",
+      "긴장을 풀다"
+    ],
+    "ruby": "{息|いき}を{抜|ぬ}く",
+    "jlptLevel": 2,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "白黒つける",
+    "word": "白黒つける",
+    "reading": "しろくろつける",
+    "meanings": [
+      "settle which is right"
+    ],
+    "koreanMeanings": [
+      "흑백을 가리다"
+    ],
+    "ruby": "{白黒|しろくろ}つける",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "迷子になる",
+    "word": "迷子になる",
+    "reading": "まいごになる",
+    "meanings": [
+      "get lost (child)"
+    ],
+    "koreanMeanings": [
+      "미아가 되다",
+      "길을 잃다"
+    ],
+    "ruby": "{迷子|まいご}になる",
+    "jlptLevel": 4,
+    "verbGroup": "godan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "世話をする",
+    "word": "世話をする",
+    "reading": "せわをする",
+    "meanings": [
+      "take care of"
+    ],
+    "koreanMeanings": [
+      "돌보다",
+      "보살피다"
+    ],
+    "ruby": "{世話|せわ}をする",
+    "jlptLevel": 4,
+    "verbGroup": "irregular",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "腹を立てる",
+    "word": "腹を立てる",
+    "reading": "はらをたてる",
+    "meanings": [
+      "get angry"
+    ],
+    "koreanMeanings": [
+      "화를 내다"
+    ],
+    "ruby": "{腹|はら}を{立|た}てる",
+    "jlptLevel": 2,
+    "verbGroup": "ichidan",
+    "adjGroup": "not_adj"
+  },
+  {
+    "id": "思い切って",
+    "word": "思い切って",
+    "reading": "おもいきって",
+    "meanings": [
+      "take the plunge",
+      "boldly"
+    ],
+    "koreanMeanings": [
+      "큰맘 먹고"
+    ],
+    "ruby": "{思|おも}い{切|き}って",
+    "jlptLevel": 3,
+    "verbGroup": "not_verb",
+    "adjGroup": "not_adj"
+  }
+]

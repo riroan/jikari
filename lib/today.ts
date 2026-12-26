@@ -5,6 +5,7 @@
  * 학습 기록(learningStates)과 읽은 글 기록에서 그때그때 세므로 중간에 나갔다 와도,
  * 같은 카드를 다른 화면에서 풀고 와도 맞아떨어진다.
  */
+import { rarity } from "./word-frequency";
 import type { ReviewItem } from "./review-entries";
 import { isResting } from "./srs";
 import { ratingBand } from "./rating";
@@ -29,6 +30,10 @@ export interface TodayPlan {
   /** key = learningStates 키 */
   review: (ReviewItem & { key: string })[];
   fresh: FreshBundle[];
+  /** 오늘의 문형(문법 카드 id) 하나 — 되도록 오늘 읽을 글에 쓰인 것. 이 기능 전에 만든 계획에는 없다. */
+  pattern?: string | null;
+  /** 문형 카드를 읽었는지. 문법은 판정 없이 읽고 문제로 확인하므로 학습 기록만으로는 알 수 없다. */
+  patternRead?: boolean;
   passage: string | null;
   /** 새 카드 수를 왜 이렇게 정했는지 한 줄 */
   note: string;
@@ -99,6 +104,8 @@ export interface WordInfo {
   id: string;
   word: string;
   difficulty: number;
+  /** 실제 쓰이는 빈도 (VocabCard.freq) */
+  freq?: number;
 }
 
 /** 글에 나오는 단어라도 실력보다 이만큼 넘게 어려우면 먼저 넣지 않는다 (JLPT 한 단계). */
@@ -106,7 +113,7 @@ const REACH = 250;
 
 /**
  * 아직 안 본 단어를 넣을 순서로: 오늘 읽을 글에 나오는 단어 먼저(배우고 바로 글에서 만난다),
- * 그다음 실력에 가까운 순. `words`는 미리 섞어서 준다 — 같은 거리면 준 순서를 지킨다.
+ * 그다음 실력에 가깝고 자주 쓰이는 순. `words`는 미리 섞어서 준다 — 같은 거리면 준 순서를 지킨다.
  */
 export function freshWords<T extends WordInfo>(
   words: readonly T[],
@@ -115,13 +122,43 @@ export function freshWords<T extends WordInfo>(
   inPassage: ReadonlySet<string>,
 ): T[] {
   const rank = (w: T) =>
-    inPassage.has(w.id) && w.difficulty <= rating + REACH ? -1 : Math.abs(w.difficulty - rating);
+    rarity(w.freq) + (inPassage.has(w.id) && w.difficulty <= rating + REACH ? -1000 : Math.abs(w.difficulty - rating));
   return words
     .filter((w) => !seen(states[`vocab:${w.id}`]))
     .map((w) => ({ w, r: rank(w) }))
     .sort((a, b) => a.r - b.r)
     .map((x) => x.w);
 }
+
+/** 새 카드가 이보다 적은 날은 문형을 넣지 않는다 — 단어와 문장이 먼저다. */
+const PATTERN_MIN = 3;
+
+/**
+ * 오늘의 문형: 읽을 글에 쓰인 것 중 아직 안 배운 가장 쉬운 것(너무 어려우면 빼고),
+ * 없으면 실력에 가장 가까운 것. `patterns`는 미리 섞어서 준다.
+ */
+export function pickPattern(
+  patterns: readonly { id: string; difficulty: number }[],
+  states: States,
+  rating: number,
+  inPassage: ReadonlySet<string>,
+  count: number,
+): string | null {
+  if (count < PATTERN_MIN) return null;
+  const left = patterns.filter((p) => !seen(states[patternKey(p.id)]));
+  const rank = (p: { id: string; difficulty: number }) =>
+    inPassage.has(p.id) && p.difficulty <= rating + REACH
+      ? p.difficulty - 10_000
+      : Math.abs(p.difficulty - rating);
+  let best: { id: string; r: number } | null = null;
+  for (const p of left) {
+    const r = rank(p);
+    if (!best || r < best.r) best = { id: p.id, r };
+  }
+  return best?.id ?? null;
+}
+
+export const patternKey = (id: string) => `grammar:pattern:${id}`;
 
 export interface BundleSource {
   /** 이 단어를 빈칸으로 묻는 문장 카드 id들 */
@@ -176,10 +213,12 @@ export function fillBundles(
 
 export interface TodayLeft {
   review: TodayPlan["review"];
-  /** 처음 보는 카드로 넘길 것 (단어·한자), 순서대로 */
-  study: { mode: "vocab" | "kanji"; id: string }[];
+  /** 처음 보는 카드로 넘길 것 (단어·한자, 끝에 문형), 순서대로 */
+  study: { mode: "vocab" | "kanji" | "grammar"; id: string }[];
   /** 방금 배운 단어를 문장에서 떠올릴 문장 카드 */
   recall: string[];
+  /** 방금 읽은 문형을 물을 문법 카드 */
+  pattern: string | null;
   passage: string | null;
 }
 
@@ -192,25 +231,31 @@ export function todayLeft(
 ): TodayLeft {
   const skip = (s: TodayStep) => plan.skipped.includes(s);
   const fresh = skip("fresh") ? [] : plan.fresh;
+  const pattern = plan.pattern && !skip("fresh") && !seen(states[patternKey(plan.pattern)]) ? plan.pattern : null;
   return {
     review: skip("review") ? [] : plan.review.filter((r) => (states[r.key]?.lastReviewed ?? 0) < plan.at),
-    study: fresh.flatMap((b) => [
-      ...(seen(states[`vocab:${b.word}`]) ? [] : [{ mode: "vocab" as const, id: b.word }]),
-      ...(!b.kanji || seen(states[`kanji:${b.kanji}`]) ? [] : [{ mode: "kanji" as const, id: b.kanji }]),
-    ]),
+    study: [
+      ...fresh.flatMap((b) => [
+        ...(seen(states[`vocab:${b.word}`]) ? [] : [{ mode: "vocab" as const, id: b.word }]),
+        ...(!b.kanji || seen(states[`kanji:${b.kanji}`]) ? [] : [{ mode: "kanji" as const, id: b.kanji }]),
+      ]),
+      ...(pattern && !plan.patternRead ? [{ mode: "grammar" as const, id: pattern }] : []),
+    ],
     // 「이미 잘 알아요」로 치운 단어는 문장으로 다시 묻지 않는다
     recall: fresh.flatMap((b) =>
       b.sentence && !seen(states[`sentence:${b.sentence}`]) && !isResting(states[`vocab:${b.word}`], now)
         ? [b.sentence]
         : [],
     ),
+    pattern,
     passage: skip("read") || !plan.passage || read[plan.passage] !== undefined ? null : plan.passage,
   };
 }
 
 export const leftCounts = (l: TodayLeft) => ({
   review: l.review.length,
-  fresh: l.study.length + l.recall.length,
+  // 문형은 읽기와 문제를 합쳐 한 장으로 센다
+  fresh: l.study.filter((i) => i.mode !== "grammar").length + l.recall.length + (l.pattern ? 1 : 0),
   read: l.passage ? 1 : 0,
 });
 

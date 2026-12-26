@@ -20,6 +20,8 @@ import type { LearningState } from "@/lib/types";
 
 const DAY = 86_400_000;
 const NOW = 1_700_000_000_000; // fixed reference time
+/** 복습은 시각이 아니라 날짜로 — 그날 새벽 4시. */
+const dueOn = (ms: number) => new Date(NOW + ms).setHours(4, 0, 0, 0);
 
 describe("cardKey", () => {
   it("joins mode and id with colon", () => {
@@ -45,7 +47,7 @@ describe("advance — correct answer", () => {
     const s = newLearningState("kanji", "日", NOW);
     const next = advance(s, true, NOW);
     expect(next.box).toBe(2);
-    expect(next.nextDue).toBe(NOW + INTERVALS[2] * DAY);
+    expect(next.nextDue).toBe(dueOn(INTERVALS[2] * DAY));
     expect(next.correctStreak).toBe(1);
     expect(next.lastReviewed).toBe(NOW);
   });
@@ -54,7 +56,34 @@ describe("advance — correct answer", () => {
     const s: LearningState = { ...newLearningState("kanji", "日", NOW), box: 5 };
     const next = advance(s, true, NOW);
     expect(next.box).toBe(5);
-    expect(next.nextDue).toBe(NOW + 14 * DAY);
+    expect(next.nextDue).toBe(dueOn(14 * DAY));
+  });
+});
+
+describe("advance — 하루에 여러 번", () => {
+  it("같은 날 몇 번을 맞혀도 단계는 한 번만 오른다", () => {
+    let s = newLearningState("vocab", "v", NOW);
+    for (let i = 0; i < 5; i++) s = advance(s, true, NOW + i * 60_000);
+    expect(s.box).toBe(2);
+    expect(s.nextDue).toBe(dueOn(2 * DAY));
+    expect(s.correctStreak).toBe(5);
+  });
+  it("틀린 뒤 바로 맞혀도 내일 다시 본다", () => {
+    const wrong = advance(newLearningState("vocab", "v", NOW), false, NOW);
+    const again = advance(wrong, true, NOW + 60_000);
+    expect(again.box).toBe(1);
+    expect(again.nextDue).toBe(dueOn(DAY));
+  });
+  it("간격의 절반이 지났으면 조금 일찍 맞혀도 오른다", () => {
+    const s = { ...newLearningState("vocab", "v", NOW), box: 3 as const, lastReviewed: NOW - 3 * DAY, nextDue: NOW + DAY };
+    expect(advance(s, true, NOW).box).toBe(4);
+  });
+  it("밤에 공부한 카드는 다음 날 아침에 이미 차례다", () => {
+    const night = new Date(2026, 0, 5, 21, 0).getTime();
+    const morning = new Date(2026, 0, 6, 8, 0).getTime();
+    expect(advance(newLearningState("vocab", "v", night), false, night).nextDue).toBeLessThan(morning);
+    const late = new Date(2026, 0, 5, 23, 59).getTime();
+    expect(advance(newLearningState("vocab", "v", late), false, late).nextDue - late).toBeGreaterThan(3 * 3600_000);
   });
 });
 
@@ -68,27 +97,28 @@ describe("advance — box 5 graduated interval", () => {
 
   it("box 4 → 5 still lands on the 14-day floor", () => {
     const s: LearningState = { ...box5(NOW - 7 * DAY), box: 4 };
-    expect(advance(s, true, NOW).nextDue).toBe(NOW + 14 * DAY);
+    expect(advance(s, true, NOW).nextDue).toBe(dueOn(14 * DAY));
   });
 
   it("doubles the gap the card survived", () => {
-    expect(advance(box5(NOW - 14 * DAY), true, NOW).nextDue).toBe(NOW + 28 * DAY);
-    expect(advance(box5(NOW - 28 * DAY), true, NOW).nextDue).toBe(NOW + 56 * DAY);
+    expect(advance(box5(NOW - 14 * DAY), true, NOW).nextDue).toBe(dueOn(28 * DAY));
+    expect(advance(box5(NOW - 28 * DAY), true, NOW).nextDue).toBe(dueOn(56 * DAY));
   });
 
-  it("an early review does not grow the interval", () => {
-    // 랜덤 덱이 하루 만에 다시 낸 카드 — 맞혀도 14일 바닥 그대로.
-    expect(advance(box5(NOW - 1 * DAY), true, NOW).nextDue).toBe(NOW + 14 * DAY);
+  it("너무 일찍 다시 맞힌 것은 일정에 영향을 주지 않는다", () => {
+    // 랜덤 덱이 하루 만에 다시 낸 카드 — 늘리지도(증거 부족) 줄이지도(90일 → 14일) 않는다.
+    const early = box5(NOW - 1 * DAY);
+    expect(advance(early, true, NOW)).toMatchObject({ box: 5, nextDue: early.nextDue, lastReviewed: NOW });
+    const long = { ...box5(NOW - 3 * DAY), nextDue: NOW + 87 * DAY };
+    expect(advance(long, true, NOW).nextDue).toBe(long.nextDue);
   });
 
   it("caps at MAX_INTERVAL_DAYS", () => {
-    expect(advance(box5(NOW - 150 * DAY), true, NOW).nextDue).toBe(
-      NOW + MAX_INTERVAL_DAYS * DAY,
-    );
+    expect(advance(box5(NOW - 150 * DAY), true, NOW).nextDue).toBe(dueOn(MAX_INTERVAL_DAYS * DAY));
   });
 
   it("a wrong answer still resets to tomorrow", () => {
-    expect(advance(box5(NOW - 100 * DAY), false, NOW).nextDue).toBe(NOW + DAY);
+    expect(advance(box5(NOW - 100 * DAY), false, NOW).nextDue).toBe(dueOn(DAY));
   });
 });
 
@@ -101,7 +131,7 @@ describe("advance — wrong answer (choice mode, default)", () => {
     };
     const next = advance(s, false, NOW);
     expect(next.box).toBe(1);
-    expect(next.nextDue).toBe(NOW + DAY);
+    expect(next.nextDue).toBe(dueOn(DAY));
     expect(next.correctStreak).toBe(0);
   });
 
@@ -126,7 +156,7 @@ describe("advance — wrong answer (typed mode)", () => {
     };
     const next = advance(s, false, NOW, "typed");
     expect(next.box).toBe(4);
-    expect(next.nextDue).toBe(NOW + DAY);
+    expect(next.nextDue).toBe(dueOn(DAY));
     expect(next.correctStreak).toBe(0);
   });
 
@@ -292,16 +322,16 @@ describe("hesitation-aware promotion", () => {
   it("advance: slow correct holds the box at the current interval", () => {
     const next = advance(box3, true, NOW, "choice", true);
     expect(next.box).toBe(3);
-    expect(next.nextDue).toBe(NOW + 4 * DAY);
+    expect(next.nextDue).toBe(dueOn(4 * DAY));
     expect(next.lastReviewed).toBe(NOW);
   });
 
   it("advance: slow correct at box 5 keeps a graduated gap beyond 14 days", () => {
     const last = NOW - 90 * DAY;
     const grad = { ...box3, box: 5 as const, lastReviewed: last, nextDue: last + 90 * DAY };
-    expect(advance(grad, true, NOW, "choice", true).nextDue).toBe(NOW + 90 * DAY);
+    expect(advance(grad, true, NOW, "choice", true).nextDue).toBe(dueOn(90 * DAY));
     const fresh = { ...box3, box: 5 as const, lastReviewed: NOW - 14 * DAY, nextDue: NOW };
-    expect(advance(fresh, true, NOW, "choice", true).nextDue).toBe(NOW + 14 * DAY);
+    expect(advance(fresh, true, NOW, "choice", true).nextDue).toBe(dueOn(14 * DAY));
   });
 
   it("advance: fast correct promotes; slow wrong is still a normal miss", () => {

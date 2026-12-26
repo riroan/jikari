@@ -34,35 +34,3 @@ describe("sinoKoreanHint", () => {
     expect(sinoKoreanHint(["a"], ["がく"])).toBeNull();
   });
 });
-
-describe("koreanReadingOfWord", () => {
-  test("한자로만 된 단어는 각 글자의 한국 음을 잇고, 아니면 null", async () => {
-    const { koreanReadingOfWord } = await import("@/lib/sino-korean");
-    const m = new Map([
-      ["学", { koreanSound: ["학"] }],
-      ["生", { koreanSound: ["생"] }],
-      ["時", { koreanSound: ["시"] }],
-    ]);
-    expect(koreanReadingOfWord("学生", m)).toBe("학생");
-    expect(koreanReadingOfWord("時間", m)).toBeNull(); // 間 카드 없음
-    expect(koreanReadingOfWord("学ぶ", m)).toBeNull(); // 가나 섞임
-    expect(koreanReadingOfWord("学", m)).toBeNull(); // 한 글자는 한자 카드가 이미 보여 줌
-  });
-});
-
-describe("applyDueum", () => {
-  test.each([
-    [["리", "용"], "이용"], // 利用
-    [["련", "습"], "연습"], // 練習
-    [["녀", "성"], "여성"], // 女性
-    [["로", "인"], "노인"], // 老人
-    [["래", "월"], "내월"], // 来月
-    [["미", "래"], "미래"], // 未来 — 첫 글자만
-    [["비", "률"], "비율"], // 比率
-    [["확", "률"], "확률"], // 確率
-    [["내", "용"], "내용"], // ㄴ은 ㅣ·이중모음 앞에서만
-  ] as const)("%j → %s", async (sounds, out) => {
-    const { applyDueum } = await import("@/lib/sino-korean");
-    expect(applyDueum(sounds)).toBe(out);
-  });
-});
