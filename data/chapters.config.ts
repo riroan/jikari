@@ -1338,4 +1338,24 @@ export const CHAPTERS: ChapterDef[] = [
       sentenceIds: ["sday103", "sday104", "sday105", "sday106", "sday107", "sday108", "sday109", "sday111", "sday112", "sday113", "sday114", "sday115", "sday116", "sday117", "sday118", "sday119"],
     },
   },
+  {
+    id: "e51-quick-replies",
+    name: "친구 말에 바로 받아치기",
+    intro:
+      "まじで？·それな·そうかもね처럼 듣자마자 나오는 짧은 말. 모두 친한 사이의 반말이에요.",
+    sortOrder: 830,
+    match: {
+      expressionIds: ["cc01", "cc02", "cc03", "cc04", "cc05", "cc06", "cc07", "cc08", "cc09", "cc10", "cc11", "cc12", "cc13", "cc14", "cc15", "cc16", "cc17", "cc18", "cc19", "cc20", "cc21"],
+    },
+  },
+  {
+    id: "e52-day-with-friends",
+    name: "친구와 보내는 하루",
+    intro:
+      "割り勘にしよう·もう一回やろう·既読スルー처럼 같이 놀고 연락하며 쓰는 말. 끝의 세 개는 동료에게 쓰는 존댓말이에요.",
+    sortOrder: 840,
+    match: {
+      expressionIds: ["cc22", "cc23", "cc24", "cc25", "cc26", "cc27", "cc28", "cc29", "cc30", "cc31", "cc32", "cc33", "cc34", "cc35", "cc36", "cc37", "cc38", "cc39", "cc40", "cc41", "cc42", "cc43", "cc44", "cc45", "cc46", "cc47"],
+    },
+  },
 ];
