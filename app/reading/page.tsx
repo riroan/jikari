@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ModePageShell } from "@/components/ModePageShell";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
 import { ReadingCard } from "@/components/ReadingCard";
@@ -9,6 +9,12 @@ import { useCardsStore } from "@/lib/cards-store";
 import { useStore } from "@/lib/store";
 import { parseMarkup, stripMarkup } from "@/lib/jp-markup";
 import { loadWeak, orderDeck, readingItems, saveWeak, updateWeak } from "@/lib/reading";
+import { weightedShuffleIds } from "@/lib/deck";
+import { expressionLevel } from "@/lib/expression-levels";
+import { countLevels } from "@/lib/levels";
+import { difficultyOfJlpt, quantizeRating, ratingOf } from "@/lib/rating";
+import { useLevelPref } from "@/lib/use-level";
+import { LevelChips } from "@/components/LevelChips";
 import { useIsClient } from "@/lib/use-is-client";
 import { useQuizRun } from "@/lib/use-quiz-run";
 
@@ -18,6 +24,11 @@ import { useQuizRun } from "@/lib/use-quiz-run";
  * 남겨 다음 판 앞쪽에 다시 내놓는다. DB/진행 데이터 스키마는 그대로.
  */
 export default function ReadingPage() {
+  const [level] = useLevelPref();
+  return <Reading key={level} />;
+}
+
+function Reading() {
   const mounted = useIsClient();
   const sentences = useCardsStore((s) => s.sentences);
   const earnPractice = useStore((s) => s.earnPractice);
@@ -29,15 +40,35 @@ export default function ReadingPage() {
     typeof window === "undefined" ? new Set() : loadWeak(),
   );
   const items = useMemo(() => readingItems(sentences, expressions), [sentences, expressions]);
+  const [levelPref, setLevel] = useLevelPref();
+  const rating = quantizeRating(ratingOf(useStore((s) => s.ratings), "sentence"));
+  const levelOfItem = useCallback(
+    (id: string) => sentenceById.get(id)?.jlptLevel ?? expressionLevel(id),
+    [sentenceById],
+  );
+  const counts = useMemo(() => countLevels(items.map((i) => levelOfItem(i.id))), [items, levelOfItem]);
+  const level = levelPref && counts[levelPref] ? levelPref : null;
   const [initialWeak] = useState(weak); // 판 도중 순서가 흔들리지 않게 시작 시점 목록으로만 정렬
   const deck = useMemo(
-    () => orderDeck(items.map((i) => i.id), initialWeak, seed),
-    [items, initialWeak, seed],
+    () => {
+      const ids = items.map((i) => i.id);
+      if (level) return orderDeck(ids.filter((id) => levelOfItem(id) === level), initialWeak, seed);
+      // 고르지 않으면 문장 레이팅 근처에서. 전에 못 읽은 문장은 레벨과 상관없이 앞에 온다.
+      const near = new Set(
+        weightedShuffleIds(ids, () => 1, seed, { difficultyOf: (id) => difficultyOfJlpt(levelOfItem(id)), rating }),
+      );
+      return orderDeck(ids.filter((id) => near.has(id) || initialWeak.has(id)), initialWeak, seed);
+    },
+    [items, initialWeak, seed, level, levelOfItem, rating],
   );
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
   const run = useQuizRun(deck.length);
 
-  const shell = (children?: React.ReactNode) => <ModePageShell title="音読">{children}</ModePageShell>;
+  const shell = (children?: React.ReactNode) => (
+    <ModePageShell title="音読" afterHeader={<LevelChips value={level} onChange={setLevel} counts={counts} />}>
+      {children}
+    </ModePageShell>
+  );
 
   if (!mounted) return shell();
   if (deck.length === 0)

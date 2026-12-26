@@ -8,7 +8,7 @@ import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
 import { useStore } from "@/lib/store";
 import { answerOf } from "@/lib/quiz-run";
-import { adjectiveFormDifficulty, conjugationFormDifficulty, jlptDifficulty, registerDifficulty } from "@/lib/rating";
+import { adjectiveFormDifficulty, conjugationFormDifficulty, jlptDifficulty, expressionDifficulty } from "@/lib/rating";
 import { conjugate, FORM_LABELS_KO, srsCardId } from "@/lib/conjugation";
 import { ADJ_FORM_LABELS_KO, conjugateAdj } from "@/lib/adjective";
 import { MIX_SUBJECTS, mixStateKey, type MixSubject } from "@/lib/mix-deck";
@@ -149,7 +149,7 @@ export function MixRun({ entries, onExit, nextLabel }: {
               const c = e.card;
               review(
                 srsMode, srsId, ok, answerMode,
-                srsMode === "expression" ? registerDifficulty(c as ExpressionCard)
+                srsMode === "expression" ? expressionDifficulty(srsId)
                   : "jlptLevel" in c ? jlptDifficulty(c) : undefined,
               );
               recordQuizResult(e.subject as "kanji", ok);

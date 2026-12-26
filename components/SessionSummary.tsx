@@ -22,6 +22,8 @@ import { useLocalPref } from "@/lib/use-local-pref";
 import { RUN_LENGTH_KEY, isRunLengthPref } from "@/lib/use-quiz-run";
 import { rankOf } from "@/lib/progression";
 import { hookOf } from "@/lib/cosmetics";
+import { ratingOf, type RatingKey } from "@/lib/rating";
+import { RankResult } from "@/components/RankStrip";
 
 /** 이번 판 XP 한 줄 + 승급했으면 도장(判子) 한 번. 폭죽 없음 (DESIGN.md Quiet over loud). */
 function XpLine({ from }: { from: number }) {
@@ -89,6 +91,7 @@ export function SessionSummary({
   breakdown,
   endlessAvailable = true,
   nextLabel,
+  rankKey,
 }: {
   summary: RunSummary;
   onRetry: () => void;
@@ -99,6 +102,8 @@ export function SessionSummary({
   endlessAvailable?: boolean;
   /** 이어지는 단계가 있는 판(오늘의 한 판): onNext를 이 이름의 주 버튼으로 두고 다른 갈 곳은 감춘다. */
   nextLabel?: string;
+  /** 랭크전이면 그 레이팅 — 이번 판의 변화를 보여 준다. */
+  rankKey?: RatingKey;
 }) {
   const { total, correct, accuracy, bestStreak, missed } = summary;
   const [runPrefRaw, setRunPref] = useLocalPref(RUN_LENGTH_KEY, "10", isRunLengthPref);
@@ -170,6 +175,9 @@ export function SessionSummary({
           <p className="mt-1 text-caption tabular-nums text-[color:var(--fg-faint)]">
             {breakdown}
           </p>
+        )}
+        {rankKey && summary.ratingsStart && (
+          <RankResult rankKey={rankKey} from={ratingOf(summary.ratingsStart, rankKey)} />
         )}
         {summary.xpStart !== undefined && <XpLine from={summary.xpStart} />}
       </div>

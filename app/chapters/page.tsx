@@ -1,9 +1,12 @@
 "use client";
 
 import { useIsClient } from "@/lib/use-is-client";
-import { ChapterMastery, type ChapterSort } from "@/components/ChapterMastery";
+import { ChapterMastery, useChapterLevels, type ChapterSort } from "@/components/ChapterMastery";
 import { ModePageShell } from "@/components/ModePageShell";
 import { useLocalPref } from "@/lib/use-local-pref";
+import { LevelChips } from "@/components/LevelChips";
+import { countLevels } from "@/lib/levels";
+import { useLevelPref } from "@/lib/use-level";
 import { useCardsStore } from "@/lib/cards-store";
 
 const SORT_OPTIONS: { id: ChapterSort; label: string }[] = [
@@ -27,15 +30,21 @@ export default function ChaptersPage() {
     isValidSort,
   );
 
+  // 단원은 한 레벨로 딱 나뉘지 않으니 과목 화면의 난이도와 따로 기억한다.
+  const [levelPref, setLevel] = useLevelPref("jikari-chapter-level");
+  const counts = countLevels(useChapterLevels().values());
+  const level = levelPref && counts[levelPref] ? levelPref : null;
+
   return (
     <ModePageShell title="単元">
+      {hasChapters && <LevelChips value={level} onChange={setLevel} counts={counts} autoLabel="전체" />}
       {hasChapters && <SortChoice value={sort} onChange={setSort} />}
-      {hasChapters && sort === "recommended" && (
+      {hasChapters && sort === "recommended" && !level && (
         <p className="-mt-1 mb-4 text-caption leading-relaxed text-[color:var(--fg-faint)] break-keep">
           처음이라면 위에서부터 차례로 하면 돼요. 인사·숫자·음식처럼 쉬운 생활 기초가 먼저 나와요.
         </p>
       )}
-      <ChapterMastery mounted={mounted} sort={sort} />
+      <ChapterMastery mounted={mounted} sort={sort} level={level} />
     </ModePageShell>
   );
 }

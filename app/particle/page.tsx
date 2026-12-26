@@ -4,7 +4,10 @@ import { Suspense, useMemo, useState } from "react";
 import { JpNote } from "@/components/JpNote";
 import { explainParticleChoice } from "@/components/explain-grammar-choice";
 import { useIsClient } from "@/lib/use-is-client";
-import { useSearchParams } from "next/navigation";
+import { RunKey } from "@/components/RunKey";
+import { SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -16,19 +19,20 @@ import { useQuizRun } from "@/lib/use-quiz-run";
 import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { adaptiveDeck } from "@/lib/adaptive-deck";
-import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { difficultyOfJlpt, ratingOf, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
 import type { SentenceCard } from "@/lib/types";
 
-type StudyMode = "study" | "quiz";
 
 const BLANK = "＿＿＿";
 
 export default function ParticlePage() {
   return (
     <Suspense fallback={<Shell />}>
-      <ParticlePageInner />
+      <RunKey>
+        <ParticlePageInner />
+      </RunKey>
     </Suspense>
   );
 }
@@ -36,17 +40,20 @@ export default function ParticlePage() {
 function ParticlePageInner() {
   const mounted = useIsClient();
 
-  const searchParams = useSearchParams();
-  const mode: StudyMode = searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "particle" as const : undefined;
+  const { level } = useLevel("particle");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const getBox = useStore((s) => s.getBox);
-  const particleIds = useCardsStore((s) => s.particleIds);
+  const particleIds = useIdsAtLevel("particle", useCardsStore((s) => s.particleIds), level);
   const sentenceById = useCardsStore((s) => s.sentenceById);
   // Particle cards are sentence cards, so they share the "sentence" rating too.
-  const rating = useStore((s) => s.ratings.sentence ?? INITIAL_RATING);
+  const rating = ratingOf(useStore((s) => s.ratings), "particle");
   const ratingTier = quantizeRating(rating);
+  // 난이도를 골랐으면 그 레벨 한가운데를 겨눈다 — 내 레이팅과 멀다고 덜 나오면 안 된다.
+  const target = level ? difficultyOfJlpt(level) : ratingTier;
 
   const [epoch, setEpoch] = useState(0);
   const [index, setIndex] = useState(0);
@@ -61,12 +68,12 @@ function ParticlePageInner() {
         // Particle review() also writes under mode 'sentence' — see onResolved.
         difficultyOf: (id) => jlptDifficulty(sentenceById.get(id)),
         seed: seed + epoch * 7919,
-        rating: ratingTier,
+        rating: target,
         getBox,
         states: useStore.getState().learningStates,
       }),
-    // ratingTier, not rating: re-sample once the rating has actually moved.
-    [mode, seed, epoch, particleIds, getBox, sentenceById, ratingTier]
+    // quantized, not raw rating: re-sample once the rating has actually moved.
+    [mode, seed, epoch, particleIds, getBox, sentenceById, target]
   );
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
@@ -113,6 +120,7 @@ function ParticlePageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
@@ -146,6 +154,9 @@ function ParticlePageInner() {
                 wasCorrect,
                 "choice",
                 jlptDifficulty(card),
+                undefined,
+                undefined,
+                rankKey,
               );
               recordQuizResult("particle", wasCorrect);
             }
@@ -160,10 +171,14 @@ function ParticlePageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="particle" dueKey="sentence_particle" title="助詞">
+    <ModePageShell statKey="particle" dueKey="sentence_particle" title="助詞" afterHeader={<ShellTop />}>
       {children}
     </ModePageShell>
   );
+}
+
+function ShellTop() {
+  return useStudyMode() === "rank" ? <RankStrip rankKey="particle" /> : <SubjectLevelChips subject="particle" />;
 }
 
 function EmptyState() {

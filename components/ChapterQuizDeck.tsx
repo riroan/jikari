@@ -9,7 +9,7 @@ import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
 import { weightedShuffleIds } from "@/lib/deck";
 import { withoutRestingBy } from "@/lib/srs";
-import { registerDifficulty } from "@/lib/rating";
+import { expressionDifficulty } from "@/lib/rating";
 import type {
   ChapterMember,
   ExpressionCard,
@@ -169,7 +169,7 @@ export function ChapterQuizDeck({
               wasCorrect,
               answerMode,
               srsMode === "expression"
-                ? registerDifficulty(current.card as ExpressionCard)
+                ? expressionDifficulty(srsCardId)
                 : undefined,
             );
             recordQuizResult(srsMode === "grammar" ? "grammar" : srsMode, wasCorrect);

@@ -170,18 +170,31 @@ describe("store.review adaptive rating", () => {
     expect(useStore.getState().ratings).toEqual({});
   });
 
+  it("moves no rating in practice, even with a difficulty", () => {
+    useStore.getState().review("kanji", "k-1", true, "choice", 2000);
+    useStore.getState().review("kanji", "k-2", false, "choice", 1000);
+    expect(useStore.getState().ratings).toEqual({});
+  });
+
+  it("starts 조사 from the 문장 rating, then moves only 조사", () => {
+    useStore.setState({ ratings: { sentence: 1500 } });
+    useStore.getState().review("sentence", "p-1", true, "choice", 1500, undefined, undefined, "particle");
+    expect(useStore.getState().ratings.particle).toBeCloseTo(1512);
+    expect(useStore.getState().ratings.sentence).toBe(1500);
+  });
+
   it("raises the mode rating on a correct answer, lowers it on a wrong one", () => {
-    useStore.getState().review("kanji", "k-1", true, "choice", 1500);
+    useStore.getState().review("kanji", "k-1", true, "choice", 1500, undefined, undefined, "kanji");
     const up = useStore.getState().ratings.kanji;
     expect(up).toBeGreaterThan(INITIAL_RATING);
 
-    useStore.getState().review("kanji", "k-2", false, "choice", 1500);
+    useStore.getState().review("kanji", "k-2", false, "choice", 1500, undefined, undefined, "kanji");
     expect(useStore.getState().ratings.kanji).toBeLessThan(up);
   });
 
   it("keeps a rating per mode rather than one global score", () => {
-    useStore.getState().review("kanji", "k-1", true, "choice", 1500);
-    useStore.getState().review("grammar", "g-1", false, "choice", 1500);
+    useStore.getState().review("kanji", "k-1", true, "choice", 1500, undefined, undefined, "kanji");
+    useStore.getState().review("grammar", "g-1", false, "choice", 1500, undefined, undefined, "grammar");
 
     const { kanji, grammar } = useStore.getState().ratings;
     expect(kanji).toBeGreaterThan(INITIAL_RATING);

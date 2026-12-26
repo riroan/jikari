@@ -21,10 +21,10 @@ export function recordVisit(pathname: string, search: string): void {
   }
 }
 
-/** 「동사활용 퀴즈」처럼 홈에 띄울 이름. 기록이 없거나 알 수 없으면 null. */
+/** 「동사활용 연습」처럼 홈에 띄울 이름. 기록이 없거나 알 수 없으면 null. */
 export function describeVisit(href: string): string | null {
   const s = subjectOf(href);
   if (!s) return null;
-  const study = new URLSearchParams(href.split("?")[1] ?? "").get("mode") === "study";
-  return `${s.ko} ${study ? "공부" : "퀴즈"}`;
+  const mode = new URLSearchParams(href.split("?")[1] ?? "").get("mode");
+  return `${s.ko} ${mode === "study" ? "공부" : mode === "rank" ? "랭크전" : "연습"}`;
 }

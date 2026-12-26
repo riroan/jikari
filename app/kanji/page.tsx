@@ -2,14 +2,16 @@
 
 import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
-import { useSearchParams } from "next/navigation";
 import { KanjiBack } from "@/components/KanjiBack";
+import { SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
 import { useStore } from "@/lib/store";
-import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
+import { RunKey, WeakEmptyNotice } from "@/components/RunKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -18,7 +20,7 @@ import { generateKanjiChoices, generateKanjiFromPartsChoices, generateKanjiFromR
 import { useCardsStore } from "@/lib/cards-store";
 import { adaptiveDeck } from "@/lib/adaptive-deck";
 import { shuffleIds } from "@/lib/deck";
-import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { difficultyOfJlpt, ratingOf, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { pickMode, withoutResting } from "@/lib/srs";
 import { useRestingIds } from "@/lib/use-resting";
 import { preferredFor, settleConfusion } from "@/lib/confusion";
@@ -30,16 +32,15 @@ import { partsOf } from "@/lib/kanji-parts";
 import { generateSoundSeriesQuiz } from "@/lib/sound-quiz";
 import { KanjiStudyBody } from "@/components/KanjiStudyBody";
 
-type StudyMode = "study" | "quiz";
 
 type QType = "on" | "kun";
 
 export default function KanjiPage() {
   return (
     <Suspense fallback={<Shell />}>
-      <WeakKey>
+      <RunKey>
         <KanjiPageInner />
-      </WeakKey>
+      </RunKey>
     </Suspense>
   );
 }
@@ -47,18 +48,21 @@ export default function KanjiPage() {
 function KanjiPageInner() {
   const mounted = useIsClient();
 
-  const searchParams = useSearchParams();
-  const mode: StudyMode = searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "kanji" as const : undefined;
+  const { level } = useLevel("kanji");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const threshold = useStore((s) => s.settings.typingThresholdBox);
-  const kanjiIds = useCardsStore((s) => s.kanjiIds);
+  const kanjiIds = useIdsAtLevel("kanji", useCardsStore((s) => s.kanjiIds), level);
   const kanjiById = useCardsStore((s) => s.kanjiById);
-  const rating = useStore((s) => s.ratings.kanji ?? INITIAL_RATING);
+  const rating = ratingOf(useStore((s) => s.ratings), "kanji");
   const ratingTier = quantizeRating(rating);
+  // 난이도를 골랐으면 그 레벨 한가운데를 겨눈다 — 내 레이팅과 멀다고 덜 나오면 안 된다.
+  const target = level ? difficultyOfJlpt(level) : ratingTier;
 
   // Quiz: SRS-weighted shuffle. Study: plain random shuffle (stable per epoch).
   const [epoch, setEpoch] = useState(0);
@@ -76,14 +80,14 @@ function KanjiPageInner() {
             ids: withoutResting(kanjiIds, resting),
             study: mode === "study",
             seed: seed + epoch * 7919,
-            rating: ratingTier,
+            rating: target,
             difficultyOf: (id) => jlptDifficulty(kanjiById.get(id)),
             freqOf: (id) => kanjiById.get(id)?.freq,
             getBox,
             states: useStore.getState().learningStates,
           }),
-    // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, ratingTier, resting]
+    // quantized, not raw rating: re-sample once the rating has actually moved.
+    [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, target, resting]
   );
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
@@ -131,6 +135,7 @@ function KanjiPageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
@@ -171,6 +176,9 @@ function KanjiPageInner() {
                 wasCorrect,
                 answerMode,
                 jlptDifficulty(card),
+                undefined,
+                undefined,
+                rankKey,
               );
               recordQuizResult("kanji", wasCorrect);
             }
@@ -179,7 +187,7 @@ function KanjiPageInner() {
           }}
           // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
           onKnown={
-            run.retrying || getBox("kanji", card.id) > 2
+            rankKey || run.retrying || getBox("kanji", card.id) > 2
               ? undefined
               : () => {
                   markKnown("kanji", card.id);
@@ -196,10 +204,14 @@ function KanjiPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="kanji" dueKey="kanji" title="漢字">
+    <ModePageShell statKey="kanji" dueKey="kanji" title="漢字" afterHeader={<ShellTop />}>
       {children}
     </ModePageShell>
   );
+}
+
+function ShellTop() {
+  return useStudyMode() === "rank" ? <RankStrip rankKey="kanji" /> : <SubjectLevelChips subject="kanji" />;
 }
 
 function EmptyState() {

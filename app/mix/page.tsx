@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { MixRun, type MixEntry } from "@/components/MixRun";
 import { ToggleMark } from "@/components/Toggle";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -8,23 +8,26 @@ import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
 import { useIsClient } from "@/lib/use-is-client";
 import { getExpression, getGrammar, getKanji, getSentence, getVocab } from "@/lib/data";
-import { pickByDifficulty } from "@/lib/deck";
+import { pickByDifficulty, weightedShuffleIds } from "@/lib/deck";
+import { LevelChips } from "@/components/LevelChips";
+import { countLevels, idsOf, levelOf } from "@/lib/levels";
+import { useLevelPref } from "@/lib/use-level";
 import {
-  adjectiveFormDifficulty, conjugationFormDifficulty, INITIAL_RATING, quantizeRating,
+  adjectiveFormDifficulty, conjugationFormDifficulty, difficultyOfJlpt, quantizeRating, ratingOf,
 } from "@/lib/rating";
 import { ADJ_FORMS_FOR, ALL_CONJUGATION_FORMS } from "@/lib/types";
 import {
   buildMixDeck, MIX_LENGTHS, MIX_SUBJECTS, mixStateKey, weakWeight,
   type MixSubject,
 } from "@/lib/mix-deck";
-import { isPhrase } from "@/lib/phrase";
-import type { LearningState, VocabCard } from "@/lib/types";
+import type { JLPTLevel, LearningState, VocabCard } from "@/lib/types";
 import { withoutRestingBy } from "@/lib/srs";
 
 interface Config {
   subjects: MixSubject[];
   length: number;
   weakFirst: boolean;
+  level: JLPTLevel | null;
 }
 
 export default function MixPage() {
@@ -61,8 +64,6 @@ function buildEntries(c: Config): MixEntry[] {
   const { learningStates: states, ratings } = useStore.getState();
   const seed = Math.floor(Math.random() * 1_000_000);
 
-  const verbs = cs.vocab.filter((v) => (v.verbGroup === "godan" || v.verbGroup === "ichidan" || v.verbGroup === "irregular") && !isPhrase(v.word));
-  const adjs = cs.vocab.filter((v) => (v.adjGroup === "i_adj" || v.adjGroup === "na_adj") && !isPhrase(v.word));
   // 활용/형용사는 형마다 상태가 따로라, 카드 하나의 약함 = 그 카드 상태 중 가장 약한 것.
   const weakest = new Map<string, LearningState>();
   const seen = new Map<string, number>();
@@ -87,17 +88,25 @@ function buildEntries(c: Config): MixEntry[] {
 
   // 쉬는 익힌 카드(「다시 안 보기」 포함)는 빼서 180일 일정이 이른 정답으로 줄지 않게. 풀이 다 쉬면 그대로.
   // 활용/형용사는 형마다 상태가 따로라 해당 없음.
+  // 난이도를 골랐으면 그 레벨만, 아니면 과목 레이팅 근처에서 (한참 어려운 카드는 드물게)
+  const atLevel = (s: MixSubject, ids: readonly string[]) =>
+    c.level
+      ? ids.filter((id) => levelOf(s, id, cs) === c.level)
+      : weightedShuffleIds(ids, () => 1, seed, {
+          difficultyOf: (id) => difficultyOfJlpt(levelOf(s, id, cs) ?? 4),
+          rating: quantizeRating(ratingOf(ratings, s)),
+        });
   type Keyed = Exclude<MixSubject, "conjugation" | "adjective">;
   const awake = (s: Keyed, ids: readonly string[]) =>
-    withoutRestingBy(ids, (id) => states[mixStateKey(s, id, s === "grammar" ? grammarSub(id) : undefined)]);
+    atLevel(s, withoutRestingBy(ids, (id) => states[mixStateKey(s, id, s === "grammar" ? grammarSub(id) : undefined)]));
   const items = buildMixDeck({
     pools: {
       kanji: awake("kanji", cs.kanjiIds),
       vocab: awake("vocab", cs.vocabIds),
       sentence: awake("sentence", cs.sentenceIds),
       particle: awake("particle", cs.particleIds),
-      conjugation: verbs.map((v) => v.id),
-      adjective: adjs.map((v) => v.id),
+      conjugation: atLevel("conjugation", idsOf("conjugation", cs)),
+      adjective: atLevel("adjective", idsOf("adjective", cs)),
       grammar: awake("grammar", cs.grammar.map((g) => g.id)),
       expression: awake("expression", cs.expressionIds),
     },
@@ -107,8 +116,9 @@ function buildEntries(c: Config): MixEntry[] {
     weight: c.weakFirst ? weight : undefined,
   });
 
-  const conjTier = quantizeRating(ratings.conjugation ?? INITIAL_RATING);
-  const adjTier = quantizeRating(ratings.adjective ?? INITIAL_RATING);
+  const tier = (s: MixSubject) => (c.level ? difficultyOfJlpt(c.level) : quantizeRating(ratingOf(ratings, s)));
+  const conjTier = tier("conjugation");
+  const adjTier = tier("adjective");
   const out: MixEntry[] = [];
   items.forEach(({ subject, id }, i) => {
     const key = `${subject}:${id}`;
@@ -142,6 +152,13 @@ function Start({ initial, onStart }: { initial: Config | null; onStart: (c: Conf
   const [length, setLength] = useState(initial?.length ?? 20);
   const [weakFirst, setWeakFirst] = useState(initial?.weakFirst ?? true);
   const [empty, setEmpty] = useState(false);
+  const [pref, setLevel] = useLevelPref();
+  const cards = useCardsStore();
+  const counts = useMemo(
+    () => countLevels(subjects.flatMap((s) => idsOf(s, cards).map((id) => levelOf(s, id, cards)))),
+    [subjects, cards],
+  );
+  const level = pref && counts[pref] ? pref : null;
 
   const toggle = (id: MixSubject) =>
     setSubjects((cur) =>
@@ -169,6 +186,13 @@ function Start({ initial, onStart }: { initial: Config | null; onStart: (c: Conf
             </button>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="mix-level">
+        <h2 id="mix-level" className="text-xs tracking-label font-medium text-[color:var(--fg-faint)] mb-2">
+          난이도
+        </h2>
+        <LevelChips value={level} onChange={setLevel} counts={counts} className="" />
       </section>
 
       <section aria-labelledby="mix-length">
@@ -209,7 +233,7 @@ function Start({ initial, onStart }: { initial: Config | null; onStart: (c: Conf
         <button
           type="button"
           onClick={() => {
-            setEmpty(!onStart({ subjects, length, weakFirst }));
+            setEmpty(!onStart({ subjects, length, weakFirst, level }));
           }}
           className="w-full min-h-[56px] bg-[color:var(--accent-progress)] text-[color:var(--on-progress)] rounded-sm text-body font-semibold active:opacity-80 transition-opacity"
         >

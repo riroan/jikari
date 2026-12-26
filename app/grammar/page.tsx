@@ -6,6 +6,10 @@ import { GrammarQuizBack } from "@/components/GrammarQuizBack";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { RunKey } from "@/components/RunKey";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -20,21 +24,38 @@ import {
 } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { adaptiveDeck } from "@/lib/adaptive-deck";
-import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { difficultyOfJlpt, ratingOf, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import type {
   GrammarCard,
   GrammarPatternQuiz,
   ParticleContrastQuiz,
 } from "@/lib/types";
 
-type StudyMode = "study" | "quiz";
 type GrammarTab = "pattern" | "particle" | "casual";
 
 export default function GrammarPage() {
   return (
     <Suspense fallback={<Shell />}>
-      <GrammarPageInner />
+      <RunKey>
+        <GrammarPageInner />
+      </RunKey>
     </Suspense>
+  );
+}
+
+/** 탭의 카드 id. all = 탭을 나누지 않고 전부 (랭크전). */
+function useTabIds(tab: GrammarTab, all: boolean): readonly string[] {
+  const patternIds = useCardsStore((s) => s.grammarPatternIds);
+  const particleIds = useCardsStore((s) => s.grammarParticleContrastIds);
+  const casualIds = useCardsStore((s) => s.grammarCasualIds);
+  // 랭크전은 탭을 나누지 않고 문법 전체에서 낸다.
+  return useMemo(
+    () =>
+      all ? [...new Set([...patternIds, ...casualIds, ...particleIds])]
+      : tab === "particle" ? particleIds
+      : tab === "casual" ? casualIds
+      : patternIds,
+    [all, tab, patternIds, casualIds, particleIds],
   );
 }
 
@@ -42,17 +63,17 @@ function GrammarPageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode = searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "grammar" as const : undefined;
   const tabParam = searchParams.get("tab");
   const tab: GrammarTab = tabParam === "particle" || tabParam === "casual" ? tabParam : "pattern";
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const getBox = useStore((s) => s.getBox);
-  const patternIds = useCardsStore((s) => s.grammarPatternIds);
-  const particleIds = useCardsStore((s) => s.grammarParticleContrastIds);
-  const casualIds = useCardsStore((s) => s.grammarCasualIds);
-  const ids = tab === "particle" ? particleIds : tab === "casual" ? casualIds : patternIds;
+  const tabIds = useTabIds(tab, !!rankKey);
+  const { level } = useLevel("grammar", tabIds);
+  const ids = useIdsAtLevel("grammar", tabIds, level);
 
   const [epoch, setEpoch] = useState(0);
   const [index, setIndex] = useState(0);
@@ -73,10 +94,11 @@ function GrammarPageInner() {
   }
 
   // 회화체도 문형 카드라 SRS 키는 grammar:pattern:{id}.
-  const boxPrefix = tab === "particle" ? "particle" : "pattern";
   const grammarById = useCardsStore((s) => s.grammarById);
-  const rating = useStore((s) => s.ratings.grammar ?? INITIAL_RATING);
+  const rating = ratingOf(useStore((s) => s.ratings), "grammar");
   const ratingTier = quantizeRating(rating);
+  // 난이도를 골랐으면 그 레벨 한가운데를 겨눈다 — 내 레이팅과 멀다고 덜 나오면 안 된다.
+  const target = level ? difficultyOfJlpt(level) : ratingTier;
   const deck = useMemo(
     () =>
       adaptiveDeck({
@@ -84,14 +106,14 @@ function GrammarPageInner() {
         ids,
         study: mode === "study",
         difficultyOf: (id) => jlptDifficulty(grammarById.get(id)),
-        cardIdOf: (id) => `${boxPrefix}:${id}`,
+        cardIdOf: (id) => `${grammarById.get(id)?.type === "pattern" ? "pattern" : "particle"}:${id}`,
         seed: seed + epoch * 7919,
-        rating: ratingTier,
+        rating: target,
         getBox,
         states: useStore.getState().learningStates,
       }),
-    // ratingTier, not rating: re-sample once the rating has actually moved.
-    [mode, seed, epoch, ids, getBox, boxPrefix, grammarById, ratingTier],
+    // quantized, not raw rating: re-sample once the rating has actually moved.
+    [mode, seed, epoch, ids, getBox, grammarById, target],
   );
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
@@ -128,6 +150,7 @@ function GrammarPageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
@@ -141,7 +164,7 @@ function GrammarPageInner() {
   if (!card) {
     return (
       <Shell tab={tab}>
-        <EmptyState />
+        {tabIds.length > 0 ? <LevelEmpty /> : <EmptyState />}
       </Shell>
     );
   }
@@ -173,6 +196,9 @@ function GrammarPageInner() {
                 wasCorrect,
                 "choice",
                 jlptDifficulty(card),
+                undefined,
+                undefined,
+                rankKey,
               );
               recordQuizResult("grammar", wasCorrect);
             }
@@ -197,10 +223,21 @@ function Shell({
       statKey="grammar"
       dueKey="grammar"
       title="文法"
-      afterHeader={<TabBar active={tab} />}
+      afterHeader={<ShellTop tab={tab} />}
     >
       {children}
     </ModePageShell>
+  );
+}
+
+function ShellTop({ tab }: { tab: GrammarTab }) {
+  const pool = useTabIds(tab, false);
+  if (useStudyMode() === "rank") return <RankStrip rankKey="grammar" />;
+  return (
+    <>
+      <TabBar active={tab} />
+      <SubjectLevelChips subject="grammar" pool={pool} />
+    </>
   );
 }
 
@@ -210,7 +247,7 @@ function TabBar({ active }: { active: GrammarTab }) {
   const modeParam = mode === "study" ? "&mode=study" : "";
 
   return (
-    <div role="tablist" className="flex gap-5 mb-8 border-b border-[color:var(--line)]">
+    <div role="tablist" className="flex gap-5 mb-6 border-b border-[color:var(--line)]">
       <TabLink
         href={`/grammar?tab=pattern${modeParam}`}
         label={<>문형 <span className="ml-1 text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>文型</span></>}

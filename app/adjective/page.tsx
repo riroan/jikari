@@ -9,6 +9,10 @@ import { AdjectiveCard } from "@/components/AdjectiveCard";
 import { FormChips } from "@/components/FormChips";
 import { MixedScript } from "@/components/MixedScript";
 import { adjRule } from "@/lib/conjugation-rule";
+import { RunKey } from "@/components/RunKey";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
 import { KeepReadings, RubyText } from "@/components/Furigana";
@@ -31,11 +35,10 @@ import type { AdjGroup, VocabCard } from "@/lib/types";
 import { ADJ_FORMS_FOR, COMMON_ADJ_FORMS } from "@/lib/types";
 import {
   adjectiveFormDifficulty,
-  INITIAL_RATING,
+  difficultyOfJlpt, ratingOf,
   quantizeRating,
 } from "@/lib/rating";
 
-type StudyMode = "study" | "quiz";
 
 type ConjugatableAdj = VocabCard & {
   adjGroup: Exclude<AdjGroup, "not_adj">;
@@ -48,7 +51,9 @@ function isConjugatable(v: VocabCard): v is ConjugatableAdj {
 export default function AdjectivePage() {
   return (
     <Suspense fallback={<Shell />}>
-      <AdjectivePageInner />
+      <RunKey>
+        <AdjectivePageInner />
+      </RunKey>
     </Suspense>
   );
 }
@@ -57,18 +62,20 @@ function AdjectivePageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode =
-    searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "adjective" as const : undefined;
+  const { level } = useLevel("adjective");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const vocab = useCardsStore((s) => s.vocab);
   const ratingTier = quantizeRating(
-    useStore((s) => s.ratings.adjective ?? INITIAL_RATING),
+    ratingOf(useStore((s) => s.ratings), "adjective"),
   );
 
   const adjs = useMemo(() => vocab.filter(isConjugatable), [vocab]);
-  const adjIds = useMemo(() => adjs.map((v) => v.id), [adjs]);
+  const allIds = useMemo(() => adjs.map((v) => v.id), [adjs]);
+  const adjIds = useIdsAtLevel("adjective", allIds, level);
   const adjById = useMemo(
     () => new Map(adjs.map((v) => [v.id, v])),
     [adjs],
@@ -108,6 +115,7 @@ function AdjectivePageInner() {
 
   if (!mounted) return <Shell />;
   if (adjs.length === 0) return <Shell><EmptyState /></Shell>;
+  if (adjIds.length === 0) return <Shell><LevelEmpty /></Shell>;
 
   if (run.summary)
     return (
@@ -116,6 +124,7 @@ function AdjectivePageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
@@ -147,10 +156,11 @@ function AdjectivePageInner() {
   const picked = pickByDifficulty(
     applicableForms,
     adjectiveFormDifficulty,
-    ratingTier,
+    // 난이도를 골랐으면 단어뿐 아니라 묻는 형도 그 레벨 쯤으로
+    level ? difficultyOfJlpt(level) : ratingTier,
     formSeed,
   );
-  const formParam = searchParams.get("form");
+  const formParam = rankKey ? null : searchParams.get("form");
   const form =
     applicableForms.find((f) => f === retryForm) ??
     applicableForms.find((f) => f === formParam) ??
@@ -170,6 +180,9 @@ function AdjectivePageInner() {
               wasCorrect,
               "typed",
               adjectiveFormDifficulty(form),
+              undefined,
+              undefined,
+              rankKey,
             );
             recordQuizResult("adjective", wasCorrect);
           }
@@ -187,10 +200,20 @@ function Shell({ children }: { children?: React.ReactNode }) {
       statKey="adjective"
       dueKey="adjective"
       title="形容詞"
-      afterHeader={<FormChips basePath="/adjective" forms={COMMON_ADJ_FORMS} labels={ADJ_FORM_LABELS_KO} />}
+      afterHeader={<ShellTop />}
     >
       {children}
     </ModePageShell>
+  );
+}
+
+function ShellTop() {
+  if (useStudyMode() === "rank") return <RankStrip rankKey="adjective" />;
+  return (
+    <>
+      <FormChips basePath="/adjective" forms={COMMON_ADJ_FORMS} labels={ADJ_FORM_LABELS_KO} />
+      <SubjectLevelChips subject="adjective" />
+    </>
   );
 }
 

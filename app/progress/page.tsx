@@ -7,7 +7,7 @@ import { Heatmap } from "@/components/Heatmap";
 import { useStore } from "@/lib/store";
 import { useCardsStore } from "@/lib/cards-store";
 import { masteryLevel } from "@/lib/srs";
-import { INITIAL_RATING, ratingBand } from "@/lib/rating";
+import { INITIAL_RATING, RANKED_SUBJECTS, ratingBand, ratingOf } from "@/lib/rating";
 import { weakCardIds } from "@/lib/weak";
 import { forecastDays } from "@/lib/forecast";
 import { ForecastBars } from "@/components/ForecastBars";
@@ -28,22 +28,6 @@ import type { KanjiCard } from "@/lib/types";
  * Full 2136 Joyo kanji grid is a v2 expansion (requires joyo-kanji npm package
  * to source the ordered list). v1 shows current N5-N4 scope.
  */
-
-/**
- * Subjects whose quiz actually feeds an adaptive rating (see lib/rating.ts).
- * 조사 shares the "sentence" rating with 문장, so it is not a row of its own.
- * 활용 / 형용사 rate the *form* rather than the card — see
- * conjugationFormDifficulty in lib/rating.ts.
- */
-const RATED_SUBJECTS: readonly { ko: string; jp: string; key: string }[] = [
-  { ko: "한자", jp: "漢字", key: "kanji" },
-  { ko: "단어", jp: "単語", key: "vocab" },
-  { ko: "문장", jp: "文章", key: "sentence" },
-  { ko: "문법", jp: "文法", key: "grammar" },
-  { ko: "일상표현", jp: "表現", key: "expression" },
-  { ko: "활용", jp: "活用", key: "conjugation" },
-  { ko: "형용사", jp: "形容", key: "adjective" },
-];
 
 const WEAK_LIMIT = 5;
 
@@ -427,10 +411,10 @@ export default function ProgressPage() {
           LEVEL
         </div>
         <ul role="list" className="grid grid-cols-2 gap-x-6">
-          {RATED_SUBJECTS.map(({ ko, jp, key }) => {
+          {RANKED_SUBJECTS.map(({ ko, jp, key }) => {
             // Pre-hydration the store still holds initialState, so every row
             // would read N5 — show the resting value rather than a wrong one.
-            const rating = mounted ? ratings[key] ?? INITIAL_RATING : INITIAL_RATING;
+            const rating = mounted ? ratingOf(ratings, key) : INITIAL_RATING;
             return (
               <li
                 key={`${key}:${ko}`}
@@ -461,6 +445,12 @@ export default function ProgressPage() {
             );
           })}
         </ul>
+        <Link
+          href="/rank"
+          className="inline-flex min-h-11 items-center text-caption text-[color:var(--fg-soft)] underline decoration-[color:var(--line)] underline-offset-4"
+        >
+          랭크전에서 올려요 →
+        </Link>
       </section>
 
       </div>

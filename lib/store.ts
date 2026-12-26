@@ -38,7 +38,7 @@ import {
   unlockPalette,
   type Progression,
 } from "./progression";
-import { INITIAL_RATING, updateRating } from "./rating";
+import { ratingOf, updateRating, type RatingKey } from "./rating";
 import type { EquipSlot } from "./cosmetics";
 import { remoteStorage } from "./remote-storage";
 import { recordMissAnswer } from "./misses";
@@ -51,9 +51,9 @@ interface StoreActions {
    * `answerMode` defaults to 'choice'. Pass 'typed' for active-recall attempts —
    * this softens the demotion on wrong answers (box-1 instead of box-1 reset).
    *
-   * `difficulty` (see lib/rating.ts) additionally moves the mode's adaptive
-   * rating. Omit it and the rating is left untouched — pages wire it in as
-   * each one gets a difficulty source.
+   * `difficulty` (see lib/rating.ts) weights the points earned. The adaptive
+   * rating moves only when `ranked` names one — that is, only in 랭크전.
+   * 연습·복습·오늘의 한 판은 난이도를 넘겨도 레이팅을 건드리지 않는다.
    */
   review: (
     mode: CardMode,
@@ -65,6 +65,8 @@ interface StoreActions {
     earnKey?: string,
     /** false = 오답 노트에 남기지 않는다 (공부 카드의 "다시 학습"은 자가 판정이지 오답이 아니다). */
     logMiss?: boolean,
+    /** 랭크전이면 움직일 레이팅. 난이도(difficulty)가 있어야 한다. */
+    ranked?: RatingKey,
   ) => void;
 
   /**
@@ -160,7 +162,7 @@ export const useStore = create<Store>()(
     (set, get) => ({
       ...initialState,
 
-      review: (mode, cardId, correct, answerMode = "choice", difficulty, earnKey, logMiss = true) => {
+      review: (mode, cardId, correct, answerMode = "choice", difficulty, earnKey, logMiss = true, ranked) => {
         const now = Date.now();
         if (logMiss) recordMissAnswer(mode, cardId, correct, now);
         const key = cardKey(mode, cardId);
@@ -194,16 +196,9 @@ export const useStore = create<Store>()(
           currentStreak: streak,
           progression,
           ratings:
-            difficulty === undefined
+            ranked === undefined || difficulty === undefined
               ? ratings
-              : {
-                  ...ratings,
-                  [mode]: updateRating(
-                    ratings[mode] ?? INITIAL_RATING,
-                    difficulty,
-                    correct,
-                  ),
-                },
+              : { ...ratings, [ranked]: updateRating(ratingOf(ratings, ranked), difficulty, correct) },
         });
       },
 

@@ -7,6 +7,9 @@ import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -14,7 +17,7 @@ import { EmptyCardsState } from "@/components/EmptyCardsState";
 import { KeepReadings, RubyText } from "@/components/Furigana";
 import { useVocabMissExample } from "@/lib/use-miss-example";
 import { useStore } from "@/lib/store";
-import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
+import { RunKey, WeakEmptyNotice } from "@/components/RunKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -25,7 +28,7 @@ import { generateDictionaryFormQuiz, hashSeed, generateVocabReadingChoices, gene
 import { useCardsStore } from "@/lib/cards-store";
 import { adaptiveDeck } from "@/lib/adaptive-deck";
 import { shuffleIds } from "@/lib/deck";
-import { INITIAL_RATING, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { difficultyOfJlpt, ratingOf, expectedScore, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import { pickMode, withoutResting } from "@/lib/srs";
 import { useRestingIds } from "@/lib/use-resting";
@@ -33,14 +36,13 @@ import { preferredFor, settleConfusion } from "@/lib/confusion";
 import type { VocabCard } from "@/lib/types";
 import { VocabStudyBody } from "@/components/VocabStudyBody";
 
-type StudyMode = "study" | "quiz";
 
 export default function VocabPage() {
   return (
     <Suspense fallback={<Shell />}>
-      <WeakKey>
+      <RunKey>
         <VocabPageInner />
-      </WeakKey>
+      </RunKey>
     </Suspense>
   );
 }
@@ -49,7 +51,9 @@ function VocabPageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode = searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "vocab" as const : undefined;
+  const { level } = useLevel("vocab");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
@@ -60,18 +64,19 @@ function VocabPageInner() {
   const vocabById = useCardsStore((s) => s.vocabById);
   // 품사 필터 (?pos=verb 등). 카드의 verbGroup/adjGroup으로만 나눈다.
   const posParam = searchParams.get("pos");
-  const pos: VocabPos = isVocabPos(posParam) ? posParam : "all";
-  // 레벨 고르기는 공부 모드에서만 — 퀴즈는 실력 띠(rating)로 이미 난이도를 맞춘다.
-  const level = mode === "study" ? parseLevel(searchParams.get("lv")) : null;
-  const vocabIds = useMemo(
-    () => (pos === "all" && !level ? allVocabIds : allVocabIds.filter((id) => {
+  const pos: VocabPos = !rankKey && isVocabPos(posParam) ? posParam : "all";
+  const posIds = useMemo(
+    () => (pos === "all" ? allVocabIds : allVocabIds.filter((id) => {
       const c = vocabById.get(id);
-      return !!c && (pos === "all" || matchesPos(c, pos)) && (!level || c.jlptLevel === level);
+      return !!c && matchesPos(c, pos);
     })),
-    [allVocabIds, vocabById, pos, level],
+    [allVocabIds, vocabById, pos],
   );
-  const rating = useStore((s) => s.ratings.vocab ?? INITIAL_RATING);
+  const vocabIds = useIdsAtLevel("vocab", posIds, level);
+  const rating = ratingOf(useStore((s) => s.ratings), "vocab");
   const ratingTier = quantizeRating(rating);
+  // 난이도를 골랐으면 그 레벨 한가운데를 겨눈다 — 내 레이팅과 멀다고 덜 나오면 안 된다.
+  const target = level ? difficultyOfJlpt(level) : ratingTier;
   const known = useKnownKanji();
 
   const [epoch, setEpoch] = useState(0);
@@ -89,7 +94,7 @@ function VocabPageInner() {
             ids: withoutResting(vocabIds, resting),
             study: mode === "study",
             seed: seed + epoch * 7919,
-            rating: ratingTier,
+            rating: target,
             difficultyOf: (id) => {
               const c = vocabById.get(id);
               // 이미 아는 한자로 된 단어는 조금 쉽게 친다
@@ -99,8 +104,8 @@ function VocabPageInner() {
             getBox,
             states: useStore.getState().learningStates,
           }),
-    // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, ratingTier, known, resting]
+    // quantized, not raw rating: re-sample once the rating has actually moved.
+    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, target, known, resting]
   );
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
@@ -134,7 +139,7 @@ function VocabPageInner() {
   if (vocabIds.length === 0) {
     return (
       <Shell>
-        <EmptyState />
+        {allVocabIds.length > 0 ? <LevelEmpty /> : <EmptyState />}
       </Shell>
     );
   }
@@ -148,6 +153,7 @@ function VocabPageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
@@ -190,6 +196,9 @@ function VocabPageInner() {
                 wasCorrect,
                 answerMode,
                 jlptDifficulty(card),
+                undefined,
+                undefined,
+                rankKey,
               );
               recordQuizResult("vocab", wasCorrect);
             }
@@ -198,7 +207,7 @@ function VocabPageInner() {
           }}
           // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
           onKnown={
-            run.retrying || getBox("vocab", card.id) > 2
+            rankKey || run.retrying || getBox("vocab", card.id) > 2
               ? undefined
               : () => {
                   markKnown("vocab", card.id);
@@ -215,7 +224,7 @@ function VocabPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="vocab" dueKey="vocab" title="単語" afterHeader={<><PosChips /><LevelChips /></>}>
+    <ModePageShell statKey="vocab" dueKey="vocab" title="単語" afterHeader={<ShellTop />}>
       {children}
     </ModePageShell>
   );
@@ -272,51 +281,13 @@ function PosChips() {
   );
 }
 
-const LEVELS = [5, 4, 3, 2, 1] as const;
-type Level = (typeof LEVELS)[number];
-function parseLevel(v: string | null): Level | null {
-  const n = Number(v);
-  return (LEVELS as readonly number[]).includes(n) ? (n as Level) : null;
-}
-
-/** 레벨 칩 (?lv=5 …): 품사 칩과 같은 모양. N5가 가장 쉽다. */
-function LevelChips() {
-  const searchParams = useSearchParams();
-  const vocab = useCardsStore((s) => s.vocab);
-  const active = parseLevel(searchParams.get("lv"));
-  const counts = useMemo(() => {
-    const out = new Map<number, number>();
-    for (const c of vocab) out.set(c.jlptLevel, (out.get(c.jlptLevel) ?? 0) + 1);
-    return out;
-  }, [vocab]);
-  if (searchParams.get("mode") !== "study") return null;
-  const hrefFor = (lv: Level | null) => {
-    const q = new URLSearchParams(searchParams.toString());
-    if (lv) q.set("lv", String(lv));
-    else q.delete("lv");
-    const qs = q.toString();
-    return qs ? `/vocab?${qs}` : "/vocab";
-  };
+function ShellTop() {
+  if (useStudyMode() === "rank") return <RankStrip rankKey="vocab" />;
   return (
-    <nav aria-label="레벨 (N5가 가장 쉬워요)" className="-mt-2 mb-4 -mx-6 px-6 py-0.5 flex gap-1.5 overflow-x-auto [scrollbar-width:none] md:mx-0 md:px-0 md:flex-wrap md:overflow-visible">
-      {([null, ...LEVELS] as const).map((lv) => (
-        <Link
-          key={lv ?? "all"}
-          href={hrefFor(lv)}
-          replace
-          aria-current={active === lv ? "true" : undefined}
-          ref={active === lv && lv !== null ? keepInView : undefined}
-          className={`hit-44 shrink-0 whitespace-nowrap inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
-            active === lv
-              ? "border-[color:var(--fg)] text-[color:var(--fg)]"
-              : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
-          }`}
-        >
-          {lv ? `N${lv}` : "모든 레벨"}
-          {lv && <span className="tabular-nums text-tiny">{counts.get(lv) ?? 0}</span>}
-        </Link>
-      ))}
-    </nav>
+    <>
+      <PosChips />
+      <SubjectLevelChips subject="vocab" />
+    </>
   );
 }
 

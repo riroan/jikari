@@ -3,6 +3,9 @@
 import { Suspense, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { SubjectLevelChips } from "@/components/LevelChips";
+import { RunKey } from "@/components/RunKey";
+import { useIdsAtLevel, useLevel } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { ReplyCard } from "@/components/ReplyCard";
 import { SpeakMission } from "@/components/SpeakMission";
@@ -36,7 +39,9 @@ const WORD_SECONDS = 5;
 export default function QuickPage() {
   return (
     <Suspense fallback={<Shell active="survival" />}>
-      <KindSwitch />
+      <RunKey>
+        <KindSwitch />
+      </RunKey>
     </Suspense>
   );
 }
@@ -109,16 +114,20 @@ function QuickWords() {
   const resting = useRestingIds("vocab", 0);
   // 공부한 단어 목록이 같으면 같은 문자열 — 판 도중 복습 기록이 바뀌어도 덱을 다시 섞지 않는다.
   const seenKey = vocabIds.filter((id) => (learningStates[cardKey("vocab", id)]?.lastReviewed ?? 0) > 0).join("\n");
-  const deck = useMemo(() => {
+  const pool = useMemo(() => {
     const seen = new Set(seenKey.split("\n"));
-    const ids = vocabIds.filter((id) => {
+    return vocabIds.filter((id) => {
       const v = vocabById.get(id);
       return seen.has(id) && !!v && v.reading.length <= MAX_READING;
     });
-    return weightedShuffleIds(withoutResting(ids, resting), (id) => getBox("vocab", id), seed);
-  }, [vocabIds, vocabById, seenKey, seed, getBox, resting]);
+  }, [vocabIds, vocabById, seenKey]);
+  const ids = useIdsAtLevel("vocab", pool, useLevel("vocab", pool).level);
+  const deck = useMemo(
+    () => weightedShuffleIds(withoutResting(ids, resting), (id) => getBox("vocab", id), seed),
+    [ids, seed, getBox, resting],
+  );
   const run = useQuizRun(deck.length);
-  const shell = (children?: React.ReactNode) => <Shell active="words">{children}</Shell>;
+  const shell = (children?: React.ReactNode) => <Shell active="words" pool={pool}>{children}</Shell>;
 
   if (!mounted) return shell();
   if (deck.length === 0) return shell(<EmptyCardsState label="말할 단어가 아직 없어요." hint="단어를 먼저 공부하면 여기에 나와요" />);
@@ -166,8 +175,8 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
   const [index, setIndex] = useState(0);
   const resting = useRestingIds("expression", 0);
-  const deck = useMemo(() => {
-    const ids = expressionIds.filter((id) => {
+  const pool = useMemo(() => {
+    return expressionIds.filter((id) => {
       if (kind === "survival" && !isSurvival(id)) return false;
       if (STAFF_LINES.has(id)) return false;
       const c = expressionById.get(id);
@@ -176,11 +185,15 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
       const r = c && dictationReading(c.ruby ?? c.expression_jp);
       return !!r && r.length <= MAX_READING;
     });
-    return weightedShuffleIds(withoutResting(ids, resting), (id) => getBox("expression", id), seed);
-  }, [expressionIds, expressionById, kind, scene, seed, getBox, resting]);
+  }, [expressionIds, expressionById, kind, scene]);
+  const ids = useIdsAtLevel("expression", pool, useLevel("expression", pool).level);
+  const deck = useMemo(
+    () => weightedShuffleIds(withoutResting(ids, resting), (id) => getBox("expression", id), seed),
+    [ids, seed, getBox, resting],
+  );
   const run = useQuizRun(deck.length);
   const shell = (children?: React.ReactNode) => (
-    <Shell active={kind}>
+    <Shell active={kind} pool={pool}>
       {scene && (
         // 장면별 회화에서 장면을 골라 들어온 덱
         <p className="-mt-4 mb-6 text-caption text-[color:var(--fg-faint)]">
@@ -223,7 +236,7 @@ function Quick({ kind, scene }: { kind: DeckKind; scene?: Scene }) {
   );
 }
 
-function Shell({ active, children }: { active: DeckKind; children?: React.ReactNode }) {
+function Shell({ active, pool, children }: { active: DeckKind; pool?: readonly string[]; children?: React.ReactNode }) {
   return (
     <ModePageShell
       title="瞬発"
@@ -254,7 +267,9 @@ function Shell({ active, children }: { active: DeckKind; children?: React.ReactN
               </Link>
             ))}
           </div>
-          <SpeakMission className="-mt-5 mb-8" />
+          <SpeakMission className="-mt-5 mb-6" />
+          {/* 대답 연습은 점원 말과 짝이 정해져 있어 난이도로 나누지 않는다 */}
+          {pool && <SubjectLevelChips subject={active === "words" ? "vocab" : "expression"} pool={pool} autoLabel="전체" />}
         </>
       }
     >

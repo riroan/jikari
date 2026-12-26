@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useClientNow } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
+import { overallRating, ratingBand } from "@/lib/rating";
 import { useCardsStore } from "@/lib/cards-store";
 import { QUIET_LINK } from "@/components/NextButton";
 import { Heatmap } from "@/components/Heatmap";
@@ -59,6 +60,7 @@ export default function Home() {
   const lastLabel = lastVisit ? describeVisit(lastVisit) : null;
 
   const heatmap = useStore((s) => s.heatmap);
+  const overall = overallRating(useStore((s) => s.ratings));
   const DAILY_GOAL = useStore((s) => s.settings.dailyGoal);
 
   const todayCount = hydrated ? heatmap[toLocalDateKey(now)] ?? 0 : 0;
@@ -247,6 +249,7 @@ export default function Home() {
         >
           {[
             { href: "/chapters", ko: "단원", jp: "単元" },
+            { href: "/rank", ko: "랭크전", jp: "腕試し", ...(hydrated && { trail: `N${ratingBand(overall)} · ${overall} →` }) },
             { href: "/mix", ko: "종합 퀴즈", jp: "混合" },
             { href: "/scenes", ko: "장면별 회화", jp: "場面" },
             { href: "/quick", ko: "순발력 말하기", jp: "瞬発" },
@@ -262,7 +265,7 @@ export default function Home() {
         </nav>
         </div>
 
-        {/* Subject rows — one per subject with 공부 / 퀴즈 actions */}
+        {/* Subject rows — one per subject with 공부 / 연습 actions */}
         <section className="mb-12 lg:col-start-2 lg:row-start-1 lg:row-span-2">
           <h2 className="mb-1 text-xs tracking-label font-medium text-[color:var(--fg-faint)]">SUBJECTS</h2>
           <div className="border-t border-[color:var(--line)]">
@@ -310,7 +313,7 @@ function SubjectRow({ ko, jp, base }: { ko: string; jp: string; base: string }) 
         {base !== "/listening" && (
           <ActionLink href={`${base}?mode=study`} label="공부" subject={ko} />
         )}
-        <ActionLink href={base} label="퀴즈" subject={ko} stretch />
+        <ActionLink href={base} label="연습" subject={ko} stretch />
       </div>
     </div>
   );

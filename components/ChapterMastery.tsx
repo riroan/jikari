@@ -8,7 +8,8 @@ import { useCardsStore } from "@/lib/cards-store";
 import { aggregateChapterMastery } from "@/lib/chapter-mastery";
 import { intensityBg, ratioToIntensity } from "@/lib/intensity";
 import { useClientNow } from "@/lib/use-is-client";
-import type { CardMode } from "@/lib/types";
+import { averageLevel, levelOf } from "@/lib/levels";
+import type { CardMode, JLPTLevel } from "@/lib/types";
 
 /**
  * Home-page chapter mastery strip.
@@ -38,12 +39,32 @@ export const STARTER_CHAPTERS = [
   "c1-polite-want-request",
 ];
 
+/** 단원의 난이도 = 들어 있는 카드 레벨의 평균. */
+export function useChapterLevels(): ReadonlyMap<string, JLPTLevel> {
+  const cards = useCardsStore();
+  return useMemo(() => {
+    const out = new Map<string, JLPTLevel>();
+    for (const c of cards.chapters) {
+      const lv = averageLevel(
+        (cards.membersByChapter.get(c.id) ?? []).flatMap((m) =>
+          m.mode === "listening" ? [] : (levelOf(m.mode, m.cardId, cards) ?? []),
+        ),
+      );
+      if (lv) out.set(c.id, lv);
+    }
+    return out;
+  }, [cards]);
+}
+
 export function ChapterMastery({
   mounted = true,
   sort = "default",
+  level = null,
 }: {
   mounted?: boolean;
   sort?: ChapterSort;
+  /** 고른 난이도의 단원만 */
+  level?: JLPTLevel | null;
 }) {
   const chapters = useCardsStore((s) => s.chapters);
   const membersByChapter = useCardsStore((s) => s.membersByChapter);
@@ -52,6 +73,7 @@ export function ChapterMastery({
   const sentenceById = useCardsStore((s) => s.sentenceById);
   const grammarById = useCardsStore((s) => s.grammarById);
   const expressionById = useCardsStore((s) => s.expressionById);
+  const levels = useChapterLevels();
   const learningStates = useStore((s) => s.learningStates);
   const now = useClientNow();
 
@@ -131,8 +153,9 @@ export function ChapterMastery({
   // Sort is a *view* concern only — derive a copy so the underlying
   // `rows` reference stays stable and downstream memoization isn't busted.
   const sortedRows = useMemo(() => {
-    if (sort === "default" || !mounted) return rows;
-    const copy = [...rows];
+    const shown = level ? rows.filter((r) => levels.get(r.chapter.id) === level) : rows;
+    if (sort === "default" || !mounted) return shown;
+    const copy = [...shown];
     if (sort === "recommended") {
       const rank = (id: string) => {
         const i = STARTER_CHAPTERS.indexOf(id);
@@ -145,7 +168,7 @@ export function ChapterMastery({
       copy.sort((a, b) => b.dueCount - a.dueCount);
     }
     return copy;
-  }, [rows, sort, mounted]);
+  }, [rows, sort, mounted, level, levels]);
 
   if (chapters.length === 0) return null;
 
