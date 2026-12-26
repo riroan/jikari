@@ -6,7 +6,7 @@ test.use({ serviceWorkers: "block" });
 test("/build: assemble a sentence, check, and finish the run summary", async ({ page }) => {
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.goto("/build");

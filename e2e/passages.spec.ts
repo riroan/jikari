@@ -7,7 +7,7 @@ test.use({ serviceWorkers: "block" });
 test("/passages: read, answer every question, and the score shows on the list", async ({ page }) => {
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   const passage = passageById.get("rd01")!;

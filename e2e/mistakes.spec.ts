@@ -6,7 +6,7 @@ test.use({ serviceWorkers: "block" });
 test("/mistakes lists logged misses, clears with undo, and starts a retry run", async ({ page }) => {
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.goto("/mistakes");
@@ -36,7 +36,7 @@ test("/mistakes: leech group, memo persists across reload, field stays reachable
   await page.setViewportSize({ width: 393, height: 852 });
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.goto("/mistakes");

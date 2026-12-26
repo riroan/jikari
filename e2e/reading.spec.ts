@@ -6,7 +6,7 @@ test.use({ serviceWorkers: "block" });
 test("/reading: peek counts as a miss and resurfaces; clean reads finish the run", async ({ page }) => {
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.goto("/reading");

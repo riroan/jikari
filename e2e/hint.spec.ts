@@ -7,7 +7,7 @@ test("힌트: 단계별 공개, 쓰면 정답이어도 승급 없음", async ({ 
   const puts: string[] = [];
   await page.route("**/api/progress", (r) => {
     if (r.request().method() === "GET")
-      return r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } });
+      return r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } });
     puts.push(r.request().postData() ?? "");
     return r.fulfill({ json: { ok: true } });
   });
@@ -73,7 +73,7 @@ test("힌트: 단계별 공개, 쓰면 정답이어도 승급 없음", async ({ 
 test("힌트: 4지선다에는 없다", async ({ page }) => {
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.goto("/vocab");

@@ -12,7 +12,7 @@ async function answerCorrect(page: Page, waitMs: number, hide = false) {
   let saved: Saved = {};
   await page.route("**/api/progress", (r) => {
     if (r.request().method() === "GET")
-      return r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } });
+      return r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } });
     const body = r.request().postDataJSON();
     if (body?.learningStates) saved = body.learningStates;
     return r.fulfill({ json: { ok: true } });
@@ -77,7 +77,7 @@ test("느린 정답에도 안내 문구는 없고 레이아웃을 밀지 않는�
   // answerCorrect clicks 다음 at the end; re-run the slow path and inspect before it.
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.addInitScript(() => {

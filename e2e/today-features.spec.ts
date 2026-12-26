@@ -72,8 +72,8 @@ test("vocab quiz shows SessionSummary after 10 answers", async ({ page }) => {
   await expect(summary.getByText(/10문제 중 \d+개 정답/)).toBeVisible();
   await expect(summary.getByRole("link", { name: "홈으로" })).toBeVisible();
   await expect(summary.getByText(/오늘 \d+\/\d+ · 내일 예정 \d+장/)).toBeVisible();
-  // Fits one 852px screen unless 6+ rows are missed (each ~52px; the list is the only variable part).
-  if ((await summary.locator("li").count()) <= 5)
+  // Fits one 852px screen unless 5+ rows are missed (each ~52px; the XP and 다시 물은 lines also come and go).
+  if ((await summary.locator("li").count()) <= 4)
     expect(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight)).toBe(true);
   // 틀린 것만 다시 appears only when something was missed; otherwise 모두 맞혔어요.
   await expect(summary.getByRole("button", { name: "틀린 것만 다시" }).or(summary.getByText("모두 맞혔어요."))).toBeVisible();
@@ -132,7 +132,7 @@ test.describe("gentle streak", () => {
       : {};
     const heatmap = Object.fromEntries(heatmapAgo.map((a) => [dayKey(a), 3]));
     const state = {
-      schemaVersion: 6, learningStates, heatmap, lastActiveAt: 1, currentStreak: 0, quizStats: {}, ratings: {},
+      schemaVersion: 7, learningStates, heatmap, lastActiveAt: 1, currentStreak: 0, quizStats: {}, ratings: {},
       settings: { theme: "system", showFurigana: true, typingThresholdBox: 4, dailyGoal: 20 },
     };
     await page.route("**/api/progress", (route) =>

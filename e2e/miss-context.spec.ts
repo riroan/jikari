@@ -10,7 +10,7 @@ const MEMO = "연상: 내 메모 한 줄";
 async function setup(page: Page, withExample: boolean) {
   await page.route("**/api/progress", (r) =>
     r.request().method() === "GET"
-      ? r.fulfill({ json: { schemaVersion: 6, learningStates: {}, heatmap: {}, currentStreak: 0 } })
+      ? r.fulfill({ json: { schemaVersion: 7, learningStates: {}, heatmap: {}, currentStreak: 0 } })
       : r.fulfill({ json: { ok: true } }),
   );
   await page.route("**/api/cards", async (r) => {
@@ -57,7 +57,7 @@ async function answer(page: Page, wantWrong: boolean) {
   const words: string[] = await page.evaluate(async () => (await (await fetch("/api/cards")).json()).vocab.map((v: { word: string }) => v.word));
   const shown = await page.getByTestId("quiz-question").innerText();
   const word = words.filter((x) => shown.includes(x)).sort((a, b) => b.length - a.length)[0];
-  const right = choices(page).filter({ hasText: `OK-${word}` });
+  const right = choices(page).filter({ has: page.getByText(`OK-${word}`, { exact: true }) }); // お世話 ≠ お世話になる
   await (wantWrong ? choices(page).filter({ hasNotText: `OK-${word}` }).first() : right).click();
   await expect(page.getByText(wantWrong ? "不正解" : "正解", { exact: true })).toBeVisible();
 }

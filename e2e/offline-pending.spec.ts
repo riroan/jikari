@@ -5,7 +5,7 @@ test.use({ serviceWorkers: "block" });
 
 // /api/progress is fully mocked: never touches the real DB.
 const server = {
-  schemaVersion: 6,
+  schemaVersion: 7,
   learningStates: {
     "vocab:from-other-device": {
       cardKey: "vocab:from-other-device", mode: "vocab", cardId: "from-other-device",
