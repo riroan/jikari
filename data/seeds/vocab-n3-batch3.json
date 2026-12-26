@@ -53,13 +53,11 @@
     "meanings": [
       "possible"
     ],
-    "koreanMeanings": [
-      "가능"
-    ],
+    "koreanMeanings": ["가능하다"],
     "ruby": "{可能|かのう}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",
-    "adjGroup": "not_adj"
+    "adjGroup": "na_adj"
   },
   {
     "id": "解決",
@@ -371,13 +369,11 @@
       "suitable",
       "half-hearted"
     ],
-    "koreanMeanings": [
-      "적당"
-    ],
+    "koreanMeanings": ["적당하다", "대충 하다"],
     "ruby": "{適当|てきとう}",
     "jlptLevel": 4,
     "verbGroup": "not_verb",
-    "adjGroup": "not_adj"
+    "adjGroup": "na_adj"
   },
   {
     "id": "独身",

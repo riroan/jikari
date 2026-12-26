@@ -37,13 +37,11 @@
     "meanings": [
       "comfortable"
     ],
-    "koreanMeanings": [
-      "쾌적"
-    ],
+    "koreanMeanings": ["쾌적하다"],
     "ruby": "{快適|かいてき}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",
-    "adjGroup": "not_adj"
+    "adjGroup": "na_adj"
   },
   {
     "id": "基本",

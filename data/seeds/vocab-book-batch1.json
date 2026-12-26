@@ -3690,9 +3690,7 @@
     "meanings": [
       "to meet up"
     ],
-    "koreanMeanings": [
-      "만나다"
-    ],
+    "koreanMeanings": ["만나기로 하다"],
     "ruby": "{待|ま}ち{合|あ}わせる",
     "jlptLevel": 4,
     "verbGroup": "ichidan",
@@ -4168,9 +4166,7 @@
     "meanings": [
       "to exert (influence)"
     ],
-    "koreanMeanings": [
-      "미치다"
-    ],
+    "koreanMeanings": ["영향을 미치다"],
     "ruby": "{及|およ}ぼす",
     "jlptLevel": 2,
     "verbGroup": "godan",
@@ -4472,9 +4468,7 @@
     "meanings": [
       "to spend (time, money)"
     ],
-    "koreanMeanings": [
-      "들이다"
-    ],
+    "koreanMeanings": ["시간이나 돈을 들이다"],
     "ruby": "{費|つい}やす",
     "jlptLevel": 2,
     "verbGroup": "godan",
@@ -4740,9 +4734,7 @@
     "meanings": [
       "to pay for someone (temporarily)"
     ],
-    "koreanMeanings": [
-      "돈을 내 주다"
-    ],
+    "koreanMeanings": ["대신 내 주다"],
     "ruby": "{立|た}て{替|か}える",
     "jlptLevel": 2,
     "verbGroup": "ichidan",
@@ -5122,9 +5114,7 @@
     "meanings": [
       "smoky"
     ],
-    "koreanMeanings": [
-      "맵다"
-    ],
+    "koreanMeanings": ["연기가 맵다"],
     "ruby": "{煙|けむ}い",
     "jlptLevel": 2,
     "verbGroup": "not_verb",
@@ -6066,9 +6056,7 @@
     "meanings": [
       "not necessarily"
     ],
-    "koreanMeanings": [
-      "반드시"
-    ],
+    "koreanMeanings": ["반드시 ~인 것은 아님"],
     "ruby": "{必|かなら}ずしも",
     "jlptLevel": 2,
     "verbGroup": "not_verb",
@@ -6999,9 +6987,7 @@
     "meanings": [
       "stop"
     ],
-    "koreanMeanings": [
-      "끄기"
-    ],
+    "koreanMeanings": ["정지"],
     "ruby": "{停止|ていし}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",

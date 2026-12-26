@@ -1611,21 +1611,6 @@
     "adjGroup": "not_adj"
   },
   {
-    "id": "ため息",
-    "word": "ため息",
-    "reading": "ためいき",
-    "meanings": [
-      "sigh"
-    ],
-    "koreanMeanings": [
-      "한숨"
-    ],
-    "ruby": "ため{息|いき}",
-    "jlptLevel": 3,
-    "verbGroup": "not_verb",
-    "adjGroup": "not_adj"
-  },
-  {
     "id": "まつげ",
     "word": "まつげ",
     "reading": "まつげ",

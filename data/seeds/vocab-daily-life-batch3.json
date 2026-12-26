@@ -218,10 +218,7 @@
     "meanings": [
       "potato, yam"
     ],
-    "koreanMeanings": [
-      "고구마",
-      "감자나 고구마"
-    ],
+    "koreanMeanings": ["고구마나 감자"],
     "ruby": "{芋|いも}",
     "jlptLevel": 3,
     "verbGroup": "not_verb",
