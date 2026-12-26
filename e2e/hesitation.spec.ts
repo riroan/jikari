@@ -60,7 +60,13 @@ test("빠른 정답은 승급한다 (box 1 → 2)", async ({ page }) => {
 test("느린 정답(12초)은 박스 유지, 내일 다시, 안내 한 줄", async ({ page }) => {
   const { state } = await answerCorrect(page, 12_000);
   expect(state.box).toBe(1);
-  expect(state.nextDue - state.lastReviewed).toBe(DAY);
+  // 복습은 날짜 단위 — 내일 새벽 4시(브라우저와 같은 시간대)에 돌아온다
+  const due = await page.evaluate((t) => {
+    const d = new Date(t);
+    return [d.getDate(), d.getHours(), d.getMinutes()];
+  }, state.nextDue);
+  const next = await page.evaluate((t) => new Date(t).getDate(), T0 + DAY);
+  expect(due).toEqual([next, 4, 0]);
 });
 
 test("60초 넘게 걸리면 모름으로 보고 정상 승급", async ({ page }) => {

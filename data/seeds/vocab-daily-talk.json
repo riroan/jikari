@@ -489,7 +489,7 @@
       "Golden Week"
     ],
     "koreanMeanings": [
-      "황금연휴"
+      "골든위크"
     ],
     "jlptLevel": 3,
     "verbGroup": "not_verb",
@@ -806,7 +806,7 @@
       "bean sprouts"
     ],
     "koreanMeanings": [
-      "숙주나물"
+      "숙주"
     ],
     "jlptLevel": 3,
     "verbGroup": "not_verb",
@@ -1063,7 +1063,8 @@
       "private room"
     ],
     "koreanMeanings": [
-      "개별 룸"
+      "룸",
+      "개인실"
     ],
     "ruby": "{個室|こしつ}",
     "jlptLevel": 3,
@@ -1094,6 +1095,7 @@
       "awesome"
     ],
     "koreanMeanings": [
+      "큰일 났다",
       "위험하다",
       "대박이다"
     ],
@@ -1123,7 +1125,8 @@
       "annoying"
     ],
     "koreanMeanings": [
-      "짜증 나게 굴다"
+      "짜증 나다",
+      "성가시다"
     ],
     "jlptLevel": 2,
     "verbGroup": "not_verb",
