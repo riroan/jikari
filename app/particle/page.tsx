@@ -7,6 +7,9 @@ import { useIsClient } from "@/lib/use-is-client";
 import { RunKey } from "@/components/RunKey";
 import { SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
+import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
@@ -25,7 +28,6 @@ import { PARTICLE_INFO } from "@/lib/particle-info";
 import type { SentenceCard } from "@/lib/types";
 
 
-const BLANK = "＿＿＿";
 
 export default function ParticlePage() {
   return (
@@ -59,12 +61,11 @@ function ParticlePageInner() {
   const [index, setIndex] = useState(0);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () =>
       adaptiveDeck({
         mode: "sentence",
         ids: particleIds,
-        study: mode === "study",
         // Particle review() also writes under mode 'sentence' — see onResolved.
         difficultyOf: (id) => jlptDifficulty(sentenceById.get(id)),
         seed: seed + epoch * 7919,
@@ -73,9 +74,17 @@ function ParticlePageInner() {
         states: useStore.getState().learningStates,
       }),
     // quantized, not raw rating: re-sample once the rating has actually moved.
-    [mode, seed, epoch, particleIds, getBox, sentenceById, target]
+    [seed, epoch, particleIds, getBox, sentenceById, target]
   );
 
+  const resting = useRestingIds("sentence", epoch);
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "particle", study: mode === "study", ids: particleIds, level, resting,
+    quizDeck, index, setIndex,
+  });
+
+  const studyAgain = useStudyAgain();
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
@@ -124,7 +133,7 @@ function ParticlePageInner() {
         />
       </Shell>
     );
-  const cardId = run.retryId ?? deck[index % deck.length] ?? particleIds[0];
+  const cardId = (mode === "study" ? studyAgain.dueId : null) ?? run.retryId ?? deck[index % deck.length] ?? particleIds[0];
   const card: SentenceCard | undefined = getSentence(cardId);
   if (!card) {
     return <Shell />;
@@ -136,9 +145,13 @@ function ParticlePageInner() {
         <StudyCard
           body={<ParticleStudyBody card={card} />}
           speak={card.sentence.replace("＿＿＿", card.blank)}
+          grade={{ mode: "sentence", cardId: card.id, difficulty: jlptDifficulty(card) }}
+          again={studyAgain.dueId === card.id}
+          onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           hideable
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -243,11 +256,6 @@ function ParticleQuiz({
 
 /** After answering: filled sentence + 왜 이 조사인지 (PARTICLE_INFO). */
 function ParticleQuizBack({ card }: { card: SentenceCard }) {
-  const hasRuby = Boolean(card.sentenceRuby);
-  const src = (card.sentenceRuby ?? card.sentence).replace(
-    BLANK,
-    `[[${card.blankRuby ?? card.blank}]]`,
-  );
   const info = PARTICLE_INFO[card.blank];
   return (
     <div className="flex flex-col gap-4">
@@ -259,9 +267,9 @@ function ParticleQuizBack({ card }: { card: SentenceCard }) {
           letterSpacing: "-0.01em",
         }}
       >
-        {hasRuby || src.includes("[[") ? <RubyText text={src} /> : src}
+        <FilledSentence text={card.sentenceRuby ?? card.sentence} answer={card.blankRuby ?? card.blank} />
       </div>
-      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
+      <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         {card.translation}
       </div>
       {info && <ParticleInfoBlock particle={card.blank} info={info} />}
@@ -275,11 +283,6 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
 
   return (
     <div className="flex flex-col gap-4">
-      {info && (
-        <div data-answer>
-          <ParticleInfoBlock particle={card.blank} info={info} flush />
-        </div>
-      )}
       <div
         className="text-h2 leading-[1.8] font-medium"
         style={{
@@ -294,6 +297,11 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
       <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         {card.translation}
       </div>
+      {info && (
+        <div data-answer>
+          <ParticleInfoBlock particle={card.blank} info={info} />
+        </div>
+      )}
       <div data-answer>
         <ConfusableNote kind="particle" refId={card.blank} />
       </div>
@@ -304,15 +312,12 @@ function ParticleStudyBody({ card }: { card: SentenceCard }) {
 function ParticleInfoBlock({
   particle,
   info,
-  flush = false,
 }: {
   particle: string;
   info: { label: string; gloss: string; note: string };
-  /** 카드 맨 위에 놓일 때 — 위에 나눌 것이 없으므로 구분선을 뺀다. */
-  flush?: boolean;
 }) {
   return (
-    <div className={`flex flex-col gap-1.5 ${flush ? "" : "pt-3 border-t border-[color:var(--line)]"}`}>
+    <div className="flex flex-col gap-1.5 pt-3 border-t border-[color:var(--line)]">
       <div className="flex items-baseline gap-2">
         <span
           className="text-title font-semibold text-[color:var(--accent-progress-text)]"

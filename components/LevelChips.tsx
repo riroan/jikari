@@ -2,7 +2,7 @@
 
 import { LEVELS, type LevelCounts, type LevelSubject } from "@/lib/levels";
 import type { JLPTLevel } from "@/lib/types";
-import { useLevel } from "@/lib/use-level";
+import { useLevel, useStudyMode } from "@/lib/use-level";
 
 /** 고르면 화면이 새 판으로 다시 뜬다 — 키보드·스크린리더의 포커스를 새 칩으로 옮긴다. */
 let refocus = false;
@@ -78,8 +78,10 @@ export function SubjectLevelChips({
   autoLabel?: string;
 }) {
   const { level, counts, setLevel, hidden } = useLevel(subject, pool);
+  // 공부는 고르지 않으면 N5부터 끝까지 순서대로라 "내 수준"이 아니다
+  const study = useStudyMode() === "study";
   if (hidden) return null;
-  return <LevelChips value={level} onChange={setLevel} counts={counts} autoLabel={autoLabel} />;
+  return <LevelChips value={level} onChange={setLevel} counts={counts} autoLabel={study ? "전체" : autoLabel} />;
 }
 
 /** 난이도와 다른 필터(품사·말투·활용형)를 함께 골라 남는 카드가 없을 때. */

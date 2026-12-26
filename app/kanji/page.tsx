@@ -5,6 +5,8 @@ import { useIsClient } from "@/lib/use-is-client";
 import { KanjiBack } from "@/components/KanjiBack";
 import { SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
+import { useSearchParams } from "next/navigation";
+import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
@@ -48,6 +50,7 @@ export default function KanjiPage() {
 function KanjiPageInner() {
   const mounted = useIsClient();
 
+  const searchParams = useSearchParams();
   const mode = useStudyMode();
   const rankKey = mode === "rank" ? "kanji" as const : undefined;
   const { level } = useLevel("kanji");
@@ -71,14 +74,13 @@ function KanjiPageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("kanji", kanjiIds);
   const resting = useRestingIds("kanji", epoch);
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : adaptiveDeck({
             mode: "kanji",
             ids: withoutResting(kanjiIds, resting),
-            study: mode === "study",
             seed: seed + epoch * 7919,
             rating: target,
             difficultyOf: (id) => jlptDifficulty(kanjiById.get(id)),
@@ -87,8 +89,14 @@ function KanjiPageInner() {
             states: useStore.getState().learningStates,
           }),
     // quantized, not raw rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, kanjiIds, kanjiById, getBox, target, resting]
+    [weakIds, seed, epoch, kanjiIds, kanjiById, getBox, target, resting]
   );
+
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "kanji", study: mode === "study", ids: kanjiIds, level, only: weakIds, weak: searchParams.get("weak") === "1", resting,
+    quizDeck, index, setIndex,
+  });
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
@@ -159,6 +167,7 @@ function KanjiPageInner() {
           hideable
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -405,7 +414,7 @@ function KanjiQuiz({
           {card.kanji}
         </div>
       }
-      subtitle={qType === "on" ? "音読み · 음독 (중국에서 온 한자음)" : "訓読み · 훈독 (일본 고유어로 읽기)"}
+      subtitle={qType === "on" ? "음독은? (중국에서 온 한자음)" : "훈독은? (일본 고유어로 읽기)"}
       input={input}
       // 이 한자의 다른 종류 읽기면 짚어 주고 (음독 자리에 훈독), 아니면 그렇게 읽는 다른 한자 (최대 3자).
       explainChoice={(choice) => explainKanjiReadingChoice(allKanji, card, qType, choice)}
@@ -421,7 +430,7 @@ function KanjiQuiz({
           onKnown();
         })
       }
-      minQuestionHeight={320}
+      minQuestionHeight={0}
     />
   );
 }

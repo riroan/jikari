@@ -144,7 +144,7 @@ function KanjiSlot({
           {card.kanji}
         </div>
       }
-      subtitle={qType === "on" ? "音読み · 음독 (중국에서 온 한자음)" : "訓読み · 훈독 (일본 고유어로 읽기)"}
+      subtitle={qType === "on" ? "음독은? (중국에서 온 한자음)" : "훈독은? (일본 고유어로 읽기)"}
       input={input}
       back={<KanjiBack card={card} />}
       onResolved={(correct) => onResolved("kanji", card.id, correct, answerMode)}
@@ -305,7 +305,7 @@ function GrammarSlot({
       question={
         <div>
           <div
-            className="text-[19px] leading-[1.85] font-medium mb-3"
+            className="text-h2 leading-[1.8] font-medium mb-3"
             style={{
               fontFamily: "var(--font-jp-serif)",
               color: "var(--fg)",
@@ -329,7 +329,7 @@ function GrammarSlot({
       onResolved={(wasCorrect) =>
         onResolved("grammar", subtypedId, wasCorrect, "choice")
       }
-      minQuestionHeight={180}
+      minQuestionHeight={0}
     />
   );
 }

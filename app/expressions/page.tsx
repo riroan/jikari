@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
+import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { ExpressionBack, ExpressionQuiz } from "@/components/ExpressionParts";
@@ -73,14 +74,13 @@ function ExpressionsPageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("expression", expressionIds);
   const resting = useRestingIds("expression", epoch);
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : adaptiveDeck({
             mode: "expression",
             ids: withoutResting(expressionIds, resting),
-            study: mode === "study",
             difficultyOf: (id) => expressionDifficulty(id),
             seed: seed + epoch * 7919,
             rating: target,
@@ -88,8 +88,14 @@ function ExpressionsPageInner() {
             states: useStore.getState().learningStates,
           }),
     // quantized, not raw rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, expressionIds, getBox, target, resting],
+    [weakIds, seed, epoch, expressionIds, getBox, target, resting],
   );
+
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "expression", study: mode === "study", ids: expressionIds, level, filter: register, only: weakIds, weak: searchParams.get("weak") === "1", resting,
+    quizDeck, index, setIndex,
+  });
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
@@ -157,6 +163,7 @@ function ExpressionsPageInner() {
           shadow
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />

@@ -4,7 +4,7 @@ import { fitFontSize } from "@/lib/fit-text";
 import { useMemo } from "react";
 import Link from "next/link";
 import { KeepReadings, RubyText } from "@/components/Furigana";
-import { SpeakButton } from "@/components/SpeakButton";
+import { StudyExamples } from "@/components/StudyExamples";
 import { useVocabExamples } from "@/lib/use-vocab-examples";
 import { koreanHanjaWord } from "@/lib/hanja-words";
 import { relatedByKanji } from "@/lib/kanji-words";
@@ -202,28 +202,7 @@ export function VocabStudyBody({ card }: { card: VocabCard }) {
           </InfoRow>
         )}
       </VocabBack>
-      {examples.length > 0 && (
-        <ul className="border-t border-[color:var(--line)]">
-          {examples.map((ex, i) => (
-            <li
-              key={`${ex.plain}:${i}`}
-              className="flex items-center gap-2 py-3 border-b border-[color:var(--line)]"
-            >
-              <div className="flex-1 min-w-0 flex flex-col gap-1">
-                <span
-                  lang="ja"
-                  className="text-[18px] leading-loose"
-                  style={{ fontFamily: "var(--font-jp-sans)", color: "var(--fg)" }}
-                >
-                  <RubyText text={ex.ruby} />
-                </span>
-                <span data-answer className="text-small text-[color:var(--fg-soft)] break-keep [overflow-wrap:anywhere]">{ex.ko}</span>
-              </div>
-              <SpeakButton text={ex.plain} />
-            </li>
-          ))}
-        </ul>
-      )}
+      <StudyExamples items={examples.map((ex) => ({ jp: ex.ruby, ko: ex.ko }))} />
     </div>
   );
 }

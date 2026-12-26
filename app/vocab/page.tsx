@@ -9,6 +9,7 @@ import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
+import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
@@ -85,14 +86,13 @@ function VocabPageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("vocab", vocabIds);
   const resting = useRestingIds("vocab", epoch);
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : adaptiveDeck({
             mode: "vocab",
             ids: withoutResting(vocabIds, resting),
-            study: mode === "study",
             seed: seed + epoch * 7919,
             rating: target,
             difficultyOf: (id) => {
@@ -105,8 +105,14 @@ function VocabPageInner() {
             states: useStore.getState().learningStates,
           }),
     // quantized, not raw rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, vocabIds, getBox, vocabById, target, known, resting]
+    [weakIds, seed, epoch, vocabIds, getBox, vocabById, target, known, resting]
   );
+
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "vocab", study: mode === "study", ids: vocabIds, level, filter: pos, only: weakIds, weak: searchParams.get("weak") === "1", resting,
+    quizDeck, index, setIndex,
+  });
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
@@ -177,6 +183,7 @@ function VocabPageInner() {
           onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -422,7 +429,7 @@ function VocabQuiz({
         )
       }
       subtitle={
-        direction === "reading" ? "읽는 법은?" : direction === "recall" ? "어떤 단어?" : "의미는?"
+        direction === "reading" ? "읽는 법은?" : direction === "recall" ? "맞는 단어는?" : "의미는?"
       }
       input={input}
       onResolved={(correct, wrongPick) => {

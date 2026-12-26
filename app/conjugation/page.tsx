@@ -12,6 +12,9 @@ import { looksIchidan, verbRule } from "@/lib/conjugation-rule";
 import { RunKey } from "@/components/RunKey";
 import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
+import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
@@ -54,6 +57,10 @@ function isConjugatable(v: VocabCard): v is ConjugatableVerb {
     !isPhrase(v.word)
   );
 }
+
+/** 기록은 활용형마다 따로라, 표 한 장의 판정은 소리 변화의 핵심인 て형에 적는다. */
+const STUDY_FORM: ConjugationForm = "te";
+const studyCardId = (id: string) => srsCardId(id, STUDY_FORM);
 
 export default function ConjugationPage() {
   return (
@@ -100,11 +107,19 @@ function ConjugationPageInner() {
   const [index, setIndex] = useState(0);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () => shuffleIds(verbIds, seed + epoch * 7919),
     [seed, epoch, verbIds],
   );
 
+  const resting = useRestingIds("conjugation", epoch);
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "conjugation", study: mode === "study", ids: verbIds, level, resting, cardIdOf: studyCardId,
+    quizDeck, index, setIndex,
+  });
+
+  const studyAgain = useStudyAgain();
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
@@ -146,7 +161,7 @@ function ConjugationPageInner() {
   // 재시도 id는 "카드id:형" — 틀린 그 활용형을 다시 낸다.
   const retryAt = run.retryId?.lastIndexOf(":") ?? -1;
   const retryForm = retryAt > 0 ? run.retryId!.slice(retryAt + 1) : null;
-  const cardId = retryAt > 0 ? run.retryId!.slice(0, retryAt) : (deck[index] ?? verbIds[0]);
+  const cardId = retryAt > 0 ? run.retryId!.slice(0, retryAt) : ((mode === "study" ? studyAgain.dueId : null) ?? deck[index] ?? verbIds[0]);
   const verb = cardId ? verbById.get(cardId) : undefined;
   if (!verb) return <Shell />;
 
@@ -155,9 +170,13 @@ function ConjugationPageInner() {
       <Shell>
         <StudyCard
           body={<ConjugationStudyBody verb={verb} />}
+          grade={{ mode: "conjugation", cardId: studyCardId(verb.id), difficulty: conjugationFormDifficulty(STUDY_FORM), part: FORM_LABELS_KO[STUDY_FORM] }}
+          again={studyAgain.dueId === verb.id}
+          onJudged={(known) => studyAgain.judged(verb.id, known, advance)}
           hideable
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -283,9 +302,9 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
       {/* Hero */}
       <div style={{ containerType: "inline-size" }}>
         <div
-          className="leading-none font-semibold"
+          className="leading-tight font-semibold"
           style={{
-            fontSize: fitFontSize(72, verb.word),
+            fontSize: fitFontSize(56, verb.word, 28),
             fontFamily: "var(--font-jp-serif)",
             letterSpacing: "-0.02em",
             color: "var(--fg)",
@@ -293,7 +312,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
         >
           {verb.ruby ? <KeepReadings><RubyText text={verb.ruby} /></KeepReadings> : verb.word}
         </div>
-        {!verb.ruby && (
+        {!verb.ruby && verb.reading !== verb.word && (
           <div
             className="mt-2 text-meta text-[color:var(--fg-faint)]"
             style={{ fontFamily: "var(--font-jp-sans)" }}
@@ -301,6 +320,9 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
             {verb.reading}
           </div>
         )}
+        <div data-answer className="mt-4 text-em text-[color:var(--fg)] leading-relaxed font-medium break-keep [overflow-wrap:anywhere]">
+          {verb.koreanMeanings.join(", ")}
+        </div>
         <div className="mt-2 text-caption text-[color:var(--fg-faint)]">
           <span style={{ fontFamily: "var(--font-kr-sans)" }}>
             {GROUP_LABELS_KO[verb.verbGroup]}
@@ -314,12 +336,6 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
               예외 — 2그룹처럼 생긴 1그룹
             </span>
           )}
-        </div>
-        <div
-          className="mt-3 text-small text-[color:var(--fg-soft)] leading-relaxed"
-          style={{ fontFamily: "var(--font-kr-sans)" }}
-        >
-          {verb.koreanMeanings.join(", ")}
         </div>
       </div>
 

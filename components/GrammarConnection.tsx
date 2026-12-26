@@ -1,3 +1,4 @@
+import { InfoRow } from "@/components/InfoRow";
 import { GRAMMAR_CONNECTION } from "@/lib/grammar-connection";
 
 const JP = /([ぁ-ゖァ-ヺー一-鿿々〜]+)/;
@@ -24,10 +25,5 @@ export function GrammarConnection({ id, labeled = false }: { id: string; labeled
     </span>
   );
   if (!labeled) return body;
-  return (
-    <div className="flex flex-col gap-1">
-      <div className="text-caption text-[color:var(--fg-faint)] tracking-tab">接続</div>
-      {body}
-    </div>
-  );
+  return <InfoRow label="접속">{body}</InfoRow>;
 }

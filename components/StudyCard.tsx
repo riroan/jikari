@@ -27,6 +27,7 @@ import { useLocalPref } from "@/lib/use-local-pref";
 import { speak as speakText } from "@/lib/tts";
 import { LEECH_MISSES, loadReviewLog, missCountOf } from "@/lib/review-log";
 import Link from "next/link";
+import { MixedScript } from "@/components/MixedScript";
 import type { CardMode } from "@/lib/types";
 
 export interface StudyGrade {
@@ -34,6 +35,8 @@ export interface StudyGrade {
   cardId: string;
   /** review()의 레이팅 갱신용 (퀴즈와 같은 값). */
   difficulty?: number;
+  /** 카드 한 장에 기록이 여럿인 과목(활용): 판정이 걸리는 꼴 이름 「て형」 — 버튼에 밝힌다. */
+  part?: string;
 }
 
 const isOnOff = (r: string): r is "on" | "off" => r === "on" || r === "off";
@@ -49,6 +52,7 @@ export function StudyCard({
   total,
   onPrev,
   onNext,
+  onRestart,
   grade,
   hideable = false,
   onJudged,
@@ -63,6 +67,8 @@ export function StudyCard({
   total: number;
   onPrev: () => void;
   onNext: () => void;
+  /** 첫 카드로. 마지막으로 본 카드에서 이어지는 덱에서, 첫 카드가 아닐 때만 보인다. */
+  onRestart?: () => void;
   grade?: StudyGrade;
   hideable?: boolean;
   /** 판정 뒤 다음 카드 결정을 페이지가 하고 싶을 때 (lib/use-study-again). 없으면 onNext. */
@@ -103,13 +109,7 @@ export function StudyCard({
   const [now] = useState(() => Date.now());
 
   const todayCount = heatmap[toLocalDateKey(now)] ?? 0;
-  const progress = grade
-    ? {
-        // 오늘 목표에 닿으면 숫자 대신 "목표 달성"
-        label: todayCount >= goal ? `목표 달성 ${todayCount}` : `${todayCount}/${goal}`,
-        ratio: Math.min(todayCount / goal, 1),
-      }
-    : { label: `${position} / ${total}`, ratio: total > 0 ? position / total : 0 };
+  const part = grade?.part ? <><MixedScript text={grade.part} /> </> : null;
   const knownDays = grade ? previewKnownDays(state, grade.mode, grade.cardId, now) : 0;
   // 자주 틀리는 카드(기록상 LEECH_MISSES번 이상) — 반복보다 연상 메모가 필요하다는 신호.
   // 카드가 바뀔 때만 기기 기록을 읽는다.
@@ -164,24 +164,26 @@ export function StudyCard({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex items-center gap-3">
-        <span
-          className="text-label tabular-nums tracking-wide text-[color:var(--fg-faint)] font-medium"
-          aria-live="polite"
-          aria-label={grade ? `오늘 ${progress.label}` : `${position}번째 / ${total}`}
-        >
-          {progress.label}
+      {/* 모든 과목이 같은 줄: 몇 번째 · 얼마나 왔나 · 오늘 몇 장 */}
+      <div className="flex min-h-5 items-center gap-3 text-label tabular-nums text-[color:var(--fg-faint)]">
+        <span className="shrink-0 font-medium" aria-live="polite" aria-label={`${position}번째 / ${total}`}>
+          {position} / {total}
         </span>
         <div className="flex-1 h-1 rounded-full bg-[color:var(--line)] overflow-hidden">
           <div
             className="h-1 rounded-full bg-[color:var(--accent-progress)] transition-[width]"
-            style={{ width: `${progress.ratio * 100}%` }}
+            style={{ width: `${total > 0 ? (position / total) * 100 : 0}%` }}
           />
         </div>
         {grade && (
-          <span className="text-label tabular-nums text-[color:var(--fg-faint)]">
-            {position} / {total}
+          <span className="shrink-0" aria-label={`오늘 ${todayCount}장, 목표 ${goal}장`}>
+            오늘 {todayCount}/{goal}
           </span>
+        )}
+        {onRestart && position > 1 && (
+          <button type="button" onClick={onRestart} className={`${QUIET_LINK} -my-3 shrink-0 whitespace-nowrap`}>
+            처음부터
+          </button>
         )}
       </div>
 
@@ -298,7 +300,10 @@ export function StudyCard({
       <div aria-hidden className={grade ? "h-[calc(5.5rem+var(--sync-gap))]" : "h-[calc(4rem+var(--sync-gap))]"} />
       <div className="fixed inset-x-0 bottom-0 z-30 bg-[color:var(--bg)] border-t border-[color:var(--line)] pl-[var(--safe-left)] pr-[var(--safe-right)] pb-[calc(var(--safe-bottom)+var(--sync-gap))]">
         {grade ? (
-          <div className="mx-auto w-full max-w-[390px] lg:max-w-[600px] px-6 pt-3 pb-2 grid grid-cols-2 gap-3">
+          <div className="mx-auto w-full max-w-[390px] lg:max-w-[600px] px-3 pt-3 pb-2 grid grid-cols-[44px_1fr_1fr_44px] gap-1.5">
+            <button type="button" onClick={onPrev} className={arrowBtn} aria-label="이전 카드">
+              ←
+            </button>
             <button
               type="button"
               onClick={() => judge(false)}
@@ -309,7 +314,7 @@ export function StudyCard({
                 다시 학습
               </span>
               {/* 몰랐던 카드는 이번에 한 번 더(3장 뒤), 그리고 내일 다시 */}
-              <span className="text-tiny text-[color:var(--fg-faint)]">내일 다시</span>
+              <span className="text-tiny text-[color:var(--fg-faint)]">{part}내일 다시</span>
             </button>
             <button
               type="button"
@@ -320,7 +325,10 @@ export function StudyCard({
                 <span className="hidden lg:inline mr-2 text-tiny tabular-nums opacity-60">2</span>
                 알고있음
               </span>
-              <span className="text-tiny opacity-80 tabular-nums">{knownDays}일 후 복습</span>
+              <span className="text-tiny opacity-80 tabular-nums">{part}{knownDays}일 후 복습</span>
+            </button>
+            <button type="button" onClick={onNext} className={arrowBtn} aria-label="다음 카드">
+              →
             </button>
           </div>
         ) : (
@@ -337,6 +345,9 @@ export function StudyCard({
     </div>
   );
 }
+
+const arrowBtn =
+  "min-h-[56px] inline-flex items-center justify-center text-body text-[color:var(--fg-soft)] hover:text-[color:var(--fg)] transition-colors";
 
 const navBtn =
   "flex-1 text-small text-[color:var(--fg-soft)] tracking-wider hover:text-[color:var(--fg)] transition-colors min-h-[44px] py-4 inline-flex items-center justify-center";

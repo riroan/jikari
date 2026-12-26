@@ -94,6 +94,9 @@ export function RubyText({
 
 type MarkProps = { className: string; "data-answer"?: true };
 
+/** 공부·퀴즈에서 답(배우는 꼴)을 짚는 한 가지 모양: 초록 굵은 글자. */
+export const ANSWER_MARK: MarkProps = { className: "text-[color:var(--accent-progress-text)] font-semibold" };
+
 /** 빈칸에 답을 채운 문장. 앞·답·뒤를 따로 그리면 「牛乳/が」처럼 이음매에서 줄이 바뀌므로 한 글로 그린다. */
 export function FilledSentence({
   text,
@@ -110,7 +113,7 @@ export function FilledSentence({
     <RubyText
       text={text.replace("＿＿＿", () => `[[${answer}]]`)}
       markProps={{
-        className: "text-[color:var(--accent-progress-text)] font-semibold",
+        ...ANSWER_MARK,
         ...(hideable ? { "data-answer": true } : {}),
       }}
     />

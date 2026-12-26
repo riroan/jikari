@@ -43,12 +43,12 @@ export function AdjectiveCard({ adj, form, onResolved }: AdjectiveCardProps) {
   return (
     <TypedChallengeCard
       acceptableAnswers={acceptableAnswers}
-      categoryLabel="形容詞"
+      memoKey={`adjective:${adj.id}:${form}`}
       formLabelKo={ADJ_FORM_LABELS_KO[form]}
       formLabelJp={ADJ_FORM_LABELS_JP[form]}
       hero={adj.ruby ? <KeepReadings><RubyText text={adj.ruby} /></KeepReadings> : adj.word}
       heroText={adj.word}
-      heroFontSizePx={84}
+      heroFontSizePx={56}
       groupLabelKo={ADJ_GROUP_LABELS_KO[adj.adjGroup]}
       groupLabelJp={ADJ_GROUP_LABELS_JP[adj.adjGroup]}
       meaningKo={adj.koreanMeanings[0]}

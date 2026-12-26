@@ -5,6 +5,8 @@ import { explainSentenceChoice } from "@/components/explain-sentence-choice";
 import { useIsClient } from "@/lib/use-is-client";
 import { SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
+import { useSearchParams } from "next/navigation";
+import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
@@ -51,6 +53,7 @@ export default function SentencePage() {
 function SentencePageInner() {
   const mounted = useIsClient();
 
+  const searchParams = useSearchParams();
   const mode = useStudyMode();
   const rankKey = mode === "rank" ? "sentence" as const : undefined;
   const { level } = useLevel("sentence");
@@ -75,14 +78,13 @@ function SentencePageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("sentence", sentenceIds);
   const resting = useRestingIds("sentence", epoch);
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : adaptiveDeck({
             mode: "sentence",
             ids: withoutResting(sentenceIds, resting),
-            study: mode === "study",
             seed: seed + epoch * 7919,
             rating: target,
             difficultyOf: (id) => {
@@ -95,8 +97,14 @@ function SentencePageInner() {
             states: useStore.getState().learningStates,
           }),
     // quantized, not raw rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, vocabByWord, target, known, resting]
+    [weakIds, seed, epoch, sentenceIds, getBox, sentenceById, vocabByWord, target, known, resting]
   );
+
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "sentence", study: mode === "study", ids: sentenceIds, level, only: weakIds, weak: searchParams.get("weak") === "1", resting,
+    quizDeck, index, setIndex,
+  });
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
@@ -171,6 +179,7 @@ function SentencePageInner() {
           shadow
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />

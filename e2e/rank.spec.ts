@@ -35,6 +35,6 @@ test("연습은 고른 난이도를 기억하고 랭크 줄이 없다", async ({
   await expect(page.getByTestId("rank-rating")).toHaveCount(0);
   await page.goto("/vocab?mode=study");
   await expect(page.getByRole("button", { name: /^N3/ })).toHaveAttribute("aria-pressed", "true");
-  await page.getByRole("button", { name: "내 수준" }).click();
-  await expect(page.getByRole("button", { name: "내 수준" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "전체", exact: true }).click();
+  await expect(page.getByRole("button", { name: "전체", exact: true })).toHaveAttribute("aria-pressed", "true");
 });
