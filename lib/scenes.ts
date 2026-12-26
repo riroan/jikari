@@ -39,6 +39,12 @@ export const SCENES: readonly Scene[] = [
   { id: "stay", ko: "숙소·동네", jp: "住まい", test: bySituation(/호텔|체크인|체크아웃|숙소|짐|열쇠|와이파이|이웃|집주인|쓰레기/) },
   { id: "health", ko: "병원·약국", jp: "病院", test: bySituation(/병원|약국|약을|아프|열이|기침|콧물|증상|다쳤|컨디션|몸이/) },
   { id: "social", ko: "사람 사귀기", jp: "交流", test: bySituation(/처음 만난|자기소개|친구|취미|이웃|초대|헤어질|오랜만|맞장구|칭찬/) },
+  { id: "trip", ko: "공항·여행", jp: "旅行", test: bySituation(/공항|비행기|입국|여행|관광|신칸센|면세|온천|매표소/) },
+  { id: "errand", ko: "미용실·은행·우체국", jp: "用事", test: bySituation(/미용실|은행|우체국|세탁소|관공서/) },
+  { id: "rent", ko: "방 구하기·수리", jp: "部屋探し", test: bySituation(/부동산|집주인|관리인/) },
+  { id: "work", ko: "회사·아르바이트", jp: "仕事", test: bySituation(/회사|상사|동료|아르바이트|면접|회의|업무|직장/) },
+  { id: "fun", ko: "취미·놀이", jp: "遊び", test: bySituation(/취미|콘서트|게임|노래방|영화|만화|축구|헬스장|가수/) },
+  { id: "heart", ko: "마음 전하기", jp: "気持ち", test: bySituation(/좋아하는 사람|데이트|연인|고백|다툰|위로|고민|풀이 죽|결혼|힘든 일|화해/) },
   { id: "emergency", ko: "긴급·분실", jp: "緊急", test: bySituation(/잃어버|분실|도와|급한|경찰|지진|위험|길을 잃/) },
 ];
 
