@@ -15,6 +15,7 @@ import { SUBJECTS } from "@/lib/subjects";
 const TITLE_KO: Record<string, string> = {
   ...Object.fromEntries(SUBJECTS.map((s) => [s.jp, s.ko])),
   混合: "종합 퀴즈",
+  腕試し: "랭크전",
   組立: "문장 만들기",
   復習: "복습",
   今日: "오늘의 한 판",

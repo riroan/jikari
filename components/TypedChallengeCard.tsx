@@ -1,6 +1,8 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { AnswerFeedback } from "./AnswerFeedback";
+import { CardNote } from "./CardNote";
 import { NextButton } from "@/components/NextButton";
 import { TypingInput } from "./TypingInput";
 import { SpeakButton } from "./SpeakButton";
@@ -17,11 +19,10 @@ const KEYBOARD_GRACE_MS = 250;
  * Shared typed-challenge UI used by both ConjugationCard (verb 活用) and
  * AdjectiveCard (形容詞 활용). Handles input, correctness, feedback block
  * visuals, and Space/Enter-to-advance keyboard flow. The calling adapter
- * computes `acceptableAnswers` and supplies category/form/group labels.
+ * computes `acceptableAnswers` and supplies form/group labels.
  */
 export interface TypedChallengeCardProps {
   acceptableAnswers: string[];
-  categoryLabel: string;
   formLabelKo: string;
   formLabelJp: string;
   hero: React.ReactNode;
@@ -39,12 +40,13 @@ export interface TypedChallengeCardProps {
   identifyWrong?: (input: string) => string | null;
   /** 틀렸을 때 보여 줄 만드는 법 한 줄(「る를 떼고 + て」). */
   rule?: string;
+  /** 「내 메모」 키 (lib/srs cardKey) */
+  memoKey?: string;
   onResolved: (wasCorrect: boolean) => void;
 }
 
 export function TypedChallengeCard({
   acceptableAnswers,
-  categoryLabel,
   formLabelKo,
   formLabelJp,
   hero,
@@ -55,6 +57,7 @@ export function TypedChallengeCard({
   meaningKo,
   identifyWrong,
   rule,
+  memoKey,
   onResolved,
 }: TypedChallengeCardProps) {
   const [result, setResult] = useState<"correct" | "wrong" | null>(null);
@@ -166,14 +169,7 @@ export function TypedChallengeCard({
   const otherAnswers = [...new Set([...(diffTarget ? [diffTarget] : []), ...acceptableAnswers])].filter((x) => x !== primaryAnswer);
 
   return (
-    <div className="flex flex-col gap-8">
-      <div
-        className="text-label text-[color:var(--fg-faint)] tracking-caption font-medium"
-        style={{ fontFamily: "var(--font-kr-sans)" }}
-      >
-        {categoryLabel} · <MixedScript text={formLabelKo} />으로
-      </div>
-
+    <div className="flex flex-col gap-6 md:gap-8">
       <div style={{ containerType: "inline-size" }}>
         <div
           className="leading-none font-semibold"
@@ -196,6 +192,9 @@ export function TypedChallengeCard({
             {groupLabelJp}
           </span>
         </div>
+        <div className="mt-3 text-xs text-[color:var(--fg-faint)] tracking-label font-medium">
+          <MixedScript text={formLabelKo} />으로 바꾸면?
+        </div>
       </div>
 
       {/* 틀리면 아래에 「입력: …」이 나오므로 칸은 숨긴다. 떼지 않아야 되돌렸을 때 본 힌트가 그대로다. */}
@@ -211,12 +210,12 @@ export function TypedChallengeCard({
         />
       </div>
 
-        {result === "wrong" && (
+        {result !== null && (
           <div
             key="feedback"
             className="anim-fade-in flex flex-col gap-3 pt-3 border-t border-[color:var(--line)]"
           >
-            {userAnswer !== null && (
+            {result === "wrong" && userAnswer !== null && (
               <div
                 className="text-caption text-[color:var(--fg-faint)]"
                 style={{ fontFamily: "var(--font-jp-sans)" }}
@@ -262,11 +261,11 @@ export function TypedChallengeCard({
             )}
             <div className="text-caption text-[color:var(--fg-soft)] tracking-wide">
               <span style={{ fontFamily: "var(--font-kr-sans)" }}>
-                {groupLabelKo}
+                <MixedScript text={formLabelKo} />
               </span>
               <span className="mx-1">·</span>
               <span style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {groupLabelJp} · {formLabelJp}
+                {formLabelJp}
               </span>
             </div>
             {rule && (
@@ -275,55 +274,35 @@ export function TypedChallengeCard({
                 <MixedScript text={rule} />
               </div>
             )}
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-x-3">
-            <UndoMisTap onUndo={undoWrong} />
-            <div className="ml-auto flex items-center gap-1">
-            {speakText && <SpeakButton text={speakText} />}
-            <NextButton ref={nextRef} onClick={handleNext} />
-            </div>
-            </div>
           </div>
         )}
 
-        {result === "correct" && (
-          <div
-            key="correct"
-            className="anim-pop-in flex items-center justify-between gap-3"
-            style={{ "--pop-from": 0.9 } as React.CSSProperties}
-            aria-live="polite"
-          >
-            <div className="inline-flex items-center gap-2 text-[color:var(--accent-progress-text)] font-medium">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M5 13l4 4L19 7"
-                  stroke="currentColor"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span style={{ fontFamily: "var(--font-jp-sans)" }}>
-                {primaryAnswer}
-              </span>
-              {meaningKo && (
-                <span className="text-small text-[color:var(--fg-soft)] font-normal">{meaningKo}</span>
-              )}
+      {/* 채점 줄·되돌리기·메모는 QuizCard와 같은 자리, 같은 모양 */}
+      <div className="flex items-center justify-between gap-3 min-h-[44px]">
+        <div role="status">
+          {result !== null && (
+            <div key={result} className="anim-fade-in">
+              <AnswerFeedback correct={result === "correct"} />
             </div>
-            <div className="flex flex-col items-end gap-1">
-            <div className="flex items-center gap-1">
-              {speakText && <SpeakButton text={speakText} />}
-              <NextButton ref={nextRef} onClick={handleNext} />
-            </div>
-            </div>
+          )}
+        </div>
+        {result !== null && (
+          <div className="flex items-center gap-1">
+            {speakText && <SpeakButton text={speakText} />}
+            <NextButton ref={nextRef} onClick={handleNext} />
           </div>
         )}
+      </div>
+      {result === "wrong" && (
+        <div className="-mt-4 flex flex-col items-start gap-1">
+          <UndoMisTap onUndo={undoWrong} className="" />
+        </div>
+      )}
+      {result !== null && memoKey && (
+        <div className="anim-fade-in -mt-3">
+          <CardNote cardKey={memoKey} />
+        </div>
+      )}
     </div>
   );
 }
-

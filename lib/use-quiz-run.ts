@@ -47,7 +47,8 @@ export function useQuizRun(
   // 판 시작 시점의 XP — 요약에서 "이번 판 +N XP"·승급 표시용.
   const xpNow = () => useStore.getState().progression?.xp ?? 0;
   const [xpStart, setXpStart] = useState(xpNow);
-  const summary: RunSummary | null = s.done ? { ...summarize(s.answers), xpStart } : null;
+  const [ratingsStart, setRatingsStart] = useState(() => useStore.getState().ratings);
+  const summary: RunSummary | null = s.done ? { ...summarize(s.answers), xpStart, ratingsStart } : null;
   const endless = length === Infinity;
   // 화면 머리(ModePageShell)에 진행을 띄운다: "3 / 10", 무한 판은 끝이 없으니 "그만하기"까지.
   const count = s.answers.filter((x) => !x.relearn).length;
@@ -78,6 +79,7 @@ export function useQuizRun(
     endless,
     next: () => {
       setXpStart(xpNow());
+      setRatingsStart(useStore.getState().ratings);
       setS(nextRun());
     },
   };

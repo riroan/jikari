@@ -125,6 +125,26 @@ describe("StudyCard — 판정 버튼", () => {
     expect(useStore.getState().learningStates["vocab:v1"]?.lastReviewed).toBeGreaterThan(0);
   });
 
+  it("판정 버튼이 있어도 이전/다음이 같이 있고, 판정이 걸리는 꼴을 밝힌다", () => {
+    const onNext = vi.fn();
+    render(<StudyCard body={null} position={2} total={9} onPrev={() => {}} onNext={onNext} grade={{ mode: "conjugation", cardId: "x:te", part: "て형" }} />);
+    fireEvent.click(screen.getByLabelText("다음 카드"));
+    expect(onNext).toHaveBeenCalledTimes(1);
+    expect(screen.getByLabelText("이전 카드")).toBeDefined();
+    expect(screen.getByRole("button", { name: /다시 학습/ }).textContent).toContain("て형 내일 다시");
+    expect(screen.getByText("2 / 9")).toBeDefined();
+  });
+
+  it("처음부터는 첫 카드가 아닐 때만", () => {
+    const onRestart = vi.fn();
+    const at = (n: number) => <StudyCard body={null} position={n} total={9} onPrev={() => {}} onNext={() => {}} onRestart={onRestart} />;
+    const { rerender } = render(at(1));
+    expect(screen.queryByText("처음부터")).toBeNull();
+    rerender(at(4));
+    fireEvent.click(screen.getByText("처음부터"));
+    expect(onRestart).toHaveBeenCalledTimes(1);
+  });
+
   it("grade가 없으면 이전/다음", () => {
     render(<StudyCard body={<div>x</div>} position={1} total={2} onPrev={vi.fn()} onNext={vi.fn()} />);
     expect(screen.getByLabelText("다음 카드")).toBeDefined();

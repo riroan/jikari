@@ -152,7 +152,6 @@ describe("TypedChallengeCard keyboard guard", () => {
         <textarea aria-label="other" />
         <TypedChallengeCard
           acceptableAnswers={["たべて"]}
-          categoryLabel="活用"
           formLabelKo="て형"
           formLabelJp="て形"
           hero="食べる"

@@ -4,12 +4,16 @@ import { Suspense, useMemo, useState } from "react";
 import { useIsClient } from "@/lib/use-is-client";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useStudyDeck } from "@/lib/use-study-deck";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { ExpressionBack, ExpressionQuiz } from "@/components/ExpressionParts";
 import { StudyCard } from "@/components/StudyCard";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
 import { useStore } from "@/lib/store";
-import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
+import { RunKey, WeakEmptyNotice } from "@/components/RunKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -23,17 +27,16 @@ import {
 import { useCardsStore } from "@/lib/cards-store";
 import { adaptiveDeck } from "@/lib/adaptive-deck";
 import { shuffleIds } from "@/lib/deck";
-import { INITIAL_RATING, expectedScore, quantizeRating, registerDifficulty } from "@/lib/rating";
+import { difficultyOfJlpt, ratingOf, expectedScore, quantizeRating, expressionDifficulty } from "@/lib/rating";
 import type { ExpressionCard } from "@/lib/types";
 
-type StudyMode = "study" | "quiz";
 
 export default function ExpressionsPage() {
   return (
     <Suspense fallback={<Shell />}>
-      <WeakKey>
+      <RunKey>
         <ExpressionsPageInner />
-      </WeakKey>
+      </RunKey>
     </Suspense>
   );
 }
@@ -42,7 +45,9 @@ function ExpressionsPageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode = searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "expression" as const : undefined;
+  const { level } = useLevel("expression");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
@@ -52,13 +57,16 @@ function ExpressionsPageInner() {
   const expressionById = useCardsStore((s) => s.expressionById);
   // 말투 필터 (?register=casual 등)
   const regParam = searchParams.get("register");
-  const register = isRegisterFilter(regParam) ? regParam : "all";
-  const expressionIds = useMemo(
+  const register = !rankKey && isRegisterFilter(regParam) ? regParam : "all";
+  const registerIds = useMemo(
     () => (register === "all" ? allExpressionIds : allExpressionIds.filter((id) => expressionById.get(id)?.register === register)),
     [allExpressionIds, expressionById, register],
   );
-  const rating = useStore((s) => s.ratings.expression ?? INITIAL_RATING);
+  const expressionIds = useIdsAtLevel("expression", registerIds, level);
+  const rating = ratingOf(useStore((s) => s.ratings), "expression");
   const ratingTier = quantizeRating(rating);
+  // 난이도를 골랐으면 그 레벨 한가운데를 겨눈다 — 내 레이팅과 멀다고 덜 나오면 안 된다.
+  const target = level ? difficultyOfJlpt(level) : ratingTier;
 
   const [epoch, setEpoch] = useState(0);
   const [index, setIndex] = useState(0);
@@ -66,23 +74,28 @@ function ExpressionsPageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("expression", expressionIds);
   const resting = useRestingIds("expression", epoch);
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : adaptiveDeck({
             mode: "expression",
             ids: withoutResting(expressionIds, resting),
-            study: mode === "study",
-            difficultyOf: (id) => registerDifficulty(expressionById.get(id)),
+            difficultyOf: (id) => expressionDifficulty(id),
             seed: seed + epoch * 7919,
-            rating: ratingTier,
+            rating: target,
             getBox,
             states: useStore.getState().learningStates,
           }),
-    // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, expressionIds, getBox, expressionById, ratingTier, resting],
+    // quantized, not raw rating: re-sample once the rating has actually moved.
+    [weakIds, seed, epoch, expressionIds, getBox, target, resting],
   );
+
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "expression", study: mode === "study", ids: expressionIds, level, filter: register, only: weakIds, weak: searchParams.get("weak") === "1", resting,
+    quizDeck, index, setIndex,
+  });
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
@@ -117,6 +130,7 @@ function ExpressionsPageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
@@ -131,7 +145,7 @@ function ExpressionsPageInner() {
   if (!card) {
     return (
       <Shell>
-        <EmptyState />
+        {allExpressionIds.length > 0 ? <LevelEmpty /> : <EmptyState />}
       </Shell>
     );
   }
@@ -142,13 +156,14 @@ function ExpressionsPageInner() {
         <StudyCard
           body={<ExpressionBack card={card} />}
           speak={card.ruby ?? card.expression_jp}
-          grade={{ mode: "expression", cardId: card.id, difficulty: registerDifficulty(card) }}
+          grade={{ mode: "expression", cardId: card.id, difficulty: expressionDifficulty(card.id) }}
           hideable
           again={studyAgain.dueId === card.id}
           onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           shadow
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -166,7 +181,7 @@ function ExpressionsPageInner() {
         card={card}
         direction={direction}
         seed={seed + index + epoch * 977}
-        expected={expectedScore(ratingTier, registerDifficulty(card))}
+        expected={expectedScore(ratingTier, expressionDifficulty(card.id))}
         onResolved={(wasCorrect) => {
           if (!run.retrying) {
             review(
@@ -174,7 +189,10 @@ function ExpressionsPageInner() {
               card.id,
               wasCorrect,
               "choice",
-              registerDifficulty(card),
+              expressionDifficulty(card.id),
+              undefined,
+              undefined,
+              rankKey,
             );
             recordQuizResult("expression", wasCorrect);
           }
@@ -183,7 +201,7 @@ function ExpressionsPageInner() {
         }}
         // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
         onKnown={
-          run.retrying || box > 2
+          rankKey || run.retrying || box > 2
             ? undefined
             : () => {
                 markKnown("expression", card.id);
@@ -199,7 +217,7 @@ function ExpressionsPageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="expression" dueKey="expression" title="表現" afterHeader={<RegisterChips />}>
+    <ModePageShell statKey="expression" dueKey="expression" title="表現" afterHeader={<ShellTop />}>
       {children}
     </ModePageShell>
   );
@@ -248,6 +266,16 @@ function RegisterChips() {
         </Link>
       ))}
     </nav>
+  );
+}
+
+function ShellTop() {
+  if (useStudyMode() === "rank") return <RankStrip rankKey="expression" />;
+  return (
+    <>
+      <RegisterChips />
+      <SubjectLevelChips subject="expression" />
+    </>
   );
 }
 

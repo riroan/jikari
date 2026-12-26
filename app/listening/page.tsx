@@ -4,6 +4,11 @@ import { fitFontSize } from "@/lib/fit-text";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RunKey } from "@/components/RunKey";
+import { levelOf } from "@/lib/levels";
+import { difficultyOfJlpt, quantizeRating, ratingOf } from "@/lib/rating";
+import { useIdsAtLevel, useLevel } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
@@ -42,7 +47,9 @@ import { SpeakButton } from "@/components/SpeakButton";
 export default function ListeningPage() {
   return (
     <Suspense fallback={null}>
-      <KindSwitch />
+      <RunKey>
+        <KindSwitch />
+      </RunKey>
     </Suspense>
   );
 }
@@ -78,17 +85,45 @@ function useListenRecord() {
 }
 
 /** 듣기 박스로 가중한 덱 — 자주 틀린 것이 더 자주 나온다. */
-function useListenDeck(ids: readonly string[], prefix: string, seed: number) {
+function useListenDeck(ids: readonly string[], prefix: string, seed: number, subject?: ListenSubject) {
   const getBox = useStore((s) => s.getBox);
+  const near = useNearLevel(subject);
   return useMemo(
-    () => weightedShuffleIds(ids, (id) => getBox("listening", `${prefix}:${id}`), seed),
-    [ids, prefix, seed, getBox],
+    () => weightedShuffleIds(ids, (id) => getBox("listening", `${prefix}:${id}`), seed, near),
+    [ids, prefix, seed, getBox, near],
   );
 }
 
-function Shell({ active, children }: { active: Kind; children?: React.ReactNode }) {
+type ListenSubject = "vocab" | "sentence" | "expression";
+
+/** 난이도 가중: 고른 레벨이 있으면 그 레벨, 아니면 같은 과목의 레이팅 근처. 소리·숫자 탭은 레벨이 없다. */
+function useNearLevel(subject?: ListenSubject) {
+  const { level } = useLevel(subject ?? "vocab");
+  const tier = quantizeRating(ratingOf(useStore((s) => s.ratings), subject ?? "vocab"));
+  const cards = useCardsStore();
+  return useMemo(
+    () =>
+      subject && {
+        difficultyOf: (id: string) => difficultyOfJlpt(levelOf(subject, id, cards) ?? 4),
+        rating: level ? difficultyOfJlpt(level) : tier,
+      },
+    [subject, level, tier, cards],
+  );
+}
+
+function Shell({ active, levels, children }: { active: Kind; levels?: ListenSubject; children?: React.ReactNode }) {
   return (
-    <ModePageShell title="聞き取り" statKey="listening" dueKey="listening" afterHeader={<KindTabs active={active} />}>
+    <ModePageShell
+      title="聞き取り"
+      statKey="listening"
+      dueKey="listening"
+      afterHeader={
+        <>
+          <KindTabs active={active} />
+          {levels && <SubjectLevelChips subject={levels} />}
+        </>
+      }
+    >
       {children}
     </ModePageShell>
   );
@@ -106,15 +141,16 @@ function Listening({ kind }: { kind: "word" | "sentence" }) {
   const mounted = useIsClient();
   const wordIds = useCardsStore((s) => s.vocabIds);
   const sentenceIds = useCardsStore((s) => s.sentenceIds);
-  const ids = sentence ? sentenceIds : wordIds;
+  const subject = sentence ? "sentence" : "vocab";
+  const ids = useIdsAtLevel(subject, sentence ? sentenceIds : wordIds, useLevel(subject).level);
   const prefix = sentence ? "sent" : "word";
   const [seed] = useState(seedOnce);
   const [index, setIndex] = useState(0);
-  const deck = useListenDeck(ids, prefix, seed);
+  const deck = useListenDeck(ids, prefix, seed, subject);
   const run = useQuizRun(deck.length);
   const record = useListenRecord();
 
-  const shell = (children?: React.ReactNode) => <Shell active={kind}>{children}</Shell>;
+  const shell = (children?: React.ReactNode) => <Shell active={kind} levels={subject}>{children}</Shell>;
 
   if (!mounted) return shell();
   if (!("speechSynthesis" in window)) return shell(noSpeech);
@@ -394,7 +430,8 @@ function Numbers() {
 const MAX_DICTATION_LEN = 24;
 
 function useExpressionDeck(prefix: string | null) {
-  const expressionIds = useCardsStore((s) => s.expressionIds);
+  const expressionIds = useIdsAtLevel("expression", useCardsStore((s) => s.expressionIds), useLevel("expression").level);
+  const near = useNearLevel("expression");
   const expressionById = useCardsStore((s) => s.expressionById);
   const getBox = useStore((s) => s.getBox);
   const [seed] = useState(seedOnce);
@@ -405,8 +442,8 @@ function useExpressionDeck(prefix: string | null) {
       const r = c && dictationReading(c.ruby ?? c.expression_jp);
       return !!r && r.length <= MAX_DICTATION_LEN;
     });
-    return weightedShuffleIds(ok, (id) => (prefix ? getBox("listening", `${prefix}:${id}`) : 1), seed);
-  }, [expressionIds, expressionById, seed, prefix, getBox]);
+    return weightedShuffleIds(ok, (id) => (prefix ? getBox("listening", `${prefix}:${id}`) : 1), seed, near);
+  }, [expressionIds, expressionById, seed, prefix, getBox, near]);
   return { expressionById, deck, index, setIndex };
 }
 
@@ -414,6 +451,7 @@ type DictSource = "expression" | "sentence" | "word";
 const isDictSource = (r: string): r is DictSource => r === "expression" || r === "sentence" || r === "word";
 /** 출처별 SRS 키 접두어 (listening 모드). 표현은 예전 키 "dict"를 그대로 쓴다. */
 const DICT_PREFIX: Record<DictSource, string> = { expression: "dict", sentence: "dicts", word: "dictw" };
+const DICT_SUBJECT: Record<DictSource, ListenSubject> = { expression: "expression", sentence: "sentence", word: "vocab" };
 const DICT_SOURCE_LABEL: Record<DictSource, string> = { expression: "표현", sentence: "문장", word: "단어" };
 const MAX_DICTATION_SENTENCE_LEN = 30;
 
@@ -462,20 +500,18 @@ function useDictItems(source: DictSource): DictItem[] {
 function Dictation() {
   const mounted = useIsClient();
   const [source, setSource] = useLocalPref<DictSource>("jikari-dict-source", "expression", isDictSource);
-  const items = useDictItems(source);
+  const subject = DICT_SUBJECT[source];
+  const all = useDictItems(source);
+  const ids = useIdsAtLevel(subject, useMemo(() => all.map((i) => i.id), [all]), useLevel(subject).level);
   const prefix = DICT_PREFIX[source];
-  const getBox = useStore((s) => s.getBox);
   const [seed] = useState(seedOnce);
   const [index, setIndex] = useState(0);
-  const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
-  const deck = useMemo(
-    () => weightedShuffleIds(items.map((i) => i.id), (id) => getBox("listening", `${prefix}:${id}`), seed),
-    [items, prefix, getBox, seed],
-  );
+  const byId = useMemo(() => new Map(all.map((i) => [i.id, i])), [all]);
+  const deck = useListenDeck(ids, prefix, seed, subject);
   const run = useQuizRun(deck.length);
   const record = useListenRecord();
   const shell = (children?: React.ReactNode) => (
-    <Shell active="dictation">
+    <Shell active="dictation" levels={subject}>
       <div role="tablist" aria-label="받아쓰기 출처" className="flex gap-2 mb-6">
         {(Object.keys(DICT_SOURCE_LABEL) as DictSource[]).map((k) => (
           <button
@@ -505,7 +541,7 @@ function Dictation() {
   if (!mounted) return shell();
   if (!("speechSynthesis" in window)) return shell(noSpeech);
   if (deck.length === 0)
-    return shell(<EmptyCardsState label="받아쓰기할 카드가 아직 없어요." hint="카드 시드 필요" />);
+    return shell(all.length > 0 ? <LevelEmpty /> : <EmptyCardsState label="받아쓰기할 카드가 아직 없어요." hint="카드 시드 필요" />);
   if (run.summary)
     return shell(<SessionSummary summary={run.summary} onRetry={run.retryMissed} onNext={run.next} />);
 
@@ -532,7 +568,7 @@ function Speaking() {
   const earnPractice = useStore((s) => s.earnPractice);
   const { expressionById, deck, index, setIndex } = useExpressionDeck(null);
   const run = useQuizRun(deck.length);
-  const shell = (children?: React.ReactNode) => <Shell active="speaking">{children}</Shell>;
+  const shell = (children?: React.ReactNode) => <Shell active="speaking" levels="expression">{children}</Shell>;
   if (!mounted) return shell();
   if (deck.length === 0)
     return shell(<EmptyCardsState label="말하기 할 표현이 아직 없어요." hint="표현 카드 시드 필요" />);

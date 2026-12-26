@@ -2,7 +2,7 @@
 
 import { splitPattern } from "@/components/PatternTitle";
 import { JpNote } from "@/components/JpNote";
-import { RubyText } from "@/components/Furigana";
+import { ANSWER_MARK, RubyText } from "@/components/Furigana";
 import { GrammarConnection } from "./GrammarConnection";
 import { ConfusableNote } from "@/components/ConfusableNote";
 import { PARTICLE_INFO } from "@/lib/particle-info";
@@ -22,20 +22,20 @@ export function GrammarQuizBack({
   return (
     <div className="flex flex-col gap-3">
       <div
-        className="text-[19px] leading-[1.85] font-medium"
+        className="text-h2 leading-[1.8] font-medium"
         style={{
           fontFamily: "var(--font-jp-serif)",
           color: "var(--fg)",
           letterSpacing: "-0.01em",
         }}
       >
-        <RubyText text={filledBack} />
+        <RubyText text={filledBack} markProps={ANSWER_MARK} />
       </div>
-      <div className="text-caption text-[color:var(--fg-faint)] leading-relaxed break-keep [overflow-wrap:anywhere]">
+      <div className="text-small text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
         {translation}
       </div>
       {card.type === "pattern" && (
-        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--accent-korean)] break-keep [overflow-wrap:anywhere]">
+        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-wrap items-baseline gap-x-2 text-caption text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]">
           {/* 문형 이름 + 한국어 구조 — 빈칸에 들어간 꼴이 어느 문형인지 이름으로 묶어 기억한다 */}
           <span lang="ja" className="text-body text-[color:var(--fg)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {splitPattern(card.pattern).jp}
@@ -50,7 +50,7 @@ export function GrammarQuizBack({
         <ConfusableNote kind="grammar" refId={card.id} defaultOpen />
       )}
       {card.type === "particle_contrast" && (
-        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5 text-caption text-[color:var(--accent-korean)] break-keep [overflow-wrap:anywhere]">
+        <div className="mt-2 pt-3 border-t border-[color:var(--line)] flex flex-col gap-1.5 text-caption text-[color:var(--fg)] break-keep [overflow-wrap:anywhere]">
           <div className="text-[color:var(--fg-soft)]" style={{ fontFamily: "var(--font-jp-sans)" }}>
             {card.particles
               .map((p) => `${p} ${PARTICLE_INFO[p]?.gloss ?? ""}`.trim())

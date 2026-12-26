@@ -50,7 +50,7 @@ export function ExpressionQuiz({
           <RecognitionQuestion card={card} />
         )
       }
-      subtitle={direction === "recall" ? "어떤 표현?" : "어떤 뜻?"}
+      subtitle={direction === "recall" ? "맞는 표현은?" : "의미는?"}
       explainChoice={(choice) => {
         // 고른 오답이 실제로 어떤 표현인지: 표현 선지면 그 뜻, 뜻 선지면 그 표현.
         const other = expressions.find(
@@ -88,8 +88,8 @@ export function ExpressionQuiz({
 function RecallQuestion({ card }: { card: ExpressionCard }) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="text-tiny text-[color:var(--fg-faint)] tracking-[0.18em] font-medium uppercase">
-        SITUATION
+      <div className="text-tiny text-[color:var(--fg-faint)] tracking-label font-medium">
+        상황
       </div>
       <div
         className="text-body font-medium text-[color:var(--fg)] leading-snug"
@@ -150,14 +150,14 @@ export function ExpressionBack({ card }: { card: ExpressionCard }) {
 
       <div
         data-answer
-        className="text-body font-medium text-[color:var(--fg)] leading-snug break-keep [overflow-wrap:anywhere]"
+        className="text-em font-medium text-[color:var(--fg)] leading-relaxed break-keep [overflow-wrap:anywhere]"
       >
         {card.translation_ko}
       </div>
 
       <div className="flex flex-col gap-1">
-        <span className="text-tiny text-[color:var(--fg-faint)] tracking-[0.18em] uppercase font-medium">
-          SITUATION
+        <span className="text-tiny text-[color:var(--fg-faint)] tracking-label font-medium">
+          상황
         </span>
         <span className="text-caption text-[color:var(--fg-soft)] leading-relaxed break-keep [overflow-wrap:anywhere]">
           {card.situation_ko}

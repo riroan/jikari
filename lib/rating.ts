@@ -1,10 +1,11 @@
-import type { AdjectiveForm, ConjugationForm, JLPTLevel, Register } from "./types";
+import { expressionLevel } from "./expression-levels";
+import type { AdjectiveForm, ConjugationForm, JLPTLevel } from "./types";
 
 /**
  * Elo-style adaptive difficulty — the *user* is rated, items are not.
  *
  * θ (user rating) and d (item difficulty) share one scale where 1000 = JLPT N5
- * and 2000 = N1. After each answer θ moves by `K * (score - expected)`:
+ * and 2000 = N1. After each 랭크전 answer (and only there) θ moves by `K * (score - expected)`:
  * clearing an item far above θ moves it a lot, clearing one far below barely
  * moves it at all. A new user starts at {@link INITIAL_RATING} (= N5), so
  * "easy questions first" falls out of the cold start rather than a special case.
@@ -44,7 +45,7 @@ const JLPT_DIFFICULTY: Record<JLPTLevel, number> = {
   1: 2000,
 };
 
-/** Fallback for cards carrying no difficulty signal (e.g. ExpressionCard). */
+/** Fallback for cards carrying no difficulty signal (a missing card). */
 export const DEFAULT_DIFFICULTY = JLPT_DIFFICULTY[4];
 
 export function difficultyOfJlpt(level: JLPTLevel): number {
@@ -105,20 +106,36 @@ export function adjectiveFormDifficulty(form: AdjectiveForm): number {
   return ADJECTIVE_FORM_DIFFICULTY[form];
 }
 
-/**
- * ExpressionCard carries no JLPT level, so politeness stands in for it:
- * 겸양어 is genuinely the hard end of everyday speech.
- */
-const REGISTER_DIFFICULTY: Record<Register, number> = {
-  casual: 1100,
-  polite: 1300,
-  humble: 1700,
-};
+/** 표현 카드의 난이도 — 레벨은 카드가 아니라 lib/expression-levels에 있다. */
+export function expressionDifficulty(id: string): number {
+  return JLPT_DIFFICULTY[expressionLevel(id)];
+}
 
-export function registerDifficulty(
-  card: { register: Register } | undefined,
-): number {
-  return card ? REGISTER_DIFFICULTY[card.register] : DEFAULT_DIFFICULTY;
+/**
+ * 레이팅이 따로 있는 과목. 조사 카드는 문장 카드라 복습 기록(mode)은 "sentence"를 같이 쓰지만
+ * 실력은 다르므로 레이팅만 나눈다 — 아직 랭크전을 안 한 조사는 문장 레이팅에서 시작한다.
+ */
+export type RatingKey =
+  | "kanji" | "vocab" | "sentence" | "particle" | "conjugation" | "adjective" | "grammar" | "expression";
+
+export const RANKED_SUBJECTS: ReadonlyArray<{ key: RatingKey; ko: string; jp: string; base: string }> = [
+  { key: "kanji", ko: "한자", jp: "漢字", base: "/kanji" },
+  { key: "vocab", ko: "단어", jp: "単語", base: "/vocab" },
+  { key: "sentence", ko: "문장", jp: "文章", base: "/sentence" },
+  { key: "particle", ko: "조사", jp: "助詞", base: "/particle" },
+  { key: "conjugation", ko: "동사활용", jp: "活用", base: "/conjugation" },
+  { key: "adjective", ko: "형용사", jp: "形容詞", base: "/adjective" },
+  { key: "grammar", ko: "문법", jp: "文法", base: "/grammar" },
+  { key: "expression", ko: "일상표현", jp: "表現", base: "/expressions" },
+];
+
+/** 과목 레이팅의 평균. 안 해 본 과목은 시작값(N5)으로 친다. */
+export function overallRating(ratings: Readonly<Record<string, number>>): number {
+  return Math.round(RANKED_SUBJECTS.reduce((sum, s) => sum + ratingOf(ratings, s.key), 0) / RANKED_SUBJECTS.length);
+}
+
+export function ratingOf(ratings: Readonly<Record<string, number>>, key: RatingKey): number {
+  return ratings[key] ?? (key === "particle" ? ratings.sentence : undefined) ?? INITIAL_RATING;
 }
 
 /**
@@ -137,6 +154,22 @@ export function ratingBand(rating: number): JLPTLevel {
     }
   }
   return best;
+}
+
+/** 두 레벨 난이도 간격의 절반 — 이만큼 지나면 다음 띠다 (ratingBand와 같은 경계). */
+const HALF_BAND = 125;
+
+/** 다음 띠까지 남은 점수와 지금 띠 안에서의 위치(0–1). N1이면 다음이 없다. */
+export function bandProgress(rating: number): { next: JLPTLevel | null; left: number; ratio: number } {
+  const band = ratingBand(rating);
+  if (band === 1) return { next: null, left: 0, ratio: 1 };
+  const end = JLPT_DIFFICULTY[band] + HALF_BAND;
+  const start = band === 5 ? RATING_MIN : JLPT_DIFFICULTY[band] - HALF_BAND;
+  return {
+    next: (band - 1) as JLPTLevel,
+    left: Math.max(1, Math.ceil(end - rating)),
+    ratio: Math.min(1, Math.max(0, (rating - start) / (end - start))),
+  };
 }
 
 /**

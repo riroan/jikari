@@ -9,6 +9,13 @@ import { ConjugationCard } from "@/components/ConjugationCard";
 import { FormChips } from "@/components/FormChips";
 import { MixedScript } from "@/components/MixedScript";
 import { looksIchidan, verbRule } from "@/lib/conjugation-rule";
+import { RunKey } from "@/components/RunKey";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { useStudyDeck } from "@/lib/use-study-deck";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
 import { KeepReadings, RubyText } from "@/components/Furigana";
@@ -21,7 +28,7 @@ import { useCardsStore } from "@/lib/cards-store";
 import { pickByDifficulty, shuffleIds } from "@/lib/deck";
 import {
   conjugationFormDifficulty,
-  INITIAL_RATING,
+  difficultyOfJlpt, ratingOf,
   quantizeRating,
 } from "@/lib/rating";
 import {
@@ -37,7 +44,6 @@ import { isPhrase } from "@/lib/phrase";
 import type { ConjugationForm, VerbGroup, VocabCard } from "@/lib/types";
 import { ALL_CONJUGATION_FORMS } from "@/lib/types";
 
-type StudyMode = "study" | "quiz";
 
 type ConjugatableVerb = VocabCard & {
   verbGroup: Exclude<VerbGroup, "not_verb">;
@@ -52,10 +58,16 @@ function isConjugatable(v: VocabCard): v is ConjugatableVerb {
   );
 }
 
+/** 기록은 활용형마다 따로라, 표 한 장의 판정은 소리 변화의 핵심인 て형에 적는다. */
+const STUDY_FORM: ConjugationForm = "te";
+const studyCardId = (id: string) => srsCardId(id, STUDY_FORM);
+
 export default function ConjugationPage() {
   return (
     <Suspense fallback={<Shell />}>
-      <ConjugationPageInner />
+      <RunKey>
+        <ConjugationPageInner />
+      </RunKey>
     </Suspense>
   );
 }
@@ -64,17 +76,18 @@ function ConjugationPageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode =
-    searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "conjugation" as const : undefined;
+  const { level } = useLevel("conjugation");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const vocab = useCardsStore((s) => s.vocab);
   const ratingTier = quantizeRating(
-    useStore((s) => s.ratings.conjugation ?? INITIAL_RATING),
+    ratingOf(useStore((s) => s.ratings), "conjugation"),
   );
 
-  const formParam = searchParams.get("form");
+  const formParam = rankKey ? null : searchParams.get("form");
   // 고급형 칩을 고르면 그 형을 못 묻는 경어 동사는 덱에서 뺀다
   const verbs = useMemo(
     () =>
@@ -83,7 +96,8 @@ function ConjugationPageInner() {
         .filter((v) => !formParam || formsFor(v.word).some((f) => f === formParam)),
     [vocab, formParam],
   );
-  const verbIds = useMemo(() => verbs.map((v) => v.id), [verbs]);
+  const allIds = useMemo(() => verbs.map((v) => v.id), [verbs]);
+  const verbIds = useIdsAtLevel("conjugation", allIds, level);
   const verbById = useMemo(
     () => new Map(verbs.map((v) => [v.id, v])),
     [verbs],
@@ -93,11 +107,19 @@ function ConjugationPageInner() {
   const [index, setIndex] = useState(0);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () => shuffleIds(verbIds, seed + epoch * 7919),
     [seed, epoch, verbIds],
   );
 
+  const resting = useRestingIds("conjugation", epoch);
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "conjugation", study: mode === "study", ids: verbIds, level, resting, cardIdOf: studyCardId,
+    quizDeck, index, setIndex,
+  });
+
+  const studyAgain = useStudyAgain();
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
@@ -123,6 +145,7 @@ function ConjugationPageInner() {
 
   if (!mounted) return <Shell />;
   if (verbs.length === 0) return <Shell><EmptyState /></Shell>;
+  if (verbIds.length === 0) return <Shell><LevelEmpty /></Shell>;
 
   if (run.summary)
     return (
@@ -131,13 +154,14 @@ function ConjugationPageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
   // 재시도 id는 "카드id:형" — 틀린 그 활용형을 다시 낸다.
   const retryAt = run.retryId?.lastIndexOf(":") ?? -1;
   const retryForm = retryAt > 0 ? run.retryId!.slice(retryAt + 1) : null;
-  const cardId = retryAt > 0 ? run.retryId!.slice(0, retryAt) : (deck[index] ?? verbIds[0]);
+  const cardId = retryAt > 0 ? run.retryId!.slice(0, retryAt) : ((mode === "study" ? studyAgain.dueId : null) ?? deck[index] ?? verbIds[0]);
   const verb = cardId ? verbById.get(cardId) : undefined;
   if (!verb) return <Shell />;
 
@@ -146,9 +170,13 @@ function ConjugationPageInner() {
       <Shell>
         <StudyCard
           body={<ConjugationStudyBody verb={verb} />}
+          grade={{ mode: "conjugation", cardId: studyCardId(verb.id), difficulty: conjugationFormDifficulty(STUDY_FORM), part: FORM_LABELS_KO[STUDY_FORM] }}
+          again={studyAgain.dueId === verb.id}
+          onJudged={(known) => studyAgain.judged(verb.id, known, advance)}
           hideable
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -162,7 +190,8 @@ function ConjugationPageInner() {
   const picked = pickByDifficulty(
     formsFor(verb.word),
     conjugationFormDifficulty,
-    ratingTier,
+    // 난이도를 골랐으면 단어뿐 아니라 묻는 형도 그 레벨 쯤으로
+    level ? difficultyOfJlpt(level) : ratingTier,
     formSeed,
   );
   const form =
@@ -184,6 +213,9 @@ function ConjugationPageInner() {
               wasCorrect,
               "typed",
               conjugationFormDifficulty(form),
+              undefined,
+              undefined,
+              rankKey,
             );
             recordQuizResult("conjugation", wasCorrect);
           }
@@ -201,10 +233,20 @@ function Shell({ children }: { children?: React.ReactNode }) {
       statKey="conjugation"
       dueKey="conjugation"
       title="活用"
-      afterHeader={<FormChips basePath="/conjugation" forms={ALL_CONJUGATION_FORMS} labels={FORM_LABELS_KO} />}
+      afterHeader={<ShellTop />}
     >
       {children}
     </ModePageShell>
+  );
+}
+
+function ShellTop() {
+  if (useStudyMode() === "rank") return <RankStrip rankKey="conjugation" />;
+  return (
+    <>
+      <FormChips basePath="/conjugation" forms={ALL_CONJUGATION_FORMS} labels={FORM_LABELS_KO} />
+      <SubjectLevelChips subject="conjugation" />
+    </>
   );
 }
 
@@ -260,9 +302,9 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
       {/* Hero */}
       <div style={{ containerType: "inline-size" }}>
         <div
-          className="leading-none font-semibold"
+          className="leading-tight font-semibold"
           style={{
-            fontSize: fitFontSize(72, verb.word),
+            fontSize: fitFontSize(56, verb.word, 28),
             fontFamily: "var(--font-jp-serif)",
             letterSpacing: "-0.02em",
             color: "var(--fg)",
@@ -270,7 +312,7 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
         >
           {verb.ruby ? <KeepReadings><RubyText text={verb.ruby} /></KeepReadings> : verb.word}
         </div>
-        {!verb.ruby && (
+        {!verb.ruby && verb.reading !== verb.word && (
           <div
             className="mt-2 text-meta text-[color:var(--fg-faint)]"
             style={{ fontFamily: "var(--font-jp-sans)" }}
@@ -278,6 +320,9 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
             {verb.reading}
           </div>
         )}
+        <div data-answer className="mt-4 text-em text-[color:var(--fg)] leading-relaxed font-medium break-keep [overflow-wrap:anywhere]">
+          {verb.koreanMeanings.join(", ")}
+        </div>
         <div className="mt-2 text-caption text-[color:var(--fg-faint)]">
           <span style={{ fontFamily: "var(--font-kr-sans)" }}>
             {GROUP_LABELS_KO[verb.verbGroup]}
@@ -291,12 +336,6 @@ function ConjugationStudyBody({ verb }: { verb: ConjugatableVerb }) {
               예외 — 2그룹처럼 생긴 1그룹
             </span>
           )}
-        </div>
-        <div
-          className="mt-3 text-small text-[color:var(--fg-soft)] leading-relaxed"
-          style={{ fontFamily: "var(--font-kr-sans)" }}
-        >
-          {verb.koreanMeanings.join(", ")}
         </div>
       </div>
 

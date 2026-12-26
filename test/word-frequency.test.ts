@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import freq from "@/data/vocab-freq.json";
-import { adaptiveDeck } from "@/lib/adaptive-deck";
 import { weightedShuffleIds } from "@/lib/deck";
 import { freshWords } from "@/lib/today";
 import { freshShare, rarity } from "@/lib/word-frequency";
@@ -29,16 +28,6 @@ describe("word-frequency — 자주 쓰는 단어 먼저", () => {
     const w = (id: string, difficulty: number, f?: number) => ({ id, word: id, difficulty, freq: f });
     const out = freshWords([w("드문N3", 1500, 20), w("흔한N1", 2000, 60), w("흔한N3", 1500, 55), w("드문글", 1500, 20)], {}, 1500, new Set(["드문글"]));
     expect(out.map((x) => x.id)).toEqual(["드문글", "흔한N3", "드문N3", "흔한N1"]);
-  });
-
-  it("공부 덱: 안 본 것 → 실력에 가까운 것 → 자주 쓰는 것", () => {
-    const cards: Record<string, [number, number]> = { 드문N5: [1000, 20], 흔한N5: [1000, 55], 흔한N1: [2000, 60], 배운N5: [1000, 60] };
-    const deck = adaptiveDeck({
-      mode: "vocab", ids: Object.keys(cards), study: true, seed: 3, rating: 1000,
-      difficultyOf: (id) => cards[id][0], freqOf: (id) => cards[id][1], getBox: () => 1,
-      states: { "vocab:배운N5": { mode: "vocab", cardId: "배운N5", box: 2, lastReviewed: 1, nextDue: 2, correctCount: 1, incorrectCount: 0 } as never },
-    });
-    expect(deck).toEqual(["흔한N5", "드문N5", "흔한N1", "배운N5"]);
   });
 
   it("퀴즈: shareOf로 덜 뽑는다", () => {

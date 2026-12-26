@@ -3,7 +3,11 @@
 import { Suspense, useMemo, useState } from "react";
 import { explainSentenceChoice } from "@/components/explain-sentence-choice";
 import { useIsClient } from "@/lib/use-is-client";
+import { SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
 import { useSearchParams } from "next/navigation";
+import { useStudyDeck } from "@/lib/use-study-deck";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -19,7 +23,7 @@ import {
 } from "@/components/AudioFirstPrompt";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { useStore } from "@/lib/store";
-import { WeakEmptyNotice, WeakKey } from "@/components/WeakKey";
+import { RunKey, WeakEmptyNotice } from "@/components/RunKey";
 import { useWeakIds } from "@/lib/use-weak-ids";
 import { SessionSummary } from "@/components/SessionSummary";
 import { useQuizRun } from "@/lib/use-quiz-run";
@@ -30,19 +34,18 @@ import { generateSentenceChoices, getSentence } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { adaptiveDeck } from "@/lib/adaptive-deck";
 import { shuffleIds } from "@/lib/deck";
-import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { difficultyOfJlpt, ratingOf, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import type { SentenceCard } from "@/lib/types";
 
-type StudyMode = "study" | "quiz";
 
 
 export default function SentencePage() {
   return (
     <Suspense fallback={<Shell />}>
-      <WeakKey>
+      <RunKey>
         <SentencePageInner />
-      </WeakKey>
+      </RunKey>
     </Suspense>
   );
 }
@@ -51,18 +54,22 @@ function SentencePageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode = searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "sentence" as const : undefined;
+  const { level } = useLevel("sentence");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const markKnown = useStore((s) => s.markKnown);
   const getBox = useStore((s) => s.getBox);
   const [audioFirst] = useLocalPref(AUDIO_FIRST_KEY, "off", isOnOff);
-  const sentenceIds = useCardsStore((s) => s.sentenceIds);
+  const sentenceIds = useIdsAtLevel("sentence", useCardsStore((s) => s.sentenceIds), level);
   const sentenceById = useCardsStore((s) => s.sentenceById);
   const vocabByWord = useCardsStore((s) => s.vocabByWord);
-  const rating = useStore((s) => s.ratings.sentence ?? INITIAL_RATING);
+  const rating = ratingOf(useStore((s) => s.ratings), "sentence");
   const ratingTier = quantizeRating(rating);
+  // 난이도를 골랐으면 그 레벨 한가운데를 겨눈다 — 내 레이팅과 멀다고 덜 나오면 안 된다.
+  const target = level ? difficultyOfJlpt(level) : ratingTier;
   const known = useKnownKanji();
 
   const [epoch, setEpoch] = useState(0);
@@ -71,16 +78,15 @@ function SentencePageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("sentence", sentenceIds);
   const resting = useRestingIds("sentence", epoch);
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
         : adaptiveDeck({
             mode: "sentence",
             ids: withoutResting(sentenceIds, resting),
-            study: mode === "study",
             seed: seed + epoch * 7919,
-            rating: ratingTier,
+            rating: target,
             difficultyOf: (id) => {
               const c = sentenceById.get(id);
               return knownKanjiDifficulty(jlptDifficulty(c), c ? c.sentence.replace("＿＿＿", c.blank) : "", known);
@@ -90,9 +96,15 @@ function SentencePageInner() {
             getBox,
             states: useStore.getState().learningStates,
           }),
-    // ratingTier, not rating: re-sample once the rating has actually moved.
-    [weakIds, mode, seed, epoch, sentenceIds, getBox, sentenceById, vocabByWord, ratingTier, known, resting]
+    // quantized, not raw rating: re-sample once the rating has actually moved.
+    [weakIds, seed, epoch, sentenceIds, getBox, sentenceById, vocabByWord, target, known, resting]
   );
+
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "sentence", study: mode === "study", ids: sentenceIds, level, only: weakIds, weak: searchParams.get("weak") === "1", resting,
+    quizDeck, index, setIndex,
+  });
 
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
   const studyAgain = useStudyAgain();
@@ -139,6 +151,7 @@ function SentencePageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
@@ -166,6 +179,7 @@ function SentencePageInner() {
           shadow
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -184,6 +198,9 @@ function SentencePageInner() {
                 wasCorrect,
                 "choice",
                 jlptDifficulty(card),
+                undefined,
+                undefined,
+                rankKey,
               );
               recordQuizResult("sentence", wasCorrect);
             }
@@ -192,7 +209,7 @@ function SentencePageInner() {
           }}
           // 새 카드·낮은 상자를 맞혔을 때만: 「이미 잘 알아요」 — review 대신 쉬게 하고 정답으로 센다.
           onKnown={
-            run.retrying || getBox("sentence", card.id) > 2
+            rankKey || run.retrying || getBox("sentence", card.id) > 2
               ? undefined
               : () => {
                   markKnown("sentence", card.id);
@@ -209,10 +226,14 @@ function SentencePageInner() {
 
 function Shell({ children }: { children?: React.ReactNode }) {
   return (
-    <ModePageShell statKey="sentence" dueKey="sentence_vocab" title="文章">
+    <ModePageShell statKey="sentence" dueKey="sentence_vocab" title="文章" afterHeader={<ShellTop />}>
       {children}
     </ModePageShell>
   );
+}
+
+function ShellTop() {
+  return useStudyMode() === "rank" ? <RankStrip rankKey="sentence" /> : <SubjectLevelChips subject="sentence" />;
 }
 
 function EmptyState() {

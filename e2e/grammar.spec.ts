@@ -54,8 +54,8 @@ test.describe("grammar quiz", () => {
       return;
     }
     await expect(page.getByText("빈칸에 들어갈 말은?")).toBeVisible();
-    // Choice buttons have no aria-label; dev/nav buttons do. Simple + robust.
-    const choices = page.locator("button:not([aria-label])");
+    // Choice buttons have no aria-label or aria-pressed (난이도 칩); dev/nav buttons do. Simple + robust.
+    const choices = page.locator("button:not([aria-label]):not([aria-pressed])");
     await expect(choices).toHaveCount(4, { timeout: 4000 });
   });
 });

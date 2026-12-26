@@ -7,6 +7,7 @@ import { KanjiStudyBody } from "@/components/KanjiStudyBody";
 import { SentenceFilled } from "@/components/SentenceFilled";
 import { StudyCard } from "@/components/StudyCard";
 import { VocabStudyBody } from "@/components/VocabStudyBody";
+import { useResume } from "@/lib/use-study-deck";
 import { studySequence } from "@/lib/chapter-order";
 import type {
   ChapterMember,
@@ -33,6 +34,8 @@ export function ChapterStudyDeck({
   const members = useMemo(() => studySequence(unit), [unit]);
   const [i, setI] = useState(0);
   const n = members.length;
+  const keys = useMemo(() => members.map(({ member: m }) => `${m.mode}:${m.cardId}`), [members]);
+  useResume(n > 0 ? `chapter|${members[0].member.chapterId}` : null, keys, keys, i, setI);
   if (n === 0) return null;
   const { member, card } = members[i % n];
   const step = (d: number) => setI((x) => (x + d + n) % n);
@@ -47,6 +50,7 @@ export function ChapterStudyDeck({
       total={n}
       onPrev={() => step(-1)}
       onNext={() => step(1)}
+      onRestart={() => setI(0)}
     />
   );
 }

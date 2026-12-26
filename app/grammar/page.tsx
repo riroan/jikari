@@ -1,11 +1,18 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useCallback, useMemo, useState } from "react";
 import { explainGrammarChoice } from "@/components/explain-grammar-choice";
 import { GrammarQuizBack } from "@/components/GrammarQuizBack";
 import { useIsClient } from "@/lib/use-is-client";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { RunKey } from "@/components/RunKey";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { useStudyDeck } from "@/lib/use-study-deck";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { QuizCard } from "@/components/QuizCard";
 import { StudyCard } from "@/components/StudyCard";
@@ -20,21 +27,38 @@ import {
 } from "@/lib/data";
 import { useCardsStore } from "@/lib/cards-store";
 import { adaptiveDeck } from "@/lib/adaptive-deck";
-import { INITIAL_RATING, jlptDifficulty, quantizeRating } from "@/lib/rating";
+import { difficultyOfJlpt, ratingOf, jlptDifficulty, quantizeRating } from "@/lib/rating";
 import type {
   GrammarCard,
   GrammarPatternQuiz,
   ParticleContrastQuiz,
 } from "@/lib/types";
 
-type StudyMode = "study" | "quiz";
 type GrammarTab = "pattern" | "particle" | "casual";
 
 export default function GrammarPage() {
   return (
     <Suspense fallback={<Shell />}>
-      <GrammarPageInner />
+      <RunKey>
+        <GrammarPageInner />
+      </RunKey>
     </Suspense>
+  );
+}
+
+/** 탭의 카드 id. all = 탭을 나누지 않고 전부 (랭크전). */
+function useTabIds(tab: GrammarTab, all: boolean): readonly string[] {
+  const patternIds = useCardsStore((s) => s.grammarPatternIds);
+  const particleIds = useCardsStore((s) => s.grammarParticleContrastIds);
+  const casualIds = useCardsStore((s) => s.grammarCasualIds);
+  // 랭크전은 탭을 나누지 않고 문법 전체에서 낸다.
+  return useMemo(
+    () =>
+      all ? [...new Set([...patternIds, ...casualIds, ...particleIds])]
+      : tab === "particle" ? particleIds
+      : tab === "casual" ? casualIds
+      : patternIds,
+    [all, tab, patternIds, casualIds, particleIds],
   );
 }
 
@@ -42,17 +66,17 @@ function GrammarPageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode = searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "grammar" as const : undefined;
   const tabParam = searchParams.get("tab");
   const tab: GrammarTab = tabParam === "particle" || tabParam === "casual" ? tabParam : "pattern";
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const getBox = useStore((s) => s.getBox);
-  const patternIds = useCardsStore((s) => s.grammarPatternIds);
-  const particleIds = useCardsStore((s) => s.grammarParticleContrastIds);
-  const casualIds = useCardsStore((s) => s.grammarCasualIds);
-  const ids = tab === "particle" ? particleIds : tab === "casual" ? casualIds : patternIds;
+  const tabIds = useTabIds(tab, !!rankKey);
+  const { level } = useLevel("grammar", tabIds);
+  const ids = useIdsAtLevel("grammar", tabIds, level);
 
   const [epoch, setEpoch] = useState(0);
   const [index, setIndex] = useState(0);
@@ -73,27 +97,39 @@ function GrammarPageInner() {
   }
 
   // 회화체도 문형 카드라 SRS 키는 grammar:pattern:{id}.
-  const boxPrefix = tab === "particle" ? "particle" : "pattern";
   const grammarById = useCardsStore((s) => s.grammarById);
-  const rating = useStore((s) => s.ratings.grammar ?? INITIAL_RATING);
+  const rating = ratingOf(useStore((s) => s.ratings), "grammar");
   const ratingTier = quantizeRating(rating);
-  const deck = useMemo(
+  // 난이도를 골랐으면 그 레벨 한가운데를 겨눈다 — 내 레이팅과 멀다고 덜 나오면 안 된다.
+  const target = level ? difficultyOfJlpt(level) : ratingTier;
+  const grammarCardId = useCallback(
+    (id: string) => `${grammarById.get(id)?.type === "pattern" ? "pattern" : "particle"}:${id}`,
+    [grammarById],
+  );
+  const quizDeck = useMemo(
     () =>
       adaptiveDeck({
         mode: "grammar",
         ids,
-        study: mode === "study",
         difficultyOf: (id) => jlptDifficulty(grammarById.get(id)),
-        cardIdOf: (id) => `${boxPrefix}:${id}`,
+        cardIdOf: grammarCardId,
         seed: seed + epoch * 7919,
-        rating: ratingTier,
+        rating: target,
         getBox,
         states: useStore.getState().learningStates,
       }),
-    // ratingTier, not rating: re-sample once the rating has actually moved.
-    [mode, seed, epoch, ids, getBox, boxPrefix, grammarById, ratingTier],
+    // quantized, not raw rating: re-sample once the rating has actually moved.
+    [seed, epoch, ids, getBox, grammarById, grammarCardId, target],
   );
 
+  const resting = useRestingIds("grammar", epoch);
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "grammar", study: mode === "study", ids, level, filter: tab, resting, cardIdOf: grammarCardId,
+    quizDeck, index, setIndex,
+  });
+
+  const studyAgain = useStudyAgain();
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
@@ -128,10 +164,11 @@ function GrammarPageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
-  const cardId = run.retryId ?? jumpId ?? deck[index % deck.length];
+  const cardId = run.retryId ?? jumpId ?? (mode === "study" ? studyAgain.dueId : null) ?? deck[index % deck.length];
   const card = cardId ? getGrammar(cardId) : undefined;
 
   if (!mounted) {
@@ -141,7 +178,7 @@ function GrammarPageInner() {
   if (!card) {
     return (
       <Shell tab={tab}>
-        <EmptyState />
+        {tabIds.length > 0 ? <LevelEmpty /> : <EmptyState />}
       </Shell>
     );
   }
@@ -152,9 +189,13 @@ function GrammarPageInner() {
         <StudyCard
           body={<GrammarStudyBody card={card} onJump={(id) => grammarById.has(id) && setJumpId(id)} />}
           speak={card.examples[0]?.jp}
+          grade={{ mode: "grammar", cardId: grammarCardId(card.id), difficulty: jlptDifficulty(card) }}
+          again={studyAgain.dueId === card.id}
+          onJudged={(known) => studyAgain.judged(card.id, known, advance)}
           hideable
           position={index + 1}
           total={deck.length}
+          onRestart={() => { setJumpId(null); setIndex(0); }}
           onPrev={retreat}
           onNext={advance}
         />
@@ -173,6 +214,9 @@ function GrammarPageInner() {
                 wasCorrect,
                 "choice",
                 jlptDifficulty(card),
+                undefined,
+                undefined,
+                rankKey,
               );
               recordQuizResult("grammar", wasCorrect);
             }
@@ -197,10 +241,21 @@ function Shell({
       statKey="grammar"
       dueKey="grammar"
       title="文法"
-      afterHeader={<TabBar active={tab} />}
+      afterHeader={<ShellTop tab={tab} />}
     >
       {children}
     </ModePageShell>
+  );
+}
+
+function ShellTop({ tab }: { tab: GrammarTab }) {
+  const pool = useTabIds(tab, false);
+  if (useStudyMode() === "rank") return <RankStrip rankKey="grammar" />;
+  return (
+    <>
+      <TabBar active={tab} />
+      <SubjectLevelChips subject="grammar" pool={pool} />
+    </>
   );
 }
 
@@ -208,22 +263,26 @@ function TabBar({ active }: { active: GrammarTab }) {
   const searchParams = useSearchParams();
   const mode = searchParams.get("mode") === "study" ? "study" : "quiz";
   const modeParam = mode === "study" ? "&mode=study" : "";
+  const counts = { pattern: useTabIds("pattern", false).length, particle: useTabIds("particle", false).length, casual: useTabIds("casual", false).length };
 
   return (
-    <div role="tablist" className="flex gap-5 mb-8 border-b border-[color:var(--line)]">
+    <div role="tablist" aria-label="문법 종류" className="-mt-2 mb-4 flex flex-wrap gap-1.5">
       <TabLink
         href={`/grammar?tab=pattern${modeParam}`}
-        label={<>문형 <span className="ml-1 text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>文型</span></>}
+        label="문형"
+        count={counts.pattern}
         active={active === "pattern"}
       />
       <TabLink
         href={`/grammar?tab=particle${modeParam}`}
-        label={<>조사 <span className="ml-1 text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>助詞</span></>}
+        label="조사"
+        count={counts.particle}
         active={active === "particle"}
       />
       <TabLink
         href={`/grammar?tab=casual${modeParam}`}
-        label={<>회화체 <span className="ml-1 text-caption text-[color:var(--fg-faint)]" style={{ fontFamily: "var(--font-jp-sans)" }}>話し言葉</span></>}
+        label="회화체"
+        count={counts.casual}
         active={active === "casual"}
       />
     </div>
@@ -233,10 +292,12 @@ function TabBar({ active }: { active: GrammarTab }) {
 function TabLink({
   href,
   label,
+  count,
   active,
 }: {
   href: string;
-  label: React.ReactNode;
+  label: string;
+  count: number;
   active: boolean;
 }) {
   return (
@@ -244,13 +305,14 @@ function TabLink({
       role="tab"
       aria-selected={active}
       href={href}
-      className={`inline-flex items-center min-h-[44px] py-2 -mb-px border-b-2 text-small transition-colors tracking-wide ${
+      className={`hit-44 inline-flex items-center gap-1 min-h-[40px] px-2.5 rounded-sm border text-caption transition-colors ${
         active
-          ? "text-[color:var(--fg)] border-[color:var(--accent-korean)]"
-          : "text-[color:var(--fg-faint)] border-transparent hover:text-[color:var(--fg-soft)]"
+          ? "border-[color:var(--fg)] text-[color:var(--fg)]"
+          : "border-[color:var(--line)] text-[color:var(--fg-faint)] hover:text-[color:var(--fg-soft)]"
       }`}
     >
       {label}
+      <span className="tabular-nums text-tiny">{count}</span>
     </Link>
   );
 }
@@ -298,7 +360,7 @@ function GrammarQuiz({
       question={
         <div>
           <div
-            className="text-[19px] leading-[1.85] font-medium mb-3"
+            className="text-h2 leading-[1.8] font-medium mb-3"
             style={{
               fontFamily: "var(--font-jp-serif)",
               color: "var(--fg)",
@@ -322,7 +384,7 @@ function GrammarQuiz({
       explainChoice={(choice) => explainGrammarChoice(allGrammar, card, choice, allVocab, correct)}
       back={<GrammarQuizBack card={card} filledBack={filledBack} translation={quiz.translation} />}
       onResolved={onResolved}
-      minQuestionHeight={180}
+      minQuestionHeight={0}
     />
   );
 }

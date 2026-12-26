@@ -9,6 +9,13 @@ import { AdjectiveCard } from "@/components/AdjectiveCard";
 import { FormChips } from "@/components/FormChips";
 import { MixedScript } from "@/components/MixedScript";
 import { adjRule } from "@/lib/conjugation-rule";
+import { RunKey } from "@/components/RunKey";
+import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
+import { RankStrip } from "@/components/RankStrip";
+import { useStudyAgain } from "@/lib/use-study-again";
+import { useRestingIds } from "@/lib/use-resting";
+import { useStudyDeck } from "@/lib/use-study-deck";
+import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
 import { StudyCard } from "@/components/StudyCard";
 import { KeepReadings, RubyText } from "@/components/Furigana";
@@ -31,11 +38,10 @@ import type { AdjGroup, VocabCard } from "@/lib/types";
 import { ADJ_FORMS_FOR, COMMON_ADJ_FORMS } from "@/lib/types";
 import {
   adjectiveFormDifficulty,
-  INITIAL_RATING,
+  difficultyOfJlpt, ratingOf,
   quantizeRating,
 } from "@/lib/rating";
 
-type StudyMode = "study" | "quiz";
 
 type ConjugatableAdj = VocabCard & {
   adjGroup: Exclude<AdjGroup, "not_adj">;
@@ -45,10 +51,16 @@ function isConjugatable(v: VocabCard): v is ConjugatableAdj {
   return (v.adjGroup === "i_adj" || v.adjGroup === "na_adj") && !isPhrase(v.word);
 }
 
+/** 기록은 활용형마다 따로라, 표 한 장의 판정은 い·な형용사가 갈리는 과거형에 적는다. */
+const STUDY_FORM = "past" as const;
+const studyCardId = (id: string) => `${id}:${STUDY_FORM}`;
+
 export default function AdjectivePage() {
   return (
     <Suspense fallback={<Shell />}>
-      <AdjectivePageInner />
+      <RunKey>
+        <AdjectivePageInner />
+      </RunKey>
     </Suspense>
   );
 }
@@ -57,18 +69,20 @@ function AdjectivePageInner() {
   const mounted = useIsClient();
 
   const searchParams = useSearchParams();
-  const mode: StudyMode =
-    searchParams.get("mode") === "study" ? "study" : "quiz";
+  const mode = useStudyMode();
+  const rankKey = mode === "rank" ? "adjective" as const : undefined;
+  const { level } = useLevel("adjective");
 
   const review = useStore((s) => s.review);
   const recordQuizResult = useStore((s) => s.recordQuizResult);
   const vocab = useCardsStore((s) => s.vocab);
   const ratingTier = quantizeRating(
-    useStore((s) => s.ratings.adjective ?? INITIAL_RATING),
+    ratingOf(useStore((s) => s.ratings), "adjective"),
   );
 
   const adjs = useMemo(() => vocab.filter(isConjugatable), [vocab]);
-  const adjIds = useMemo(() => adjs.map((v) => v.id), [adjs]);
+  const allIds = useMemo(() => adjs.map((v) => v.id), [adjs]);
+  const adjIds = useIdsAtLevel("adjective", allIds, level);
   const adjById = useMemo(
     () => new Map(adjs.map((v) => [v.id, v])),
     [adjs],
@@ -78,11 +92,19 @@ function AdjectivePageInner() {
   const [index, setIndex] = useState(0);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
-  const deck = useMemo(
+  const quizDeck = useMemo(
     () => shuffleIds(adjIds, seed + epoch * 7919),
     [seed, epoch, adjIds],
   );
 
+  const resting = useRestingIds("adjective", epoch);
+  // 공부는 난이도순 고정, 마지막으로 본 카드부터
+  const deck = useStudyDeck({
+    subject: "adjective", study: mode === "study", ids: adjIds, level, resting, cardIdOf: studyCardId,
+    quizDeck, index, setIndex,
+  });
+
+  const studyAgain = useStudyAgain();
   const run = useQuizRun(deck.length, undefined, undefined, mode !== "study");
 
   const advance = () => {
@@ -108,6 +130,7 @@ function AdjectivePageInner() {
 
   if (!mounted) return <Shell />;
   if (adjs.length === 0) return <Shell><EmptyState /></Shell>;
+  if (adjIds.length === 0) return <Shell><LevelEmpty /></Shell>;
 
   if (run.summary)
     return (
@@ -116,13 +139,14 @@ function AdjectivePageInner() {
           summary={run.summary}
           onRetry={run.retryMissed}
           onNext={run.next}
+          rankKey={rankKey}
         />
       </Shell>
     );
   // 재시도 id는 "카드id:형" — 틀린 그 활용형을 다시 낸다.
   const retryAt = run.retryId?.lastIndexOf(":") ?? -1;
   const retryForm = retryAt > 0 ? run.retryId!.slice(retryAt + 1) : null;
-  const cardId = retryAt > 0 ? run.retryId!.slice(0, retryAt) : (deck[index] ?? adjIds[0]);
+  const cardId = retryAt > 0 ? run.retryId!.slice(0, retryAt) : ((mode === "study" ? studyAgain.dueId : null) ?? deck[index] ?? adjIds[0]);
   const adj = cardId ? adjById.get(cardId) : undefined;
   if (!adj) return <Shell />;
 
@@ -131,9 +155,13 @@ function AdjectivePageInner() {
       <Shell>
         <StudyCard
           body={<AdjectiveStudyBody adj={adj} />}
+          grade={{ mode: "adjective", cardId: studyCardId(adj.id), difficulty: adjectiveFormDifficulty(STUDY_FORM), part: ADJ_FORM_LABELS_KO[STUDY_FORM] }}
+          again={studyAgain.dueId === adj.id}
+          onJudged={(known) => studyAgain.judged(adj.id, known, advance)}
           hideable
           position={index + 1}
           total={deck.length}
+          onRestart={() => setIndex(0)}
           onPrev={retreat}
           onNext={advance}
         />
@@ -147,10 +175,11 @@ function AdjectivePageInner() {
   const picked = pickByDifficulty(
     applicableForms,
     adjectiveFormDifficulty,
-    ratingTier,
+    // 난이도를 골랐으면 단어뿐 아니라 묻는 형도 그 레벨 쯤으로
+    level ? difficultyOfJlpt(level) : ratingTier,
     formSeed,
   );
-  const formParam = searchParams.get("form");
+  const formParam = rankKey ? null : searchParams.get("form");
   const form =
     applicableForms.find((f) => f === retryForm) ??
     applicableForms.find((f) => f === formParam) ??
@@ -170,6 +199,9 @@ function AdjectivePageInner() {
               wasCorrect,
               "typed",
               adjectiveFormDifficulty(form),
+              undefined,
+              undefined,
+              rankKey,
             );
             recordQuizResult("adjective", wasCorrect);
           }
@@ -187,10 +219,20 @@ function Shell({ children }: { children?: React.ReactNode }) {
       statKey="adjective"
       dueKey="adjective"
       title="形容詞"
-      afterHeader={<FormChips basePath="/adjective" forms={COMMON_ADJ_FORMS} labels={ADJ_FORM_LABELS_KO} />}
+      afterHeader={<ShellTop />}
     >
       {children}
     </ModePageShell>
+  );
+}
+
+function ShellTop() {
+  if (useStudyMode() === "rank") return <RankStrip rankKey="adjective" />;
+  return (
+    <>
+      <FormChips basePath="/adjective" forms={COMMON_ADJ_FORMS} labels={ADJ_FORM_LABELS_KO} />
+      <SubjectLevelChips subject="adjective" />
+    </>
   );
 }
 
@@ -240,9 +282,9 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
     <div className="flex flex-col gap-5">
       <div style={{ containerType: "inline-size" }}>
         <div
-          className="leading-none font-semibold"
+          className="leading-tight font-semibold"
           style={{
-            fontSize: fitFontSize(64, adj.word),
+            fontSize: fitFontSize(56, adj.word, 28),
             fontFamily: "var(--font-jp-serif)",
             letterSpacing: "-0.02em",
             color: "var(--fg)",
@@ -250,7 +292,7 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
         >
           {adj.ruby ? <KeepReadings><RubyText text={adj.ruby} /></KeepReadings> : adj.word}
         </div>
-        {!adj.ruby && (
+        {!adj.ruby && adj.reading !== adj.word && (
           <div
             className="mt-2 text-meta text-[color:var(--fg-faint)]"
             style={{ fontFamily: "var(--font-jp-sans)" }}
@@ -258,6 +300,9 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
             {adj.reading}
           </div>
         )}
+        <div data-answer className="mt-4 text-em text-[color:var(--fg)] leading-relaxed font-medium break-keep [overflow-wrap:anywhere]">
+          {adj.koreanMeanings.join(", ")}
+        </div>
         <div className="mt-2 text-caption text-[color:var(--fg-faint)]">
           <span style={{ fontFamily: "var(--font-kr-sans)" }}>
             {ADJ_GROUP_LABELS_KO[adj.adjGroup]}
@@ -266,12 +311,6 @@ function AdjectiveStudyBody({ adj }: { adj: ConjugatableAdj }) {
           <span style={{ fontFamily: "var(--font-jp-sans)" }}>
             {ADJ_GROUP_LABELS_JP[adj.adjGroup]}
           </span>
-        </div>
-        <div
-          className="mt-3 text-small text-[color:var(--fg-soft)] leading-relaxed"
-          style={{ fontFamily: "var(--font-kr-sans)" }}
-        >
-          {adj.koreanMeanings.join(", ")}
         </div>
       </div>
 

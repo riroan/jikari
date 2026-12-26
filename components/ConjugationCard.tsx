@@ -47,12 +47,12 @@ export function ConjugationCard({
   return (
     <TypedChallengeCard
       acceptableAnswers={acceptableAnswers}
-      categoryLabel="活用"
+      memoKey={`conjugation:${verb.id}:${form}`}
       formLabelKo={FORM_LABELS_KO[form]}
       formLabelJp={FORM_LABELS_JP[form]}
       hero={verb.ruby ? <KeepReadings><RubyText text={verb.ruby} /></KeepReadings> : verb.word}
       heroText={verb.word}
-      heroFontSizePx={96}
+      heroFontSizePx={56}
       groupLabelKo={GROUP_LABELS_KO[verb.verbGroup]}
       groupLabelJp={GROUP_LABELS_JP[verb.verbGroup]}
       meaningKo={verb.koreanMeanings[0]}

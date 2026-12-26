@@ -47,6 +47,8 @@ export interface RunSummary {
   relearnedCorrect?: number;
   /** 판 시작 시점 XP (useQuizRun이 채움) — 요약이 지금 XP와 비교한다. */
   xpStart?: number;
+  /** 판 시작 시점 레이팅들 — 랭크전 요약이 지금과 비교한다. */
+  ratingsStart?: Readonly<Record<string, number>>;
 }
 
 export const initialRun: RunState = {

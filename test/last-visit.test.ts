@@ -12,7 +12,7 @@ describe("last visit", () => {
   });
 
   it("describes study vs quiz and validates stored values", () => {
-    expect(describeVisit("/conjugation?form=te")).toBe("동사활용 퀴즈");
+    expect(describeVisit("/conjugation?form=te")).toBe("동사활용 연습");
     expect(describeVisit("/kanji?mode=study")).toBe("한자 공부");
     expect(isLastVisit("/settings")).toBe(false);
     expect(isLastVisit("https://evil.example/kanji")).toBe(false);

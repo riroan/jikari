@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { ToggleMark } from "@/components/Toggle";
 import { ModePageShell } from "@/components/ModePageShell";
 import { EmptyCardsState } from "@/components/EmptyCardsState";
@@ -11,7 +11,11 @@ import { useCardsStore } from "@/lib/cards-store";
 import { useStore } from "@/lib/store";
 import { buildItems, pickDistractors, pickParticleDistractors, splitItem } from "@/lib/build-deck";
 import { weightedShuffleIds } from "@/lib/deck";
-import { INITIAL_RATING, jlptDifficulty, quantizeRating, registerDifficulty } from "@/lib/rating";
+import { difficultyOfJlpt, expressionDifficulty, jlptDifficulty, quantizeRating, ratingOf } from "@/lib/rating";
+import { expressionLevel } from "@/lib/expression-levels";
+import { countLevels } from "@/lib/levels";
+import { useLevelPref } from "@/lib/use-level";
+import { LevelChips } from "@/components/LevelChips";
 import { knownKanjiDifficulty, useKnownKanji } from "@/lib/known-kanji";
 import { stripMarkup, parseMarkup } from "@/lib/jp-markup";
 import { useIsClient } from "@/lib/use-is-client";
@@ -60,21 +64,28 @@ export default function BuildPage() {
     [sentences, expressions],
   );
   // 실력 띠에 맞춰 뽑는다 — 처음 온 사람의 첫 문장이 "나라 빚은 1조 엔 이상"(N1)이면 안 된다.
-  const ratingTier = quantizeRating(useStore((s) => s.ratings.sentence ?? INITIAL_RATING));
+  const ratingTier = quantizeRating(ratingOf(useStore((s) => s.ratings), "sentence"));
+  const [levelPref, setLevel] = useLevelPref();
   const sentenceById = useCardsStore((s) => s.sentenceById);
-  const expressionById = useCardsStore((s) => s.expressionById);
   const known = useKnownKanji();
+  const pool = style === "write" ? writeAll : split ? splitAll : all;
+  const levelOfItem = useCallback(
+    (id: string) => sentenceById.get(id)?.jlptLevel ?? expressionLevel(id),
+    [sentenceById],
+  );
+  const counts = useMemo(() => countLevels(pool.map((i) => levelOfItem(i.id))), [pool, levelOfItem]);
+  const level = levelPref && counts[levelPref] ? levelPref : null;
   const deck = useMemo(() => {
-    const items = style === "write" ? writeAll : split ? splitAll : all;
+    const items = level ? pool.filter((i) => levelOfItem(i.id) === level) : pool;
     const byId = new Map(items.map((i) => [i.id, i]));
     return weightedShuffleIds(items.map((i) => i.id), () => 1, seed, {
       difficultyOf: (id) =>
         sentenceById.has(id)
           ? knownKanjiDifficulty(jlptDifficulty(sentenceById.get(id)), byId.get(id)!.markup, known)
-          : registerDifficulty(expressionById.get(id)),
-      rating: ratingTier,
+          : expressionDifficulty(id),
+      rating: level ? difficultyOfJlpt(level) : ratingTier,
     }).map((id) => byId.get(id)!);
-  }, [all, splitAll, writeAll, style, split, seed, ratingTier, sentenceById, expressionById, known]);
+  }, [pool, level, levelOfItem, seed, ratingTier, sentenceById, known]);
   const run = useQuizRun(started ? deck.length : 0); // 시작 화면에서는 진행 표시를 띄우지 않게 0
 
   const shell = (children?: React.ReactNode) => (
@@ -93,6 +104,7 @@ export default function BuildPage() {
         onSplit={setSplit}
         hard={hard}
         onHard={setHard}
+        levels={<LevelChips value={level} onChange={setLevel} counts={counts} className="" />}
         onStart={() => setStarted(true)}
       />,
     );
@@ -145,6 +157,7 @@ function Start({
   onSplit,
   hard,
   onHard,
+  levels,
   onStart,
 }: {
   style: "assemble" | "write";
@@ -153,6 +166,7 @@ function Start({
   onSplit: (v: boolean) => void;
   hard: boolean;
   onHard: (h: boolean) => void;
+  levels: React.ReactNode;
   onStart: () => void;
 }) {
   const seg = (v: "assemble" | "write", label: string) => (
@@ -190,6 +204,12 @@ function Start({
         {seg("assemble", "조립")}
         {seg("write", "작문")}
       </div>
+      <section aria-labelledby="build-level">
+        <h2 id="build-level" className="text-xs tracking-label font-medium text-[color:var(--fg-faint)] mb-2">
+          난이도
+        </h2>
+        {levels}
+      </section>
       {style === "assemble" && (
         <div className="flex flex-col">
           {toggle(split, onSplit, "조사 분리", "단어와 조사를 따로 놓아요")}
