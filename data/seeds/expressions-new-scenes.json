@@ -1,0 +1,444 @@
+[
+  {
+    "id": "ns01",
+    "situation_ko": "공항 카운터에서 통로 쪽 자리로 앉고 싶다고 부탁할 때",
+    "expression_jp": "通路側の席をお願いします。",
+    "ruby": "{通路側|つうろがわ}の{席|せき}をお{願|ねが}いします。",
+    "register": "polite",
+    "translation_ko": "통로 쪽 자리로 부탁합니다",
+    "note_ko": "창가 자리는 窓側"
+  },
+  {
+    "id": "ns02",
+    "situation_ko": "공항 카운터에서 이 가방을 비행기에 들고 타도 되는지 물을 때",
+    "expression_jp": "これは機内に持ち込めますか。",
+    "ruby": "これは{機内|きない}に{持|も}ち{込|こ}めますか。",
+    "register": "polite",
+    "translation_ko": "이거 기내에 들고 탈 수 있나요?"
+  },
+  {
+    "id": "ns03",
+    "situation_ko": "공항에서 부친 짐이 끝까지 안 나왔을 때 직원에게",
+    "expression_jp": "荷物がまだ出てこないんですが。",
+    "ruby": "{荷物|にもつ}がまだ{出|で}てこないんですが。",
+    "register": "polite",
+    "translation_ko": "짐이 아직 안 나오는데요",
+    "note_ko": "〜んですが로 끝내면 도와 달라는 뜻이 부드럽게 전해져요"
+  },
+  {
+    "id": "ns04",
+    "situation_ko": "입국 심사에서 며칠 있을 거냐는 질문에 답할 때",
+    "expression_jp": "五日間滞在する予定です。",
+    "ruby": "{五日間|いつかかん}{滞在|たいざい}する{予定|よてい}です。",
+    "register": "polite",
+    "translation_ko": "5일간 머물 예정입니다"
+  },
+  {
+    "id": "ns05",
+    "situation_ko": "입국 심사에서 왜 왔느냐는 질문에 답할 때",
+    "expression_jp": "観光で来ました。",
+    "ruby": "{観光|かんこう}で{来|き}ました。",
+    "register": "polite",
+    "translation_ko": "관광하러 왔습니다",
+    "note_ko": "일 때문이면 仕事で来ました"
+  },
+  {
+    "id": "ns06",
+    "situation_ko": "여행지에서 이 근처에 볼 만한 곳을 추천받고 싶을 때",
+    "expression_jp": "この辺でおすすめの観光地はありますか。",
+    "ruby": "この{辺|へん}でおすすめの{観光地|かんこうち}はありますか。",
+    "register": "polite",
+    "translation_ko": "이 근처에 추천할 만한 관광지가 있나요?"
+  },
+  {
+    "id": "ns07",
+    "situation_ko": "관광지 매표소에서 표를 살 때",
+    "expression_jp": "大人二枚と子供一枚ください。",
+    "ruby": "{大人|おとな}{二枚|にまい}と{子供|こども}{一枚|いちまい}ください。",
+    "register": "polite",
+    "translation_ko": "어른 두 장이랑 아이 한 장 주세요"
+  },
+  {
+    "id": "ns08",
+    "situation_ko": "관광지에서 여기서 사진을 찍어도 괜찮은지 직원에게 확인할 때",
+    "expression_jp": "ここは撮影禁止ですか。",
+    "ruby": "ここは{撮影|さつえい}{禁止|きんし}ですか。",
+    "register": "polite",
+    "translation_ko": "여기는 촬영 금지인가요?"
+  },
+  {
+    "id": "ns09",
+    "situation_ko": "신칸센에서 내 자리에 다른 사람이 앉아 있을 때",
+    "expression_jp": "すみません、そこは私の席だと思うんですが。",
+    "ruby": "すみません、そこは{私|わたし}の{席|せき}だと{思|おも}うんですが。",
+    "register": "polite",
+    "translation_ko": "죄송한데 거기 제 자리인 것 같은데요",
+    "note_ko": "と思うんですが를 붙이면 따지는 느낌이 줄어요"
+  },
+  {
+    "id": "ns10",
+    "situation_ko": "비행기를 놓쳐서 다음 편으로 바꿀 수 있는지 물을 때",
+    "expression_jp": "次の便に変更できますか。",
+    "ruby": "{次|つぎ}の{便|びん}に{変更|へんこう}できますか。",
+    "register": "polite",
+    "translation_ko": "다음 편으로 변경할 수 있나요?"
+  },
+  {
+    "id": "ns11",
+    "situation_ko": "면세점에서 세금을 빼고 살 수 있는지 물을 때",
+    "expression_jp": "免税で買えますか。",
+    "ruby": "{免税|めんぜい}で{買|か}えますか。",
+    "register": "polite",
+    "translation_ko": "면세로 살 수 있나요?"
+  },
+  {
+    "id": "ns12",
+    "situation_ko": "온천 여관에서 노천탕이 몇 시까지인지 물을 때",
+    "expression_jp": "露天風呂は何時まで入れますか。",
+    "ruby": "{露天風呂|ろてんぶろ}は{何時|なんじ}まで{入|はい}れますか。",
+    "register": "polite",
+    "translation_ko": "노천탕은 몇 시까지 들어갈 수 있나요?"
+  },
+  {
+    "id": "ns13",
+    "situation_ko": "미용실에서 앞머리만 살짝 다듬고 싶다고 할 때",
+    "expression_jp": "前髪だけ少し切ってください。",
+    "ruby": "{前髪|まえがみ}だけ{少|すこ}し{切|き}ってください。",
+    "register": "polite",
+    "translation_ko": "앞머리만 조금 잘라 주세요"
+  },
+  {
+    "id": "ns14",
+    "situation_ko": "미용실에서 스마트폰 사진을 보여 주며 원하는 모양을 말할 때",
+    "expression_jp": "この写真みたいにしてください。",
+    "ruby": "この{写真|しゃしん}みたいにしてください。",
+    "register": "polite",
+    "translation_ko": "이 사진처럼 해 주세요"
+  },
+  {
+    "id": "ns15",
+    "situation_ko": "미용실에서 머리색을 바꾸고 싶을 때",
+    "expression_jp": "髪を染めたいんですが。",
+    "ruby": "{髪|かみ}を{染|そ}めたいんですが。",
+    "register": "polite",
+    "translation_ko": "머리를 염색하고 싶은데요"
+  },
+  {
+    "id": "ns16",
+    "situation_ko": "미용실에서 다 자른 머리를 거울로 보고 마음에 들 때",
+    "expression_jp": "いい感じです。ありがとうございます。",
+    "ruby": "いい{感|かん}じです。ありがとうございます。",
+    "register": "polite",
+    "translation_ko": "마음에 들어요. 감사합니다"
+  },
+  {
+    "id": "ns17",
+    "situation_ko": "은행 창구에서 통장을 만들고 싶을 때",
+    "expression_jp": "口座を作りたいんですが。",
+    "ruby": "{口座|こうざ}を{作|つく}りたいんですが。",
+    "register": "polite",
+    "translation_ko": "계좌를 만들고 싶은데요"
+  },
+  {
+    "id": "ns18",
+    "situation_ko": "은행 기계가 카드를 삼켜 버렸을 때 직원에게",
+    "expression_jp": "カードが出てこなくなってしまいました。",
+    "ruby": "カードが{出|で}てこなくなってしまいました。",
+    "register": "polite",
+    "translation_ko": "카드가 안 나와요",
+    "note_ko": "〜てしまいました로 곤란함이 드러나요"
+  },
+  {
+    "id": "ns19",
+    "situation_ko": "우체국에서 이 소포를 한국으로 부치는 값을 물을 때",
+    "expression_jp": "韓国まで送ると、いくらかかりますか。",
+    "ruby": "{韓国|かんこく}まで{送|おく}ると、いくらかかりますか。",
+    "register": "polite",
+    "translation_ko": "한국까지 보내면 얼마나 드나요?"
+  },
+  {
+    "id": "ns20",
+    "situation_ko": "세탁소에 셔츠를 맡기며 언제 찾을 수 있는지 물을 때",
+    "expression_jp": "いつ仕上がりますか。",
+    "ruby": "いつ{仕上|しあ}がりますか。",
+    "register": "polite",
+    "translation_ko": "언제 다 되나요?",
+    "note_ko": "세탁·수선·인쇄처럼 맡긴 것이 완성되는 때를 물어요"
+  },
+  {
+    "id": "ns21",
+    "situation_ko": "부동산에서 역에서 가까운 방을 찾는다고 할 때",
+    "expression_jp": "駅から近い部屋を探しています。",
+    "ruby": "{駅|えき}から{近|ちか}い{部屋|へや}を{探|さが}しています。",
+    "register": "polite",
+    "translation_ko": "역에서 가까운 방을 찾고 있어요"
+  },
+  {
+    "id": "ns22",
+    "situation_ko": "부동산에서 마음에 든 방을 직접 보고 싶을 때",
+    "expression_jp": "この部屋を見学できますか。",
+    "ruby": "この{部屋|へや}を{見学|けんがく}できますか。",
+    "register": "polite",
+    "translation_ko": "이 방을 직접 볼 수 있나요?",
+    "note_ko": "집을 보러 가는 것은 内見이라고도 해요"
+  },
+  {
+    "id": "ns23",
+    "situation_ko": "부동산에서 월세 말고 매달 더 내는 돈이 있는지 물을 때",
+    "expression_jp": "家賃のほかに何かかかりますか。",
+    "ruby": "{家賃|やちん}のほかに{何|なに}かかかりますか。",
+    "register": "polite",
+    "translation_ko": "집세 말고 또 드는 게 있나요?",
+    "note_ko": "일본 집은 管理費가 따로인 곳이 많아요"
+  },
+  {
+    "id": "ns24",
+    "situation_ko": "부동산에서 고양이를 키워도 되는 집인지 물을 때",
+    "expression_jp": "ペットを飼ってもいいですか。",
+    "ruby": "ペットを{飼|か}ってもいいですか。",
+    "register": "polite",
+    "translation_ko": "반려동물을 키워도 되나요?"
+  },
+  {
+    "id": "ns25",
+    "situation_ko": "집주인에게 화장실 물이 안 내려간다고 전화할 때",
+    "expression_jp": "トイレの水が流れないんです。",
+    "ruby": "トイレの{水|みず}が{流|なが}れないんです。",
+    "register": "polite",
+    "translation_ko": "화장실 물이 안 내려가요"
+  },
+  {
+    "id": "ns26",
+    "situation_ko": "집주인에게 에어컨이 고장 나 고쳐 달라고 할 때",
+    "expression_jp": "エアコンを修理してもらえませんか。",
+    "ruby": "エアコンを{修理|しゅうり}してもらえませんか。",
+    "register": "polite",
+    "translation_ko": "에어컨 좀 수리해 주실 수 있을까요?"
+  },
+  {
+    "id": "ns27",
+    "situation_ko": "아르바이트 첫날 동료들 앞에서 인사할 때",
+    "expression_jp": "今日からお世話になります。",
+    "ruby": "{今日|きょう}からお{世話|せわ}になります。",
+    "register": "polite",
+    "translation_ko": "오늘부터 신세 지겠습니다",
+    "note_ko": "새 직장·새 동네에서 첫인사로 써요"
+  },
+  {
+    "id": "ns28",
+    "situation_ko": "아르바이트 점장에게 다음 주 근무를 바꿔 달라고 할 때",
+    "expression_jp": "来週のシフトを変えていただけますか。",
+    "ruby": "{来週|らいしゅう}のシフトを{変|か}えていただけますか。",
+    "register": "polite",
+    "translation_ko": "다음 주 근무 시간을 바꿔 주실 수 있나요?",
+    "note_ko": "シフト는 근무 시간표"
+  },
+  {
+    "id": "ns29",
+    "situation_ko": "회사에서 실수를 상사에게 바로 보고할 때",
+    "expression_jp": "私の確認不足でした。申し訳ありません。",
+    "ruby": "{私|わたし}の{確認|かくにん}{不足|ぶそく}でした。{申|もう}し{訳|わけ}ありません。",
+    "register": "polite",
+    "translation_ko": "제가 제대로 확인하지 못했습니다. 죄송합니다",
+    "note_ko": "변명보다 확인이 부족했다고 말하는 것이 무난해요"
+  },
+  {
+    "id": "ns30",
+    "situation_ko": "회사에서 상사가 맡긴 일을 알았다고 답할 때",
+    "expression_jp": "かしこまりました。今日中に送ります。",
+    "ruby": "かしこまりました。{今日中|きょうじゅう}に{送|おく}ります。",
+    "register": "polite",
+    "translation_ko": "알겠습니다. 오늘 안으로 보내겠습니다",
+    "note_ko": "わかりました보다 정중해요"
+  },
+  {
+    "id": "ns31",
+    "situation_ko": "회사에서 점심 먹으러 자리를 비운다고 옆자리에 말할 때",
+    "expression_jp": "お昼に行ってきます。",
+    "ruby": "お{昼|ひる}に{行|い}ってきます。",
+    "register": "polite",
+    "translation_ko": "점심 먹고 오겠습니다"
+  },
+  {
+    "id": "ns32",
+    "situation_ko": "회사 컴퓨터가 갑자기 안 켜져서 옆 사람에게 물을 때",
+    "expression_jp": "パソコンが動かなくなったんですが、見てもらえますか。",
+    "ruby": "パソコンが{動|うご}かなくなったんですが、{見|み}てもらえますか。",
+    "register": "polite",
+    "translation_ko": "컴퓨터가 멈췄는데 좀 봐 주실래요?"
+  },
+  {
+    "id": "ns33",
+    "situation_ko": "면접 끝에 질문이 있느냐는 말을 듣고 근무 시작일을 물을 때",
+    "expression_jp": "いつから働けますか。",
+    "ruby": "いつから{働|はたら}けますか。",
+    "register": "polite",
+    "translation_ko": "언제부터 일할 수 있나요?"
+  },
+  {
+    "id": "ns34",
+    "situation_ko": "콘서트가 끝나고 흥분이 안 가라앉은 채 친구에게",
+    "expression_jp": "最高だったね！まだドキドキしてる。",
+    "ruby": "{最高|さいこう}だったね！まだドキドキしてる。",
+    "register": "casual",
+    "translation_ko": "최고였지! 아직도 두근거려"
+  },
+  {
+    "id": "ns35",
+    "situation_ko": "콘서트 물건을 파는 줄이 맞는지 앞사람에게 물을 때",
+    "expression_jp": "ここはグッズの列ですか。",
+    "ruby": "ここはグッズの{列|れつ}ですか。",
+    "register": "polite",
+    "translation_ko": "여기가 굿즈 줄인가요?"
+  },
+  {
+    "id": "ns36",
+    "situation_ko": "좋아하는 가수를 물어볼 때, 친구에게 \"최애\"라는 말로",
+    "expression_jp": "推しは誰？",
+    "ruby": "{推|お}しは{誰|だれ}？",
+    "register": "casual",
+    "translation_ko": "최애가 누구야?",
+    "note_ko": "推し는 가장 응원하는 사람이나 캐릭터"
+  },
+  {
+    "id": "ns37",
+    "situation_ko": "친구가 아직 안 본 영화의 결말을 말하려는 걸 막을 때",
+    "expression_jp": "ネタバレしないで！",
+    "ruby": "ネタバレしないで！",
+    "register": "casual",
+    "translation_ko": "스포일러 하지 마!"
+  },
+  {
+    "id": "ns38",
+    "situation_ko": "친구와 게임을 하다가 아깝게 졌을 때",
+    "expression_jp": "あと少しだったのに！",
+    "ruby": "あと{少|すこ}しだったのに！",
+    "register": "casual",
+    "translation_ko": "조금만 더 하면 됐는데!",
+    "note_ko": "아깝게 놓쳤을 때"
+  },
+  {
+    "id": "ns39",
+    "situation_ko": "노래방에서 친구에게 먼저 고르라고 할 때",
+    "expression_jp": "先に歌っていいよ。",
+    "ruby": "{先|さき}に{歌|うた}っていいよ。",
+    "register": "casual",
+    "translation_ko": "먼저 불러도 돼"
+  },
+  {
+    "id": "ns40",
+    "situation_ko": "축구 경기를 보다가 응원하는 팀이 골을 넣었을 때",
+    "expression_jp": "やった！入った！",
+    "ruby": "やった！{入|はい}った！",
+    "register": "casual",
+    "translation_ko": "됐다! 들어갔어!"
+  },
+  {
+    "id": "ns41",
+    "situation_ko": "헬스장에서 이 기구를 다 썼는지 옆 사람에게 물을 때",
+    "expression_jp": "この器具、もう使い終わりましたか。",
+    "ruby": "この{器具|きぐ}、もう{使|つか}い{終|お}わりましたか。",
+    "register": "polite",
+    "translation_ko": "이 기구 다 쓰셨나요?"
+  },
+  {
+    "id": "ns42",
+    "situation_ko": "취미가 뭐냐는 말에 요즘 푹 빠진 것을 말할 때",
+    "expression_jp": "最近、料理にはまっています。",
+    "ruby": "{最近|さいきん}、{料理|りょうり}にはまっています。",
+    "register": "polite",
+    "translation_ko": "요즘 요리에 빠져 있어요",
+    "note_ko": "はまる는 어떤 것에 푹 빠진다는 뜻"
+  },
+  {
+    "id": "ns43",
+    "situation_ko": "서점에서 찾는 만화의 다음 권이 있는지 점원에게 물을 때",
+    "expression_jp": "この漫画の続きはありますか。",
+    "ruby": "この{漫画|まんが}の{続|つづ}きはありますか。",
+    "register": "polite",
+    "translation_ko": "이 만화 다음 권이 있나요?"
+  },
+  {
+    "id": "ns44",
+    "situation_ko": "좋아하는 사람에게 사귀자고 마음을 전할 때",
+    "expression_jp": "好きです。付き合ってください。",
+    "ruby": "{好|す}きです。{付|つ}き{合|あ}ってください。",
+    "register": "polite",
+    "translation_ko": "좋아해요. 저랑 사귀어 주세요",
+    "note_ko": "일본에서는 이 말로 사귀기 시작하는 경우가 많아요"
+  },
+  {
+    "id": "ns45",
+    "situation_ko": "데이트가 끝나고 또 만나고 싶다고 할 때",
+    "expression_jp": "今日は楽しかった。また会いたいな。",
+    "ruby": "{今日|きょう}は{楽|たの}しかった。また{会|あ}いたいな。",
+    "register": "casual",
+    "translation_ko": "오늘 즐거웠어. 또 보고 싶다"
+  },
+  {
+    "id": "ns46",
+    "situation_ko": "연인에게 요즘 연락이 뜸해서 서운하다고 할 때",
+    "expression_jp": "最近連絡くれないから、さみしいよ。",
+    "ruby": "{最近|さいきん}{連絡|れんらく}くれないから、さみしいよ。",
+    "register": "casual",
+    "translation_ko": "요즘 연락이 없어서 서운해"
+  },
+  {
+    "id": "ns47",
+    "situation_ko": "고백을 받았지만 친구로 남고 싶을 때",
+    "expression_jp": "ごめん、友達のままでいたい。",
+    "ruby": "ごめん、{友達|ともだち}のままでいたい。",
+    "register": "casual",
+    "translation_ko": "미안, 친구로 지내고 싶어",
+    "note_ko": "〜のままで는 그 상태 그대로"
+  },
+  {
+    "id": "ns48",
+    "situation_ko": "크게 다툰 친구에게 먼저 화해하자고 할 때",
+    "expression_jp": "昨日は言いすぎた。仲直りしよう。",
+    "ruby": "{昨日|きのう}は{言|い}いすぎた。{仲直|なかなお}りしよう。",
+    "register": "casual",
+    "translation_ko": "어제는 말이 심했어. 화해하자"
+  },
+  {
+    "id": "ns49",
+    "situation_ko": "친구가 시험에 떨어져 풀이 죽어 있을 때",
+    "expression_jp": "次があるよ。元気出して。",
+    "ruby": "{次|つぎ}があるよ。{元気|げんき}{出|だ}して。",
+    "register": "casual",
+    "translation_ko": "다음이 있잖아. 기운 내"
+  },
+  {
+    "id": "ns50",
+    "situation_ko": "친구가 울면서 고민을 털어놓을 때 곁에서",
+    "expression_jp": "話なら、いつでも聞くよ。",
+    "ruby": "{話|はなし}なら、いつでも{聞|き}くよ。",
+    "register": "casual",
+    "translation_ko": "얘기라면 언제든 들어 줄게"
+  },
+  {
+    "id": "ns51",
+    "situation_ko": "친구의 결혼 소식을 들었을 때",
+    "expression_jp": "結婚おめでとう！お幸せに。",
+    "ruby": "{結婚|けっこん}おめでとう！お{幸|しあわ}せに。",
+    "register": "casual",
+    "translation_ko": "결혼 축하해! 행복하게 살아"
+  },
+  {
+    "id": "ns52",
+    "situation_ko": "도와준 친구에게 네가 없었으면 큰일 났을 거라고 할 때",
+    "expression_jp": "本当に助かった。ありがとう。",
+    "ruby": "{本当|ほんとう}に{助|たす}かった。ありがとう。",
+    "register": "casual",
+    "translation_ko": "정말 큰 도움이 됐어. 고마워",
+    "note_ko": "助かる는 도움을 받아 다행이라는 뜻으로 자주 써요"
+  },
+  {
+    "id": "ns53",
+    "situation_ko": "내일 큰 발표가 있다는 친구에게",
+    "expression_jp": "緊張しなくても大丈夫。うまくいくよ。",
+    "ruby": "{緊張|きんちょう}しなくても{大丈夫|だいじょうぶ}。うまくいくよ。",
+    "register": "casual",
+    "translation_ko": "긴장 안 해도 괜찮아. 잘될 거야"
+  }
+]
