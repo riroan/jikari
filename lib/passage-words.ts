@@ -18,6 +18,8 @@ function surfacesOf(c: VocabCard): string[] {
   let s = surfaceCache.get(c);
   if (!s) {
     s = [c.word, ...inflectionsOf(c).map((i) => i.surface).filter((x) => KANJI.test(x))];
+    // 어간만으로도 나온다 (片付けも·食べ始める) — 없으면 片付く의 명령형 片付け로 잡힌다
+    if (c.verbGroup === "ichidan" && c.word.length > 2) s.push(c.word.slice(0, -1));
     surfaceCache.set(c, s);
   }
   return s;
@@ -47,13 +49,15 @@ export function wordsInText(markup: string, vocab: readonly VocabCard[], limit =
       hits.push({ card: c, ...best, exact: text.slice(best.at, best.at + best.len) === c.word });
     }
   }
-  return hits
+  // 끝이 한 루비 묶음 한가운데면 다른 말에 걸친 것이다 (この方法 속 この方) — 다른 단어를 가리기 전에 뺀다
+  const real = hits.filter((h) => !units.some(({ at, len }) => at < h.at + h.len && h.at + h.len < at + len));
+  return real
     .filter((h) => !units.some(({ at, len }) => len > h.len && at <= h.at && h.at + h.len <= at + len))
-    .filter((h) => !hits.some((o) => o !== h && o.len > h.len && o.at <= h.at && h.at + h.len <= o.at + o.len))
+    .filter((h) => !real.some((o) => o !== h && o.len > h.len && o.at <= h.at && h.at + h.len <= o.at + o.len))
     // 앞 단어 한가운데서 시작하면 우연히 이어진 글자다 (元気になる 속 気になる)
-    .filter((h) => !hits.some((o) => o.at < h.at && h.at < o.at + o.len))
+    .filter((h) => !real.some((o) => o.at < h.at && h.at < o.at + o.len))
     // 같은 자리를 똑같이 덮으면 활용이 덜 된 쪽 (生まれた → 生む의 수동이 아니라 生まれる, 近く → 近い가 아니라 近く)
-    .filter((h) => !hits.some((o) => o.at === h.at && o.len === h.len && plainness(o) > plainness(h)))
+    .filter((h) => !real.some((o) => o.at === h.at && o.len === h.len && plainness(o) > plainness(h)))
     .sort((a, b) => a.at - b.at)
     .slice(0, limit)
     .map((h) => h.card);

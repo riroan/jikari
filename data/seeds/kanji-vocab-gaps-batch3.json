@@ -15,7 +15,7 @@
     "koreanSound": [
       "료"
     ],
-    "koreanMeaning": "마치다"
+    "koreanMeaning": "마칠"
   },
   {
     "id": "詐",
@@ -33,7 +33,7 @@
     "koreanSound": [
       "사"
     ],
-    "koreanMeaning": "속이다"
+    "koreanMeaning": "속일"
   },
   {
     "id": "欺",
@@ -53,7 +53,7 @@
     "koreanSound": [
       "기"
     ],
-    "koreanMeaning": "속이다"
+    "koreanMeaning": "속일"
   },
   {
     "id": "慢",
@@ -72,7 +72,7 @@
     "koreanSound": [
       "만"
     ],
-    "koreanMeaning": "거만하다"
+    "koreanMeaning": "거만할"
   },
   {
     "id": "荒",
@@ -95,7 +95,7 @@
     "koreanSound": [
       "황"
     ],
-    "koreanMeaning": "거칠다"
+    "koreanMeaning": "거칠"
   },
   {
     "id": "添",
@@ -117,6 +117,6 @@
     "koreanSound": [
       "첨"
     ],
-    "koreanMeaning": "더하다"
+    "koreanMeaning": "더할"
   }
 ]

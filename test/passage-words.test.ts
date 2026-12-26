@@ -36,6 +36,15 @@ describe("wordsInText", () => {
     expect(words("急に雨が降った")).toEqual(["急に"]);
     expect(words("それが気になった")).toEqual(["気になる"]);
   });
+  it("〜る 동사는 어간만으로도 찾고, 다른 말에 걸친 단어는 뺀다", () => {
+    const vocab5 = [
+      v("片付く", "かたづく", { verbGroup: "godan" }), v("片付ける", "かたづける", { verbGroup: "ichidan" }),
+      v("この方", "このかた"), v("方法", "ほうほう"),
+    ];
+    const words = (t: string) => wordsInText(t, vocab5).map((c) => c.word);
+    expect(words("{片付|かたづ}けもします")).toEqual(["片付ける"]);
+    expect(words("この{方法|ほうほう}なら")).toEqual(["方法"]);
+  });
   it("reads furigana markup and skips a word hidden inside one ruby group (今日中 ≠ 中)", () => {
     const vocab2 = [...vocab, v("中", "なか")];
     expect(wordsInText("{今日中|きょうじゅう}に{帰|かえ}ります", vocab2).map((c) => c.word)).toEqual(["帰る"]);
