@@ -19,6 +19,8 @@ export interface ReviewLogEntry {
   m: "c" | "t";
   /** 답하기 전 단계 (1–5) */
   b: number;
+  /** 공부 카드의 자가 판정이면 1 (퀴즈 답이면 없음) */
+  s?: 1;
 }
 
 export function normalizeReviewLog(raw: unknown): ReviewLogEntry[] {

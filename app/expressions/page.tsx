@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
+import { useStudiedFirst } from "@/lib/studied-first";
 import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -74,7 +75,7 @@ function ExpressionsPageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("expression", expressionIds);
   const resting = useRestingIds("expression", epoch);
-  const quizDeck = useMemo(
+  const mixedDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
@@ -91,6 +92,8 @@ function ExpressionsPageInner() {
     [weakIds, seed, epoch, expressionIds, getBox, target, resting],
   );
 
+  // 연습은 배운 카드부터
+  const quizDeck = useStudiedFirst(mode === "quiz" && !weakIds, "expression", mixedDeck, expressionIds, seed + epoch);
   // 공부는 난이도순 고정, 마지막으로 본 카드부터
   const deck = useStudyDeck({
     subject: "expression", study: mode === "study", ids: expressionIds, level, filter: register, only: weakIds, weak: searchParams.get("weak") === "1", resting,
