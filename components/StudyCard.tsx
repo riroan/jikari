@@ -41,7 +41,7 @@ export interface StudyGrade {
 
 const isOnOff = (r: string): r is "on" | "off" => r === "on" || r === "off";
 
-/** 설정 "공부 카드 자동 발음" (이 기기만). 카드가 바뀔 때마다 발음을 한 번 재생한다. */
+/** 설정 "공부 카드 자동 발음". 카드가 바뀔 때마다 발음을 한 번 재생한다. */
 export const STUDY_AUTOPLAY_KEY = "jikari-study-autoplay";
 
 export function StudyCard({

@@ -6,12 +6,13 @@ import { useSearchParams } from "next/navigation";
 import { ModePageShell } from "@/components/ModePageShell";
 import { passageById, type Passage } from "@/lib/passages";
 import { useIsClient } from "@/lib/use-is-client";
-import { ORDERED_PASSAGES, PASSAGE_LEVEL, PASSAGE_LEVELS, loadScores } from "@/lib/passage-list";
+import { ORDERED_PASSAGES, PASSAGE_LEVEL, PASSAGE_LEVELS } from "@/lib/passage-list";
+import { usePassageScores } from "@/lib/use-passage-scores";
 import { PassageRun, usePassageMode } from "@/components/PassageRun";
 
 /*
  * 짧은 글 읽기(読解): 여러 문장을 이어 읽고 내용 확인 문제를 푼다. 글은 정적 데이터(lib/passages)라
- * SRS·DB를 건드리지 않고, 글마다 맞힌 수만 기기 로컬에 남긴다. 포인트는 다른 연습 모드처럼 쌓는다.
+ * SRS·DB를 건드리지 않고, 글마다 맞힌 수만 남긴다. 포인트는 다른 연습 모드처럼 쌓는다.
  */
 export default function PassagesPage() {
   return (
@@ -59,7 +60,7 @@ function Inner() {
 }
 
 function PassageList() {
-  const [scores] = useState(loadScores);
+  const scores = usePassageScores();
   // 쉬운 레벨부터 아직 안 읽은 첫 글 — 하나라도 읽었을 때만 보인다 (처음엔 목록 맨 위가 곧 시작점)
   const started = Object.keys(scores).length > 0;
   const nextUp = started ? ORDERED_PASSAGES.find((p) => scores[p.id] === undefined) : undefined;

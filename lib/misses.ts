@@ -1,8 +1,9 @@
 /**
- * 오답 노트: 기기 로컬 오답 로그. DB 스키마는 건드리지 않고 localStorage에만 둔다.
+ * 오답 노트: 오답 로그. localStorage에 두고 서버와 맞춘다 (lib/device-sync).
  * 키는 cardKey(`mode:cardId`)로 중복 제거, 누적 틀린 횟수와 마지막 시각을 유지.
  * 이어서 CLEAR_AFTER번 연속 맞히면 로그에서 빠진다.
  */
+import { writeSynced } from "./synced-storage";
 import { getExpression, getGrammar, getKanji, getSentence, getVocab } from "./data";
 import type { AnyMissCard, ChapterMember } from "./types";
 
@@ -46,7 +47,7 @@ export function loadMisses(): Miss[] {
 
 export function saveMisses(list: Miss[]): void {
   try {
-    localStorage.setItem(MISSES_KEY, JSON.stringify(list));
+    writeSynced(MISSES_KEY, JSON.stringify(list));
     window.dispatchEvent(new Event(MISSES_EVENT));
   } catch {
     // 저장소 불가(프라이빗 모드·용량): 로그만 남지 않는다.

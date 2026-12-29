@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useCardsStore } from "./cards-store";
 import type { LevelSubject } from "./levels";
 import { withoutResting } from "./srs";
-import { loadStudyPos, resumeIndex, saveStudyPos, studyOrder } from "./study-order";
+import { loadStudyPos, resumeIndex, saveStudyPos, STUDY_POS_KEY, studyOrder } from "./study-order";
 import type { JLPTLevel } from "./types";
 import { useIsClient } from "./use-is-client";
 
@@ -29,6 +29,17 @@ export function useResume(
   useEffect(() => {
     if (deckKey !== null && loaded === deckKey && current) saveStudyPos(deckKey, current);
   }, [deckKey, loaded, current]);
+  // 열어 둔 사이 다른 기기에서 더 봤으면 그 카드로 (storage 이벤트는 내가 쓴 값에는 오지 않는다)
+  useEffect(() => {
+    if (deckKey === null) return;
+    const follow = (e: StorageEvent) => {
+      if (e.key !== STUDY_POS_KEY) return;
+      const id = loadStudyPos()[deckKey];
+      if (id && id !== current) setIndex(resumeIndex(order, deck, id));
+    };
+    window.addEventListener("storage", follow);
+    return () => window.removeEventListener("storage", follow);
+  }, [deckKey, current, order, deck, setIndex]);
 }
 
 const NONE: ReadonlySet<string> = new Set();

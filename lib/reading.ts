@@ -1,3 +1,4 @@
+import { writeSynced } from "./synced-storage";
 import { shuffleIds } from "./deck";
 import { parseMarkup, stripMarkup } from "./jp-markup";
 import type { ExpressionCard, SentenceCard } from "./types";
@@ -41,11 +42,11 @@ export function updateWeak(weak: ReadonlySet<string>, id: string, ok: boolean, p
   return next;
 }
 
-const KEY = "jikari:reading-weak";
+export const READING_WEAK_KEY = "jikari:reading-weak";
 
 export function loadWeak(): Set<string> {
   try {
-    const raw = JSON.parse(localStorage.getItem(KEY) ?? "[]");
+    const raw = JSON.parse(localStorage.getItem(READING_WEAK_KEY) ?? "[]");
     return new Set(Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string") : []);
   } catch {
     return new Set();
@@ -54,7 +55,7 @@ export function loadWeak(): Set<string> {
 
 export function saveWeak(weak: ReadonlySet<string>): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify([...weak]));
+    writeSynced(READING_WEAK_KEY, JSON.stringify([...weak]));
   } catch {
     // privacy mode: weak list just doesn't persist.
   }

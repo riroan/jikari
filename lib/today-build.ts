@@ -1,6 +1,7 @@
 "use client";
 
 /** 오늘의 한 판 — 스토어·기기 기록을 읽어 lib/today의 순수 함수에 넘기는 쪽. */
+import { writeSynced } from "./synced-storage";
 import { useMemo, useSyncExternalStore } from "react";
 import { useCardsStore } from "./cards-store";
 import { hashSeed } from "./data";
@@ -146,7 +147,7 @@ const readRaw = () => {
 
 export function savePlan(plan: TodayPlan): void {
   try {
-    localStorage.setItem(TODAY_KEY, JSON.stringify(plan));
+    writeSynced(TODAY_KEY, JSON.stringify(plan));
   } catch {
     // 저장이 막혀도 이번 판은 그대로 이어진다
   }

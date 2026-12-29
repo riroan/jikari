@@ -1,3 +1,4 @@
+import { writeSynced } from "./synced-storage";
 import { idsOf, levelOf, type LevelSubject } from "./levels";
 import type { JLPTLevel } from "./types";
 
@@ -39,12 +40,12 @@ export function resumeIndex(order: readonly string[], deck: readonly string[], l
   return Math.max(0, deck.findIndex((id) => left.has(id)));
 }
 
-const KEY = "jikari-study-pos";
+export const STUDY_POS_KEY = "jikari-study-pos";
 
-/** 덱마다 마지막으로 본 카드 id (이 기기만). */
+/** 덱마다 마지막으로 본 카드 id (서버와 맞춤, lib/device-sync). */
 export function loadStudyPos(): Record<string, string> {
   try {
-    const raw: unknown = JSON.parse(localStorage.getItem(KEY) ?? "{}");
+    const raw: unknown = JSON.parse(localStorage.getItem(STUDY_POS_KEY) ?? "{}");
     return raw && typeof raw === "object" && !Array.isArray(raw) ? (raw as Record<string, string>) : {};
   } catch {
     return {};
@@ -53,7 +54,7 @@ export function loadStudyPos(): Record<string, string> {
 
 export function saveStudyPos(deckKey: string, id: string): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ ...loadStudyPos(), [deckKey]: id }));
+    writeSynced(STUDY_POS_KEY, JSON.stringify({ ...loadStudyPos(), [deckKey]: id }));
   } catch {
     // 저장이 막힌 환경에서는 처음부터 시작할 뿐이다
   }

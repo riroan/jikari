@@ -119,7 +119,7 @@ export default function ProgressPage() {
   // 바로 아래 BY SUBJECT의 한자 행과 숫자가 똑같았다. Pre-hydration엔 subjects가
   // 비어 0/0/0 — NEW 칩이 깜빡이지 않는다.
   const counts = useMemo(() => sumMastery(subjects), [subjects]);
-  // 기기 로컬 답변 기록 — 마운트 뒤에만 읽는다 (서버 렌더와 어긋나지 않게).
+  // 기기 답변 기록 — 마운트 뒤에만 읽는다 (서버 렌더와 어긋나지 않게).
   // states가 바뀌면(답한 뒤) 다시 읽는다.
   const recent = useMemo(() => (now !== null && states ? recentStats(loadReviewLog(), now) : null), [now, states]);
   // 30일 정답률 추이 — 답변 20개 미만이면 섹션째 숨긴다.
