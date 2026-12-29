@@ -1,8 +1,10 @@
 /**
  * 「내 메모」: 카드마다 학습자가 직접 쓰는 연상 메모 (WaniKani의 노트, Anki의 노트 필드).
- * 기기 로컬(localStorage), cardKey(`mode:cardId`) → 메모. 백업의 extras에 들어가 기기를 옮겨도 이어진다.
+ * localStorage(서버와 맞춤, lib/device-sync), cardKey(`mode:cardId`) → 메모. 백업의 extras에 들어가 기기를 옮겨도 이어진다.
  * 퀴즈 답 면·공부 카드(components/CardNote)와 오답 노트에서 쓰고 고친다.
  */
+import { writeSynced } from "./synced-storage";
+
 
 export const MEMOS_KEY = "jikari-memos-v1";
 /** 메모 수 상한 — 넘치면 가장 오래 손대지 않은 것부터 버린다 (최대 약 300KB). */
@@ -53,7 +55,7 @@ export function loadMemos(): Memo[] {
 
 export function saveMemos(list: Memo[]): void {
   try {
-    localStorage.setItem(MEMOS_KEY, JSON.stringify(list));
+    writeSynced(MEMOS_KEY, JSON.stringify(list));
     window.dispatchEvent(new Event(MEMOS_EVENT));
   } catch {
     // 저장소 불가: 메모만 남지 않는다.
@@ -70,7 +72,7 @@ export function applyMemo(list: readonly Memo[], key: string, text: string, now:
 
 export function setMemo(key: string, text: string, now = Date.now()): void {
   try {
-    localStorage.setItem(MEMOS_KEY, JSON.stringify(applyMemo(loadMemos(), key, text, now)));
+    writeSynced(MEMOS_KEY, JSON.stringify(applyMemo(loadMemos(), key, text, now)));
     window.dispatchEvent(new Event(MEMOS_EVENT));
   } catch {
     // 저장소 불가: 메모만 남지 않는다.

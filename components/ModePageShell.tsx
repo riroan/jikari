@@ -89,7 +89,7 @@ export function ModePageShell({
 }: ModePageShellProps) {
   const dueByKey = useDueByKey();
   const pathname = usePathname();
-  // 홈의 「이어서」: 과목 화면이면 마지막 방문으로 기록 (이 기기만)
+  // 홈의 「이어서」: 과목 화면이면 마지막 방문으로 기록
   useEffect(() => recordVisit(pathname, window.location.search), [pathname]);
   const activeRun = useActiveRun();
   // 오늘의 한 판·복습·종합 퀴즈는 제 진행 줄에 「틀린 것 다시」를 띄우므로 과목 화면에서만

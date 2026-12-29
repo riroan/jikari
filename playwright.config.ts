@@ -17,6 +17,11 @@ export default defineConfig({
   reporter: process.env.CI ? "github" : "list",
   use: {
     baseURL: "http://localhost:3333",
+    // 기기 기록 동기화 끄기 — 테스트끼리 설정·진도가 서버를 거쳐 섞이지 않게 (lib/device-sync)
+    storageState: {
+      cookies: [{ name: "jikari-nosync", value: "1", domain: "localhost", path: "/", expires: -1, httpOnly: false, secure: false, sameSite: "Lax" }],
+      origins: [],
+    },
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },

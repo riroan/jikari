@@ -1,6 +1,7 @@
+import { writeSynced } from "./synced-storage";
 import { SUBJECTS } from "./subjects";
 
-/** 마지막으로 연 과목 화면(경로+쿼리, 이 기기만) — 홈의 「이어서」. */
+/** 마지막으로 연 과목 화면(경로+쿼리) — 홈의 「이어서」. */
 export const LAST_VISIT_KEY = "jikari-last-visit";
 
 function subjectOf(href: string) {
@@ -15,7 +16,7 @@ export function recordVisit(pathname: string, search: string): void {
   const href = pathname + search;
   if (!subjectOf(href)) return;
   try {
-    localStorage.setItem(LAST_VISIT_KEY, href);
+    writeSynced(LAST_VISIT_KEY, href);
   } catch {
     /* 저장 불가여도 그만 */
   }

@@ -5,6 +5,7 @@ import { ModePageShell } from "@/components/ModePageShell";
 import { Select } from "@/components/Select";
 import { Toggle } from "@/components/Toggle";
 import { useStore, exportState } from "@/lib/store";
+import { writeSynced } from "@/lib/synced-storage";
 import { markReplaceNext } from "@/lib/remote-storage";
 import { summarizeBackup } from "@/lib/backup-summary";
 import { applyExtras, type BackupExtras } from "@/lib/extras";
@@ -130,7 +131,7 @@ export default function SettingsPage() {
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
       }
       try {
-        localStorage.setItem(BACKUP_TIMESTAMP_KEY, String(exportedAt));
+        writeSynced(BACKUP_TIMESTAMP_KEY, String(exportedAt));
       } catch {
         // Privacy mode / quota — non-fatal.
       }
@@ -167,7 +168,7 @@ export default function SettingsPage() {
     if (!pending) return;
     markReplaceNext(); // explicit restore: saved as-is, never merged back with other data
     replaceAll(pending);
-    applyExtras(pendingExtras.current); // 오답 노트·메모 등 기기 로컬 데이터(백업에 있을 때만)
+    applyExtras(pendingExtras.current); // 오답 노트·메모 등(백업에 있을 때만)
     clearUndo();
     setUndo(null);
     setMessage({
@@ -248,7 +249,7 @@ export default function SettingsPage() {
               아는 한자는 후리가나 숨기기
               <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
                 4단계 이상 익힌 한자로 읽히는 말은 읽기를 빼요 (
-                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>今日</span>처럼 특별한 읽기는 남김, 이 기기만)
+                <span lang="ja" style={{ fontFamily: "var(--font-jp-serif)" }}>今日</span>처럼 특별한 읽기는 남김)
               </span>
             </span>
             <Toggle
@@ -312,7 +313,7 @@ export default function SettingsPage() {
           <span className="text-[color:var(--fg-soft)]">
             한 판 문제 수
             <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              무한이면 「그만하기」를 누를 때까지 계속 (믹스 제외, 이 기기만)
+              무한이면 「그만하기」를 누를 때까지 계속 (믹스 제외)
             </span>
           </span>
           <Select
@@ -341,7 +342,7 @@ export default function SettingsPage() {
           <span className="text-[color:var(--fg-soft)]">
             복습·새 카드에 한자 넣기
             <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              끄면 한자는 단어 속에서만 익혀요. 한자 퀴즈에는 그대로 나와요 (이 기기만)
+              끄면 한자는 단어 속에서만 익혀요. 한자 퀴즈에는 그대로 나와요
             </span>
           </span>
           <Toggle
@@ -380,7 +381,7 @@ export default function SettingsPage() {
           <span className="text-[color:var(--fg-soft)]">
             발음 속도
             <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              이 기기에서 모든 발음 듣기에 적용
+              모든 발음 듣기에 적용
             </span>
           </span>
           <Select
@@ -400,7 +401,7 @@ export default function SettingsPage() {
           <span className="text-[color:var(--fg-soft)]">
             문장 듣기 먼저
             <span className="block text-caption text-[color:var(--fg-faint)] mt-0.5 break-keep">
-              3단계 이상 문장 카드는 소리부터 (이 기기만)
+              3단계 이상 문장 카드는 소리부터
             </span>
           </span>
           <Toggle
@@ -704,7 +705,7 @@ function RestoreDialog({
       </p>
       {hasExtras && (
         <p className="text-caption text-[color:var(--fg-faint)] leading-relaxed mb-4 -mt-2 break-keep">
-          이 기기의 오답 기록·메모도 백업 내용으로 바뀝니다.
+          오답 기록·메모도 백업 내용으로 바뀝니다.
         </p>
       )}
       <table className="w-full text-body tabular-nums mb-5">

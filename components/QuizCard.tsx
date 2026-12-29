@@ -20,7 +20,7 @@ import type { Example } from "@/lib/examples";
 import { useLocalPref } from "@/lib/use-local-pref";
 import { LEECH_MISSES, loadReviewLog, missCountOf } from "@/lib/review-log";
 
-/** 설정 "맞히면 자동으로 다음" (이 기기만). 틀린 답은 확인하도록 그대로 기다린다. */
+/** 설정 "맞히면 자동으로 다음". 틀린 답은 확인하도록 그대로 기다린다. */
 export const AUTO_NEXT_KEY = "jikari-auto-next";
 export const AUTO_NEXT_MS = 800;
 const isOnOff = (r: string): r is "on" | "off" => r === "on" || r === "off";

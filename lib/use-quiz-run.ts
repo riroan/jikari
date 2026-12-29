@@ -22,7 +22,7 @@ export type RunLengthPref = "10" | "endless";
 export const isRunLengthPref = (raw: string): raw is RunLengthPref =>
   raw === "10" || raw === "endless";
 
-/** 설정의 "틀린 문제 다시 묻기" (판 안 재학습). 기본 켜짐, 이 기기만. */
+/** 설정의 "틀린 문제 다시 묻기" (판 안 재학습). 기본 켜짐. */
 export const RELEARN_KEY = "jikari-relearn";
 export const isOnOffPref = (raw: string): raw is "on" | "off" => raw === "on" || raw === "off";
 

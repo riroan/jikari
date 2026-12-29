@@ -1,8 +1,10 @@
 /**
- * 답변 기록 로그 (기기 로컬). review() 한 번마다 한 줄 — 나중에 FSRS·HLR처럼 기록으로
+ * 답변 기록 로그. review() 한 번마다 한 줄 — 나중에 FSRS·HLR처럼 기록으로
  * 학습하는 스케줄러로 바꿀 때 개인 맞춤에 쓴다. 지금 일정 계산에는 쓰지 않는다.
  * 백업의 extras에 들어가 기기를 옮겨도 이어진다. 최근 REVIEW_LOG_CAP개만 남긴다.
  */
+import { writeSynced } from "./synced-storage";
+
 export const REVIEW_LOG_KEY = "jikari-review-log-v1";
 export const REVIEW_LOG_CAP = 5000;
 
@@ -48,7 +50,7 @@ export function loadReviewLog(): ReviewLogEntry[] {
 
 export function saveReviewLog(log: readonly ReviewLogEntry[]): void {
   try {
-    window.localStorage.setItem(REVIEW_LOG_KEY, JSON.stringify(log.slice(-REVIEW_LOG_CAP)));
+    writeSynced(REVIEW_LOG_KEY, JSON.stringify(log.slice(-REVIEW_LOG_CAP)));
   } catch {
     /* 저장 불가(용량·프라이빗 모드)여도 학습은 그대로 */
   }

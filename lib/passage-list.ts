@@ -1,11 +1,12 @@
+import { writeSynced } from "./synced-storage";
 import { PASSAGES } from "./passages";
 
-/** 읽은 글마다 맞힌 수 (이 기기만). */
-const STORE_KEY = "jikari:passages";
+/** 읽은 글마다 맞힌 수 (서버와 맞춤, lib/device-sync). */
+export const PASSAGES_KEY = "jikari:passages";
 
 export function loadScores(): Record<string, number> {
   try {
-    const raw = localStorage.getItem(STORE_KEY);
+    const raw = localStorage.getItem(PASSAGES_KEY);
     const parsed = raw ? JSON.parse(raw) : {};
     return parsed && typeof parsed === "object" ? parsed : {};
   } catch {
@@ -17,7 +18,7 @@ export function saveScore(id: string, correct: number) {
   try {
     const all = loadScores();
     all[id] = Math.max(all[id] ?? 0, correct);
-    localStorage.setItem(STORE_KEY, JSON.stringify(all));
+    writeSynced(PASSAGES_KEY, JSON.stringify(all));
   } catch {
     // 저장이 막힌 환경(사생활 보호 모드)에서는 기록만 건너뛴다
   }

@@ -1,3 +1,4 @@
+import { removeSynced, writeSynced } from "./synced-storage";
 import type { LearningState } from "./types";
 import { hasCard } from "./due";
 
@@ -104,7 +105,7 @@ export function mergeUndo(old: UndoSnapshot | null, snap: UndoSnapshot): UndoSna
 
 export function saveUndo(snap: UndoSnapshot): boolean {
   try {
-    localStorage.setItem(UNDO_KEY, JSON.stringify(snap));
+    writeSynced(UNDO_KEY, JSON.stringify(snap));
     return true;
   } catch {
     clearUndo();
@@ -125,7 +126,7 @@ export function loadUndo(): UndoSnapshot | null {
 
 export function clearUndo(): void {
   try {
-    localStorage.removeItem(UNDO_KEY);
+    removeSynced(UNDO_KEY);
   } catch {
     /* ignore */
   }

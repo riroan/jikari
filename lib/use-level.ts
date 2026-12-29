@@ -16,7 +16,7 @@ export function useStudyMode(): StudyMode {
   return m === "study" || m === "rank" ? m : "quiz";
 }
 
-/** 고른 난이도 (이 기기, 모든 과목 공통). "auto" = 고르지 않음. */
+/** 고른 난이도 (모든 과목 공통). "auto" = 고르지 않음. */
 export const LEVEL_KEY = "jikari-level";
 type LevelPref = "auto" | "5" | "4" | "3" | "2" | "1";
 const isLevelPref = (r: string): r is LevelPref => /^(auto|[1-5])$/.test(r);

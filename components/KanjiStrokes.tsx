@@ -14,7 +14,7 @@ export const STROKES_OPEN_KEY = "jikari-strokes-open";
  */
 export function KanjiStrokes({ kanji }: { kanji: string }) {
   const [loaded, setLoaded] = useState<{ kanji: string; strokes: string[] | null } | null>(null);
-  // 한 번 펼치면 다음 한자에서도 펼친 채로 (이 기기만)
+  // 한 번 펼치면 다음 한자에서도 펼친 채로
   const [openPref, setOpenPref] = useLocalPref<"on" | "off">(STROKES_OPEN_KEY, "off", isOnOffPref);
   const open = openPref === "on";
   const [play, setPlay] = useState(0);

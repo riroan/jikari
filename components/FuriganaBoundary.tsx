@@ -10,7 +10,7 @@ import { isOnOffPref } from "@/lib/use-quiz-run";
 import { kanjiReadings, type KanjiReadings, type KnownKanji } from "@/lib/furigana-known";
 import { KNOWN_KANJI_BOX } from "@/lib/known-kanji";
 
-/** 「아는 한자는 후리가나 숨기기」 (기기 로컬). */
+/** 「아는 한자는 후리가나 숨기기」. */
 export const FURIGANA_ADAPTIVE_KEY = "jikari-furigana-adaptive";
 
 /**

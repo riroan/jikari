@@ -20,7 +20,7 @@ import { useQuizRun } from "@/lib/use-quiz-run";
 
 /*
  * 읽기 연습은 "소리 내어 읽을 수 있는가"를 스스로 채점하는 모드라 SRS(review())와
- * 퀴즈 통계를 건드리지 않는다. 엿보거나 틀린 문장은 기기 로컬 목록(localStorage)에
+ * 퀴즈 통계를 건드리지 않는다. 엿보거나 틀린 문장은 기기 목록(localStorage)에
  * 남겨 다음 판 앞쪽에 다시 내놓는다. DB/진행 데이터 스키마는 그대로.
  */
 export default function ReadingPage() {

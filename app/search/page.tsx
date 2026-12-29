@@ -20,7 +20,7 @@ import { SUBJECT_LABEL, buildIndex, dissect, search, type SearchEntry, type Sear
 
 const PAGE = 30;
 
-/** 최근 검색어: 결과를 펼쳐 본 검색만 남긴다 (기기에만, 최대 RECENT_CAP개). */
+/** 최근 검색어: 결과를 펼쳐 본 검색만 남긴다 (최대 RECENT_CAP개). */
 const RECENT_KEY = "jikari-search-recent";
 const RECENT_CAP = 8;
 const isRecentJson = (raw: string): raw is string => {
@@ -72,7 +72,7 @@ function SearchPageInner() {
   const [open, setOpen] = useState<string | null>(null);
   // 한자 한 글자로 들어오면 (진도 격자·같은 부품 링크) 그 한자 줄을 펼친 채 보여 준다. 사용자가 접거나 다른 줄을 열면 끝.
   const [autoKanji, setAutoKanji] = useState(() => /^\p{Script=Han}$/u.test(initialQ.trim()));
-  // useLocalPref: 서버 렌더에선 빈 목록, 마운트 뒤 기기 값 (hydration 불일치 없음).
+  // useLocalPref: 서버 렌더에선 빈 목록, 마운트 뒤 저장된 값 (hydration 불일치 없음).
   const [recentRaw, setRecentRaw] = useLocalPref<string>(RECENT_KEY, "[]", isRecentJson);
   const recent = useMemo(() => parseRecent(recentRaw), [recentRaw]);
   const remember = (q: string) => {

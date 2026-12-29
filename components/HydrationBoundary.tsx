@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useCardsStore } from "@/lib/cards-store";
 import { getProgressLoadFailed, MERGED_EVENT, RESYNC_EVENT, subscribeSync } from "@/lib/remote-storage";
+import { startDeviceSync } from "@/lib/device-sync";
 import { useStore } from "@/lib/store";
 import { primeSpeech } from "@/lib/tts";
 
@@ -17,6 +18,12 @@ export function HydrationBoundary({ children }: { children: React.ReactNode }) {
   const [progressHydrated, setProgressHydrated] = useState(() =>
     typeof window !== "undefined" && useStore.persist.hasHydrated()
   );
+
+  // 기기 기록(글 진도·카드 위치·메모 …)을 먼저 맞추고 연다 — 화면은 열릴 때 그 값을 읽는다
+  const [synced, setSynced] = useState(false);
+  useEffect(() => {
+    void startDeviceSync().then(() => setSynced(true));
+  }, []);
 
   useEffect(() => {
     void hydrate();
@@ -93,7 +100,7 @@ export function HydrationBoundary({ children }: { children: React.ReactNode }) {
     );
   }
 
-  if (!ready || !progressHydrated) {
+  if (!ready || !progressHydrated || !synced) {
     return (
       <div className="min-h-full w-full max-w-[390px] mx-auto px-6 pt-[calc(var(--safe-top)+2rem)]">
         <h1

@@ -1,12 +1,11 @@
 "use client";
 
+import { writeSynced } from "./synced-storage";
 import { useCallback, useSyncExternalStore } from "react";
 
 /**
- * Tiny localStorage-backed UI preference. Values stay device-local
- * and don't round-trip through the remote progress store — appropriate
- * for ergonomic toggles (sort order, panel collapse state, etc.) where
- * losing the choice on a different device is acceptable.
+ * Tiny localStorage-backed UI preference. lib/device-sync carries the keys listed in
+ * SYNCED_VALUES to the server, so a new key must be added there (or to LOCAL_ONLY).
  *
  * The setter triggers a synthetic 'storage' event so multiple components
  * subscribed to the same key stay in sync within the same tab (the
@@ -43,7 +42,7 @@ export function useLocalPref<T extends string>(
   const setValue = useCallback(
     (next: T) => {
       try {
-        localStorage.setItem(key, next);
+        writeSynced(key, next);
       } catch {
         return;
       }

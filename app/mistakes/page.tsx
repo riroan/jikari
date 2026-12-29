@@ -198,7 +198,7 @@ function Row({ r, memo, onClear }: { r: Resolved; memo: string; onClear: () => v
             {speech && <SpeakButton text={speech} />}
           </div>
           {confused.length > 0 && (
-            // 이 카드에서 실제로 골랐던 오답 (기기 로컬 혼동 기록) — 무엇과 헷갈렸는지
+            // 이 카드에서 실제로 골랐던 오답 (기기 혼동 기록) — 무엇과 헷갈렸는지
             <p className="text-caption leading-relaxed text-[color:var(--fg-soft)]">
               헷갈린 것:{" "}
               {confused.map((c, i) => {
