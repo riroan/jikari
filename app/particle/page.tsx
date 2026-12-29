@@ -9,6 +9,7 @@ import { SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { useRestingIds } from "@/lib/use-resting";
+import { useStudiedFirst } from "@/lib/studied-first";
 import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -61,7 +62,7 @@ function ParticlePageInner() {
   const [index, setIndex] = useState(0);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
-  const quizDeck = useMemo(
+  const mixedDeck = useMemo(
     () =>
       adaptiveDeck({
         mode: "sentence",
@@ -78,6 +79,8 @@ function ParticlePageInner() {
   );
 
   const resting = useRestingIds("sentence", epoch);
+  // 연습은 배운 카드부터
+  const quizDeck = useStudiedFirst(mode === "quiz", "sentence", mixedDeck, particleIds, seed + epoch);
   // 공부는 난이도순 고정, 마지막으로 본 카드부터
   const deck = useStudyDeck({
     subject: "particle", study: mode === "study", ids: particleIds, level, resting,

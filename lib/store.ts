@@ -63,7 +63,7 @@ interface StoreActions {
     difficulty?: number,
     /** 포인트 반복 적립 상한을 셀 키 (기본 = cardKey). 숫자 듣기처럼 SRS 카드 하나에 문제가 무한한 곳. */
     earnKey?: string,
-    /** false = 오답 노트에 남기지 않는다 (공부 카드의 "다시 학습"은 자가 판정이지 오답이 아니다). */
+    /** false = 오답 노트에 남기지 않고, 답변 기록에 공부로 적는다 (공부 카드의 "다시 학습"은 자가 판정이지 오답이 아니다). */
     logMiss?: boolean,
     /** 랭크전이면 움직일 레이팅. 난이도(difficulty)가 있어야 한다. */
     ranked?: RatingKey,
@@ -169,7 +169,7 @@ export const useStore = create<Store>()(
         const states = get().learningStates;
         const existing = states[key];
         const base = existing ?? newLearningState(mode, cardId, now);
-        appendReviewLog({ k: key, t: now, ok: correct, m: answerMode === "choice" ? "c" : "t", b: base.box });
+        appendReviewLog({ k: key, t: now, ok: correct, m: answerMode === "choice" ? "c" : "t", b: base.box, ...(logMiss ? {} : { s: 1 as const }) });
         const next = srsAdvance(base, correct, now, answerMode, takeSlow());
         // 오늘 첫 답이면 그 전의 빈 날을 휴식권으로 메운 뒤 연속을 센다.
         let progression = consumeFreezes(progOf(get()), get().heatmap, now);

@@ -14,6 +14,7 @@ import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { useRestingIds } from "@/lib/use-resting";
+import { useStudiedFirst, wordOfForm } from "@/lib/studied-first";
 import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -107,12 +108,14 @@ function ConjugationPageInner() {
   const [index, setIndex] = useState(0);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
-  const quizDeck = useMemo(
+  const mixedDeck = useMemo(
     () => shuffleIds(verbIds, seed + epoch * 7919),
     [seed, epoch, verbIds],
   );
 
   const resting = useRestingIds("conjugation", epoch);
+  // 연습은 배운 카드부터
+  const quizDeck = useStudiedFirst(mode === "quiz", "conjugation", mixedDeck, verbIds, seed + epoch, wordOfForm);
   // 공부는 난이도순 고정, 마지막으로 본 카드부터
   const deck = useStudyDeck({
     subject: "conjugation", study: mode === "study", ids: verbIds, level, resting, cardIdOf: studyCardId,

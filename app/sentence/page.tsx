@@ -6,6 +6,7 @@ import { useIsClient } from "@/lib/use-is-client";
 import { SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
 import { useSearchParams } from "next/navigation";
+import { useStudiedFirst } from "@/lib/studied-first";
 import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -78,7 +79,7 @@ function SentencePageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("sentence", sentenceIds);
   const resting = useRestingIds("sentence", epoch);
-  const quizDeck = useMemo(
+  const mixedDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
@@ -100,6 +101,8 @@ function SentencePageInner() {
     [weakIds, seed, epoch, sentenceIds, getBox, sentenceById, vocabByWord, target, known, resting]
   );
 
+  // 연습은 배운 카드부터
+  const quizDeck = useStudiedFirst(mode === "quiz" && !weakIds, "sentence", mixedDeck, sentenceIds, seed + epoch);
   // 공부는 난이도순 고정, 마지막으로 본 카드부터
   const deck = useStudyDeck({
     subject: "sentence", study: mode === "study", ids: sentenceIds, level, only: weakIds, weak: searchParams.get("weak") === "1", resting,

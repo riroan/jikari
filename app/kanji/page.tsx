@@ -6,6 +6,7 @@ import { KanjiBack } from "@/components/KanjiBack";
 import { SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
 import { useSearchParams } from "next/navigation";
+import { useStudiedFirst } from "@/lib/studied-first";
 import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -74,7 +75,7 @@ function KanjiPageInner() {
 
   const [weakIds, emptyWeak] = useWeakIds("kanji", kanjiIds);
   const resting = useRestingIds("kanji", epoch);
-  const quizDeck = useMemo(
+  const mixedDeck = useMemo(
     () =>
       weakIds
         ? shuffleIds(weakIds, seed + epoch * 7919)
@@ -92,6 +93,8 @@ function KanjiPageInner() {
     [weakIds, seed, epoch, kanjiIds, kanjiById, getBox, target, resting]
   );
 
+  // 연습은 배운 카드부터
+  const quizDeck = useStudiedFirst(mode === "quiz" && !weakIds, "kanji", mixedDeck, kanjiIds, seed + epoch);
   // 공부는 난이도순 고정, 마지막으로 본 카드부터
   const deck = useStudyDeck({
     subject: "kanji", study: mode === "study", ids: kanjiIds, level, only: weakIds, weak: searchParams.get("weak") === "1", resting,

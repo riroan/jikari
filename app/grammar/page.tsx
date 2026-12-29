@@ -11,6 +11,7 @@ import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { useRestingIds } from "@/lib/use-resting";
+import { grammarOfCard, useStudiedFirst } from "@/lib/studied-first";
 import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -106,7 +107,7 @@ function GrammarPageInner() {
     (id: string) => `${grammarById.get(id)?.type === "pattern" ? "pattern" : "particle"}:${id}`,
     [grammarById],
   );
-  const quizDeck = useMemo(
+  const mixedDeck = useMemo(
     () =>
       adaptiveDeck({
         mode: "grammar",
@@ -123,6 +124,8 @@ function GrammarPageInner() {
   );
 
   const resting = useRestingIds("grammar", epoch);
+  // 연습은 배운 카드부터
+  const quizDeck = useStudiedFirst(mode === "quiz", "grammar", mixedDeck, ids, seed + epoch, grammarOfCard);
   // 공부는 난이도순 고정, 마지막으로 본 카드부터
   const deck = useStudyDeck({
     subject: "grammar", study: mode === "study", ids, level, filter: tab, resting, cardIdOf: grammarCardId,

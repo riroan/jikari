@@ -14,6 +14,7 @@ import { LevelEmpty, SubjectLevelChips } from "@/components/LevelChips";
 import { RankStrip } from "@/components/RankStrip";
 import { useStudyAgain } from "@/lib/use-study-again";
 import { useRestingIds } from "@/lib/use-resting";
+import { useStudiedFirst, wordOfForm } from "@/lib/studied-first";
 import { useStudyDeck } from "@/lib/use-study-deck";
 import { useIdsAtLevel, useLevel, useStudyMode } from "@/lib/use-level";
 import { ModePageShell } from "@/components/ModePageShell";
@@ -92,12 +93,14 @@ function AdjectivePageInner() {
   const [index, setIndex] = useState(0);
   const [seed] = useState(() => Math.floor(Math.random() * 1_000_000));
 
-  const quizDeck = useMemo(
+  const mixedDeck = useMemo(
     () => shuffleIds(adjIds, seed + epoch * 7919),
     [seed, epoch, adjIds],
   );
 
   const resting = useRestingIds("adjective", epoch);
+  // 연습은 배운 카드부터
+  const quizDeck = useStudiedFirst(mode === "quiz", "adjective", mixedDeck, adjIds, seed + epoch, wordOfForm);
   // 공부는 난이도순 고정, 마지막으로 본 카드부터
   const deck = useStudyDeck({
     subject: "adjective", study: mode === "study", ids: adjIds, level, resting, cardIdOf: studyCardId,
